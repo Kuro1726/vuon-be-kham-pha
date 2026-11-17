@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff9e9">
+    <meta name="description" content="Cùng bạn Thỏ nghe, nhìn và ghép vần tiếng Việt qua năm câu chơi.">
+    <title>Vườn Vần</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="lesson.js"></script>
+    <script defer src="game.js"></script>
+</head>
+<body>
+    <header class="masthead">
+        <button id="garden" class="brand" type="button" aria-label="Về vườn">
+            <span aria-hidden="true">🌱</span> Vườn Vần
+        </button>
+        <button id="sound" class="sound" type="button" aria-pressed="true">
+            <span aria-hidden="true">♪</span> <span id="sound-label">Có tiếng</span>
+        </button>
+    </header>
+    <main class="game">
+        <section class="meadow" aria-hidden="true">
+            <div class="sun"></div>
+            <div class="cloud cloud-left"></div>
+            <div class="cloud cloud-right"></div>
+            <div class="hill hill-back"></div>
+            <div class="hill hill-front"></div>
+            <div class="rabbit">🐰</div>
+            <div class="grass grass-left">✿</div>
+            <div class="grass grass-right">✿</div>
+            <div class="flower" id="flower">
+                <div class="stem"></div>
+                <div class="leaf leaf-left"></div><div class="leaf leaf-right"></div>
+                <div class="petals">
+                    <i style="--angle:0deg"></i><i style="--angle:72deg"></i>
+                    <i style="--angle:144deg"></i><i style="--angle:216deg"></i><i style="--angle:288deg"></i>
+                </div>
+                <div class="flower-center">an</div>
+            </div>
+        </section>
+        <section class="panel" id="panel" aria-labelledby="title">
+            <div class="panel-top">
+                <span id="step" class="step" hidden></span>
+                <button id="repeat" class="repeat" type="button" hidden>↻ Nghe lại</button>
+            </div>
+            <h1 id="title" tabindex="-1">Cùng Thỏ trồng hoa!</h1>
+            <p id="prompt" class="prompt">Nghe và ghép vần <strong>an</strong> qua 5 câu chơi.</p>
+            <div id="sample" class="sample" hidden></div>
+            <div id="choices" class="choices" hidden></div>
+            <p id="feedback" class="feedback" role="status"></p>
+            <div id="actions" class="actions">
+                <button id="primary" class="primary" type="button">Bắt đầu <span aria-hidden="true">→</span></button>
+                <button id="secondary" class="secondary" type="button" hidden>Về vườn</button>
+            </div>
+        </section>
+        <p class="garden-progress" id="progress" aria-live="polite"></p>
+    </main>
+</body>
+</html>
