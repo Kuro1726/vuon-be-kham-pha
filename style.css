@@ -72,6 +72,8 @@ h1 { margin: 6px 0 6px; color: var(--dark); font-size: clamp(1.85rem, 5vw, 3.3re
 .choices { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(7px, 2.2vw, 16px); }
 .choice { display: grid; place-items: center; gap: 4px; width: clamp(74px, 19vw, 130px); min-height: 70px; padding: 7px; border: 2px solid #dfdfc8; border-radius: 19px; background: #fffdf4; box-shadow: 0 4px #e8e5d0; color: var(--dark); font-size: 2rem; font-weight: 850; }
 .choice.picture { width: clamp(105px, 28vw, 161px); min-height: 107px; }
+.lesson-choice { width: clamp(106px, 30vw, 160px); min-height: 96px; background: #eaf2de; border-color: #bcce9c; }
+.lesson-status { color: var(--green); font-size: .86rem; line-height: 1.2; }
 .choice.selected { border-color: #397365; background: #ecf5e8; }
 .choice.guided, .choice.correct { border-color: #3b7b47; background: #dff0d6; box-shadow: 0 4px #b8d3a9; }
 .choice:not(:disabled):active, .primary:not(:disabled):active { transform: translateY(2px); }
@@ -83,6 +85,7 @@ h1 { margin: 6px 0 6px; color: var(--dark); font-size: clamp(1.85rem, 5vw, 3.3re
 .lamp-art { position: relative; display: block; width: 66px; height: 58px; }
 .lamp-art::before { content: ""; position: absolute; inset: 0 6px auto; height: 34px; background: #d27741; clip-path: polygon(24% 0, 76% 0, 100% 100%, 0 100%); border-radius: 5px; }
 .lamp-art::after { content: ""; position: absolute; bottom: 0; left: 16px; width: 34px; height: 27px; background: #6c5941; clip-path: polygon(42% 0, 58% 0, 58% 76%, 100% 76%, 100% 100%, 0 100%, 0 76%, 42% 76%); }
+.rug-art { display: block; width: 76px; height: 48px; border: solid #d9a571; border-width: 0 6px; border-radius: 3px; background: repeating-linear-gradient(90deg, #a74b53 0 8px, #e3a46d 8px 13px, #bf6e62 13px 21px); box-shadow: inset 0 5px #f3d5a7, inset 0 -5px #f3d5a7; transform: rotate(-9deg); }
 .mini-speaker { font-size: .95rem; line-height: 1.15; }
 .feedback { min-height: 25px; margin: 14px 0 9px; color: var(--dark); font-weight: 750; }
 .feedback:empty { min-height: 0; margin: 0; }

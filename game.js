@@ -5,13 +5,13 @@ const ui = Object.fromEntries(
         'choices', 'feedback', 'primary', 'secondary', 'progress'].map((id) => [id, document.getElementById(id)]),
 );
 const petals = [...ui.flower.querySelectorAll('.petals i')];
-ui.flower.querySelector('.flower-center').textContent = lesson.rhyme;
+const flowerCenter = ui.flower.querySelector('.flower-center');
 const speaker = new Audio();
-const completionKey = `vuon-van:${lesson.rhyme}:completed`;
 const retryLine = 'Mình thử lại nhé!';
 const modelLine = 'Nhìn Thỏ làm mẫu. Con chạm chỗ có viền xanh nhé!';
 const confirmLine = 'Chạm dấu tích để chọn nhé.';
-const pictures = { cat: '🐈', guitar: '🎸' };
+const pictures = { cat: '🐈', guitar: '🎸', orange: '🍊', crab: '🦀', rabbit: '🐇' };
+let lesson;
 let stage = 'garden';
 let soundOn = true;
 let playback = 0;
@@ -20,9 +20,13 @@ let bloomed = 0;
 let confirmedOnce = false;
 let turn;
 
-function wasCompleted() {
+function completionKey(rhyme) {
+    return `vuon-van:${rhyme}:completed`;
+}
+
+function wasCompleted(rhyme) {
     try {
-        return localStorage.getItem(completionKey) === 'yes';
+        return localStorage.getItem(completionKey(rhyme)) === 'yes';
     } catch {
         return false;
     }
@@ -97,17 +101,29 @@ function showScreen(title, prompt) {
 
 function drawFlower() {
     petals.forEach((petal, index) => petal.classList.toggle('bloom', index < bloomed));
-    ui.progress.textContent = stage === 'garden' && bloomed > 0
-        ? `Đã chơi xong bài vần ${lesson.rhyme}`
-        : stage === 'garden' ? '' : `${bloomed}/${lesson.questions.length} cánh hoa`;
+    flowerCenter.textContent = stage === 'garden' ? '✿' : lesson.rhyme;
+    ui.progress.textContent = stage === 'garden' ? '' : `${bloomed}/${lesson.questions.length} cánh hoa`;
 }
 
 function openGarden() {
     stopAudio();
     stage = 'garden';
-    bloomed = wasCompleted() ? lesson.questions.length : 0;
-    showScreen('Cùng Thỏ trồng hoa!', `Nghe và ghép vần ${lesson.rhyme} qua ${lesson.questions.length} câu chơi.`);
-    ui.primary.textContent = bloomed > 0 ? 'Chơi lại →' : 'Bắt đầu →';
+    bloomed = 0;
+    showScreen('Cùng Thỏ trồng hoa!', 'Chọn một vần để bắt đầu. Mỗi vần có 5 câu chơi.');
+    ui.primary.hidden = true;
+    ui.choices.hidden = false;
+    for (const entry of lessons) {
+        const card = element('button', 'choice lesson-choice');
+        card.type = 'button';
+        const label = wasCompleted(entry.rhyme) ? '✓ Đã chơi' : 'Bắt đầu';
+        card.append(element('span', '', entry.rhyme), element('span', 'lesson-status', label));
+        card.setAttribute('aria-label', `Vần ${entry.rhyme}, ${label.replace('✓ ', '')}`);
+        card.addEventListener('click', () => {
+            lesson = entry;
+            openIntro();
+        });
+        ui.choices.append(card);
+    }
     drawFlower();
 }
 
@@ -282,7 +298,7 @@ function checkAnswer(option) {
 function openFinish() {
     stage = 'finish';
     try {
-        localStorage.setItem(completionKey, 'yes');
+        localStorage.setItem(completionKey(lesson.rhyme), 'yes');
     } catch {
         // The lesson is playable even when the browser blocks storage.
     }
@@ -305,7 +321,8 @@ function replay() {
 }
 
 ui.primary.addEventListener('click', () => {
-    if (stage === 'garden' || stage === 'finish') openIntro();
+    if (stage === 'garden') return;
+    if (stage === 'finish') openIntro();
     else if (stage === 'intro') openQuestion();
     else if (turn.finished) {
         questionIndex++;
@@ -329,4 +346,4 @@ function toggleSound() {
 }
 
 ui.sound.addEventListener('click', toggleSound);
-if (wasCompleted()) openGarden();
+openGarden();

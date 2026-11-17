@@ -1,4 +1,4 @@
-const lesson = {
+const anLesson = {
     rhyme: 'an',
     intro: 'Chào con! Hôm nay mình học vần an. Chạm một chiếc loa để nghe, rồi chạm dấu tích để chọn nhé.',
     complete: 'Hoa nở rồi! Hôm nay mình đã chơi với vần an.',
@@ -50,3 +50,58 @@ const lesson = {
         },
     ],
 };
+
+const amLesson = {
+    rhyme: 'am',
+    intro: 'Chào con! Hôm nay mình học vần am. Chạm một chiếc loa để nghe, rồi chạm dấu tích để chọn nhé.',
+    complete: 'Hoa nở rồi! Hôm nay mình đã chơi với vần am.',
+    questions: [
+        {
+            type: 'listen',
+            title: 'Tai thỏ nghe tài',
+            prompt: 'Nghe nhé: am. Chiếc loa nào đọc giống Thỏ?',
+            options: [{ text: 'am' }, { text: 'an' }],
+            answer: 'am',
+            hint: 'Nghe lại tiếng của Thỏ nhé: am.',
+            success: 'Đúng rồi! Đó là vần am.',
+        },
+        {
+            type: 'match',
+            title: 'Tìm thẻ giống mẫu',
+            prompt: 'Nhìn thẻ của Thỏ. Chạm thẻ giống vậy.',
+            options: [{ text: 'an' }, { text: 'am' }, { text: 'at' }],
+            answer: 'am',
+            hint: 'Con nhìn chữ cuối của mẫu nhé.',
+            success: 'Hai thẻ giống nhau. Đây là vần am!',
+        },
+        {
+            type: 'picture',
+            title: 'Bức tranh biết nói',
+            prompt: 'Nghe tên hai bức tranh. Tiếng nào có vần am?',
+            options: [{ text: 'cam', picture: 'orange' }, { text: 'cua', picture: 'crab' }],
+            answer: 'cam',
+            hint: 'Nghe lại am. Rồi nghe tên hai bức tranh nhé.',
+            success: 'Trong tiếng cam có vần am.',
+        },
+        {
+            type: 'build',
+            title: 'Ghép chữ cùng Thỏ',
+            prompt: 'Ghép vần am giống mẫu. Chạm chữ cho ô đầu, rồi đến ô sau.',
+            options: [{ text: 'n' }, { text: 'a' }, { text: 'm' }],
+            answer: 'am',
+            hint: 'Con nhìn chữ trong mẫu ở ô đang sáng nhé.',
+            success: 'Con ghép được vần am rồi!',
+        },
+        {
+            type: 'picture',
+            title: 'Thử với tiếng mới',
+            prompt: 'Nghe tên hai bức tranh. Tiếng nào có vần am?',
+            options: [{ text: 'thảm', picture: 'rug' }, { text: 'thỏ', picture: 'rabbit' }],
+            answer: 'thảm',
+            hint: 'Thỏ đọc lại nhé: am. Con nghe lại hai tiếng nào.',
+            success: 'Trong tiếng thảm có vần am.',
+        },
+    ],
+};
+
+const lessons = [anLesson, amLesson];
