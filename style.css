@@ -79,8 +79,10 @@ h1 { margin: 6px 0 6px; color: var(--dark); font-size: clamp(1.85rem, 5vw, 3.3re
 .choice.picture { width: clamp(105px, 28vw, 161px); min-height: 107px; }
 .lesson-choice { width: clamp(106px, 30vw, 160px); min-height: 96px; background: #eaf2de; border-color: #bcce9c; }
 .lesson-status { color: var(--green); font-size: .86rem; line-height: 1.2; }
-.choice.selected { border-color: #397365; background: #ecf5e8; }
+.choice.selected { border-color: #2b5b91; background: #edf4ff; box-shadow: 0 4px #d0e0f5; }
+.choice.selected .speaker-icon { color: #2b5b91; outline: 2px solid currentColor; outline-offset: 2px; border-radius: 50%; }
 .choice.guided, .choice.correct { border-color: #3b7b47; background: #dff0d6; box-shadow: 0 4px #b8d3a9; }
+.choice.guided { border-style: dashed; }
 .choice:not(:disabled):active, .primary:not(:disabled):active { transform: translateY(2px); }
 .picture-art { display: grid; place-items: center; min-height: 58px; font: 3.2rem/1.12 "Segoe UI Emoji", sans-serif; }
 .table-art { position: relative; display: block; width: 68px; height: 14px; border-radius: 8px 8px 4px 4px; background: #b77343; box-shadow: inset 0 -4px #895432; transform: translateY(-10px); }
@@ -102,6 +104,8 @@ h1 { margin: 6px 0 6px; color: var(--dark); font-size: clamp(1.85rem, 5vw, 3.3re
 .actions:has(button[hidden] + button[hidden]) { margin-top: 0; }
 .primary { min-height: 53px; min-width: 143px; border: 0; border-radius: 17px; padding: 10px 21px; background: var(--green); color: white; box-shadow: 0 5px var(--dark); font-size: 1.11rem; font-weight: 850; }
 .primary:disabled { background: #e9ede0; color: #526552; box-shadow: 0 4px #d9dfd0; }
+.primary.awaiting-selection { visibility: hidden; }
+.answer-reveal { margin: 14px auto 0; }
 .garden-progress { min-height: 23px; margin: 16px 0 0; text-align: center; color: #495e4b; font-weight: 700; }
 .observer { margin-top: 12px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--cream); }
 .observer summary { cursor: pointer; font-weight: 750; color: var(--dark); }

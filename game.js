@@ -2,7 +2,7 @@
 
 const ui = Object.fromEntries(
     ['garden', 'sound', 'sound-label', 'flower', 'step', 'repeat', 'title', 'prompt', 'sample',
-        'choices', 'feedback', 'answer-instruction', 'primary', 'secondary', 'progress']
+        'choices', 'feedback', 'answer-instruction', 'primary', 'secondary', 'answer-reveal', 'progress']
         .map((id) => [id, document.getElementById(id)]),
 );
 const petals = [...ui.flower.querySelectorAll('.petals i')];
@@ -88,6 +88,8 @@ function showScreen(title, prompt) {
     ui.prompt.textContent = prompt;
     ui.feedback.textContent = '';
     ui['answer-instruction'].hidden = true;
+    ui['answer-reveal'].hidden = true;
+    ui['answer-reveal'].replaceChildren();
     ui.sample.replaceChildren();
     ui.choices.replaceChildren();
     ui.sample.hidden = true;
@@ -96,6 +98,7 @@ function showScreen(title, prompt) {
     ui.repeat.hidden = true;
     ui.primary.hidden = false;
     ui.primary.disabled = false;
+    ui.primary.classList.remove('awaiting-selection');
     ui.secondary.hidden = true;
     ui.title.focus({ preventScroll: true });
 }
@@ -204,14 +207,16 @@ function refreshQuestion() {
     const { question, options, selected, guided, finished } = turn;
     for (const [index, button] of [...ui.choices.children].entries()) {
         const option = options[index];
-        button.classList.toggle('selected', selected === option);
-        button.classList.toggle('guided', guided && !finished && option.text === expected());
+        const isSelected = !finished && selected === option;
+        button.classList.toggle('selected', isSelected);
+        button.classList.toggle('guided', guided && !finished && !isSelected && option.text === expected());
         button.classList.toggle('correct', finished && option.text === question.answer);
         button.disabled = finished;
-        if (turn.audible) button.setAttribute('aria-pressed', String(selected === option));
+        if (turn.audible) button.setAttribute('aria-pressed', String(isSelected));
     }
     ui.primary.hidden = !finished && !turn.audible;
     ui.primary.disabled = !finished && selected === null;
+    ui.primary.classList.toggle('awaiting-selection', turn.audible && ui.primary.disabled);
     ui.primary.textContent = finished ? 'Tiếp tục →' : '✓ Chọn đáp án';
     const instruction = ui['answer-instruction'];
     instruction.hidden = finished || !turn.audible;
@@ -226,7 +231,10 @@ function renderSample() {
     ui.sample.replaceChildren();
     const showsModel = question.type === 'match' || question.type === 'build';
     const showAnswer = finished && turn.audible;
-    ui.sample.hidden = !showsModel && !showAnswer;
+    const answerReveal = ui['answer-reveal'];
+    ui.sample.hidden = !showsModel;
+    answerReveal.hidden = !showAnswer;
+    answerReveal.replaceChildren();
 
     if (showsModel) {
         const model = element('span', 'model');
@@ -252,9 +260,9 @@ function renderSample() {
             const wordText = element('span', 'model-text', question.answer.slice(0, -lesson.rhyme.length));
             wordText.append(element('mark', '', question.answer.slice(-lesson.rhyme.length)));
             word.append(wordText);
-            ui.sample.append(word);
+            answerReveal.append(word);
         }
-        ui.sample.append(element('span', 'model', lesson.rhyme));
+        answerReveal.append(element('span', 'model', lesson.rhyme));
     }
 }
 
