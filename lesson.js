@@ -1,3 +1,6 @@
+const listenPrompt = 'Chạm từng loa để nghe. Loa nào đọc giống mẫu?';
+const picturePrompt = 'Chạm từng tranh để nghe. Tiếng nào có vần này?';
+
 const anLesson = {
     rhyme: 'an',
     intro: 'Chào con! Hôm nay mình học vần an. Chạm một chiếc loa để nghe, rồi chạm dấu tích để chọn nhé.',
@@ -6,10 +9,10 @@ const anLesson = {
         {
             type: 'listen',
             title: 'Tai thỏ nghe tài',
-            prompt: 'Nghe nhé: an. Chiếc loa nào đọc giống Thỏ?',
+            prompt: listenPrompt,
             options: [{ text: 'an' }, { text: 'am' }],
             answer: 'an',
-            hint: 'Nghe lại tiếng của Thỏ nhé: an.',
+            hint: 'Nghe mẫu rồi chạm từng loa nhé.',
             success: 'Đúng rồi! Đó là vần an.',
         },
         {
@@ -25,9 +28,10 @@ const anLesson = {
             type: 'picture',
             title: 'Bức tranh biết nói',
             prompt: 'Nghe tên hai bức tranh. Tiếng nào có vần an?',
+            spokenPrompt: picturePrompt,
             options: [{ text: 'bàn', picture: 'table' }, { text: 'mèo', picture: 'cat' }],
             answer: 'bàn',
-            hint: 'Nghe lại an. Rồi nghe tên hai bức tranh nhé.',
+            hint: 'Nghe mẫu rồi chạm từng tranh nhé.',
             success: 'Trong tiếng bàn có vần an.',
         },
         {
@@ -43,9 +47,10 @@ const anLesson = {
             type: 'picture',
             title: 'Thử với tiếng mới',
             prompt: 'Nghe tên hai bức tranh. Tiếng nào có vần an?',
+            spokenPrompt: picturePrompt,
             options: [{ text: 'đàn', picture: 'guitar' }, { text: 'đèn', picture: 'lamp' }],
             answer: 'đàn',
-            hint: 'Thỏ đọc lại nhé: an. Con nghe lại hai tiếng nào.',
+            hint: 'Nghe mẫu rồi chạm từng tranh nhé.',
             success: 'Trong tiếng đàn có vần an.',
         },
     ],
@@ -59,10 +64,10 @@ const amLesson = {
         {
             type: 'listen',
             title: 'Tai thỏ nghe tài',
-            prompt: 'Nghe nhé: am. Chiếc loa nào đọc giống Thỏ?',
+            prompt: listenPrompt,
             options: [{ text: 'am' }, { text: 'an' }],
             answer: 'am',
-            hint: 'Nghe lại tiếng của Thỏ nhé: am.',
+            hint: 'Nghe mẫu rồi chạm từng loa nhé.',
             success: 'Đúng rồi! Đó là vần am.',
         },
         {
@@ -78,9 +83,10 @@ const amLesson = {
             type: 'picture',
             title: 'Bức tranh biết nói',
             prompt: 'Nghe tên hai bức tranh. Tiếng nào có vần am?',
+            spokenPrompt: picturePrompt,
             options: [{ text: 'cam', picture: 'orange' }, { text: 'cua', picture: 'crab' }],
             answer: 'cam',
-            hint: 'Nghe lại am. Rồi nghe tên hai bức tranh nhé.',
+            hint: 'Nghe mẫu rồi chạm từng tranh nhé.',
             success: 'Trong tiếng cam có vần am.',
         },
         {
@@ -96,9 +102,10 @@ const amLesson = {
             type: 'picture',
             title: 'Thử với tiếng mới',
             prompt: 'Nghe tên hai bức tranh. Tiếng nào có vần am?',
+            spokenPrompt: picturePrompt,
             options: [{ text: 'thảm', picture: 'rug' }, { text: 'thỏ', picture: 'rabbit' }],
             answer: 'thảm',
-            hint: 'Thỏ đọc lại nhé: am. Con nghe lại hai tiếng nào.',
+            hint: 'Nghe mẫu rồi chạm từng tranh nhé.',
             success: 'Trong tiếng thảm có vần am.',
         },
     ],

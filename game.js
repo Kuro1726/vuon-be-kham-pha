@@ -10,12 +10,13 @@ const flowerCenter = ui.flower.querySelector('.flower-center');
 const speaker = new Audio();
 const retryLine = 'Mình thử lại nhé!';
 const modelLine = 'Nhìn Thỏ làm mẫu. Con chạm chỗ có viền xanh nhé!';
-const confirmLine = 'Chạm dấu tích để chọn nhé.';
+const samplePause = 550;
 const pictures = { cat: '🐈', guitar: '🎸', orange: '🍊', crab: '🦀', rabbit: '🐇' };
 let lesson;
 let stage = 'garden';
 let soundOn = true;
 let playback = 0;
+let playbackTimer;
 let questionIndex = 0;
 let bloomed = 0;
 let turn;
@@ -43,12 +44,13 @@ function audioFile(text) {
 
 function stopAudio() {
     playback++;
+    clearTimeout(playbackTimer);
     speaker.pause();
     speaker.onended = null;
     speaker.onerror = null;
 }
 
-function playLines(lines) {
+function playLines(lines, pause = 0) {
     stopAudio();
     if (!soundOn || lines.length === 0) return;
 
@@ -57,11 +59,15 @@ function playLines(lines) {
     const playNext = () => {
         if (request !== playback || index === lines.length) return;
         speaker.src = audioFile(lines[index++]);
-        speaker.onended = playNext;
+        speaker.onended = () => {
+            if (request !== playback || index === lines.length) return;
+            if (pause > 0) playbackTimer = setTimeout(playNext, pause);
+            else playNext();
+        };
         speaker.onerror = null;
         speaker.play().catch(() => {
             if (request !== playback) return;
-            ui.feedback.textContent ||= 'Chạm Nghe lại để bật lời đọc.';
+            ui.feedback.textContent ||= 'Bấm nút nghe để thử lại.';
         });
     };
     playNext();
@@ -96,6 +102,7 @@ function showScreen(title, prompt) {
     ui.choices.hidden = true;
     ui.step.hidden = true;
     ui.repeat.hidden = true;
+    ui.repeat.textContent = '↻ Nghe lại';
     ui.primary.hidden = false;
     ui.primary.disabled = false;
     ui.primary.classList.remove('awaiting-selection');
@@ -170,7 +177,8 @@ function openQuestion() {
     }
     refreshQuestion();
     drawFlower();
-    playLines(instructions());
+    const prompt = question.spokenPrompt ?? question.prompt;
+    playLines(turn.audible ? [prompt, lesson.rhyme] : [prompt], samplePause);
 }
 
 function makeOption(option, index) {
@@ -195,10 +203,6 @@ function makeOption(option, index) {
     return button;
 }
 
-function instructions() {
-    return [turn.question.prompt, ...(turn.audible ? turn.options.map((option) => option.text) : [])];
-}
-
 function expected() {
     return turn.question.type === 'build' ? turn.question.answer[turn.letters.length] : turn.question.answer;
 }
@@ -218,6 +222,7 @@ function refreshQuestion() {
     ui.primary.disabled = !finished && selected === null;
     ui.primary.classList.toggle('awaiting-selection', turn.audible && ui.primary.disabled);
     ui.primary.textContent = finished ? 'Tiếp tục →' : '✓ Chọn đáp án';
+    ui.repeat.textContent = turn.audible && !finished ? '🔊 Nghe mẫu' : '↻ Nghe lại';
     const instruction = ui['answer-instruction'];
     instruction.hidden = finished || !turn.audible;
     if (!instruction.hidden) {
@@ -278,7 +283,7 @@ function choose(option) {
         trackPlay(`${label} ${turn.options.indexOf(option) + 1} (${option.text})`);
         turn.selected = option;
         refreshQuestion();
-        playLines([option.text, confirmLine]);
+        playLines([option.text]);
         return;
     }
     const label = turn.question.type === 'build' ? 'Chạm chữ' : 'Chọn thẻ';
@@ -293,8 +298,9 @@ function checkAnswer(option) {
         turn.selected = null;
         ui.feedback.textContent = turn.guided ? modelLine : `${retryLine} ${turn.question.hint}`;
         refreshQuestion();
-        const optionAudio = turn.audible ? turn.options.map(({ text }) => text) : [];
-        playLines(turn.guided ? [modelLine] : [retryLine, turn.question.hint, ...optionAudio]);
+        if (turn.guided) playLines([modelLine]);
+        else if (turn.audible) playLines([retryLine, lesson.rhyme], samplePause);
+        else playLines([retryLine, turn.question.hint]);
         return;
     }
 
@@ -314,7 +320,11 @@ function checkAnswer(option) {
     refreshQuestion();
     drawFlower();
     ui.primary.focus({ preventScroll: true });
-    playLines([turn.question.success]);
+    playSuccess();
+}
+
+function playSuccess() {
+    playLines([turn.question.type === 'build' ? lesson.rhyme : turn.question.success]);
 }
 
 function openFinish() {
@@ -336,9 +346,9 @@ function replay() {
     if (stage === 'intro') playLines([lesson.intro]);
     if (stage === 'finish') playLines([lesson.complete]);
     if (stage === 'question') {
-        if (turn.finished) playLines([turn.question.success]);
-        else if (turn.guided) playLines([modelLine, ...instructions()]);
-        else playLines(instructions());
+        if (turn.finished) playSuccess();
+        else if (turn.audible) playLines([lesson.rhyme]);
+        else playLines([turn.guided ? modelLine : turn.question.prompt]);
     }
 }
 
@@ -368,7 +378,7 @@ function returnToGarden() {
 ui.garden.addEventListener('click', returnToGarden);
 ui.secondary.addEventListener('click', returnToGarden);
 ui.repeat.addEventListener('click', () => {
-    trackPlay('Bấm nghe lại');
+    trackPlay(stage === 'question' && turn.audible && !turn.finished ? 'Bấm nghe mẫu' : 'Bấm nghe lại');
     if (!soundOn) toggleSound();
     else replay();
 });
