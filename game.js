@@ -2,7 +2,8 @@
 
 const ui = Object.fromEntries(
     ['garden', 'sound', 'sound-label', 'flower', 'step', 'repeat', 'title', 'prompt', 'sample',
-        'choices', 'feedback', 'primary', 'secondary', 'progress'].map((id) => [id, document.getElementById(id)]),
+        'choices', 'feedback', 'answer-instruction', 'primary', 'secondary', 'progress']
+        .map((id) => [id, document.getElementById(id)]),
 );
 const petals = [...ui.flower.querySelectorAll('.petals i')];
 const flowerCenter = ui.flower.querySelector('.flower-center');
@@ -17,7 +18,6 @@ let soundOn = true;
 let playback = 0;
 let questionIndex = 0;
 let bloomed = 0;
-let confirmedOnce = false;
 let turn;
 
 function completionKey(rhyme) {
@@ -87,6 +87,7 @@ function showScreen(title, prompt) {
     ui.title.textContent = title;
     ui.prompt.textContent = prompt;
     ui.feedback.textContent = '';
+    ui['answer-instruction'].hidden = true;
     ui.sample.replaceChildren();
     ui.choices.replaceChildren();
     ui.sample.hidden = true;
@@ -132,7 +133,6 @@ function openIntro() {
     stage = 'intro';
     questionIndex = 0;
     bloomed = 0;
-    confirmedOnce = false;
     showScreen(`Làm quen với vần ${lesson.rhyme}`, 'Chạm loa để nghe. Chạm dấu tích để chọn.');
     ui.sample.hidden = false;
     ui.sample.append(element('span', 'model', lesson.rhyme));
@@ -174,14 +174,15 @@ function makeOption(option, index) {
     const button = element('button', 'choice');
     button.type = 'button';
     if (turn.audible) {
-        const content = element('span', option.picture ? 'picture-art' : '', '🔊');
+        const speakerIcon = element('span', 'speaker-icon');
+        speakerIcon.setAttribute('aria-hidden', 'true');
         if (option.picture) {
             button.classList.add('picture');
-            content.textContent = pictures[option.picture] ?? '';
+            const content = element('span', 'picture-art', pictures[option.picture] ?? '');
             if (!content.textContent) content.append(element('span', `${option.picture}-art`));
-            button.append(content, element('span', 'mini-speaker', '🔊'));
+            button.append(content, speakerIcon);
         } else {
-            button.append(content);
+            button.append(speakerIcon);
         }
         button.setAttribute('aria-label', `${option.picture ? 'Tranh' : 'Loa'} ${index + 1}`);
     } else {
@@ -211,7 +212,12 @@ function refreshQuestion() {
     }
     ui.primary.hidden = !finished && !turn.audible;
     ui.primary.disabled = !finished && selected === null;
-    ui.primary.textContent = finished ? 'Tiếp tục →' : '✓ Chọn';
+    ui.primary.textContent = finished ? 'Tiếp tục →' : '✓ Chọn đáp án';
+    const instruction = ui['answer-instruction'];
+    instruction.hidden = finished || !turn.audible;
+    if (!instruction.hidden) {
+        instruction.textContent = selected ? 'Bấm ✓ để chọn' : 'Chạm ' + (question.type === 'picture' ? 'tranh' : 'loa') + ' để nghe';
+    }
     renderSample();
 }
 
@@ -263,10 +269,8 @@ function choose(option) {
         const label = option.picture ? 'Tranh' : 'Loa';
         trackPlay(`${label} ${turn.options.indexOf(option) + 1} (${option.text})`);
         turn.selected = option;
-        const lines = confirmedOnce ? [option.text] : [option.text, confirmLine];
-        confirmedOnce = true;
         refreshQuestion();
-        playLines(lines);
+        playLines([option.text, confirmLine]);
         return;
     }
     const label = turn.question.type === 'build' ? 'Chạm chữ' : 'Chọn thẻ';

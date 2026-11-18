@@ -91,7 +91,11 @@ h1 { margin: 6px 0 6px; color: var(--dark); font-size: clamp(1.85rem, 5vw, 3.3re
 .lamp-art::before { content: ""; position: absolute; inset: 0 6px auto; height: 34px; background: #d27741; clip-path: polygon(24% 0, 76% 0, 100% 100%, 0 100%); border-radius: 5px; }
 .lamp-art::after { content: ""; position: absolute; bottom: 0; left: 16px; width: 34px; height: 27px; background: #6c5941; clip-path: polygon(42% 0, 58% 0, 58% 76%, 100% 76%, 100% 100%, 0 100%, 0 76%, 42% 76%); }
 .rug-art { display: block; width: 76px; height: 48px; border: solid #d9a571; border-width: 0 6px; border-radius: 3px; background: repeating-linear-gradient(90deg, #a74b53 0 8px, #e3a46d 8px 13px, #bf6e62 13px 21px); box-shadow: inset 0 5px #f3d5a7, inset 0 -5px #f3d5a7; transform: rotate(-9deg); }
-.mini-speaker { font-size: .95rem; line-height: 1.15; }
+.speaker-icon { position: relative; display: block; width: 26px; height: 25px; color: var(--green); }
+.speaker-icon::before { content: ""; position: absolute; inset: 3px 11px 3px 0; background: currentColor; clip-path: polygon(0 29%, 35% 29%, 100% 0, 100% 100%, 35% 71%, 0 71%); }
+.speaker-icon::after { content: ""; position: absolute; inset: 3px 2px 3px 9px; border: 2px solid transparent; border-right-color: currentColor; border-radius: 50%; }
+.answer-instruction { margin: 10px 0 0; color: var(--green); font-weight: 750; }
+.answer-instruction:not([hidden]) + .actions { margin-top: 8px; }
 .feedback { min-height: 25px; margin: 14px 0 9px; color: var(--dark); font-weight: 750; }
 .feedback:empty { min-height: 0; margin: 0; }
 .actions { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 19px; }
@@ -112,5 +116,10 @@ h1 { margin: 6px 0 6px; color: var(--dark); font-size: clamp(1.85rem, 5vw, 3.3re
     .flower { left: 52%; transform: scale(.83); }
     .rabbit { font-size: 3.85rem; }
     .panel { padding-inline: 14px; }
+}
+@media (max-width: 480px) {
+    .game:has(#step:not([hidden])) .meadow { height: 112px; }
+    .game:has(#step:not([hidden])) .flower { transform: scale(.62); }
+    .game:has(#step:not([hidden])) .rabbit { font-size: 3.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
