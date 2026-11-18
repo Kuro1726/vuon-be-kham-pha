@@ -33,6 +33,7 @@
 body { margin: 0; padding: 0 20px 30px; }
 button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
 button:focus-visible { outline: 3px solid var(--selection); outline-offset: 4px; }
+h1[tabindex="-1"]:focus { outline: none; }
 button:disabled { cursor: default; }
 
 .masthead, .game { width: min(100%, 780px); margin: auto; }
