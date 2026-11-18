@@ -322,8 +322,9 @@ function checkAnswer(option) {
     bloomed++;
     showScreen('Đúng rồi, con ơi!', turn.question.success, 'success');
     ui.step.hidden = false;
+    ui.step.textContent = `Đã xong ${bloomed}/${lesson.questions.length} câu`;
     ui.repeat.hidden = false;
-    ui.primary.textContent = questionIndex + 1 === lesson.questions.length ? 'Xem vườn hoa →' : 'Tiếp tục →';
+    ui.primary.textContent = bloomed === lesson.questions.length ? 'Xem vườn hoa →' : 'Câu tiếp theo →';
     renderSample();
     drawFlower();
     playSuccess(true);
