@@ -2,6 +2,7 @@
 
 const observer = document.getElementById('observer');
 const observerToggle = document.getElementById('observer-toggle');
+const observerExport = document.getElementById('observer-export');
 const observerClear = document.getElementById('observer-clear');
 const observerStatus = document.getElementById('observer-status');
 const observerEvents = document.getElementById('observer-events');
@@ -43,6 +44,7 @@ function renderObservationLog() {
     observerStatus.textContent = `${state}. ${observationLog.length} lượt gần nhất.${storage}`;
     observerToggle.setAttribute('aria-pressed', String(recording));
     observerToggle.textContent = recording ? 'Dừng ghi' : 'Bật ghi lượt bấm';
+    observerExport.disabled = observationLog.length === 0;
     observerClear.disabled = observationLog.length === 0;
     observerEvents.replaceChildren(...observationLog.map(({ time, description }) => {
         const row = document.createElement('li');
@@ -54,6 +56,28 @@ function renderObservationLog() {
 observerToggle.addEventListener('click', () => {
     recording = !recording;
     renderObservationLog();
+});
+observerExport.addEventListener('click', () => {
+    if (storedOnDevice) observationLog = readObservationLog();
+    if (observationLog.length === 0) {
+        renderObservationLog();
+        return;
+    }
+
+    const exportedAt = new Date().toISOString();
+    const events = [...observationLog].reverse().map(({ time, description }) => ({
+        time: new Date(time).toISOString(),
+        description,
+    }));
+    const json = JSON.stringify({ version: 1, exportedAt, events }, null, 2);
+    const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+    const download = document.createElement('a');
+    download.href = url;
+    download.download = `vuon-van-nhat-ky-${exportedAt.slice(0, 19).replaceAll(':', '-')}.json`;
+    document.body.append(download);
+    download.click();
+    download.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 observerClear.addEventListener('click', () => {
     try {

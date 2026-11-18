@@ -54,6 +54,11 @@ button:disabled { cursor: default; }
 .petals { position: absolute; width: 144px; height: 144px; top: -17px; }
 .petals i { position: absolute; top: 30px; left: 50px; width: 44px; height: 48px; border-radius: 51% 50% 47% 45%; background: var(--petal); opacity: .55; transform: rotate(var(--angle)) translateY(-28px) scale(.79); transform-origin: 50% 42px; transition: background .28s, opacity .28s, transform .35s; }
 .petals i.bloom { background: #fa9f92; opacity: 1; transform: rotate(var(--angle)) translateY(-28px) scale(1); }
+.petals i:nth-child(1) { --angle: 0deg; }
+.petals i:nth-child(2) { --angle: 72deg; }
+.petals i:nth-child(3) { --angle: 144deg; }
+.petals i:nth-child(4) { --angle: 216deg; }
+.petals i:nth-child(5) { --angle: 288deg; }
 .flower-center { position: absolute; display: grid; place-items: center; top: 27px; left: 44px; width: 56px; height: 56px; border-radius: 50%; background: #ffd46d; color: #624123; font: 850 1.63rem/1 "Nunito", "Segoe UI", sans-serif; box-shadow: inset 0 -4px #ecab4a; }
 
 .panel { position: relative; margin-top: -1px; min-height: 270px; padding: clamp(21px, 5vw, 42px); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 29px 29px; background: var(--cream); text-align: center; box-shadow: 0 7px #eee7ce; }
