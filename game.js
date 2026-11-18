@@ -1,15 +1,18 @@
 'use strict';
 
 const ui = Object.fromEntries(
-    ['garden', 'sound', 'sound-label', 'flower', 'step', 'repeat', 'title', 'prompt', 'sample',
+    ['garden', 'sound', 'sound-label', 'flower', 'panel', 'step', 'repeat', 'title', 'prompt', 'sample',
         'choices', 'feedback', 'answer-instruction', 'primary', 'secondary', 'answer-reveal', 'progress']
         .map((id) => [id, document.getElementById(id)]),
 );
 const petals = [...ui.flower.querySelectorAll('.petals i')];
 const flowerCenter = ui.flower.querySelector('.flower-center');
 const speaker = new Audio();
-const retryLine = 'Mình thử lại nhé!';
-const modelLine = 'Nhìn Thỏ làm mẫu. Con chạm chỗ có viền xanh nhé!';
+const retryLine = 'Không sao đâu, con thử lại cùng Thỏ nhé!';
+const modelLine = 'Thỏ làm mẫu nè! Con chạm vào thẻ có viền xanh nhé.';
+const entryCue = 'cue:entry';
+const pageCue = 'cue:page';
+const successCue = 'cue:success';
 const samplePause = 550;
 const pictures = { cat: '🐈', guitar: '🎸', orange: '🍊', crab: '🦀', rabbit: '🐇' };
 let lesson;
@@ -61,7 +64,7 @@ function playLines(lines, pause = 0) {
         speaker.src = audioFile(lines[index++]);
         speaker.onended = () => {
             if (request !== playback || index === lines.length) return;
-            if (pause > 0) playbackTimer = setTimeout(playNext, pause);
+            if (pause > 0 && index === lines.length - 1) playbackTimer = setTimeout(playNext, pause);
             else playNext();
         };
         speaker.onerror = null;
@@ -89,7 +92,8 @@ function element(tag, className, text = '') {
     return node;
 }
 
-function showScreen(title, prompt) {
+function showScreen(title, prompt, presentation = '') {
+    ui.panel.dataset.presentation = presentation;
     ui.title.textContent = title;
     ui.prompt.textContent = prompt;
     ui.feedback.textContent = '';
@@ -143,16 +147,16 @@ function openIntro() {
     stage = 'intro';
     questionIndex = 0;
     bloomed = 0;
-    showScreen(`Làm quen với vần ${lesson.rhyme}`, 'Chạm loa để nghe. Chạm dấu tích để chọn.');
+    showScreen(`Cùng Thỏ học vần ${lesson.rhyme}!`, lesson.intro, 'intro');
     ui.sample.hidden = false;
     ui.sample.append(element('span', 'model', lesson.rhyme));
     ui.repeat.hidden = false;
     ui.primary.textContent = 'Chơi câu đầu →';
     drawFlower();
-    playLines([lesson.intro]);
+    playLines([entryCue, lesson.intro], 100);
 }
 
-function openQuestion() {
+function openQuestion(turnPage = false) {
     stage = 'question';
     const question = lesson.questions[questionIndex];
     turn = {
@@ -166,7 +170,7 @@ function openQuestion() {
         finished: false,
     };
 
-    showScreen(question.title, question.prompt);
+    showScreen(question.title, question.prompt, turnPage ? 'page' : '');
     ui.step.hidden = false;
     ui.step.textContent = `Câu ${questionIndex + 1}/${lesson.questions.length}`;
     ui.repeat.hidden = false;
@@ -178,7 +182,9 @@ function openQuestion() {
     refreshQuestion();
     drawFlower();
     const prompt = question.spokenPrompt ?? question.prompt;
-    playLines(turn.audible ? [prompt, lesson.rhyme] : [prompt], samplePause);
+    const lines = [...(turnPage ? [pageCue] : []), prompt];
+    if (turn.audible) lines.push(lesson.rhyme);
+    playLines(lines, turn.audible ? samplePause : 0);
 }
 
 function makeOption(option, index) {
@@ -208,23 +214,21 @@ function expected() {
 }
 
 function refreshQuestion() {
-    const { question, options, selected, guided, finished } = turn;
+    const { question, options, selected, guided } = turn;
     for (const [index, button] of [...ui.choices.children].entries()) {
         const option = options[index];
-        const isSelected = !finished && selected === option;
+        const isSelected = selected === option;
         button.classList.toggle('selected', isSelected);
-        button.classList.toggle('guided', guided && !finished && !isSelected && option.text === expected());
-        button.classList.toggle('correct', finished && option.text === question.answer);
-        button.disabled = finished;
+        button.classList.toggle('guided', guided && !isSelected && option.text === expected());
         if (turn.audible) button.setAttribute('aria-pressed', String(isSelected));
     }
-    ui.primary.hidden = !finished && !turn.audible;
-    ui.primary.disabled = !finished && selected === null;
+    ui.primary.hidden = !turn.audible;
+    ui.primary.disabled = selected === null;
     ui.primary.classList.toggle('awaiting-selection', turn.audible && ui.primary.disabled);
-    ui.primary.textContent = finished ? 'Tiếp tục →' : '✓ Chọn đáp án';
-    ui.repeat.textContent = turn.audible && !finished ? '🔊 Nghe mẫu' : '↻ Nghe lại';
+    ui.primary.textContent = '✓ Chọn đáp án';
+    ui.repeat.textContent = turn.audible ? '🔊 Nghe mẫu' : '↻ Nghe lại';
     const instruction = ui['answer-instruction'];
-    instruction.hidden = finished || !turn.audible;
+    instruction.hidden = !turn.audible;
     if (!instruction.hidden) {
         instruction.textContent = selected ? 'Bấm ✓ để chọn' : 'Chạm ' + (question.type === 'picture' ? 'tranh' : 'loa') + ' để nghe';
     }
@@ -316,15 +320,20 @@ function checkAnswer(option) {
     }
     turn.finished = true;
     bloomed++;
-    ui.feedback.textContent = turn.question.success;
-    refreshQuestion();
+    showScreen('Đúng rồi, con ơi!', turn.question.success, 'success');
+    ui.step.hidden = false;
+    ui.repeat.hidden = false;
+    ui.primary.textContent = questionIndex + 1 === lesson.questions.length ? 'Xem vườn hoa →' : 'Tiếp tục →';
+    renderSample();
     drawFlower();
-    ui.primary.focus({ preventScroll: true });
-    playSuccess();
+    playSuccess(true);
 }
 
-function playSuccess() {
-    playLines([turn.question.type === 'build' ? lesson.rhyme : turn.question.success]);
+function playSuccess(withCue = false) {
+    const lines = [...(withCue ? [successCue] : []), turn.question.success];
+    const isBuild = turn.question.type === 'build';
+    if (isBuild) lines.push(lesson.rhyme);
+    playLines(lines, isBuild ? samplePause : 0);
 }
 
 function openFinish() {
@@ -334,7 +343,7 @@ function openFinish() {
     } catch {
         // The lesson is playable even when the browser blocks storage.
     }
-    showScreen('Hoa nở rồi!', `Bé đã chơi xong ${lesson.questions.length} câu với vần ${lesson.rhyme}.`);
+    showScreen('Vườn hoa nở rồi!', lesson.complete, 'finish');
     ui.primary.textContent = 'Chơi lại ↻';
     ui.secondary.hidden = false;
     ui.repeat.hidden = false;
@@ -364,7 +373,7 @@ ui.primary.addEventListener('click', () => {
         trackPlay('Tiếp tục');
         questionIndex++;
         if (questionIndex === lesson.questions.length) openFinish();
-        else openQuestion();
+        else openQuestion(true);
     } else if (turn.audible && turn.selected) {
         trackPlay(`Bấm ✓ chọn ${turn.selected.text} (${turn.selected.text === expected() ? 'đúng' : 'sai'})`);
         checkAnswer(turn.selected);
