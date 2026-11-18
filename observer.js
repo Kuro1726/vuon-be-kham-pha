@@ -57,6 +57,12 @@ observerToggle.addEventListener('click', () => {
     recording = !recording;
     renderObservationLog();
 });
+
+function csvCell(value) {
+    const text = /^[\s\u0000-\u001f\ufeff]*[=+\-@＝＋－＠]|^[\t\r\n]/u.test(value) ? `'${value}` : value;
+    return `"${text.replaceAll('"', '""')}"`;
+}
+
 observerExport.addEventListener('click', () => {
     if (storedOnDevice) observationLog = readObservationLog();
     if (observationLog.length === 0) {
@@ -65,15 +71,14 @@ observerExport.addEventListener('click', () => {
     }
 
     const exportedAt = new Date().toISOString();
-    const events = [...observationLog].reverse().map(({ time, description }) => ({
-        time: new Date(time).toISOString(),
-        description,
-    }));
-    const json = JSON.stringify({ version: 1, exportedAt, events }, null, 2);
-    const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+    const rows = [['Thời điểm (UTC)', 'Thao tác'], ...[...observationLog].reverse().map(({ time, description }) => [
+        new Date(time).toISOString(), description,
+    ])];
+    const csv = rows.map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
+    const url = URL.createObjectURL(new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' }));
     const download = document.createElement('a');
     download.href = url;
-    download.download = `vuon-van-nhat-ky-${exportedAt.slice(0, 19).replaceAll(':', '-')}.json`;
+    download.download = `vuon-van-nhat-ky-${exportedAt.slice(0, 19).replaceAll(':', '-')}.csv`;
     document.body.append(download);
     download.click();
     download.remove();
