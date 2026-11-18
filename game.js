@@ -120,6 +120,7 @@ function openGarden() {
         card.setAttribute('aria-label', `Vần ${entry.rhyme}, ${label.replace('✓ ', '')}`);
         card.addEventListener('click', () => {
             lesson = entry;
+            trackPlay(`Chọn vần ${entry.rhyme}`);
             openIntro();
         });
         ui.choices.append(card);
@@ -251,9 +252,16 @@ function renderSample() {
     }
 }
 
+function trackPlay(action) {
+    const context = stage === 'question' ? `Vần ${lesson.rhyme}, câu ${questionIndex + 1} · ` : '';
+    recordObservation(`${context}${action}`);
+}
+
 function choose(option) {
     if (turn.finished) return;
     if (turn.audible) {
+        const label = option.picture ? 'Tranh' : 'Loa';
+        trackPlay(`${label} ${turn.options.indexOf(option) + 1} (${option.text})`);
         turn.selected = option;
         const lines = confirmedOnce ? [option.text] : [option.text, confirmLine];
         confirmedOnce = true;
@@ -261,6 +269,8 @@ function choose(option) {
         playLines(lines);
         return;
     }
+    const label = turn.question.type === 'build' ? 'Chạm chữ' : 'Chọn thẻ';
+    trackPlay(`${label} ${option.text} (${option.text === expected() ? 'đúng' : 'sai'})`);
     checkAnswer(option);
 }
 
@@ -322,17 +332,31 @@ function replay() {
 
 ui.primary.addEventListener('click', () => {
     if (stage === 'garden') return;
-    if (stage === 'finish') openIntro();
-    else if (stage === 'intro') openQuestion();
-    else if (turn.finished) {
+    if (stage === 'finish') {
+        trackPlay(`Chơi lại vần ${lesson.rhyme}`);
+        openIntro();
+    } else if (stage === 'intro') {
+        trackPlay(`Vào câu đầu của vần ${lesson.rhyme}`);
+        openQuestion();
+    } else if (turn.finished) {
+        trackPlay('Tiếp tục');
         questionIndex++;
         if (questionIndex === lesson.questions.length) openFinish();
         else openQuestion();
-    } else if (turn.audible && turn.selected) checkAnswer(turn.selected);
+    } else if (turn.audible && turn.selected) {
+        trackPlay(`Bấm ✓ chọn ${turn.selected.text} (${turn.selected.text === expected() ? 'đúng' : 'sai'})`);
+        checkAnswer(turn.selected);
+    }
 });
-ui.garden.addEventListener('click', openGarden);
-ui.secondary.addEventListener('click', openGarden);
+function returnToGarden() {
+    trackPlay('Về vườn');
+    openGarden();
+}
+
+ui.garden.addEventListener('click', returnToGarden);
+ui.secondary.addEventListener('click', returnToGarden);
 ui.repeat.addEventListener('click', () => {
+    trackPlay('Bấm nghe lại');
     if (!soundOn) toggleSound();
     else replay();
 });
@@ -345,5 +369,8 @@ function toggleSound() {
     else stopAudio();
 }
 
-ui.sound.addEventListener('click', toggleSound);
+ui.sound.addEventListener('click', () => {
+    trackPlay(soundOn ? 'Tắt tiếng' : 'Bật tiếng');
+    toggleSound();
+});
 openGarden();

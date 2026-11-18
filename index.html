@@ -8,6 +8,7 @@
     <title>Vườn Vần</title>
     <link rel="stylesheet" href="style.css">
     <script defer src="lesson.js"></script>
+    <script defer src="observer.js"></script>
     <script defer src="game.js"></script>
 </head>
 <body>
@@ -55,6 +56,16 @@
             </div>
         </section>
         <p class="garden-progress" id="progress" aria-live="polite"></p>
+        <details class="observer" id="observer">
+            <summary>Nhật ký chơi dành cho phụ huynh</summary>
+            <p>Nhật ký lưu trong trình duyệt này. Bật trước khi cho bé chơi, rồi mở lại mục này để xem các lượt bấm gần nhất. Tải lại trang sẽ dừng ghi.</p>
+            <div class="observer-actions">
+                <button class="secondary" id="observer-toggle" type="button" aria-pressed="false">Bật ghi lượt bấm</button>
+                <button class="secondary" id="observer-clear" type="button" disabled>Xóa nhật ký</button>
+            </div>
+            <p id="observer-status" role="status">Đang tắt.</p>
+            <ol id="observer-events" aria-label="Lượt bấm mới nhất"></ol>
+        </details>
     </main>
 </body>
 </html>
