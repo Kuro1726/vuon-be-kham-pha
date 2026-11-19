@@ -1,0 +1,12 @@
+{
+  "region": "nam",
+  "text": "Nếu con cần giúp, chạm vào Thỏ nhé!",
+  "file": "d454efba.wav",
+  "reference": "tho-mien-nam.wav",
+  "synthetic": true,
+  "engine": "VoiceStudio/VoxCPM2",
+  "sha256": "5baca6611289139902793e716e58d038d9ca4dd8b8c3b54792ec729917cd477f",
+  "seconds": 2.203,
+  "transcript": "Nếu con cần giúp, chạm vào thỏa nhé!",
+  "similarity": 0.985
+}

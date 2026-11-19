@@ -1,0 +1,35 @@
+﻿File,Loại,Lời đọc,Thời lượng (giây),Nhận dạng tham khảo,Kiểm tra
+796ec4f9.wav,intro,"Chào con! Cùng Thỏ học vần an và làm hoa nở nhé. Khi nghe xong và muốn trả lời, con bấm dấu tích nha!",7.819,"Chào con, cùng thỏ học vận an và làm hoa nở nhé. Khi nghe xong và muốn trả lời, con bấm giấu tích nha.",pass
+513b5719.wav,complete,Năm cánh hoa đã nở rồi! Thỏ vui vì được chơi vần an cùng con.,4.232,"Năm cánh hoa đã nở rồi, khó vui vì được chơi bằng an cùng con.",pass
+4124f2e6.wav,sample,an,0.657,,isolated word: ASR unreliable
+61cf16a5.wav,instruction,Con chạm vào từng chiếc loa để nghe nhé. Chiếc loa nào đọc giống Thỏ nhỉ?,4.913,Còn chạm vào từng chiếc loa để nghe nhé. Chiếc loa nào đọc giống thỏ nhỉ?,pass
+c9546193.wav,success,Con nghe đúng rồi! Chiếc loa đó đọc vần an.,3.211,"Còn nghe đúng rồi, chiếc loa đó độc vận an.",pass
+4024f153.wav,sample,am,0.651,,isolated word: ASR unreliable
+bd9eb6ba.wav,instruction,Con nhìn thẻ của Thỏ rồi chạm vào thẻ giống hệt nhé!,3.389,Con nhìn thẻ của thỏ rồi chạm vào thẻ giống hệt nhé!,pass
+d0fc360c.wav,success,Con tìm được hai thẻ giống nhau rồi! Đây là vần an.,3.706,"Còn, tìm được hai thể giống nhau rồi. Đây là vận an.",pass
+2c6855f3.wav,hint,Con nhìn kỹ chữ cuối trên thẻ của Thỏ nhé.,2.687,Con nhìn kỹ giữ cuối trên thẻ của thỏ nhé.,pass
+94fe9858.wav,instruction,Con chạm vào từng bức tranh để nghe tên nhé. Tiếng nào có vần Thỏ đọc nhỉ?,4.914,"Còn chạm vào từng bức tranh để nghe tên nhé, kiến nào có vận khỏa độc nhỉ?",pass
+3a2cc384.wav,success,Con tìm đúng rồi! Tiếng bàn có vần an.,3.365,Còn tìm đúng rồi. Tiến bàn có vận an.,pass
+7b7c90a3.wav,sample,bàn,0.657,,isolated word: ASR unreliable
+e9ca6c0d.wav,sample,mèo,0.657,,isolated word: ASR unreliable
+3e79060b.wav,instruction,"Con ghép vần an giống thẻ của Thỏ nhé. Chạm chữ cho ô đầu, rồi chạm chữ cho ô sau.",6.275,"Còn ghép vần an giống thẻ của thỏ nhé. Trạm chữ cho ô đầu, rồi trạm chữ cho ô sau.",pass
+f64ec6b9.wav,success,Hai chữ đã về đúng chỗ rồi!,1.85,2 chữ đã về đúng chỗ rồi.,pass
+7b645a59.wav,hint,Con nhìn chữ trong mẫu ở ô đang sáng rồi thử lại nhé.,3.381,Còn nhìn chữ trong mẫu ở ôo đang sáng rồi thử lại nhé.,pass
+b82f405.wav,success,Hay quá! Tiếng đàn có vần an.,2.038,Hay quá! Tiến đàn có vận an!,pass
+b8941dce.wav,sample,đàn,0.647,,isolated word: ASR unreliable
+b8809616.wav,sample,đèn,0.657,,isolated word: ASR unreliable
+84eb983c.wav,intro,"Chào con! Cùng Thỏ học vần am và làm hoa nở nhé. Khi nghe xong và muốn trả lời, con bấm dấu tích nha!",7.477,"Chào con! Cùng thỏ học vần âm và làm hoa nở nhé! Khi nghe xong và muốn trả lời, con bấm dấu tích nha!",pass
+ea596e0c.wav,complete,Năm cánh hoa đã nở rồi! Thỏ vui vì được chơi vần am cùng con.,4.402,"Nằm cánh hoa đã nở rồi, khó vui vì được chơi bằng ám cùng con.",pass
+47576684.wav,success,Con nghe đúng rồi! Chiếc loa đó đọc vần am.,3.211,"Còn nghe đúng rồi, chiếc loa đó đọc vần âm.",pass
+f2fa2cfb.wav,success,Con tìm được hai thẻ giống nhau rồi! Đây là vần am.,3.892,"Còn, tìm được 2 thể giống nhau rồi. Đây là vần âm.",pass
+3b793936.wav,success,Con tìm đúng rồi! Tiếng cam có vần am.,3.381,"Còn tiệm đúng rồi, chiến cạm có vận âm.",pass
+ed7434ac.wav,sample,cam,0.649,,isolated word: ASR unreliable
+e956194c.wav,sample,cua,0.657,,isolated word: ASR unreliable
+e3607640.wav,instruction,"Con ghép vần am giống thẻ của Thỏ nhé. Chạm chữ cho ô đầu, rồi chạm chữ cho ô sau.",6.105,"Còn ghép vần âm giống thẻ của thỏ nhé. Trạm chữ cho ô đầu, rồi trạm chữ cho ô sau.",pass
+ebce2f9d.wav,success,Hay quá! Tiếng thảm có vần am.,2.002,Hay quá! Tiến thảm có vận âm!,pass
+12dd3ac1.wav,sample,thảm,0.657,,isolated word: ASR unreliable
+1e2a1bfa.wav,sample,thỏ,0.657,,isolated word: ASR unreliable
+26f848d5.wav,retryLine,"Không sao đâu, con thử lại cùng Thỏ nhé!",2.891,"Không sao đâu, con thử lại cùng thỏ nhé!",pass
+a0881d68.wav,modelLine,Thỏ làm mẫu nè! Con chạm vào thẻ có viền xanh nhé.,3.721,"Thỏ là mẫu nè, con chạm vào thẻ có viền xanh nhé!",pass
+84807352.wav,praise,"Giỏi lắm, con ơi!",1.168,Giỏi lắm con ơi!,pass
+8ac1bce8.wav,praise,Con làm được rồi!,1.169,Con làm được rồi.,pass

@@ -1,0 +1,37 @@
+﻿File,Loại,Lời đọc,Độ dài (giây),Kết quả nhận dạng tham khảo,Đối chiếu
+796ec4f9.wav,intro,"Chào con! Cùng Thỏ học vần an và làm hoa nở nhé. Khi nghe xong và muốn trả lời, con bấm dấu tích nha!",8.508,"Chào con, cùng thó học vận an về làm hoa nở nhé. Khi nghe xong và muốn trả lời, con bấm dấu thích nha.",pass
+513b5719.wav,complete,Năm cánh hoa đã nở rồi! Thỏ vui vì được chơi vần an cùng con.,4.954,Năm kính hoa đã nỡ rồi. Thỏ vui vì được chơi vận an cùng con.,pass
+4124f2e6.wav,sample,an,1.062,,isolated word: ASR unreliable
+61cf16a5.wav,instruction,Con chạm vào từng chiếc loa để nghe nhé. Chiếc loa nào đọc giống Thỏ nhỉ?,4.737,Con chạm vào từng chiếc loa để nghe nhé. Chiếc loa nào đọc giống thỏ nhỉ?,pass
+c9546193.wav,success,Con nghe đúng rồi! Chiếc loa đó đọc vần an.,3.728,"Con nghe đúng rồi, chiếc loa đó đọc vận an.",pass
+4024f153.wav,sample,am,1.22,,isolated word: ASR unreliable
+bd9eb6ba.wav,instruction,Con nhìn thẻ của Thỏ rồi chạm vào thẻ giống hệt nhé!,3.538,Con nhìn thể của thỏ rồi chạm vào thể giống hệt nhé.,pass
+d0fc360c.wav,success,Con tìm được hai thẻ giống nhau rồi! Đây là vần an.,4.066,Con tìm được hai thể giống nhau rồi. Đây là vần ăn.,pass
+2c6855f3.wav,hint,Con nhìn kỹ chữ cuối trên thẻ của Thỏ nhé.,2.997,Con nhìn kỷ trữ cuối trên thẻ cuối thỏa nhé.,pass
+94fe9858.wav,instruction,Con chạm vào từng bức tranh để nghe tên nhé. Tiếng nào có vần Thỏ đọc nhỉ?,4.966,"Con chạm vào từng bức tranh để nghe tên nhé, tiếng nào có vần khó đọc nhé.",pass
+3a2cc384.wav,success,Con tìm đúng rồi! Tiếng bàn có vần an.,3.54,Con tìm đúng rồi. Tiếng bàn có vần an.,pass
+7b7c90a3.wav,sample,bàn,1.061,,isolated word: ASR unreliable
+e9ca6c0d.wav,sample,mèo,1.064,,isolated word: ASR unreliable
+3e79060b.wav,instruction,"Con ghép vần an giống thẻ của Thỏ nhé. Chạm chữ cho ô đầu, rồi chạm chữ cho ô sau.",6.731,"Con ghép vừng an giống thẻ của thỏ nhé. Trạm chữ cho ô đầu, rồi trạm chữ cho ô sao.",pass
+f64ec6b9.wav,success,Hai chữ đã về đúng chỗ rồi!,2.287,Hai chữ đã về đúng chỗ rồi.,pass
+7b645a59.wav,hint,Con nhìn chữ trong mẫu ở ô đang sáng rồi thử lại nhé.,3.887,Con nhìn chữ trong mẫu ở ôo đang sáng rồi thử lại nhé.,pass
+b82f405.wav,success,Hay quá! Tiếng đàn có vần an.,3.174,Hay quá! Tiến đàn có vận ăn.,pass
+b8941dce.wav,sample,đàn,0.851,,isolated word: ASR unreliable
+b8809616.wav,sample,đèn,1.041,,isolated word: ASR unreliable
+84eb983c.wav,intro,"Chào con! Cùng Thỏ học vần am và làm hoa nở nhé. Khi nghe xong và muốn trả lời, con bấm dấu tích nha!",9.041,"Chào con, cùng thó học vừng âm và làm hoa nở nhé. Khi nghe xong và muốn trả lời, con bấm giấu tích nha.",pass
+ea596e0c.wav,complete,Năm cánh hoa đã nở rồi! Thỏ vui vì được chơi vần am cùng con.,4.954,Năm Cánh Hoa đã nở rồi. Thỏ vui vì được chơi vận âm cùng con.,pass
+47576684.wav,success,Con nghe đúng rồi! Chiếc loa đó đọc vần am.,3.696,"Coi nghe đúng rồi, chiếc loa đó đọc vận âm.",pass
+f2fa2cfb.wav,success,Con tìm được hai thẻ giống nhau rồi! Đây là vần am.,4.074,Con tìm được 2 thể giống nhau rồi. Đây là vần âm.,pass
+3b793936.wav,success,Con tìm đúng rồi! Tiếng cam có vần am.,3.541,Con tìm đúng rồi. Tiến cam có vườn âm.,pass
+ed7434ac.wav,sample,cam,1.22,,isolated word: ASR unreliable
+e956194c.wav,sample,cua,1.062,,isolated word: ASR unreliable
+e3607640.wav,instruction,"Con ghép vần am giống thẻ của Thỏ nhé. Chạm chữ cho ô đầu, rồi chạm chữ cho ô sau.",6.731,"Con ghép phần âm giống thẻ của thỏa nhé. Trạm chữ cho ô đầu, rồi trạm chữ cho ô sao.",pass
+ebce2f9d.wav,success,Hay quá! Tiếng thảm có vần am.,3.363,Hay quá! Tiến thảm có dừng âm.,pass
+12dd3ac1.wav,sample,thảm,1.055,,isolated word: ASR unreliable
+1e2a1bfa.wav,sample,thỏ,1.22,,isolated word: ASR unreliable
+26f848d5.wav,retryLine,"Không sao đâu, con thử lại cùng Thỏ nhé!",2.997,"Không sao đâu, con thử lại cùng thỏ nhé.",pass
+a0881d68.wav,modelLine,Thỏ làm mẫu nè! Con chạm vào thẻ có viền xanh nhé.,3.887,Thỏ làm mẫu nè. Con chạm vào thẻ có viền xanh nhé.,pass
+64e7c43b.wav,praise,Hay quá!,1.22,Hay quà?,pass
+84807352.wav,praise,"Giỏi lắm, con ơi!",1.931,Dõi lắm con ơi!,pass
+fca229f1.wav,praise,Tuyệt vời!,1.412,tuyệt vời,pass
+8ac1bce8.wav,praise,Con làm được rồi!,1.754,Con làm được rồi.,pass

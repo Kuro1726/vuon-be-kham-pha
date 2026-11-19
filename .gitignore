@@ -1,0 +1,20 @@
+# Local tool installations, model caches, browser profiles and QA artifacts
+/.tools/
+/.agents/
+/skills-lock.json
+__pycache__/
+*.pyc
+
+# Local secrets and machine files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Keep active synthetic voice references; leave older experiments local
+/voice-samples/*
+!/voice-samples/tho-nhe.wav
+!/voice-samples/tho-mien-nam.wav
+!/voice-samples/game-voice-eef3b246.csv
+!/voice-samples/game-voice-mien-nam.csv

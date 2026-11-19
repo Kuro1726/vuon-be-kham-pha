@@ -3,51 +3,87 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#eff6ff">
+    <meta name="theme-color" content="#e9f7ff">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/plant.svg">
     <meta name="description" content="Cùng bạn Thỏ nghe, nhìn và ghép vần tiếng Việt qua năm câu chơi.">
     <title>Vườn Vần</title>
-    <link rel="stylesheet" href="style.css?v=rainbow-2">
+    <link rel="preload" href="fonts/Nunito.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="style.css?v=rabbit-help-1">
     <script defer src="lesson.js"></script>
     <script defer src="observer.js"></script>
-    <script defer src="game.js"></script>
+    <script defer src="music.js?v=autoplay-1"></script>
+    <script defer src="game.js?v=rabbit-help-1"></script>
+    <script defer src="pointer.js?v=leaf-trail-2"></script>
 </head>
 <body>
     <header class="masthead">
         <button id="garden" class="brand" type="button" aria-label="Về vườn">
-            <span aria-hidden="true">🌱</span> Vườn Vần
+            <svg class="brand-mark" aria-hidden="true"><use href="assets/garden-art.svg#flower"></use></svg>
+            Vườn Vần
         </button>
-        <button id="sound" class="sound" type="button" aria-pressed="true">
-            <span aria-hidden="true">♪</span> <span id="sound-label">Có tiếng</span>
-        </button>
+        <div class="sound-controls" aria-label="Âm thanh">
+            <button id="music" class="music" type="button" aria-pressed="true" aria-label="Nhạc nền: đang bật. Tắt nhạc nền" title="Bật hoặc tắt nhạc nền">
+                <img class="icon" src="assets/icons/music-notes.svg" alt="">
+                <span id="music-label" class="control-label">Tắt nhạc</span>
+            </button>
+            <button id="sound" class="sound" type="button" aria-pressed="true" aria-label="Giọng và hiệu ứng: đang bật. Tắt tiếng" title="Bật hoặc tắt giọng và tiếng hiệu ứng">
+                <img id="sound-icon" class="icon" src="assets/icons/speaker-high.svg" alt="">
+                <span id="sound-label" class="control-label">Âm thanh</span>
+            </button>
+        </div>
     </header>
+    <div class="music-volume voice-choice">
+        <label for="voice-region">Giọng đọc</label>
+        <select id="voice-region">
+            <option value="bac">Miền Bắc · Thỏ Nhẹ</option>
+            <option value="nam">Miền Nam · Thỏ Nam</option>
+        </select>
+        <button id="voice-preview" class="voice-preview" type="button" aria-label="Nghe thử giọng đã chọn">Nghe thử</button>
+    </div>
+    <div class="music-volume" id="voice-volume-panel">
+        <label for="voice-volume">Âm lượng giọng đọc</label>
+        <input id="voice-volume" type="range" min="0" max="100" step="5" value="100">
+        <output id="voice-volume-value" for="voice-volume">100%</output>
+    </div>
+    <div class="music-volume" id="music-volume-panel">
+        <label for="music-volume">Âm lượng nhạc nền</label>
+        <input id="music-volume" type="range" min="0" max="100" step="5" value="80">
+        <output id="music-volume-value" for="music-volume">80%</output>
+    </div>
     <main class="game">
-        <section class="meadow" aria-hidden="true">
-            <div class="sun"></div>
-            <div class="cloud cloud-left"></div>
-            <div class="cloud cloud-right"></div>
-            <div class="rainbow-arc"></div>
-            <div class="hill hill-back"></div>
-            <div class="hill hill-front"></div>
-            <div class="rabbit">🐰</div>
-            <div class="grass grass-left">✿</div>
-            <div class="grass grass-right">✿</div>
-            <div class="flower" id="flower">
+        <section class="meadow" aria-label="Bạn Thỏ và khu vườn">
+            <div class="sun" aria-hidden="true"></div>
+            <div class="cloud cloud-left" aria-hidden="true"></div>
+            <div class="cloud cloud-right" aria-hidden="true"></div>
+            <div class="rainbow-arc" aria-hidden="true"></div>
+            <div class="hill hill-back" aria-hidden="true"></div>
+            <div class="hill hill-front" aria-hidden="true"></div>
+            <button id="help" class="rabbit rabbit-help" type="button" aria-label="Chạm vào Thỏ để được giúp" title="Chạm vào Thỏ để được giúp" disabled>
+                <svg class="rabbit-body" viewBox="0 0 160 180" aria-hidden="true"><use href="assets/garden-art.svg#rabbit"></use></svg>
+                <span class="rabbit-touch" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M12 18V8a3 3 0 0 1 6 0v7l2-1 3 1 3 2v7c0 4-3 6-7 6h-2c-3 0-5-2-7-5l-5-6c-2-3 2-5 4-3l3 3" fill="#fffaf2" stroke="#654581" stroke-width="2" stroke-linejoin="round"/><path d="M8 9a7 7 0 0 1 14 0" fill="none" stroke="#654581" stroke-width="2" stroke-linecap="round"/></svg></span>
+            </button>
+            <div class="grass grass-left" aria-hidden="true"></div>
+            <div class="grass grass-right" aria-hidden="true"></div>
+            <div class="flower" id="flower" aria-hidden="true">
                 <div class="stem"></div>
                 <div class="leaf leaf-left"></div><div class="leaf leaf-right"></div>
                 <div class="petals">
                     <i></i><i></i><i></i><i></i><i></i>
                 </div>
-                <div class="flower-center">✿</div>
+                <div class="flower-center"></div>
             </div>
         </section>
         <section class="panel" id="panel" aria-labelledby="title">
             <div class="panel-top">
                 <span id="step" class="step" hidden></span>
-                <button id="repeat" class="repeat" type="button" hidden>↻ Nghe lại</button>
+                <ol id="trail" class="trail" aria-label="Tiến độ bài chơi"></ol>
             </div>
             <h1 id="title" tabindex="-1">Cùng Thỏ trồng hoa!</h1>
             <span class="celebration-mark" aria-hidden="true"></span>
             <p id="prompt" class="prompt">Chọn một vần để bắt đầu. Mỗi vần có 5 câu chơi.</p>
+            <div id="listening-tools" class="listening-tools">
+                <button id="repeat" class="repeat" type="button" hidden>Nghe lại</button>
+            </div>
             <div id="sample" class="sample" hidden></div>
             <div id="choices" class="choices" hidden></div>
             <p id="feedback" class="feedback" role="status"></p>
@@ -56,7 +92,10 @@
                 <button id="primary" class="primary" type="button" hidden></button>
                 <button id="secondary" class="secondary" type="button" hidden>Về vườn</button>
             </div>
+            <button id="rest" class="rest" type="button" hidden>Nghỉ một chút · Về vườn</button>
+            <section id="keepsakes" class="keepsakes" aria-label="Những tiếng con vừa học" hidden></section>
             <div id="answer-reveal" class="sample answer-reveal" hidden></div>
+            <div id="celebration" class="celebration-layer" aria-hidden="true"></div>
         </section>
         <p class="garden-progress" id="progress" aria-live="polite"></p>
         <details class="observer" id="observer">

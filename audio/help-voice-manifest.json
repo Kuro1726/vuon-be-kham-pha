@@ -1,0 +1,12 @@
+{
+  "region": "bac",
+  "text": "Nếu con cần giúp, chạm vào Thỏ nhé!",
+  "file": "d454efba.wav",
+  "reference": "tho-nhe.wav",
+  "synthetic": true,
+  "engine": "VoiceStudio/VoxCPM2",
+  "sha256": "19c137c4f46001bc62e81a61b20c70909df5087892453b1c56403d0560fe268e",
+  "seconds": 3.174,
+  "transcript": "Nếu con cần giúp, chạm vào thỏ nhé.",
+  "similarity": 1.0
+}

@@ -1,0 +1,41 @@
+{
+  "synthetic": true,
+  "sample_rate": 48000,
+  "clips": [
+    {
+      "cue": "cue:letter-place",
+      "file": "a27db24.wav",
+      "seconds": 0.16,
+      "sha256": "517710a73e716f44cda083be398f685e5578e689b1bd1bfa292dd50b87b50cbb",
+      "source": "Original local synthesis: woody pop, bubble and bell"
+    },
+    {
+      "cue": "cue:reward-pop",
+      "file": "f817094b.wav",
+      "seconds": 0.42,
+      "sha256": "06fc402be2e3c048bdb742e15696a6625dbb44c507c0935edd445b5f906e76c3",
+      "source": "Original local synthesis: woody pop, bubble and bell"
+    },
+    {
+      "cue": "cue:reward-bloom",
+      "file": "faa43727.wav",
+      "seconds": 0.68,
+      "sha256": "0f206621385351c1e0b62d8678649baa1f60a3566d93732dcb39d251b669cf38",
+      "source": "Original local synthesis: woody pop, bubble and bell"
+    },
+    {
+      "cue": "cue:reward-finish",
+      "file": "85a063c3.wav",
+      "seconds": 1.15,
+      "sha256": "9bc56820521c1366568b7910cc21656e17a0f1552c0748fc12b7ab80094cc6f5",
+      "source": "Original local synthesis: woody pop, bubble and bell"
+    },
+    {
+      "cue": "cue:button-tap",
+      "file": "4c1f1d56.wav",
+      "seconds": 0.085,
+      "sha256": "54c95ce116587edbdc3abd8e39688638348c0d8b2261587c3b40338f3312c9ec",
+      "source": "Original local synthesis: woody pop, bubble and bell"
+    }
+  ]
+}
