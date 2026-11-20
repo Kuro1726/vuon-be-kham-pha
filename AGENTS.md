@@ -60,7 +60,7 @@ Nền iPhone: safe-area.css xử lý inset; child-experience.css tải sau để
 ## Luồng trẻ nhỏ và ghi âm — 20/11/2026
 
 - Tên hiển thị Vườn Bé Khám Phá; giữ origin và khóa vuon-van để không mất tiến độ. Manifest/app-mode.js/icon hỗ trợ mở từ Home Screen iPhone; không hứa giấu thanh Safari trong tab thường. Lưu trữ app cài có thể tách Safari.
-- Câu nghe hai loa đã nghỉ dùng, ID :listen giữ dạng word-picture retired để migration, không chọn vào lượt mới. Không có bước chọn rồi xác nhận; chạm đáp án chấm ngay, chọn đôi chấm khi đủ hai hình và giữ hình đúng khi sai.
+- Câu nghe hai loa đã nghỉ dùng, ID :listen giữ dạng word-picture retired để migration, không chọn vào lượt mới. Không có bước chọn rồi xác nhận; chạm đáp án chấm ngay, chọn đôi chấm khi đủ hai hình; sai phải chọn lại cả cặp, không tiết lộ hình nào đúng.
 - Giọng đọc phát .82 có giữ cao độ; cue giữ tốc độ gốc. Đánh vần ở phonics-spelling.js/audio/spelling chỉ sau turn.finished, cùng kết quả đúng. Không phát trước đáp án. Không xóa bản sửa âm vần ngắn.
 - Người dùng đã chọn chỉ ghi âm/nghe lại trên thiết bị. reading-practice.js không dùng SpeechRecognition, upload, backend hoặc chấm tự động. Chỉ xin micro khi bấm, dừng track khi rời màn/ẩn tab, revoke Blob URL, không lưu audio vào nhật ký. CSP media-src self blob:, connect-src none; Permissions-Policy microphone self. Không tự bật dịch vụ giọng bên ngoài.
 - QA micro phải dùng thiết bị giả trong Chrome riêng, không bật micro thật của người dùng. QA bố cục và safe-area mô phỏng không thay thế iPhone thật.
@@ -77,7 +77,7 @@ Nền iPhone: safe-area.css xử lý inset; child-experience.css tải sau để
 
 - Hai level mới thinking-codes-advanced và thinking-arithmetic-30, mỗi level7câu, tách tiến độ. Level cộng trừ dưới30 có4cộng/3trừ; toán hiện10nhóm/103câu. Giữ các level nhỏ trước đó. Tất cả key reset phải duyệt allLessons (20level).
 - Sudoku bớt tải theo phản hồi người dùng: 5,5,6,6,7,8,9ô; lượt mới luôn dễ→khó, lượt cũ giữ ID/draft. Bé tự chọn ô, được sửa cả hình đã điền, không lời khen/tự chọn/gợi ý đúng sau từng ô. Đầy bảng mới kiểm tra hàng/cột; lỗi chỉ đánh dấu các hàng/cột có hình lặp, không chỉ ra đúng hình. Thỏ chỉ trợ giúp khi yêu cầu, không tô đáp án hình.
-- Mọi dạng khác: không tự bật guided sau2lần sai. Nếu đã sai/nhờ Thỏ, chọn đúng chưa nhận hoa ngay: làm lại cùng câu với vị trí thẻ thay đổi, không trợ giúp. Clean pass mới nhận hoa; không mất hoa cũ/không timer/không thêm nút xác nhận. needsIndependentTry được lưu qua reload, kể cả lỗi ở chữ đầu của build. Đây là giảm dò, không chứng minh bé hiểu hay loại bỏ khả năng đoán đúng lần đầu.
+- Mọi dạng khác: không tự bật guided sau2lần sai. Nếu đã sai/nhờ Thỏ, chọn đúng chưa nhận hoa ngay: luyện độc lập theo mục Giảm bấm mò bên dưới: câu tương đương khác khi có, nếu không thì đổi vị trí mục tiêu. Clean pass mới nhận hoa; không mất hoa cũ/không timer/không thêm nút xác nhận. needsIndependentTry được lưu qua reload, kể cả lỗi ở chữ đầu của build. Đây là giảm dò, không chứng minh bé hiểu hay loại bỏ khả năng đoán đúng lần đầu.
 - .tools/check-thinking-reasoning.cjs kiểm tra46ô/cả7bảng, hình sai reload/sửa được,14câu mới, lượt thử độc lập và16bố cục. validate-thinking portable kiểm tra82câu, số<30, nghiệm duy nhất/không cần đoán. Local check-reset-progress đã cập nhật12level. Không dùng old check-sudoku hoặc check-thinking-challenge làm gate nếu còn hardcode68/11ô/tự gợi ý.
 
 ## Năm vần mới — 20/11/2026
@@ -111,3 +111,12 @@ Nền iPhone: safe-area.css xử lý inset; child-experience.css tải sau để
 ## Phân phần và độ dài lượt — 20/11/2026
 
 Cơ cấu mới, migration và QA được hợp nhất tại docs/MATH_STRUCTURE.md. Không áp lại yêu cầu7câu từ các mốc lịch sử. thinkingSections+thinkingLessons quản lý thứ tự/phần/roundSize; pool IDs giữ nguyên. Nav math-sections chỉ nhảy camera, vẫn một đường vườn; safe band đo cả nav. Luôn phân biệt cấu hình lượt mới với ids.length của lượt đang chơi. Không xóa hoa khi đổi độ dài; cache sessionCompleted phải được xóa trong Reset tất cả.
+
+
+## Giảm bấm mò — 20/11/2026
+
+- Sau sai/nhờ Thỏ, tìm đúng chỉ mở lượt luyện độc lập, chưa nhận hoa. Ưu tiên câu khác cùng dạng/kỹ năng và độ phức tạp tương đương trong chính pool của level; ưu tiên đáp án khác. Không có câu phù hợp thì làm lại với vị trí mục tiêu đổi, không chỉ xáo nhiễu.
+- game.js chooseIndependentQuestion giữ family chuyện số, loại đồ chơi/bạn/cờ/robot, số tầng tháp, dấu và số hạng mật mã; câu thường không chuyển lên challenge. Không thay deck IDs, không thêm cánh hoa/số câu.
+- Draft giữ questionId của slot gốc và practiceQuestionId tùy chọn; openQuestion giải quyết câu luyện trước restore optionOrder. Reload giữ nguyên câu luyện/thứ tự/needsIndependentTry; restart xóa draft đúng quy tắc cũ.
+- Không gạch loại đáp án sai; cặp sai xóa cả cặp thay vì giữ riêng hình đúng. Chạm đáp án qua DOM có khoảng cách tối thiểu 300ms; sau lỗi/chuyển lượt luyện nghỉ phản hồi 650ms, không đợi hết audio hoặc có nút xác nhận. Timer chỉ tác động turn cũ khi còn đúng màn.
+- Sudoku giữ kiểm tra cả bảng, không thêm câu xác minh. Không tính giờ, trừ hoa hay tuyên bố loại bỏ mọi khả năng đoán đúng. QA tests/check-independent-practice.cjs (186 câu,125 câu có biến thể khác, reload và click burst); child-flow và math-paths hồi quy.

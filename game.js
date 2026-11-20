@@ -84,7 +84,8 @@ function saveTurnDraft() {
     if (stage !== 'question' || !turn || turn.finished) return;
     const chosen = Array.isArray(turn.selected) ? turn.selected : turn.selected ? [turn.selected] : [];
     writeRun(lesson, lesson.questions, bloomed, {
-        questionId: turn.question.id,
+        questionId: lesson.questions[questionIndex].id,
+        practiceQuestionId: turn.question.id === lesson.questions[questionIndex].id ? null : turn.question.id,
         optionOrder: turn.options.map(option => turn.question.options.indexOf(option)),
         selected: chosen.map(option => turn.options.indexOf(option)),
         letters: turn.letters, misses: turn.misses, guided: turn.guided,
@@ -97,7 +98,7 @@ function restoreTurnDraft() {
     const draft = readRun(lesson)?.draft;
     const options = turn.question.options;
     if(turn.question.retired)return;
-    if (!draft || draft.questionId !== turn.question.id || !Array.isArray(draft.optionOrder) || draft.optionOrder.length !== options.length ||
+    if (!draft || draft.questionId !== lesson.questions[questionIndex].id || !Array.isArray(draft.optionOrder) || draft.optionOrder.length !== options.length ||
         new Set(draft.optionOrder).size !== options.length || draft.optionOrder.some(i=>!Number.isInteger(i)||i<0||i>=options.length)) return;
     turn.options = draft.optionOrder.map(i=>options[i]);
     if (turn.question.type==='build' && typeof draft.letters==='string' && turn.question.answer.startsWith(draft.letters) && draft.letters.length<2) turn.letters=draft.letters;
@@ -545,7 +546,10 @@ function openIntro() {
 
 function openQuestion(turnPage = false) {
     stage = 'question';
-    const question = lesson.questions[questionIndex];
+    const baseQuestion = lesson.questions[questionIndex];
+    const draft = readRun(lesson)?.draft;
+    const practice = draft?.questionId === baseQuestion.id ? lesson.questionPool.find(q => q.id === draft.practiceQuestionId && !q.retired) : null;
+    const question = practice ?? baseQuestion;
     turn = {
         question,
         options: shuffled(question.options),
@@ -606,7 +610,10 @@ function makeOption(option, index) {
         } else button.append(speakerIcon, element('span', 'choice-caption', `Loa ${index + 1}`));
         button.setAttribute('aria-label',`${option.picture?'Chọn tranh':'Chọn thẻ'} ${index+1}`);
     } else button.textContent = option.text;
-    button.addEventListener('click', () => choose(option));
+    button.addEventListener('click', () => {
+        if(stage!=='question'||turn.finished||turn.answerLocked||!turn.options.includes(option)||performance.now()-lastAnswerTap<300)return;
+        lastAnswerTap=performance.now();choose(option);
+    });
     return button;
 }
 function optionIsCorrect(option) {
@@ -629,14 +636,15 @@ function refreshQuestion() {
         const option = options[index];
         const isSelected = Array.isArray(selected) ? selected.includes(option) : selected === option;
         button.classList.toggle('selected', isSelected);
-        button.classList.toggle('tried', turn.tried.has(option.text));
+        // Feedback describes the attempt without crossing out distractors for elimination.
+        button.classList.remove('tried');
         button.classList.toggle('guided', question.skill!=='sudoku' && guided && !isSelected && optionIsCorrect(option));
         if (question.type === 'memory') {
             const open = turn.memoryOpen.includes(index) || (guided && optionIsCorrect(option));
             button.classList.toggle('memory-open', open);
             button.setAttribute('aria-label', open ? `Thẻ ${option.text}` : `Thẻ úp ${index + 1}. Chạm để lật`);
         }
-        if(question.skill==='sudoku')button.disabled=turn.sudokuCell===null;
+        button.disabled=turn.answerLocked===true||(question.skill==='sudoku'&&turn.sudokuCell===null);
         if (turn.audible) button.setAttribute('aria-pressed', String(isSelected));
     }
     ui.primary.hidden = true;
@@ -721,8 +729,34 @@ function trackPlay(action) {
     recordObservation(`${context}${action}`);
 }
 
+// Briefly absorb the rest of a tap burst; never wait for the whole spoken prompt.
+let lastAnswerTap=-Infinity;
+function settleAnswerInput(){
+    const current=turn;current.answerLocked=true;refreshQuestion();
+    setTimeout(()=>{if(turn!==current||stage!=='question'||turn.finished)return;current.answerLocked=false;refreshQuestion();},650);
+}
+
+function chooseIndependentQuestion(entry,current){
+    let candidates=entry.questionPool.filter(q=>q!==current&&!q.retired&&q.skill!=='sudoku');
+    if(entry.subject==='math'){
+        candidates=candidates.filter(q=>q.skill===current.skill&&q.model?.kind===current.model?.kind);
+        if(current.model?.family)candidates=candidates.filter(q=>q.model.family===current.model.family);
+        if(current.model?.kind==='swap-task')candidates=candidates.filter(q=>q.model.initial.includes('rabbit')===current.model.initial.includes('rabbit'));
+        if(current.model?.kind==='change-task')candidates=candidates.filter(q=>q.model.initial.kind===current.model.initial.kind);
+        if(current.model?.kind==='tower')candidates=candidates.filter(q=>q.model.colors.length===current.model.colors.length);
+        if(current.model?.kind==='code')candidates=candidates.filter(q=>q.model.op===current.model.op&&q.model.terms.length===current.model.terms.length);
+        candidates=candidates.filter(q=>(q.prompt!==current.prompt||JSON.stringify(q.model)!==JSON.stringify(current.model))&&(current.difficulty==='challenge'||q.difficulty!=='challenge'));
+    }else{
+        const types=['match','water'].includes(current.type)?['match','water']:[current.type];
+        candidates=candidates.filter(q=>types.includes(q.type));
+    }
+    if(!candidates.length)return current;
+    const differentAnswer=candidates.filter(q=>q.answer!==current.answer);
+    return shuffled(differentAnswer.length?differentAnswer:candidates)[0];
+}
+
 function choose(option) {
-    if (turn.finished) return;
+    if (stage!=='question'||!turn||turn.finished||!turn.options.includes(option)) return;
     if(turn.question.skill==='sudoku'){chooseSudoku(option);return;}
     if (turn.question.type === 'memory') {
         const index = turn.options.indexOf(option);
@@ -740,7 +774,7 @@ function choose(option) {
     if(turn.question.type==='pair'){
         const selected=turn.selected??[];if(selected.includes(option))selected.splice(selected.indexOf(option),1);else selected.push(option);
         turn.selected=selected;refreshQuestion();saveTurnDraft();
-        if(selected.length===2){const keep=selected.filter(optionIsCorrect),currentTurn=turn;checkAnswer(selected);if(turn===currentTurn&&!turn.finished){turn.selected=keep;refreshQuestion();saveTurnDraft();}}
+        if(selected.length===2){const currentTurn=turn;checkAnswer(selected);if(turn===currentTurn&&!turn.finished){turn.selected=[];refreshQuestion();saveTurnDraft();}}
         return;
     }
     if(turn.audible){turn.selected=option;checkAnswer(option);return;}
@@ -762,6 +796,7 @@ function checkAnswer(option) {
         ui.feedback.textContent = turn.guided ? (turn.question.type === 'thinking' ? turn.question.hint : modelLine) : retryLine;
         refreshQuestion();
         saveTurnDraft();
+        settleAnswerInput();
         waveRabbit();
         if (turn.guided) playLines([turn.question.type === 'thinking' ? turn.question.hint : modelLine], 0, ui.help);
         else if (turn.audible) playLines([retryLine, turn.question.sampleAudio ?? lesson.rhyme], samplePause);
@@ -789,11 +824,20 @@ function checkAnswer(option) {
     }
     if(turn.question.skill!=='sudoku'&&turn.needsIndependentTry){
         trackPlay('Làm lại độc lập sau trợ giúp');
-        const oldOrder=turn.options;
-        writeRun(lesson,lesson.questions,bloomed);openQuestion();
-        if(turn.options.every((o,i)=>o===oldOrder[i])){turn.options.push(turn.options.shift());refreshQuestion();saveTurnDraft();}
-        ui.feedback.textContent=independentTryLine;
-        const lines=[independentTryLine,turn.question.spokenPrompt??turn.question.prompt];
+        const oldOrder=turn.options,oldQuestion=turn.question;
+        const practice=chooseIndependentQuestion(lesson,oldQuestion);
+        const base=lesson.questions[questionIndex];
+        writeRun(lesson,lesson.questions,bloomed,practice.id===base.id?null:{questionId:base.id,practiceQuestionId:practice.id});openQuestion();
+        if(practice===oldQuestion){
+            const isTarget=o=>practice.type==='pair'?practice.correctTexts.includes(o.text):o.text===(practice.type==='build'?practice.answer[0]:practice.answer);
+            // Change the target positions too, not merely the distractor order.
+            for(let i=0;i<turn.options.length&&turn.options.every((o,j)=>isTarget(o)===isTarget(oldOrder[j]));i++)turn.options.push(turn.options.shift());
+            refreshQuestion();saveTurnDraft();
+        }
+        ui.feedback.dataset.kind='practice';
+        ui.feedback.textContent=practice===oldQuestion?independentTryLine:'Con thử một câu tương tự nhé.';
+        settleAnswerInput();
+        const lines=[...(practice===oldQuestion?[independentTryLine]:[]),turn.question.spokenPrompt??turn.question.prompt];
         if(lesson.subject!=='math')lines.push(turn.question.sampleAudio??lesson.rhyme);
         playLines(lines,samplePause);return;
     }

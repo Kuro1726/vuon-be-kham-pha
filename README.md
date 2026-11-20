@@ -59,7 +59,7 @@ Chạm một cây/vần là vào câu đầu hoặc tiếp tục đúng câu đa
 
 Mật mã2 có7câu với ba ký hiệu, biểu thức cộng/trừ và hình lớn hơn. Cộng trừ2 có7câu (4cộng,3trừ), số/kết quả không âm dưới30, gồm tính một hoặc hai bước. Hình số trên9 gom theo nhóm10 và chấm lẻ để không bị cắt mất trong SVG.
 
-Sau khi sai hoặc dùng Thỏ trợ giúp, bé làm lại cùng câu với thẻ đổi vị trí trước khi nhận hoa. Tự làm đúng ngay vẫn được thưởng sau một lượt. Không tự bật gợi ý sau vài lần sai, không phạt/mất hoa hoặc tính giờ. Riêng Sudoku kiểm tra cả bảng, cho sửa ô sai và chỉ chỉ ra hàng/cột có hình lặp. Trắc nghiệm vẫn có thể được đoán đúng, cơ chế này không phải chứng nhận đã hiểu bài.
+Sau khi sai hoặc dùng Thỏ trợ giúp, bé làm một câu tương tự khác cùng dạng khi có thể trước khi nhận hoa; nếu chưa có câu tương đương thì làm lại với vị trí đáp án đổi. Không gạch loại các thẻ sai hoặc giữ riêng nửa đúng của một cặp. Các cú chạm dồn trong lúc phản hồi được bỏ qua. Tự làm đúng ngay vẫn được thưởng sau một lượt. Không tự bật gợi ý sau vài lần sai, không phạt/mất hoa hoặc tính giờ. Riêng Sudoku kiểm tra cả bảng, cho sửa ô sai và chỉ chỉ ra hàng/cột có hình lặp. Trắc nghiệm vẫn có thể được đoán đúng, cơ chế này không phải chứng nhận đã hiểu bài.
 
 ## Năm vần bổ sung
 

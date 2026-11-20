@@ -164,7 +164,7 @@ Web tĩnh HTML/CSS/JavaScript cho bé khoảng 4 tuổi chưa biết đọc. Gi�
 
 Quy tắc trong mục này thay thế các hướng dẫn cũ về nghe hai loa/chọn rồi xác nhận. Tên hiển thị là Vườn Bé Khám Phá, không đổi khóa localStorage/origin. Mỗi vần giữ 10 ID migration, 9 câu được chọn/8 kiểu, mỗi lượt 5 kiểu khác nhau. :listen nghỉ dùng, bản lưu cũ hiển thị dạng nghe tiếng chọn tranh và bỏ draft loa cũ.
 
-Chạm một đáp án là chấm; chọn đôi đủ hai hình là chấm, giữ hình đúng khi chọn sai; ghép chữ và lật thẻ vẫn cần nhiều chạm theo nội dung. Không tự chuyển bài. Sai có màu hổ phách, ký hiệu thử lại và chime nhẹ; đúng có dấu tích lớn, 26 hạt giấy, tiếng vỗ tay tổng hợp, lời khen và đánh vần sau kết quả. Reduced motion giữ dấu tích nhưng bỏ chuyển động. Không gọi hiệu ứng tổng hợp là bản ghi vỗ tay thật.
+Chạm một đáp án là chấm; chọn đôi đủ hai hình là chấm, sai thì chọn lại cả cặp để không lộ nửa đúng; ghép chữ và lật thẻ vẫn cần nhiều chạm theo nội dung. Không tự chuyển bài. Sai có màu hổ phách, ký hiệu thử lại và chime nhẹ; đúng có dấu tích lớn, 26 hạt giấy, tiếng vỗ tay tổng hợp, lời khen và đánh vần sau kết quả. Reduced motion giữ dấu tích nhưng bỏ chuyển động. Không gọi hiệu ứng tổng hợp là bản ghi vỗ tay thật.
 
 Giọng nói phát .82 giữ cao độ, nghỉ thêm160ms giữa câu; cue phát1. Đặt defaultPlaybackRate trước src và playbackRate sau src để trình duyệt không reset tốc độ. phonics-spelling.js có15 kế hoạch cho5 vần/10 tiếng; audio/spelling có15 đoạn/giọng, audio/learning có2 lời chỉ dẫn mới/giọng. Trên màn đúng chỉ giữ một nút Nghe Thỏ đánh vần, ẩn mẫu/đáp án trùng để rút chiều dài.
 
@@ -239,3 +239,10 @@ Theo yêu cầu mới không cố định7câu, cơ cấu hiện hành được 
 Nav3nút math-sections nhảy camera tới đầu phần, không lọc vào khung mới/khóa tiến độ. Tên phần và độ dài xuất hiện trên biển. Active phần theo tâm camera; safe band có tính thanh này, màn ngang từ500px với chiều cao<=500px đặt chọn khu/chọn phần song song. Thêm tap SFX, focus và reduced motion. Ẩn nav trong bài/Học vần.
 
 ReadRun nhận math deck3..7, không còn nối deck5lên7. Run đã xong xét done với ids.length, không với roundSize mới. Giữ deck7dở kể cả done6trong Sudoku mới3. Completion bằngflag/runxong/terminalcount cũ được bảo toàn qua cache và materialize key, rawpartial4không được xem là completed vì mục tiêu mới4. Chơi lại tạo goalmới; reset xóa cache. Lời mở/kết thúc chung không nói7để đúng cảlegacy/new. Chi tiết và QA tại tài liệu cơ cấu.
+
+
+## Cải thiện chống bấm mò — 20/11/2026
+
+Tìm ra đáp án sau một lần sai/trợ giúp chưa nhận hoa. Bé làm một lượt độc lập: ưu tiên câu tương tự khác cùng dạng, cùng level và không nâng từ thường lên challenge; nếu không có biến thể thì đổi vị trí đáp án của câu cũ. Không thêm nút xác nhận hoặc tăng số cánh hoa. Sai ở lượt luyện cũng cần luyện độc lập tiếp. Câu luyện lưu riêng practiceQuestionId trong draft, deck gốc không đổi.
+
+Không gạch các thẻ sai để bé loại dần; câu chọn đôi sai phải chọn lại cả cặp, không bật mí một nửa đúng. Hấp thụ cú chạm dồn trong 650ms phản hồi, giữa các chạm đáp án tối thiểu300ms; không khóa để bắt nghe hết lời. Sudoku vẫn chỉ kiểm tra bảng hoàn chỉnh. Đây là giảm khả năng bấm mò, không phải chứng nhận bé hiểu bài; cần quan sát bé dùng thật để điều chỉnh tải luyện tập.
