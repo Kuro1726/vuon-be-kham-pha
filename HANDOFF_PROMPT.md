@@ -10,12 +10,12 @@ Bạn tiếp tục phát triển game web **Vườn Bé Khám Phá** của tôi.
 
 - Repo GitHub private: https://github.com/Kuro1726/vuon-be-kham-pha
 - Web chính: https://vuon-be-kham-pha.pages.dev/
-- Link cũ vẫn hoạt động: https://vuon-van.pages.dev/ ; tiến độ localStorage theo từng origin, chưa tự chuyển sang link mới.
+- Project/URL cũ vuon-van.pages.dev đã xóa theo yêu cầu người dùng ngày20/11/2026; không tạo lại.
 - Main đã push trước lượt mở rộng: `d2c14e4790525d0d2c3995a6e0afead0a8f842d7` (Improve preschool gameplay, rainbow UI, and regional voice controls).
 - Nhánh hiện tại là `main`, các thay đổi toán/Sudoku đã merge. Kiểm tra remote HEAD và file thực tế; không dựa vào ZIP hoặc SHA cơ sở cũ.
 - Tại máy cũ thư mục đúng là `C:\Anhtupham\job\VuonBeKhamPha`; PixelFlowClone là project khác, không đặt code Vườn Bé Khám Phá vào đó và không áp quy tắc Unity cho web này. Máy mới chọn một thư mục riêng có quyền ghi, ví dụ `C:\Projects\VuonBeKhamPha`.
 - Nếu có quyền GitHub, clone repo trước rồi giải nén ZIP vào gốc repo, giữ `.git` của clone. ZIP không chứa `.git`, credentials, cookies, profile trình duyệt, venv hay model weights. Nếu repo/private chưa truy cập được, hỗ trợ đăng nhập bằng account có quyền; không yêu cầu tôi dán token/mật khẩu vào chat.
-- Main đang kết nối cả hai project Cloudflare Pages vuon-be-kham-pha (chính) và vuon-van (giữ link cũ), tự deploy khi push main. Repo đã đổi tên, giữ nguyên repository ID/lịch sử/private. Không tự tạo site/DNS mới hoặc bật dịch vụ trả phí. Chỉ báo deploy xong khi kiểm tra thấy bản online đã cập nhật.
+- Main chỉ kết nối project Cloudflare Pages vuon-be-kham-pha, tự deploy khi push main. Project vuon-van đã xóa. Repo đã đổi tên, giữ nguyên repository ID/lịch sử/private. Không tự tạo site/DNS mới hoặc bật dịch vụ trả phí. Chỉ báo deploy xong khi kiểm tra thấy bản online đã cập nhật.
 
 ## 2. Chạy lần đầu
 

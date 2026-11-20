@@ -1,6 +1,6 @@
 # Vườn Bé Khám Phá
 
-Chơi tại **https://vuon-be-kham-pha.pages.dev/** · [GitHub](https://github.com/Kuro1726/vuon-be-kham-pha). Link cũ https://vuon-van.pages.dev/ vẫn hoạt động; tiến độ được lưu riêng theo từng địa chỉ web.
+Chơi tại **https://vuon-be-kham-pha.pages.dev/** · [GitHub](https://github.com/Kuro1726/vuon-be-kham-pha).
 
 Game web tiếng Việt cho bé: học vần và toán tư duy trong một trang trại có thể kéo/vuốt.
 

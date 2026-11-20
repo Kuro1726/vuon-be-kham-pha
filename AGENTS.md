@@ -125,7 +125,7 @@ UI hiện hành: xem DESIGN.md mục Làm rõ thao tác và phản hồi. Giữ 
 
 ## Địa chỉ và project — 20/11/2026
 
-Folder chính C:\Anhtupham\job\VuonBeKhamPha; repo https://github.com/Kuro1726/vuon-be-kham-pha (đổi tên cùng repository ID, private). Web chính https://vuon-be-kham-pha.pages.dev/; giữ vuon-van.pages.dev hoạt động bằng project Pages cũ. Cả hai nối main. Không đổi khóa vuon-van trong storage vì đó là định danh dữ liệu cũ. LocalStorage tách theo origin; chưa có cơ chế chuyển tiến độ giữa hai URL.
+Folder chính C:\Anhtupham\job\VuonBeKhamPha; repo https://github.com/Kuro1726/vuon-be-kham-pha (đổi tên cùng repository ID, private). Web duy nhất https://vuon-be-kham-pha.pages.dev/, nối main. Project/URL vuon-van.pages.dev đã xóa theo yêu cầu người dùng ngày20/11/2026; không tạo lại. Không đổi khóa vuon-van trong storage vì đó là định danh dữ liệu cũ. LocalStorage tách theo origin; chưa có cơ chế chuyển tiến độ giữa hai URL.
 
 
 ## Sửa đúng một chi tiết — 20/11/2026
