@@ -280,3 +280,10 @@ Thinking-node dùng luồng flex dọc: icon, biển tên, chấm tiến độ, 
 farm.js đo chiều cao lớn nhất của tất cả node và độ nhô thật của nền trang trí để tính safe band. Đồ vật và bạn nhỏ nằm giữa hai node, kích thước giới hạn theo khoảng ngang; ẩn khi đi qua HUD/Thỏ/điều hướng để không chen vào vùng chạm. Không thay trạng thái chấm/lưu/âm thanh.
 
 QA nội bộ88vị trí trên8kích thước,144trạng thái bản đồ và60safe-inset. Kiểm tra cả icon-đè-nhãn/number-đè-nhãn, không chỉ việc nút level bị HUD che như kiểm tra cũ. Chrome mô phỏng, chưa kiểm tra trên iPhone thật.
+
+
+## Chỉ đánh vần từ thực sự thuộc câu — 20/11/2026
+
+Người dùng yêu cầu bỏ thu âm ở màn kết quả và muốn câu tập đọc riêng. Bản sửa hiện bỏ DOM/script/lời gọi thu âm sau đáp án; không thêm dịch vụ tự chấm khi chưa thống nhất nơi xử lý giọng. Không thay nhạc nền.
+
+Cả10vần dùng cùng quy tắc: có từ cụ thể trong câu thì chỉ đánh vần đúng từ đó sau kết quả đúng (nút→nút, sen→sen, cặp hai tranh→hai từ của cặp). Các câu chỉ nhận diện/ghép vần không thêm từ ví dụ và không hiện khung đánh vần rỗng. Không lấy mặc định từ đầu tiên của lesson. Màn kết quả không có lời mời đọc bút khi câu không hỏi bút. Câu tập đọc riêng/chấm đúng từ hoặc phát âm là hạng mục đang chốt phương án, chưa bật.

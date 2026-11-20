@@ -5,5 +5,6 @@ assert.equal(manifest.name,'Vườn Bé Khám Phá');assert.equal(manifest.displ
 assert(html.includes('viewport-fit=cover'));assert(html.includes('name="apple-mobile-web-app-capable" content="yes"'));assert(html.includes('name="apple-mobile-web-app-status-bar-style" content="black-translucent"'));assert(headers.includes("manifest-src 'self'"));
 for(const size of [180,192,512]){const raw=fs.readFileSync(path.join(root,'assets/icons/app-'+size+'.png'));assert.equal(raw.toString('hex',0,8),'89504e470d0a1a0a');assert.equal(raw.readUInt32BE(16),size);assert.equal(raw.readUInt32BE(20),size);}
 assert(headers.includes('microphone=(self)'));assert(headers.includes("media-src 'self' blob:"));assert(headers.includes("connect-src 'none'"));
-assert(!/webkitSpeechRecognition|new SpeechRecognition|fetch\(/.test(read('reading-practice.js')),'Local recording must not invoke an online assessment service');
-console.log('PASS app manifest, iOS full-screen tags, three app icons and local-only recording policy');
+assert(!html.includes('src="reading-practice.js'),'Post-result recording module must not load');
+assert(!html.includes('id="reading-practice"'),'Post-result recording UI must not render');
+console.log('PASS app manifest, iOS full-screen tags, three app icons and no post-result recording UI');

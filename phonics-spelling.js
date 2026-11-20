@@ -19,8 +19,19 @@ const spellingPlans={
  'cúc':['u','cờ','uc','cờ','uc','cúc'],'trúc':['u','cờ','uc','trờ','uc','trúc'],
  'cóc':['o','cờ','oc','cờ','oc','cóc'],'sóc':['o','cờ','oc','sờ','oc','sóc'],
 };
-function spellingTargets(){if(lesson.subject==='math')return [];const q=turn.question;const words=q.type==='pair'?q.correctTexts:[q.answerSpeech||q.sampleAudio||lesson.rhyme];return words.filter(w=>spellingPlans[w]);}
-function spellingLines(){return spellingTargets().map(word=>'spell:'+word);}
-function renderSpellingResult(){const box=document.getElementById('spelling-result');box.replaceChildren();box.hidden=lesson.subject==='math'||!turn.finished;if(box.hidden)return;box.append(element('p','spelling-caption','Cùng Thỏ đánh vần'));for(const word of spellingTargets()){const line=element('p','spelling-line');line.append(element('strong','',word),element('span','',spellingPlans[word].join(' · ')));box.append(line);}ui.sample.hidden=true;ui['answer-reveal'].hidden=true;ui.repeat.textContent='Nghe Thỏ đánh vần';}
+function spellingTargets(){
+ if(lesson.subject==='math')return [];
+ const q=turn.question;
+ const words=q.type==='pair'?q.correctTexts:[q.answerSpeech??q.sampleAudio??q.answer];
+ return [...new Set(words)].filter(word=>lesson.words.some(item=>item.text===word)&&spellingPlans[word]);
+}
+function spellingLines(){return turn.finished?spellingTargets().map(word=>'spell:'+word):[];}
+function renderSpellingResult(){
+ const box=document.getElementById('spelling-result'),targets=spellingTargets();box.replaceChildren();
+ box.hidden=lesson.subject==='math'||!turn.finished||targets.length===0;if(box.hidden)return;
+ box.append(element('p','spelling-caption','Cùng Thỏ đánh vần'));
+ for(const word of targets){const line=element('p','spelling-line');line.append(element('strong','',word),element('span','',spellingPlans[word].join(' · ')));box.append(line);}
+ ui.sample.hidden=true;ui['answer-reveal'].hidden=true;ui.repeat.textContent='Nghe Thỏ đánh vần';
+}
 
 const learningSpeech=new Set([questionInstructions.sort,questionInstructions.pair]);

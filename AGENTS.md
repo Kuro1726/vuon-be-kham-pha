@@ -62,7 +62,7 @@ Nền iPhone: safe-area.css xử lý inset; child-experience.css tải sau để
 - Tên hiển thị Vườn Bé Khám Phá; giữ origin và khóa vuon-van để không mất tiến độ. Manifest/app-mode.js/icon hỗ trợ mở từ Home Screen iPhone; không hứa giấu thanh Safari trong tab thường. Lưu trữ app cài có thể tách Safari.
 - Câu nghe hai loa đã nghỉ dùng, ID :listen giữ dạng word-picture retired để migration, không chọn vào lượt mới. Không có bước chọn rồi xác nhận; chạm đáp án chấm ngay, chọn đôi chấm khi đủ hai hình; sai phải chọn lại cả cặp, không tiết lộ hình nào đúng.
 - Giọng đọc phát .82 có giữ cao độ; cue giữ tốc độ gốc. Đánh vần ở phonics-spelling.js/audio/spelling chỉ sau turn.finished, cùng kết quả đúng. Không phát trước đáp án. Không xóa bản sửa âm vần ngắn.
-- Người dùng đã chọn chỉ ghi âm/nghe lại trên thiết bị. reading-practice.js không dùng SpeechRecognition, upload, backend hoặc chấm tự động. Chỉ xin micro khi bấm, dừng track khi rời màn/ẩn tab, revoke Blob URL, không lưu audio vào nhật ký. CSP media-src self blob:, connect-src none; Permissions-Policy microphone self. Không tự bật dịch vụ giọng bên ngoài.
+- Hiện không còn thu âm/nghe lại sau kết quả: index không tải reading-practice.js và không có reading-practice section. Người dùng yêu cầu câu tập đọc riêng nhưng đang chọn phương án xử lý; chưa cho phép bật dịch vụ nhận giọng hoặc chấm tự động. Giữ connect-src none, không gửi giọng bé ra ngoài khi chưa chốt.
 - QA micro phải dùng thiết bị giả trong Chrome riêng, không bật micro thật của người dùng. QA bố cục và safe-area mô phỏng không thay thế iPhone thật.
 
 ## Mở bài trực tiếp — phản hồi dùng thật 20/11/2026
@@ -140,3 +140,10 @@ Folder chính C:\Anhtupham\job\VuonBeKhamPha; repo https://github.com/Kuro1726/v
 Căn tâm desktop: child-experience.css từ901px dành một cột cho bảng, Thỏ/hoa fixed bên trái và tách dọc, tính safe inset và chừa chỗ ở màn hẹp. Không phục hồi cột Thỏ làm lệch tâm. Sửa một điểm chỉ hiện sơ đồ con chọn→hình đích sau đúng; xem DESIGN.md và tests/check-lesson-layout.cjs.
 
 Bản đồ mobile: icon/tên/chấm/số câu của thinking-node phải là các hàng riêng, không đặt tuyệt đối chồng nhau. Vùng an toàn đo mọi node (kể cả tên dài) và phần nền nhô ra. Scenery thu vừa khoảng ngang, ẩn khi đi sau HUD/Thỏ/nút điều hướng. tests/check-map-labels.cjs kiểm tra88vị trí nội bộ; map-clearance144 và safe-area60 hồi quy. Màn ngang<=360px ẩn nhãn phần/số câu phụ, giữ tên/dots. Không sửa nhạc nền theo yêu cầu người dùng.
+
+
+## Đánh vần theo từ của câu — 20/11/2026
+
+Áp dụng cả10vần. spellingTargets chỉ lấy từ cụ thể thuộc lesson.words của chính câu: word-picture dùng answerSpeech/sampleAudio/answer, sort dùng sampleAudio, pair dùng correctTexts. Không fallback sang lesson.rhyme hoặc lesson.words[0]. Match/build/missing/memory/water không có từ cụ thể thì không hiện/đọc đánh vần. spellingLines chỉ trả audio sau turn.finished. Câu nút chỉ đọc spell:nút, không tự đọc bút; điều kiện tương tự cho mọi vần.
+
+Đã bỏ lời gọi renderReadingPractice và DOM/script thu âm sau đáp án. File recording cũ chưa dùng được giữ làm tham khảo, không được tải lại như một câu hỏi chấm phát âm. Chưa thêm câu tự chấm khi chưa chốt phương án nhận giọng. tests/check-word-specific-spelling.cjs kiểm tra90câu, đúng từ/không lộ audio trước đáp án/no recorder; tests/validate-spelling kiểm tra WAV cũ và10.000deck. Các QA cũ bắt mọi câu có đánh vần/micro sau kết quả cần cập nhật trước khi dùng.

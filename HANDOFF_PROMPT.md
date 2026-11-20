@@ -132,3 +132,5 @@ Mới nhất: toán đã tổ chức3phần, đọc docs/MATH_STRUCTURE.md làm 
 Chống dò mới: chooseIndependentQuestion chuyển sang câu tương đương khi có thể; draft practiceQuestionId giữ deck gốc. Không gạch loại thẻ sai/giữ nửa cặp đúng; UI hấp thụ tap burst650ms. QA tests/check-independent-practice.cjs. Chi tiết hiện hành trong AGENTS.md mục Giảm bấm mò.
 
 Mới nhất: thinking-one-detail Sửa một điểm (7câu,4câu/lượt,2mũ/2túi), nằm sau Tìm bạn. Model target color/bow/dots; khoảng cách đáp án1, nhiễu2/3. Tổng11nhóm toán/110câu/21level;111thinkingSpeech/giọng. Đọc AGENTS.md và docs/MATH_STRUCTURE.md.
+
+Mới nhất: bỏ thu âm sau kết quả (không load reading-practice.js). Đánh vần chỉ cho từ cụ thể của câu, cả10vần; không fallback sang vần/từ đầu lesson. Câu tập đọc riêng đang chờ chọn phương án miễn phí/nơi xử lý, chưa bật ASR/Azure. tests/check-word-specific-spelling.cjs là gate90câu cho hành vi mới.

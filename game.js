@@ -859,7 +859,6 @@ function checkAnswer(option) {
     drawFlower();
     celebrate(answerBounds);
     renderSpellingResult();
-    renderReadingPractice();
     playSuccess(true);
 }
 
