@@ -111,3 +111,6 @@ body.farm-world[data-subject="math"] .garden-map.choices,body.farm-world[data-su
  .reading-question>.reading-word-fallback{grid-column:2;grid-row:3;}.reading-question>.reading-word-note{grid-column:1/-1;}
  .reading-word-picture>.artwork{width:94px;height:76px;}.reading-word-target{font-size:2rem;}
 }
+
+/* Capture readiness, not a simulated microphone volume meter. */
+.reading-word-mic[data-state="listening"],.reading-word-mic[data-state="speech"]{background:#d5ebba;border-color:#507d36;color:#305a23;box-shadow:0 0 0 4px #8aaf6533;}

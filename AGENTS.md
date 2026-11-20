@@ -163,3 +163,8 @@ QA:20từ đọc dùng recognizer giả (không bật mic thật), sai/quyền b
 ## Hai thẻ giống mẫu, không đoán thẻ úp — 21/11/2026
 
 Sau phản hồi người dùng, dạng memory giữ ID cũ nhưng đổi thành Tìm hai thẻ giống mẫu: cả4thẻ mở sẵn, chọn đủ2mới chấm, không có lượt dò thông tin bị tính sai. Sai cặp thì xóa cả cặp; retry độc lập vẫn mở mặt chữ sau đổi vị trí. selected lưu mảng như pair, memoryOpen giữ tương thích draft/QA; không thay deck hoặc hoa cũ. Lời hướng dẫn memory được đưa vào learningSpeech (4đoạn mỗi miền). tests/check-visible-pairs.cjs kiểm tra10vần/mặt thẻ/không chấm thẻ đầu/đủ2mới qua/lựa chọn dở reload; các kiểm tra90câu và193câu hồi quy vẫn áp dụng.
+
+
+## Micro sẵn sàng — 21/11/2026
+
+Không báo sẵn sàng chỉ từ onstart của dịch vụ. Chờ audiostart (hoặc soundstart/speechstart/interim nếu hãng thiếu sự kiện) mới đổi nút xanh và bắt đầu cửa sổ15giây; chờ mở mic tối đa20giây. Có trạng thái đã nhận tiếng nói/đợi kết quả, interim không chấm. Không đặt ngưỡng âm lượng hoặc confidence, không tự bật lại mic; lỗi/im lặng không tính sai. Không tăng gain giả hay mở thêm getUserMedia vì recognizer quản lý nguồn mic. Vẫn cần thử iPhone thật; QA dùng recognizer giả. Không sửa nhạc nền.
