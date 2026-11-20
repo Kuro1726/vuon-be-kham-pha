@@ -121,3 +121,5 @@ Cập nhật toán mới nhất:7nhóm/82câu, thêm Mật mã2/Cộng trừ2(<3
 Mới nhất:10vần (an/am/en/at/on +im/it/ut/uc/oc),5câu/lượt,90câu đang dùng;10tranh SVG mới, Bắc54mẫu/Nam52mẫu và30kếhoạch spelling/giọng. Tổng17level gồm7toán. Không đổi vần cũ/keys. QA check-new-rhymes, child-flow90cases, validate-spelling10.000deck; pipeline bổ sung/âm vị và giới hạn xác minh ở docs/VOICE_PIPELINE.md.
 
 Bổ sung ảnh mới: level Hai bước7câu(2đồ chơi/2đổi bạn/2cờ/1robot), nâng toán lên8nhóm/89câu, tổng18level. Model chỉ hiện ban đầu+2thao tác, không lộ trạng thái sau bước1. Đổi đồ vật theo danh tính hiện tại, giữ thuộc tính không yêu cầu đổi. ThinkingSpeech94câu/giọng; QA check-two-step+validate-thinking. Giữ đủ5vần mới của cùng đợt cập nhật.
+
+Mới nhất: Chuyện số7câu theo4dạng(dâu2lượt,xe ra/vào,bóng bị che,xu trong túi), tăng toán9nhóm/96câu,tổng19level. Không hiện sẵn kết quả/vật bị che, dùng pictograph đúng số lượng. ThinkingSpeech103câu/giọng; QA check-number-stories+validate-thinking, map/reset đã mở rộng9nhóm/19level.

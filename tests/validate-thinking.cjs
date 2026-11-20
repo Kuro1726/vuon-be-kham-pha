@@ -7,8 +7,8 @@ const root=path.resolve(__dirname,'..');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
 const data=vm.runInNewContext(read('lesson.js')+'\n'+read('thinking.js')+';({lessons,thinkingLessons,thinkingSpeech})');
 assert.equal(data.lessons.length,10);
-assert.equal(data.thinkingLessons.length,8);
-assert.equal(data.thinkingLessons.reduce((n,l)=>n+l.questionPool.length,0),89);
+assert.equal(data.thinkingLessons.length,9);
+assert.equal(data.thinkingLessons.reduce((n,l)=>n+l.questionPool.length,0),96);
 const sudoku=data.thinkingLessons.find(l=>l.rhyme==='thinking-sudoku');
 assert.equal(sudoku.questionPool.map(q=>q.model.holes.length).join(','),'5,5,6,6,7,8,9');
 for(const name of ['thinking-arithmetic-30','thinking-codes-advanced']){
@@ -33,6 +33,7 @@ for(const lesson of data.thinkingLessons)for(const q of lesson.questionPool){
   const answer=m.terms.slice(1).reduce((n,i)=>m.op==='+'?n+m.values[i]:n-m.values[i],m.values[m.terms[0]]);
   assert.equal(String(answer),q.answer,q.id);
  }
+ if(m?.kind==='number-story'){const expected=m.family.startsWith('hidden')?m.total-m.visible:m.total-m.removed+m.added;const right=q.options.find(o=>o.text===q.answer);assert.equal(right.visual.count,expected,q.id);assert(q.options.every(o=>o.visual.count>0&&o.visual.item===m.item));assert.equal(new Set(q.options.map(o=>o.visual.count)).size,3,q.id);}
  if(m?.kind==='swap-task'){
   const expected=[...m.initial];for(const [a,b]of m.swaps){const x=expected.indexOf(a),y=expected.indexOf(b);assert(x>=0&&y>=0);[expected[x],expected[y]]=[expected[y],expected[x]];}
   assert.equal(q.options.find(o=>o.text===q.answer).visual.items.join(','),expected.join(','),q.id);
@@ -78,4 +79,4 @@ for(const region of ['bac','nam']){
   assert(clip.seconds>0&&clip.seconds<25);
  }
 }
-console.log('PASS 89 questions, arithmetic, 7 uniquely solvable Sudoku boards and both voice manifests');
+console.log('PASS 96 questions, arithmetic, 7 uniquely solvable Sudoku boards and both voice manifests');

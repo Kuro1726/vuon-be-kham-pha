@@ -22,6 +22,18 @@
       "sha256": "f450c3b98b566f6385231b6db4122381c01c7a09e06866c764209e74bdf3b55d"
     },
     {
+      "text": "Bãi có bốn xe. Hai xe ra khỏi bãi, rồi một xe mới vào. Cuối cùng bãi có mấy xe?",
+      "file": "bdc70e35.wav",
+      "seconds": 4.962,
+      "sha256": "7076bdb6ef47e36e244801a6f81e2af702ecc555e82a3ebb9a06dc2ec72e87c2"
+    },
+    {
+      "text": "Bãi có năm xe. Một xe ra khỏi bãi, rồi hai xe mới vào. Cuối cùng bãi có mấy xe?",
+      "file": "57b52bf8.wav",
+      "seconds": 5.049,
+      "sha256": "d6702e87c6633d1663459086151e33adfc1024f697be3e6bbb683bdfc54788f6"
+    },
+    {
       "text": "Bóng lăn ra khỏi mép bàn thì sẽ rơi xuống nhé.",
       "file": "e9015a9c.wav",
       "seconds": 2.386,
@@ -56,6 +68,12 @@
       "file": "a2e75dc1.wav",
       "seconds": 0.607,
       "sha256": "223ff8f6d888fdf8884b7092e33bf2f91aa9063c656747ca364b7b4503e71030"
+    },
+    {
+      "text": "Con bớt lượt đầu, rồi thêm lượt sau. Nhớ tính cả hai lượt nhé.",
+      "file": "61d45467.wav",
+      "seconds": 3.453,
+      "sha256": "4ecf4c79b0d4549a8fb07ee423ec740a4660c79a52d5f56801d0dec2fc3657d0"
     },
     {
       "text": "Con chạm vào từng hình để đếm, rồi đếm cả hai nhóm nhé.",
@@ -164,6 +182,12 @@
       "file": "df746a55.wav",
       "seconds": 2.829,
       "sha256": "09f45f0bb5b4307828205ef59f9db6cd08620bc27974c0cfd66052f39c09dbe0"
+    },
+    {
+      "text": "Con nhìn tổng số rồi bớt số đã thấy. Phần còn lại ở chỗ bị che nhé.",
+      "file": "779e555f.wav",
+      "seconds": 4.081,
+      "sha256": "8bfd623a567189584bbfc1f29b8d151f9fff8e4a7f2eebf896b9229aee188b06"
     },
     {
       "text": "Con nhìn từng chi tiết cùng Thỏ nhé.",
@@ -296,6 +320,36 @@
       "file": "731ff503.wav",
       "seconds": 2.743,
       "sha256": "bf07ddfbd5b5ba57fe0d4ba5687a76a293172dfbe2b094504008608c64261308"
+    },
+    {
+      "text": "Có bốn quả dâu trên đĩa. Gấu ăn một quả, rồi thỏ thêm hai quả. Cuối cùng đĩa có mấy quả dâu?",
+      "file": "f044d58f.wav",
+      "seconds": 5.499,
+      "sha256": "3b0017884b1819166c77a21cb73c9a2373935614d44c6375585f07753d6870eb"
+    },
+    {
+      "text": "Có năm quả dâu trên đĩa. Thỏ ăn hai quả, rồi gấu thêm một quả. Cuối cùng đĩa có mấy quả dâu?",
+      "file": "60054344.wav",
+      "seconds": 5.503,
+      "sha256": "6a064f24516ebbe9068ea3819b9bea367f9a86f29d4c663cb85f4ad74c117396"
+    },
+    {
+      "text": "Có tất cả bảy đồng xu. Ba đồng ở trên bàn, số còn lại ở trong túi. Trong túi có mấy đồng xu?",
+      "file": "bf851369.wav",
+      "seconds": 5.765,
+      "sha256": "e68f6fa58cc960383c5630e339f7614ac1674f643240cdbabb2f991ba922800e"
+    },
+    {
+      "text": "Có tất cả bốn đồng xu. Ba đồng ở trên bàn, số còn lại ở trong túi. Trong túi có mấy đồng xu?",
+      "file": "eee5d560.wav",
+      "seconds": 5.767,
+      "sha256": "e99e303841c196fb189a286a92244a89567c55f36a761944686460f392a556c5"
+    },
+    {
+      "text": "Có tất cả năm quả bóng, không quả nào bị mang đi. Con thấy hai quả phía trước. Có mấy quả bị che?",
+      "file": "643d71d8.wav",
+      "seconds": 5.947,
+      "sha256": "92b7ad95eb6cf2357c57b9335f8dfe1e300fa720afb3a0da9e785954cbcc3e64"
     },
     {
       "text": "Có vài hình bị gạch đi rồi. Con đếm xem còn lại mấy hình nhé.",

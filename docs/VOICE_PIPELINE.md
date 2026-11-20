@@ -56,3 +56,5 @@ Feedback vỗ tay/chime là tổng hợp tại chỗ, root audio/feedback-manife
 Generate-spelling.py đọc cả lesson.js và phonics-spelling.js;30kếhoạch thay15. Token mới i/u cần ép i/u tiếng Việt thay tên chữ tiếng Anh, vít giữ âm sắc trước nặng/vịt, các token chờ/trờ/vờ lấy tiếng Việt. Cache token .tools/spelling-tokens giữ local, WAV runtime và manifest nằm audio/spelling. Chạy mẫu từ trước rồi spelling để dùng lại mẫu đúng. Portable validate-spelling kiểm tra đủ nguồn/sample/hash/phonemes; kiểm tra tệp không thay thế nghe giọng thật.
 
 Hai bước: thinkingSpeech tăng85→94câu/giọng, gồm7hướng dẫn theo câu và2gợi ý theo dạng. generate-thinking-voices.py bac|nam bổ sung file thiếu, giữ file cũ. Mỗi swap đọc rõ thứ tự hai lượt theo tên đồ vật; hướng dẫn cờ/robot đọc cả chi tiết cần giữ. Không đọc tên ID hoặc tự mô tả đáp án cuối.
+
+Chuyện số: thinkingSpeech94→103câu/giọng (7prompt/2hint). Lời đọc nêu rõ tổng, thứ tự ra/vào hoặc bớt/thêm, và điều kiện không vật nào bị mang đi ở câu bóng. Không đọc số kết quả trước khi bé trả lời. generate-thinking-voices.py bac|nam bổ sung đúng file thiếu, giữ hash cũ.

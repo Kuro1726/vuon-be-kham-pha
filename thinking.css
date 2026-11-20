@@ -180,3 +180,35 @@ body:has(.game[data-stage]:not([data-stage="garden"])) .lesson-navigation {displ
  .farm-world .game[data-skill="two-step-swap"] .thinking-choice{min-height:82px;padding:5px;}
  .farm-world .game[data-skill="two-step-swap"] .thinking-choice>.two-step-order{height:68px;aspect-ratio:auto;}
 }
+
+/* Story quantities use pictures, with no computed final state in the question scene. */
+.farm-world .game[data-skill="number-story"] .panel{display:block;}
+.story-visual{width:100%;height:auto;}
+.story-model{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.story-caption{font-size:.85rem;font-weight:900;color:#795c40;}
+.story-count{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px;max-width:100%;width:auto;}
+.story-item{display:inline-flex;width:40px;height:38px;align-items:center;justify-content:center;}
+.story-item>svg{width:100%;height:100%;}
+.story-initial{padding:8px 12px;background:#edf3e1;border:2px solid #b5c799;border-radius:18px;max-width:100%;}
+.story-initial[data-item="strawberry"]{border-radius:50%;background:#eef4f5;border-color:#a2b8ce;padding:12px 18px;}
+.story-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;width:100%;}
+.story-action{display:flex;align-items:center;gap:5px;padding:6px 8px;border:1px solid #d8c496;border-radius:13px;background:#f3eedc;}
+.story-step{display:grid;place-items:center;width:21px;height:21px;flex-shrink:0;border-radius:50%;background:#759d5d;color:white;font-size:.8rem;}
+.story-sign{font-size:1.5rem;font-weight:950;color:#826548;}.story-action-label{font-size:.8rem;font-weight:850;}
+.story-action .story-item{width:30px;height:32px;}
+.story-hidden-scene{display:flex;align-items:center;justify-content:center;position:relative;min-height:140px;max-width:100%;width:300px;}
+.hidden-balls{padding-bottom:32px;}.hidden-balls>svg{width:260px;height:130px;}.hidden-balls>.story-count{position:absolute;bottom:0;left:0;width:100%;}
+.hidden-coins{gap:10px;}.hidden-coins>svg{width:130px;height:130px;flex-shrink:0;}.hidden-coins>.story-count{max-width:135px;}
+.farm-world .game[data-skill="number-story"] .choices:has(>.thinking-choice){grid-template-columns:1fr;max-width:480px;gap:9px;}
+.farm-world .game[data-skill="number-story"] .thinking-choice{aspect-ratio:auto;min-height:66px;padding:10px;}
+.farm-world .game[data-skill="number-story"] .thinking-choice>.story-count{width:100%;height:auto;min-height:38px;aspect-ratio:auto;}
+@media(max-width:700px){
+ .farm-world .game[data-skill="number-story"] .meadow{height:58px;}.farm-world .game[data-skill="number-story"] .rabbit{width:58px;height:65px;}.farm-world .game[data-skill="number-story"] .flower{transform:scale(.29);}
+ .story-item{width:34px;height:34px;}.story-count{gap:3px;}.story-initial{padding:7px;}.story-initial[data-item="strawberry"]{padding:9px 12px;}
+ .story-action{padding:5px;gap:4px;}.story-action .story-item{width:26px;height:29px;}.story-actions{gap:6px;}
+}
+
+@media(max-width:700px){.hidden-coins>svg{width:110px;height:130px;}.hidden-coins>.story-count{max-width:135px;}}
+
+.farm-world .garden-map .thinking-node-picture.story-count{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:center;}
+.thinking-node-picture.story-count>.story-item{width:100%;height:auto;aspect-ratio:1;}

@@ -213,3 +213,13 @@ Swap lưu initial và2cặp tên; applySwaps tìm vị trí hiện tại của t
 SVG thêm toy-ball/toy-car/toy-bear/seat-bear/seat-fox vào cùng atlas code-native; cờ/robot vẽ SVG qua thinkingSvg, giữ palette/viền. Thẻ đáp án swap một hàng ngang mỗi phương án, rộng cả panel, chiều cao dưới145px; phải override aspect-ratio cả outer và inner visual. Thu gọn meadow trên điện thoại; vẫn cho cuộn để giữ hình/chữ đủ lớn. Chọn đáp án chấm ngay, dùng cùng cơ chế tự thử lại sau sai/gợi ý.
 
 Portable validate-thinking kiểm tra applySwaps và mergechanges đúng, không trùng phương án; check-two-step kiểm tra7câu/sai/đúng/tựthử/16bố cục/whole-round persist. Map-clearance và reset mở rộng8nhóm/18level. Bắc/Nam thinkingSpeech94đoạn (9câu đọc mới); không đổi giọng hay vần cũ. Chưa kiểm tra4dạng mới với bé thật.
+
+## Chuyện số theo4bài ảnh mới — 20/11/2026
+
+Thêm thinking-number-stories/Chuyện số ở cuối bản đồ,7câu gồm2dâu bớt-rồi-thêm,2bãi xe ra-rồi-vào,1bóng bị che và2xu trong túi. Ví dụ mẫu:4−1+2=5,4−2+1=3,5−2=3,4−3=1. Giữ trạng thái đầu/2thao tác hoặc tổng/phần thấy được làm dữ kiện, không trực quan hóa sẵn đáp án. Tổng9nhóm/96câu toán và19level với10vần.
+
+number-story lưu family/item/total/removed/added/visible, answer tính theo loại. Dữ liệu phần bị che không được render thành từng vật sau màn/trong túi; chỉ vẽ màn hoặc túi dấu?. Tổng được minh họa ở ô tham khảo riêng, cảnh dưới chỉ có phần nhìn thấy. Đáp án dùng story-count group cùng đồ vật, không cần đọc chữ/số. Nhiễu gồm số ban đầu, số sau lượt đầu hoặc phần nhìn thấy; ba count khác nhau. Không tự gợi ý sau sai, cùng independent retry đã có.
+
+SVG thêm strawberry/coin cùng palette; xe/bóng dùng toy-car/toy-ball. Thẻ đáp án một cột, height không thành ô vuông; model có thứ tự bước1/2 và từRa/Vào hoặcBớt/Thêm. Giữ vùng chạm44px, cho cuộn để không thu nhỏ dữ kiện. Story map icon có layout riêng tránh3ảnh tràn nhãn.
+
+QA portable validate-thinking96câu và công thức story; check-number-stories so sánh count DOM với model/đáp án, scene không vẽ vật ẩn, thử sai/đúng/tựthử,16bố cục và7câu hoàn thành. Map-clearance144trạng thái, reset19level. ThinkingSpeech103đoạn/giọng, thêm7prompt/2hint bằng mô hình local. Chưa thử nhóm câu mới với bé thật.
