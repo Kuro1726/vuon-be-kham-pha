@@ -10,7 +10,11 @@ let farmPlayBand = [40,60];
 const farmNodeY = i => farmPlayBand[i % 2 ? 0 : 1];
 function measureFarmPlayBand(view) {
     const node=view.querySelector('.garden-plant');if(!node)return;
-    const extent=Math.max(node.offsetHeight,parseFloat(getComputedStyle(node,'::before').height)||0)/2;
+    const extent=Math.max(...[...view.querySelectorAll('.garden-plant')].map(item=>{
+        const height=item.offsetHeight,art=getComputedStyle(item,'::before');
+        const artTop=parseFloat(art.top)||0,artHeight=parseFloat(art.height)||0;
+        return Math.max(height/2,height/2-artTop,artTop+artHeight-height/2);
+    }));
     const header=document.querySelector('.masthead').getBoundingClientRect();
     const subjects=document.getElementById('subject-switch').getBoundingClientRect();
     const helper=document.getElementById('help').getBoundingClientRect();
@@ -79,6 +83,20 @@ function drawFarmRoad(view) {
         stone.setAttribute('cx',point.x-Math.sin(angle)*offset);stone.setAttribute('cy',point.y+Math.cos(angle)*offset);stone.setAttribute('rx',2+i%2);stone.setAttribute('ry',1.3);stone.setAttribute('class','road-pebble');svg.append(stone);
     }
     world.querySelectorAll('.garden-plant').forEach((node,i)=>node.style.top=`${farmNodeY(i)}%`);
+    // Fit scenery in the horizontal gap, rather than under a neighbouring level label.
+    const nodes=[...world.querySelectorAll('.garden-plant')];
+    const nodeWidth=Math.max(...nodes.map(node=>node.getBoundingClientRect().width));
+    const sceneryWidth=Math.max(44,farmGap-nodeWidth-24);
+    world.querySelectorAll('.farm-prop').forEach((prop,i)=>{
+        prop.style.removeProperty('width');prop.style.removeProperty('height');
+        const size=Math.min(parseFloat(getComputedStyle(prop).width),sceneryWidth);
+        prop.style.width=prop.style.height=`${size}px`;
+        prop.style.left=`${farmNodeX(i)+farmGap*.5}px`;
+    });
+    world.querySelectorAll('.farm-friend').forEach((friend,i)=>{
+        friend.style.left=`${farmNodeX(i)+farmGap*.5}px`;
+        friend.style.width=friend.style.height=`${Math.min(i?70:55,sceneryWidth)}px`;
+    });
     const scale=Math.max(w/farmMapSize.width,h/farmMapSize.height),ox=(w-farmMapSize.width*scale)/2,oy=(h-farmMapSize.height*scale)/2;
     world.querySelectorAll('.farm-image-hit').forEach(hit=>{const [x,y,bw,bh]=JSON.parse(hit.dataset.box);Object.assign(hit.style,{left:`${ox+x*farmMapSize.width*scale}px`,top:`${oy+y*farmMapSize.height*scale}px`,width:`${bw*farmMapSize.width*scale}px`,height:`${bh*farmMapSize.height*scale}px`});});
 }
@@ -96,6 +114,11 @@ function setupFarmExplore() {
         document.getElementById('garden-next').disabled=view.scrollLeft>=max-2;
         document.querySelector('.garden-position').textContent='Đường khám phá';
         if(gardenSubject==='math')syncMathSections(Math.max(0,Math.min(thinkingLessons.length-1,Math.round((view.scrollLeft+view.clientWidth/2-farmStart)/farmGap))));
+        const fixed=['.masthead','#subject-switch','#math-sections','#help','#garden-pages'].map(s=>document.querySelector(s)).filter(e=>e&&!e.hidden&&getComputedStyle(e).display!=='none').map(e=>e.getBoundingClientRect());
+        world.querySelectorAll('.farm-prop,.farm-friend').forEach(prop=>{
+            const r=prop.getBoundingClientRect();
+            prop.style.visibility=fixed.some(f=>r.left<f.right&&r.right>f.left&&r.top<f.bottom&&r.bottom>f.top)?'hidden':'';
+        });
         if (view.scrollLeft > 60) farmExplored = true;
         const hint = document.querySelector('.farm-swipe-hint');
         if (hint) hint.hidden = farmExplored;

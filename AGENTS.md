@@ -138,3 +138,5 @@ Folder chính C:\Anhtupham\job\VuonBeKhamPha; repo https://github.com/Kuro1726/v
 - Portable validate-thinking kiểm tra khoảng cách thuộc tính1/2/3; validate-math-paths11.000deck. check-one-detail28bố cục/7câu/4câu hoàn thành; independent-practice193câu; map clearance144trạng thái và reset21level.
 
 Căn tâm desktop: child-experience.css từ901px dành một cột cho bảng, Thỏ/hoa fixed bên trái và tách dọc, tính safe inset và chừa chỗ ở màn hẹp. Không phục hồi cột Thỏ làm lệch tâm. Sửa một điểm chỉ hiện sơ đồ con chọn→hình đích sau đúng; xem DESIGN.md và tests/check-lesson-layout.cjs.
+
+Bản đồ mobile: icon/tên/chấm/số câu của thinking-node phải là các hàng riêng, không đặt tuyệt đối chồng nhau. Vùng an toàn đo mọi node (kể cả tên dài) và phần nền nhô ra. Scenery thu vừa khoảng ngang, ẩn khi đi sau HUD/Thỏ/nút điều hướng. tests/check-map-labels.cjs kiểm tra88vị trí nội bộ; map-clearance144 và safe-area60 hồi quy. Màn ngang<=360px ẩn nhãn phần/số câu phụ, giữ tên/dots. Không sửa nhạc nền theo yêu cầu người dùng.

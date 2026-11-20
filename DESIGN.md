@@ -271,3 +271,12 @@ Màn desktop từ901px dùng một cột cho bảng chính trong child-experienc
 Sau khi trả lời đúng Sửa một điểm, hiển thị hình con chọn → hình đáp ứng yêu cầu và ghi đúng thao tác duy nhất (đổi màu/thêm,bỏ nơ/chấm). Sơ đồ chỉ xuất hiện sau turn.finished; không chỉ đáp án trước khi bé làm, không thay điều kiện luyện độc lập/giọng có sẵn. Nút Chơi tiếp giữ vị trí ưu tiên trước phần giải thích.
 
 QA tests/check-lesson-layout.cjs:30bố cục bài/luyện/kết quả và9cấu hình safe inset bất đối xứng, kiểm tra tâm với HUD, không tràn ngang/Thỏ-chậu-bảng không chồng; check-one-detail28bố cục và independent-practice193câu hồi quy. Vẫn cần thử trên thiết bị thật.
+
+
+## Sửa chữ bản đồ bị che trên điện thoại — 20/11/2026
+
+Thinking-node dùng luồng flex dọc: icon, biển tên, chấm tiến độ, số câu/bảng; không xếp các phần bằng tọa độ tuyệt đối trùng nhau. Vòng số level ở bên trái icon. SVG Sudoku bị giới hạn đúng khung icon, tên dài được xuống dòng. Ở chiều cao<=360px bỏ nhãn phần và số câu phụ, còn tên bài/chấm; thanh phần vẫn có phía trên.
+
+farm.js đo chiều cao lớn nhất của tất cả node và độ nhô thật của nền trang trí để tính safe band. Đồ vật và bạn nhỏ nằm giữa hai node, kích thước giới hạn theo khoảng ngang; ẩn khi đi qua HUD/Thỏ/điều hướng để không chen vào vùng chạm. Không thay trạng thái chấm/lưu/âm thanh.
+
+QA nội bộ88vị trí trên8kích thước,144trạng thái bản đồ và60safe-inset. Kiểm tra cả icon-đè-nhãn/number-đè-nhãn, không chỉ việc nút level bị HUD che như kiểm tra cũ. Chrome mô phỏng, chưa kiểm tra trên iPhone thật.

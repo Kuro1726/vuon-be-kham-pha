@@ -257,3 +257,23 @@ body:has(.game[data-stage]:not([data-stage="garden"])) .lesson-navigation {displ
 .one-detail-repair-item:last-child{background:#eaf4d9;border-color:#a9c582;}
 .one-detail-repair-item>.thinking-visual{width:100%;height:auto;aspect-ratio:4/3;max-width:150px;}
 .one-detail-repair-arrow{font-size:1.6rem;color:#628648;}
+
+/* Keep each map icon, label and progress in separate rows, including Safari. */
+.farm-world .garden-map .thinking-node{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;}
+.farm-world .garden-map .thinking-node .thinking-node-picture{position:relative;top:auto;left:auto;transform:none;flex:0 0 58px;width:58px;height:58px;margin:0;}
+.farm-world .garden-map .thinking-node .thinking-node-picture>svg{display:block;width:100%;height:100%;}
+.farm-world .garden-map .thinking-node .plant-sign{position:relative;bottom:auto;display:block;max-width:100%;min-width:0;margin:0;padding:3px 8px;line-height:1.2;text-align:center;white-space:normal;overflow-wrap:break-word;z-index:2;}
+.farm-world .garden-map .thinking-node .lesson-petals{position:relative;bottom:auto;flex-shrink:0;margin:0;}
+.farm-world .garden-map .thinking-node .math-round-size{position:relative;bottom:auto;left:auto;transform:none;margin:0;}
+@media(max-height:650px){.farm-world .garden-map .thinking-node .thinking-node-picture{flex-basis:44px;width:44px;height:44px;}}
+@media(max-height:500px){.farm-world .garden-map .thinking-node{gap:3px;}.farm-world .garden-map .thinking-node .thinking-node-picture{flex-basis:36px;width:36px;height:36px;}}
+@media(max-height:360px){.farm-world .garden-map .thinking-node{gap:2px;}.farm-world .garden-map .thinking-node .thinking-node-picture{flex-basis:28px;width:28px;height:28px;}.farm-world .garden-map .thinking-node .plant-sign{padding:2px 4px;}}
+
+.farm-world .garden-map .thinking-node .farm-level-number{top:3px;left:3px;}
+
+@media(max-height:360px){
+ .farm-world .garden-map .thinking-node .plant-sign[data-section-label]::before,.farm-world .garden-map .thinking-node .math-round-size{display:none;}
+ .farm-world .garden-map .thinking-node .thinking-node-picture{flex-basis:24px;width:24px;height:24px;}
+}
+
+@media(max-height:360px){.farm-world .garden-map .thinking-node .farm-level-number{top:0;}}
