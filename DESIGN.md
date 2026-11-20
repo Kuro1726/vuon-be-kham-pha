@@ -246,3 +246,12 @@ ReadRun nhận math deck3..7, không còn nối deck5lên7. Run đã xong xét d
 Tìm ra đáp án sau một lần sai/trợ giúp chưa nhận hoa. Bé làm một lượt độc lập: ưu tiên câu tương tự khác cùng dạng, cùng level và không nâng từ thường lên challenge; nếu không có biến thể thì đổi vị trí đáp án của câu cũ. Không thêm nút xác nhận hoặc tăng số cánh hoa. Sai ở lượt luyện cũng cần luyện độc lập tiếp. Câu luyện lưu riêng practiceQuestionId trong draft, deck gốc không đổi.
 
 Không gạch các thẻ sai để bé loại dần; câu chọn đôi sai phải chọn lại cả cặp, không bật mí một nửa đúng. Hấp thụ cú chạm dồn trong 650ms phản hồi, giữa các chạm đáp án tối thiểu300ms; không khóa để bắt nghe hết lời. Sudoku vẫn chỉ kiểm tra bảng hoàn chỉnh. Đây là giảm khả năng bấm mò, không phải chứng nhận bé hiểu bài; cần quan sát bé dùng thật để điều chỉnh tải luyện tập.
+
+
+## Làm rõ thao tác và phản hồi — 20/11/2026
+
+Thông báo thử lại/luyện tương tự đứng ngay trước vùng đáp án, không dưới các thẻ. Luyện tương tự dùng nền xanh nhạt, biểu tượng mầm và nhãn Tự thử cạnh số câu; sai giữ màu hổ phách. Feedback là live region polite/atomic. Về vườn có nền xanh, Chơi lại là tác vụ phụ màu kem; cả hai giữ vùng chạm tối thiểu44px. Focus bàn phím rõ trên các nút.
+
+Bài toán dùng Nghe lại đề, Sudoku dùng Bảng thay Câu. Màn dọc cao từ600px thu nhỏ khoảng trang trí Thỏ/hoa và padding bảng toán, giữ nguyên tranh và vùng chạm đáp án. Thu âm sau kết quả đổi nhãn Đọc thử thành Thu giọng con, trạng thái dừng vẫn rõ; chỉ ghi/nghe trên máy. CSS child-experience.css, không thay cơ chế chấm/lưu.
+
+QA Chrome15bố cục câu hỏi/luyện/kết quả ở5kích thước, safe-area mô phỏng60trạng thái, child-flow90câu và micro giả; chưa thử với bé hoặc iPhone thật.

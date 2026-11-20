@@ -434,6 +434,7 @@ function showScreen(title, prompt, presentation = '') {
     ui.sample.hidden = true;
     ui.choices.hidden = true;
     ui.step.hidden = true;
+    delete ui.step.dataset.mode;
     ui.repeat.hidden = true;
     ui.repeat.textContent = 'Nghe lại';
     ui.primary.hidden = false;
@@ -569,7 +570,8 @@ function openQuestion(turnPage = false) {
     ui.choices.dataset.touchGuide=String(lesson.subject!=='math'&&questionIndex<2);
     gameSurface.dataset.skill = question.skill || '';
     ui.step.hidden = false;
-    ui.step.textContent = `Câu ${questionIndex + 1}/${lesson.questions.length}`;
+    ui.step.textContent = `${question.skill==='sudoku'?'Bảng':'Câu'} ${questionIndex + 1}/${lesson.questions.length}`;
+    ui.step.dataset.mode=practice?'practice':'';
     ui.repeat.hidden = false;
     ui.help.disabled = false;
     ui.choices.hidden = false;
@@ -650,7 +652,7 @@ function refreshQuestion() {
     ui.primary.hidden = true;
     ui.primary.disabled = selected === null;
     ui.primary.textContent = '✓ Chọn đáp án';
-    ui.repeat.textContent = 'Nghe mẫu';
+    ui.repeat.textContent = question.type==='thinking'?'Nghe lại đề':'Nghe mẫu';
     const instruction = ui['answer-instruction'];
     instruction.hidden = true;
     if (!instruction.hidden) {
@@ -834,6 +836,7 @@ function checkAnswer(option) {
             for(let i=0;i<turn.options.length&&turn.options.every((o,j)=>isTarget(o)===isTarget(oldOrder[j]));i++)turn.options.push(turn.options.shift());
             refreshQuestion();saveTurnDraft();
         }
+        ui.step.dataset.mode='practice';
         ui.feedback.dataset.kind='practice';
         ui.feedback.textContent=practice===oldQuestion?independentTryLine:'Con thử một câu tương tự nhé.';
         settleAnswerInput();

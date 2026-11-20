@@ -120,3 +120,5 @@ Cơ cấu mới, migration và QA được hợp nhất tại docs/MATH_STRUCTUR
 - Draft giữ questionId của slot gốc và practiceQuestionId tùy chọn; openQuestion giải quyết câu luyện trước restore optionOrder. Reload giữ nguyên câu luyện/thứ tự/needsIndependentTry; restart xóa draft đúng quy tắc cũ.
 - Không gạch loại đáp án sai; cặp sai xóa cả cặp thay vì giữ riêng hình đúng. Chạm đáp án qua DOM có khoảng cách tối thiểu 300ms; sau lỗi/chuyển lượt luyện nghỉ phản hồi 650ms, không đợi hết audio hoặc có nút xác nhận. Timer chỉ tác động turn cũ khi còn đúng màn.
 - Sudoku giữ kiểm tra cả bảng, không thêm câu xác minh. Không tính giờ, trừ hoa hay tuyên bố loại bỏ mọi khả năng đoán đúng. QA tests/check-independent-practice.cjs (186 câu,125 câu có biến thể khác, reload và click burst); child-flow và math-paths hồi quy.
+
+UI hiện hành: xem DESIGN.md mục Làm rõ thao tác và phản hồi. Giữ feedback trước choices, nhãn Nghe lại đề/Bảng/Thu giọng con và vùng chạm44px; không chuyển thu âm sang dịch vụ bên ngoài.
