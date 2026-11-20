@@ -4,7 +4,7 @@ const context=vm.runInNewContext(read('lesson.js')+'\n'+read('phonics-spelling.j
 assert.equal(Object.keys(context.spellingPlans).length,15);
 assert.equal(context.spellingPlans.am.join(' '),'a mờ am');
 assert.equal(context.spellingPlans['đèn'].join(' '),'e nờ en đờ en đen huyền đèn');
-for(const lesson of context.lessons){assert.equal(lesson.questionPool.length,10);for(let i=0;i<1000;i++){const deck=context.chooseRound(lesson);assert.equal(deck.length,5);assert.equal(new Set(deck.map(q=>q.type)).size,5);assert(!deck.some(q=>q.retired||q.type==='listen'));assert(deck.filter(q=>['memory','pair'].includes(q.type)).length<=1);}}
+for(const lesson of context.lessons){assert.equal(lesson.questionPool.length,10);for(let i=0;i<1000;i++){const deck=context.chooseRound(lesson);assert.equal(deck[0].type,'match');assert.equal(deck[1].type,'word-picture');assert(['memory','pair'].includes(deck[4].type));assert.equal(deck.length,5);assert.equal(new Set(deck.map(q=>q.type)).size,5);assert(!deck.some(q=>q.retired||q.type==='listen'));assert(deck.filter(q=>['memory','pair'].includes(q.type)).length<=1);}}
 const stable=vm.runInNewContext(read('lesson.js')+';({lessons,chooseRound})',{Math:Object.assign(Object.create(Math),{random:()=>0})});
 for(const lesson of stable.lessons){const previous=stable.chooseRound(lesson).map(q=>q.id);const next=stable.chooseRound(lesson,previous);assert.equal(new Set(next.map(q=>q.type)).size,5);assert.notEqual(next.map(q=>q.id).join(','),previous.join(','));}
 for(const region of ['bac','nam'])for(const folder of ['spelling','learning']){

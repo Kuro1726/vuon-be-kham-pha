@@ -175,3 +175,11 @@ child-experience.css tải sau safe-area.css, đổi ảnh bằng --farm-scene t
 manifest.webmanifest + meta apple-mobile-web-app-capable/status-bar-style black-translucent + icon180/192/512 cấu hình mở toàn màn từ Home Screen. app-mode.js chỉ hướng dẫn trên iOS tab thường, ẩn khi installed. Không thêm service worker/offline cache; không hứa kiểm soát Safari chrome. Ứng dụng Home Screen có thể dùng storage riêng; hướng dẫn cài nói rõ điều này.
 
 Kiểm chứng hiện tại: tests/validate-thinking.cjs, validate-spelling.cjs, validate-app-shell.cjs portable; .tools/check-child-flow.cjs kiểm tra45câu và2500deck, âm đánh vần sau đúng/tốc độ thực. check-child-platform kiểm tra4trạng thái icon, guide iOS/installed và từ chối micro. Hồi quy safe-area60trạng thái, map144trạng thái, cài đặt5viewport, Sudoku/reset. Ảnh mô phỏng320/390/ngang/desktop đã rà; chưa nghe thử với bé hoặc kiểm tra iPhone thật. Script expanded game/audio cũ có giả định xác nhận, cần cập nhật trước khi dùng lại.
+
+## Rút ngắn thao tác đầu tiên — 20/11/2026
+
+Sau khi cho bé4tuổi chơi, người dùng báo bé chạm nghe vần liên tục thay vì bấm Bắt đầu, và chú ý hơn sau3câu. Màn chào cũ có mẫu âm tương tác nổi bật và nút vào chơi riêng; thiết kế mới loại bước này. Chạm cây vào thẳng câu1, lời đầu là hướng dẫn nhiệm vụ và mẫu; không chèn giới thiệu Thỏ trước thao tác.
+
+Lượt vần mới mở bằng match rồi word-picture; mỗi câu một đáp án, tiếp đến nhà/hoa, điền/ghép chữ, cuối cùng lật/chọn đôi. Không đổi deck/draft cũ. Mẫu vần là span giấy nhạt, nghe lại qua nút Nghe mẫu. Vùng đáp án của2câu đầu có nét viền và bàn tay nhắc chạm hai nhịp, không chỉ riêng thẻ đúng, pointer-events none, không hoạt động liên tục. Trên điện thoại thu gọn Thỏ/phần chữ hướng dẫn lặp (vẫn có lời và nội dung hỗ trợ đọc màn hình),3thẻ match cùng hàng.
+
+Nút Chơi tiếp có mũi tên28px/vùng chạm62px và hai nhịp sáng, đặt ngay dưới kết quả đúng trước nghe đánh vần/ghi âm. Không chuyển tự động và không ép chờ nghe hết. Đánh vần vẫn chỉ sau đúng. Reduced motion bỏ nhắc động; giữ viền/bàn tay tĩnh. QA Chrome4viewport, giữ bài ghép dở và kiểm tra lỗi JS. Đây là thay đổi dựa trên quan sát, chưa xác nhận cải thiện chú ý ở lượt bé chơi lại.

@@ -60,3 +60,11 @@ Nền iPhone: safe-area.css xử lý inset; child-experience.css tải sau để
 - Giọng đọc phát .82 có giữ cao độ; cue giữ tốc độ gốc. Đánh vần ở phonics-spelling.js/audio/spelling chỉ sau turn.finished, cùng kết quả đúng. Không phát trước đáp án. Không xóa bản sửa âm vần ngắn.
 - Người dùng đã chọn chỉ ghi âm/nghe lại trên thiết bị. reading-practice.js không dùng SpeechRecognition, upload, backend hoặc chấm tự động. Chỉ xin micro khi bấm, dừng track khi rời màn/ẩn tab, revoke Blob URL, không lưu audio vào nhật ký. CSP media-src self blob:, connect-src none; Permissions-Policy microphone self. Không tự bật dịch vụ giọng bên ngoài.
 - QA micro phải dùng thiết bị giả trong Chrome riêng, không bật micro thật của người dùng. QA bố cục và safe-area mô phỏng không thay thế iPhone thật.
+
+## Mở bài trực tiếp — phản hồi dùng thật 20/11/2026
+
+- Người dùng quan sát bé4tuổi bấm nghe vần liên tục ở màn chào và chỉ chú ý hơn sau3câu. Đây là quan sát một lượt dùng, không phải kết luận hiệu quả học.
+- Chọn level vào câu đầu ngay; không khôi phục màn Bắt đầu làm bước bắt buộc. Lượt mới có thứ tự kiểu: match,word-picture,sort/water,missing/build,memory/pair. Giữ nguyên deck/draft đã lưu.
+- Mẫu vần trong câu chưa xong là span.reference-model, nghe lại qua Nghe mẫu. Không làm mẫu trông giống nút đáp án. Hai câu đầu có chỉ dẫn bàn tay ở cả vùng lựa chọn, không tiết lộ đúng/sai.
+- Lời mở câu đi thẳng vào hướng dẫn/mẫu, bỏ lời chào dài trước thao tác. Đúng vẫn đánh vần sau kết quả; nút Chơi tiếp lớn, mũi tên và nằm trước các phần tùy chọn, không tự chuyển. Tôn trọng reduced motion, không khóa nút để bắt nghe hết.
+- QA .tools/check-quick-start.cjs kiểm tra vào trực tiếp, mẫu tĩnh,4bố cục, giữ deck/chữ ghép dở và reduced motion. Portable validate-spelling kiểm tra thứ tự kiểu. Cần người dùng thử lại với bé để biết có giảm bấm lặp/thu hút sớm hơn hay không.

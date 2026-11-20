@@ -158,7 +158,7 @@ function wasCompleted(rhyme) {
     }
 }
 
-function enterLesson(entry, restart = false, startImmediately = false) {
+function enterLesson(entry, restart = false, startImmediately = true) {
     gardenSubject = entry.subject === 'math' ? 'math' : 'phonics';
     let run = readRun(entry);
     const legacy = lessonProgress(entry);
@@ -303,8 +303,10 @@ function icon(name) {
     return image;
 }
 
-function rhymeModel() {
-    const model = element('button', 'model'); model.type='button';
+function rhymeModel(interactive = true) {
+    const model = element(interactive ? 'button' : 'span', interactive ? 'model' : 'model reference-model');
+    if(!interactive){model.setAttribute('aria-label',`Thẻ mẫu vần ${lesson.rhyme}`);return model;}
+    model.type='button';
     model.setAttribute('aria-label', `Nghe vần ${lesson.rhyme}`);
     model.addEventListener('click',()=>{trackPlay(`Nghe thẻ mẫu ${lesson.rhyme}`);playLines([lesson.rhyme],0,model);});
     return model;
@@ -418,10 +420,14 @@ function showScreen(title, prompt, presentation = '') {
     if (typeof resetFarmExplore === 'function') resetFarmExplore();
     ui.choices.replaceChildren();
     ui.choices.className = 'choices';
+    delete ui.choices.dataset.touchGuide;
     ui.choices.removeAttribute('aria-label');
     ui['garden-pages'].hidden = true;
     ui['garden-pages'].replaceChildren();
     gameSurface.dataset.type = '';
+    delete gameSurface.dataset.onboarding;
+    if(stage==='question'&&lesson.subject!=='math'&&questionIndex<2)gameSurface.dataset.onboarding='true';
+    ui.panel.insertBefore(document.getElementById('actions'),document.getElementById(presentation==='success'?'listening-tools':'spelling-result'));
     ui.sample.hidden = true;
     ui.choices.hidden = true;
     ui.step.hidden = true;
@@ -429,12 +435,13 @@ function showScreen(title, prompt, presentation = '') {
     ui.repeat.textContent = 'Nghe lại';
     ui.primary.hidden = false;
     ui.primary.disabled = false;
-    ui.primary.classList.remove('is-listening');
+    ui.primary.classList.remove('is-listening','next-play');
     ui.secondary.hidden = true;
     delete ui.primary.dataset.nextLesson;
     delete ui.secondary.dataset.action;
     ui.secondary.textContent = 'Về vườn';
     ui.title.focus({ preventScroll: true });
+    window.scrollTo({top:0,left:0,behavior:'instant'});
 }
 
 function drawFlower() {
@@ -544,6 +551,7 @@ function openQuestion(turnPage = false) {
     restoreTurnDraft();
     showScreen(question.title, question.prompt, turnPage ? 'page' : '');
     gameSurface.dataset.type = question.type;
+    ui.choices.dataset.touchGuide=String(lesson.subject!=='math'&&questionIndex<2);
     gameSurface.dataset.skill = question.skill || '';
     ui.step.hidden = false;
     ui.step.textContent = `Câu ${questionIndex + 1}/${lesson.questions.length}`;
@@ -558,7 +566,9 @@ function openQuestion(turnPage = false) {
     drawFlower();
     saveTurnDraft();
     const prompt = question.spokenPrompt ?? question.prompt;
-    const lines = [...(turnPage ? [pageCue] : []), ...introduceRabbit(), prompt];
+    // Start with the task itself; a separate spoken welcome delays the first action.
+    waveRabbit();
+    const lines = [...(turnPage ? [pageCue] : []), prompt];
     if (question.type !== 'thinking') lines.push(question.sampleAudio ?? lesson.rhyme);
     playLines(lines, samplePause);
 }
@@ -650,7 +660,7 @@ function renderSample() {
         const picture = element('button', 'sorting-model'); picture.type='button'; picture.setAttribute('aria-label','Nghe lại tên bức tranh của Thỏ'); picture.append(artwork(question.modelPicture),icon('speaker-high')); picture.addEventListener('click',()=>{trackPlay('Nghe lại tên tranh của Thỏ');playLines([question.sampleAudio],0,picture);}); ui.sample.append(picture);
     }
     if (showsModel && question.type !== 'sort') {
-        const model = rhymeModel();
+        const model = rhymeModel(finished);
         const row = element('span', 'model-text');
         const highlight = question.type === 'build' ? letters.length : lesson.rhyme.length - 1;
         for (const [index, character] of [...lesson.rhyme].entries()) {
@@ -771,7 +781,8 @@ function checkAnswer(option) {
     ui.step.hidden = false;
     ui.step.textContent = bloomed === lesson.questions.length ? `Đủ ${lesson.questions.length} cánh hoa rồi!` : `Thêm một cánh hoa · ${bloomed}/${lesson.questions.length}`;
     ui.repeat.hidden = false;
-    ui.primary.textContent = bloomed === lesson.questions.length ? 'Xem vườn hoa →' : 'Câu tiếp theo →';
+    ui.primary.replaceChildren(icon('arrow-right'),element('span','',bloomed===lesson.questions.length?'Xem vườn hoa':'Chơi tiếp'));
+    ui.primary.classList.add('next-play');
     renderSample();
     drawFlower();
     celebrate(answerBounds);

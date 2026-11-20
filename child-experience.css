@@ -28,3 +28,26 @@ body.farm-world[data-subject="math"] .garden-map.choices,body.farm-world[data-su
 .reading-practice {margin-top:8px;padding:8px 0 0;border:0;border-top:1px solid #cbdcab;border-radius:0;background:transparent;}
 .reading-practice .reading-target {font-size:1rem;font-weight:850;}
 .reading-status {font-size:.75rem;}
+
+/* A reference card looks different from an answer; the first action needs no Start screen. */
+.farm-world .sample .reference-model {border:1px dashed #b6ac8b;background:#f4eedf;box-shadow:none;color:#776c53;cursor:default;}
+.farm-world .game[data-onboarding="true"] .choices {position:relative;border:2px dashed #b7cf9b;border-radius:20px;padding:12px 8px;margin-bottom:24px;}
+.farm-world .game[data-onboarding="true"] .choices>.choice {border-width:3px;border-color:#7ba761;box-shadow:0 5px 0 #a7bd87;}
+.choices[data-touch-guide="true"]::after {content:'';position:absolute;width:38px;height:38px;right:2px;bottom:-23px;background:url('assets/icons/tap-hand.svg') center/contain no-repeat;pointer-events:none;animation:show-tap 850ms ease-in-out 2;}
+.farm-world .panel[data-presentation="success"] .actions {margin:8px auto 18px;}
+.farm-world .next-play {min-height:62px;min-width:220px;display:inline-flex;justify-content:center;align-items:center;gap:12px;font-size:1.2rem;border:3px solid #fff5db;outline:3px solid #8ab263;animation:next-invite 900ms ease-in-out 2;}
+.next-play>.icon {width:28px;height:28px;filter:brightness(0) invert(1);}
+@keyframes show-tap {50%{transform:translateY(-6px) scale(1.08);}}
+@keyframes next-invite {50%{box-shadow:0 0 0 7px #83ae5440;}}
+@media(prefers-reduced-motion:reduce){.choices[data-touch-guide="true"]::after,.farm-world .next-play {animation:none;}}
+
+.farm-world .game[data-onboarding="true"][data-type="match"] .choices {flex-wrap:nowrap;gap:10px;}
+.farm-world .game[data-onboarding="true"][data-type="match"] .choices>.choice {width:calc((100% - 20px)/3);min-width:44px;min-height:88px;padding:8px 4px;font-size:2rem;}
+@media(max-width:700px){
+ .farm-world .game[data-onboarding="true"] .meadow {height:58px;}
+ .farm-world .game[data-onboarding="true"] .rabbit {width:58px;height:65px;}
+ .farm-world .game[data-onboarding="true"] .flower {transform:scale(.29);}
+ .farm-world .game[data-onboarding="true"] .panel>.prompt {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+ .farm-world .game[data-onboarding="true"] .panel[data-presentation="success"] .celebration-mark {width:56px;height:56px;margin:10px auto;}
+ .farm-world .game[data-onboarding="true"] .panel[data-presentation="success"] h1 {font-size:1.5rem;margin-block:6px;}
+}

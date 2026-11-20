@@ -49,3 +49,7 @@ Khu học vần dùng vườn cỏ; khu toán dùng vườn xanh bạc hà với
 ## Mở toàn màn trên iPhone
 
 Trong Safari, chọn Chia sẻ (có thể nằm trong menu …) → Thêm vào Màn hình chính, rồi mở icon Vườn Bé Khám Phá. Manifest/icon và meta iOS đã cấu hình để mở dạng ứng dụng, khu vườn phủ vùng nền và điều khiển tránh tai thỏ/home indicator. Tab Safari thông thường vẫn có giao diện trình duyệt do iOS quản lý. Tiến độ ở ứng dụng màn hình chính có thể tách với tab Safari; giữ bản Safari cũ nếu còn bài đang chơi. Chưa xác nhận trên iPhone thật; QA dùng Chrome mô phỏng.
+
+## Vào chơi trực tiếp
+
+Chạm một cây/vần là vào câu đầu hoặc tiếp tục đúng câu đang làm, không cần nút Bắt đầu. Lượt học vần mới đi từ tìm thẻ giống mẫu → nghe tên chọn tranh → nhà/hoa → điền/ghép chữ → lật thẻ/chọn đôi; hai câu đầu chỉ một chạm để hoàn thành. Thẻ mẫu là giấy tham khảo, nghe lại qua Nghe mẫu. Bàn tay chỉ vùng đáp án ở hai câu đầu, không chỉ đáp án đúng. Sau khi làm đúng, nút Chơi tiếp có mũi tên lớn nằm trước nghe lại/đánh vần/ghi âm; bé chủ động sang câu, không tự chuyển.

@@ -57,13 +57,14 @@ function chooseRound(entry, previous = []) {
     const pool=entry.questionPool.filter(q=>!q.retired);
     const picks=[];
     const add=(types)=>{const options=pool.filter(q=>types.includes(q.type)&&!picks.includes(q)&&!picks.some(p=>p.type===q.type));if(options.length)picks.push(choose(options));};
-    add(['match','word-picture']);
+    // Two quick, distinct actions teach the controls before multi-step tasks.
+    add(['match']);
+    add(['word-picture']);
     add(['sort','water']);
     add(['missing','build']);
     add(['memory','pair']);
-    add(['word-picture','match','sort','water']);
     if(previous.length===5&&picks.every((q,i)=>q.id===previous[i])) {
-        const alternative=pool.find(q=>!picks.includes(q)&&!picks.slice(0,4).some(p=>p.type===q.type)&&!['memory','pair'].includes(q.type));
+        const alternative=pool.find(q=>!picks.includes(q)&&['memory','pair'].includes(q.type));
         if(alternative)picks[4]=alternative;
     }
     return picks;
