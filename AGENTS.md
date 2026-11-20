@@ -158,3 +158,8 @@ Mỗi vần có12ID (1retired,11active),9kiểu. Lượt mới vẫn5câu: match
 Scenery không còn tự ẩn khi đi sau HUD/Thỏ. Gà đi ở dải50% và căn giữa khoảng ngang, tách khỏi ao ở79%. Khu vần giữ cây/ao; khu Toán dùng tháp/vòng hình học với hiệu ứng sao. Thỏ ngoài vườn để chào/nhảy, có chú thích; trong bài vẫn là trợ giúp. Không sửa nhạc nền.
 
 QA:20từ đọc dùng recognizer giả (không bật mic thật), sai/quyền bị từ chối/không hỗ trợ/lưu retry/kết quả muộn/4layout;193câu không giọng hồi quy,90câu chỉ đánh vần đúng từ;88vị trí bản đồ và144vùng an toàn. Chưa xác minh chất lượng nhận giọng bé trên iPhone thật. Các mục cũ nói chưa bật ASR hoặc ẩn scenery/9câu8kiểu đã bị thay thế bởi cập nhật này.
+
+
+## Hai thẻ giống mẫu, không đoán thẻ úp — 21/11/2026
+
+Sau phản hồi người dùng, dạng memory giữ ID cũ nhưng đổi thành Tìm hai thẻ giống mẫu: cả4thẻ mở sẵn, chọn đủ2mới chấm, không có lượt dò thông tin bị tính sai. Sai cặp thì xóa cả cặp; retry độc lập vẫn mở mặt chữ sau đổi vị trí. selected lưu mảng như pair, memoryOpen giữ tương thích draft/QA; không thay deck hoặc hoa cũ. Lời hướng dẫn memory được đưa vào learningSpeech (4đoạn mỗi miền). tests/check-visible-pairs.cjs kiểm tra10vần/mặt thẻ/không chấm thẻ đầu/đủ2mới qua/lựa chọn dở reload; các kiểm tra90câu và193câu hồi quy vẫn áp dụng.

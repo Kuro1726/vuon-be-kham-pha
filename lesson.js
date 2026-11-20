@@ -8,7 +8,7 @@ const questionInstructions = {
     picture: picturePrompt,
     build: 'Con nhìn mẫu rồi chạm từng chữ để ghép giống Thỏ nhé.',
     missing: 'Một chữ đang trốn rồi! Con nhìn mẫu và tìm chữ còn thiếu nhé.',
-    memory: 'Con lật từng thẻ để tìm hai thẻ giống mẫu của Thỏ nhé.',
+    memory: 'Con nhìn thẻ của Thỏ rồi chọn hai thẻ giống mẫu nhé.',
     sort: 'Con đưa tiếng Thỏ đọc về ngôi nhà có vần giống nhé.',
     water: 'Con nhìn thẻ của Thỏ rồi chạm vào thẻ giống hệt nhé!',
     'word-picture': 'Con nghe Thỏ gọi tên rồi tìm đúng bức tranh nhé.',
@@ -17,7 +17,7 @@ const questionInstructions = {
 };
 const questionNames = {
     listen: 'Tai thỏ nghe tài', match: 'Tìm thẻ giống mẫu', picture: 'Bức tranh biết nói',
-    build: 'Ghép chữ cùng Thỏ', missing: 'Chữ nào trốn rồi?', memory: 'Lật thẻ tìm bạn',
+    build: 'Ghép chữ cùng Thỏ', missing: 'Chữ nào trốn rồi?', memory: 'Tìm hai thẻ giống mẫu',
     sort: 'Đưa tiếng về nhà', water: 'Tưới hoa cùng Thỏ', 'word-picture': 'Thỏ đang gọi ai?', pair: 'Hai bạn cùng vần', 'read-word':'Đọc từ cho Thỏ nghe',
 };
 const questionHint = 'Con nhìn kỹ chữ cuối trên thẻ của Thỏ nhé.';

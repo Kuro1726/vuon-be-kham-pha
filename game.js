@@ -109,7 +109,7 @@ function restoreTurnDraft() {
     turn.needsIndependentTry=draft.needsIndependentTry===true||turn.misses>0||turn.guided;
     const validIndices = values => Array.isArray(values) ? [...new Set(values.filter(i=>Number.isInteger(i)&&i>=0&&i<options.length))].slice(0,2) : [];
     const selected=validIndices(draft.selected).map(i=>turn.options[i]);
-    turn.selected=turn.question.type==='pair'?selected:selected[0]??null;
+    turn.selected=['pair','memory'].includes(turn.question.type)?selected:selected[0]??null;
     turn.memoryOpen=validIndices(draft.memoryOpen);
     turn.tried=new Set(Array.isArray(draft.tried)?draft.tried.filter(text=>options.some(o=>o.text===text)):[]);
 }
@@ -644,9 +644,9 @@ function refreshQuestion() {
         button.classList.remove('tried');
         button.classList.toggle('guided', question.skill!=='sudoku' && guided && !isSelected && optionIsCorrect(option));
         if (question.type === 'memory') {
-            const open = turn.memoryOpen.includes(index) || (guided && optionIsCorrect(option));
+            const open = true;
             button.classList.toggle('memory-open', open);
-            button.setAttribute('aria-label', open ? `Thẻ ${option.text}` : `Thẻ úp ${index + 1}. Chạm để lật`);
+            button.setAttribute('aria-label', `Chọn thẻ ${index+1}: ${option.text}`);button.setAttribute('aria-pressed',String(isSelected));
         }
         button.disabled=turn.answerLocked===true||(question.skill==='sudoku'&&turn.sudokuCell===null);
         if (turn.audible) button.setAttribute('aria-pressed', String(isSelected));
@@ -763,23 +763,10 @@ function chooseIndependentQuestion(entry,current){
 function choose(option) {
     if (stage!=='question'||!turn||turn.finished||turn.question.type==='read-word'||!turn.options.includes(option)) return;
     if(turn.question.skill==='sudoku'){chooseSudoku(option);return;}
-    if (turn.question.type === 'memory') {
-        const index = turn.options.indexOf(option);
-        if (turn.memoryOpen.includes(index)) return;
-        if (turn.memoryOpen.length === 2) turn.memoryOpen = [];
-        turn.memoryOpen.push(index); refreshQuestion(); saveTurnDraft();
-        trackPlay(`Lật thẻ ${index + 1}`);
-        if (turn.memoryOpen.length === 2) {
-            const pair = turn.memoryOpen.map(i => turn.options[i]);
-            trackPlay(`Ghép cặp (${pair.every(optionIsCorrect) ? 'đúng' : 'sai'})`);
-            checkAnswer(pair.every(optionIsCorrect) ? pair[1] : pair.find(o => !optionIsCorrect(o)));
-        } else playLines([option.text], 0, ui.choices.children[index]);
-        return;
-    }
-    if(turn.question.type==='pair'){
+    if(['pair','memory'].includes(turn.question.type)){
         const selected=turn.selected??[];if(selected.includes(option))selected.splice(selected.indexOf(option),1);else selected.push(option);
-        turn.selected=selected;refreshQuestion();saveTurnDraft();
-        if(selected.length===2){const currentTurn=turn;checkAnswer(selected);if(turn===currentTurn&&!turn.finished){turn.selected=[];refreshQuestion();saveTurnDraft();}}
+        turn.selected=selected;if(turn.question.type==='memory')turn.memoryOpen=selected.map(o=>turn.options.indexOf(o));refreshQuestion();saveTurnDraft();
+        if(selected.length===2){const currentTurn=turn;checkAnswer(selected);if(turn===currentTurn&&!turn.finished){turn.selected=[];turn.memoryOpen=[];refreshQuestion();saveTurnDraft();}}
         return;
     }
     if(turn.audible){turn.selected=option;checkAnswer(option);return;}

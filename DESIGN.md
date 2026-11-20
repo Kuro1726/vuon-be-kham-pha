@@ -303,3 +303,8 @@ QA:20từ đọc dùng recognizer giả (không bật mic thật), sai/quyền b
 ## QA câu đọc từ màn ngang — 21/11/2026
 
 Câu read-word dùng panel block để không thừa cột đáp án của layout cũ. Trên màn ngang từ600px/cao<=540px, tranh/từ ở cột trái, mic/trạng thái ở cột phải, chú thích trải hết chiều rộng. Khối bài đọc được căn tâm trong bảng; màn dọc giữ một cột. tests/check-reading-question.cjs kiểm tra thêm tâm khối ở4kích thước, quyền mic/lỗi và kết quả giả lập. Không thay xử lý âm thanh hoặc tiêu chí nhận từ.
+
+
+## Hai thẻ giống mẫu, không đoán thẻ úp — 21/11/2026
+
+Sau phản hồi người dùng, dạng memory giữ ID cũ nhưng đổi thành Tìm hai thẻ giống mẫu: cả4thẻ mở sẵn, chọn đủ2mới chấm, không có lượt dò thông tin bị tính sai. Sai cặp thì xóa cả cặp; retry độc lập vẫn mở mặt chữ sau đổi vị trí. selected lưu mảng như pair, memoryOpen giữ tương thích draft/QA; không thay deck hoặc hoa cũ. Lời hướng dẫn memory được đưa vào learningSpeech (4đoạn mỗi miền). tests/check-visible-pairs.cjs kiểm tra10vần/mặt thẻ/không chấm thẻ đầu/đủ2mới qua/lựa chọn dở reload; các kiểm tra90câu và193câu hồi quy vẫn áp dụng.
