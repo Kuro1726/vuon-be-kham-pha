@@ -39,15 +39,15 @@ Tự cân nhắc các repo trên khi đúng loại công việc. Đây là danh 
 - Tương tác cảnh: đọc mục Phản hồi đồ vật trong DESIGN.md; không áp transform :active chung lên .farm-prop. Giữ nước trong mặt hồ, cây không bật khỏi gốc. Farm sounds ở farm-sound.js/audio/farm, cùng mute, không ngắt voice; QA .tools/check-farm-play.cjs.
 
 
-Khu Toán tư duy: thinking.js/thinking.css, 5 nhóm/68 câu gồm cộng trừ nhiều bước đến 9 và mật mã ≤8. Giữ tách tiến độ với 5 vần. Đọc mục Khu Toán tư duy trong DESIGN.md; QA check-thinking-game.cjs và check-thinking-flow.cjs.
+Khu Toán tư duy: thinking.js/thinking.css, 7 nhóm/82 câu gồm cộng trừ nhiều bước đến 9 và mật mã ≤8. Giữ tách tiến độ với 5 vần. Đọc mục Khu Toán tư duy trong DESIGN.md; QA check-thinking-game.cjs và check-thinking-flow.cjs.
 
 Toán mỗi lượt 7 câu (Cộng trừ 4 cộng + 3 trừ); học vần 5 câu. Giữ migration lượt toán v2 cũ 5 ID và draft khi bổ sung 2 câu; QA .tools/check-math-seven.cjs.
 
-Sudoku hình 5×5 là nhóm toán thứ năm: 7 bảng/lượt, hàng/cột không lặp, không có ô vùng. Cần QA nghiệm duy nhất và draft sudokuFilled/sudokuCell bằng .tools/check-sudoku.cjs. Tổng ngân hàng toán 68 câu/bảng.
+Sudoku hình 5×5 là nhóm toán thứ năm: 7 bảng/lượt, hàng/cột không lặp, không có ô vùng. QA hiện tại .tools/check-thinking-reasoning.cjs cho kiểm tra cả bảng, sửa hình và draft sudokuFilled/sudokuCell/boardNeedsReview; check-sudoku.cjs cũ có giả định tự điền 11 ô cần cập nhật trước khi dùng. Tổng ngân hàng toán 82 câu/bảng.
 
-Reset toàn bộ là thao tác riêng được người dùng yêu cầu: trong Cài đặt → Tiến độ chơi, có xác nhận; xóa hoa/progress/deck cả 10 level, giữ âm thanh và nhật ký. Quy tắc giữ hoa khi Chơi lại bài vẫn áp dụng. QA .tools/check-reset-progress.cjs; không tự reset dữ liệu thật khi phát triển.
+Reset toàn bộ là thao tác riêng được người dùng yêu cầu: trong Cài đặt → Tiến độ chơi, có xác nhận; xóa hoa/progress/deck cả 12 level, giữ âm thanh và nhật ký. Quy tắc giữ hoa khi Chơi lại bài vẫn áp dụng. QA .tools/check-reset-progress.cjs; không tự reset dữ liệu thật khi phát triển.
 
-Sudoku hiện có 11 ô trống/bảng (14 ô cho sẵn), điền từng ô; giữ bộ đếm x/11 và nghiệm duy nhất. Mẫu mới là tập mở rộng các ô trống cũ để bảo toàn draft.
+Sudoku hiện có 5,5,6,6,7,8,9 ô trống theo thứ tự lượt mới (46 ô/lượt). Bé tự chọn ô/đổi hình, không tự chọn ô tiếp. Kiểm tra cả bảng, không chấm/bật mí từng ô. Giữ bộ đếm theo model.holes.length, nghiệm duy nhất và khả năng giải bằng single-candidate hàng/cột. Draft lưu mọi hình hợp lệ kể cả sai để sửa.
 
 Lượt mới ưu tiên thử thách theo ảnh mẫu: Tìm bạn/Xếp hình/Mật mã ít nhất 5 câu challenge; Cộng trừ lấy 4 addition và 3 subtraction từ ngân hàng challenge. Giữ ID/câu cũ cho draft. Kiểm tra portable: node tests/validate-thinking.cjs; QA UI local .tools/check-thinking-challenge.cjs.
 
@@ -68,3 +68,10 @@ Nền iPhone: safe-area.css xử lý inset; child-experience.css tải sau để
 - Mẫu vần trong câu chưa xong là span.reference-model, nghe lại qua Nghe mẫu. Không làm mẫu trông giống nút đáp án. Hai câu đầu có chỉ dẫn bàn tay ở cả vùng lựa chọn, không tiết lộ đúng/sai.
 - Lời mở câu đi thẳng vào hướng dẫn/mẫu, bỏ lời chào dài trước thao tác. Đúng vẫn đánh vần sau kết quả; nút Chơi tiếp lớn, mũi tên và nằm trước các phần tùy chọn, không tự chuyển. Tôn trọng reduced motion, không khóa nút để bắt nghe hết.
 - QA .tools/check-quick-start.cjs kiểm tra vào trực tiếp, mẫu tĩnh,4bố cục, giữ deck/chữ ghép dở và reduced motion. Portable validate-spelling kiểm tra thứ tự kiểu. Cần người dùng thử lại với bé để biết có giảm bấm lặp/thu hút sớm hơn hay không.
+
+## Mật mã/Cộng trừ nâng cao và chống dò — 20/11/2026
+
+- Hai level mới thinking-codes-advanced và thinking-arithmetic-30, mỗi level7câu, tách tiến độ. Level cộng trừ dưới30 có4cộng/3trừ; toán hiện7nhóm/82câu. Giữ các level nhỏ trước đó. Tất cả key reset phải duyệt allLessons (12level).
+- Sudoku bớt tải theo phản hồi người dùng: 5,5,6,6,7,8,9ô; lượt mới luôn dễ→khó, lượt cũ giữ ID/draft. Bé tự chọn ô, được sửa cả hình đã điền, không lời khen/tự chọn/gợi ý đúng sau từng ô. Đầy bảng mới kiểm tra hàng/cột; lỗi chỉ đánh dấu các hàng/cột có hình lặp, không chỉ ra đúng hình. Thỏ chỉ trợ giúp khi yêu cầu, không tô đáp án hình.
+- Mọi dạng khác: không tự bật guided sau2lần sai. Nếu đã sai/nhờ Thỏ, chọn đúng chưa nhận hoa ngay: làm lại cùng câu với vị trí thẻ thay đổi, không trợ giúp. Clean pass mới nhận hoa; không mất hoa cũ/không timer/không thêm nút xác nhận. needsIndependentTry được lưu qua reload, kể cả lỗi ở chữ đầu của build. Đây là giảm dò, không chứng minh bé hiểu hay loại bỏ khả năng đoán đúng lần đầu.
+- .tools/check-thinking-reasoning.cjs kiểm tra46ô/cả7bảng, hình sai reload/sửa được,14câu mới, lượt thử độc lập và16bố cục. validate-thinking portable kiểm tra82câu, số<30, nghiệm duy nhất/không cần đoán. Local check-reset-progress đã cập nhật12level. Không dùng old check-sudoku hoặc check-thinking-challenge làm gate nếu còn hardcode68/11ô/tự gợi ý.

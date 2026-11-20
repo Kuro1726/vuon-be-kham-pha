@@ -7,8 +7,14 @@ const root=path.resolve(__dirname,'..');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
 const data=vm.runInNewContext(read('lesson.js')+'\n'+read('thinking.js')+';({lessons,thinkingLessons,thinkingSpeech})');
 assert.equal(data.lessons.length,5);
-assert.equal(data.thinkingLessons.length,5);
-assert.equal(data.thinkingLessons.reduce((n,l)=>n+l.questionPool.length,0),68);
+assert.equal(data.thinkingLessons.length,7);
+assert.equal(data.thinkingLessons.reduce((n,l)=>n+l.questionPool.length,0),82);
+const sudoku=data.thinkingLessons.find(l=>l.rhyme==='thinking-sudoku');
+assert.equal(sudoku.questionPool.map(q=>q.model.holes.length).join(','),'5,5,6,6,7,8,9');
+for(const name of ['thinking-arithmetic-30','thinking-codes-advanced']){
+ const level=data.thinkingLessons.find(l=>l.rhyme===name);assert.equal(level.questionPool.length,7);
+ for(const q of level.questionPool){assert(Number(q.answer)>=0&&Number(q.answer)<30);if(q.model.kind==='chain'){let n=q.model.values[0];q.model.values.slice(1).forEach((v,i)=>{n=q.model.ops[i]==='+'?n+v:n-v;assert(n>=0&&n<30)});}}
+}
 const ids=new Set();
 for(const lesson of data.thinkingLessons)for(const q of lesson.questionPool){
  assert(!ids.has(q.id),q.id);ids.add(q.id);
@@ -29,8 +35,8 @@ for(const lesson of data.thinkingLessons)for(const q of lesson.questionPool){
  }
  if(m?.kind!=='sudoku')continue;
  assert.equal(m.solution.length,25);
- assert.equal(m.holes.length,11);
- assert.equal(new Set(m.holes).size,11);
+ assert(m.holes.length>=5&&m.holes.length<=9);
+ assert.equal(new Set(m.holes).size,m.holes.length);
  for(let r=0;r<5;r++){
   assert.equal(new Set(m.solution.slice(r*5,r*5+5)).size,5);
   assert.equal(new Set(m.solution.filter((_,i)=>i%5===r)).size,5);
@@ -49,6 +55,9 @@ for(const lesson of data.thinkingLessons)for(const q of lesson.questionPool){
   for(const n of candidates){board[index]=n;solve();board[index]=null;}
  }
  solve();assert.equal(solutions,1,q.id+' unique solution');
+ const reasoning=m.solution.map((n,i)=>m.holes.includes(i)?null:n);let progress=true;
+ while(progress){progress=false;for(let i=0;i<25;i++)if(reasoning[i]===null){const candidates=[0,1,2,3,4].filter(n=>!reasoning.some((v,j)=>v===n&&(Math.floor(j/5)===Math.floor(i/5)||j%5===i%5)));if(candidates.length===1){reasoning[i]=candidates[0];progress=true;}}}
+ assert(reasoning.every(n=>n!==null),q.id+' requires guessing');
 }
 for(const region of ['bac','nam']){
  const manifest=JSON.parse(read('audio/thinking/'+region+'/voice-manifest.json'));
@@ -59,4 +68,4 @@ for(const region of ['bac','nam']){
   assert(clip.seconds>0&&clip.seconds<25);
  }
 }
-console.log('PASS 68 questions, arithmetic, 7 uniquely solvable Sudoku boards and both voice manifests');
+console.log('PASS 82 questions, arithmetic, 7 uniquely solvable Sudoku boards and both voice manifests');

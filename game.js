@@ -94,7 +94,7 @@ function saveTurnDraft() {
         letters: turn.letters, misses: turn.misses, guided: turn.guided,
         memoryOpen: turn.memoryOpen, tried: [...turn.tried],
         counted: turn.counted ? [...turn.counted] : [],
-        sudokuFilled:turn.sudokuFilled, sudokuCell:turn.sudokuCell,
+        sudokuFilled:turn.sudokuFilled, sudokuCell:turn.sudokuCell, boardNeedsReview:turn.boardNeedsReview===true, needsIndependentTry:turn.needsIndependentTry===true,
     });
 }
 function restoreTurnDraft() {
@@ -106,9 +106,10 @@ function restoreTurnDraft() {
     turn.options = draft.optionOrder.map(i=>options[i]);
     if (turn.question.type==='build' && typeof draft.letters==='string' && turn.question.answer.startsWith(draft.letters) && draft.letters.length<2) turn.letters=draft.letters;
     if (turn.question.type === 'thinking' && Array.isArray(draft.counted)) turn.counted = new Map(draft.counted.filter(pair=>Array.isArray(pair)&&/^(left|right|all)-[0-8]$/.test(pair[0])&&Number.isInteger(pair[1])&&pair[1]>0&&pair[1]<=9).slice(0,9));
-    if(turn.question.skill==='sudoku'){const m=turn.question.model;turn.sudokuFilled={};if(draft.sudokuFilled&&typeof draft.sudokuFilled==='object')for(const i of m.holes)if(draft.sudokuFilled[i]===m.solution[i])turn.sudokuFilled[i]=m.solution[i];turn.sudokuCell=m.holes.includes(draft.sudokuCell)?draft.sudokuCell:m.holes[0];}
+    if(turn.question.skill==='sudoku'){const m=turn.question.model;turn.sudokuFilled={};if(draft.sudokuFilled&&typeof draft.sudokuFilled==='object')for(const i of m.holes)if(Number.isInteger(draft.sudokuFilled[i])&&draft.sudokuFilled[i]>=0&&draft.sudokuFilled[i]<5)turn.sudokuFilled[i]=draft.sudokuFilled[i];turn.sudokuCell=m.holes.includes(draft.sudokuCell)?draft.sudokuCell:null;turn.boardNeedsReview=draft.boardNeedsReview===true;}
     turn.misses=Number.isInteger(draft.misses)&&draft.misses>=0&&draft.misses<100?draft.misses:0;
     turn.guided=draft.guided===true;
+    turn.needsIndependentTry=draft.needsIndependentTry===true||turn.misses>0||turn.guided;
     const validIndices = values => Array.isArray(values) ? [...new Set(values.filter(i=>Number.isInteger(i)&&i>=0&&i<options.length))].slice(0,2) : [];
     const selected=validIndices(draft.selected).map(i=>turn.options[i]);
     turn.selected=turn.question.type==='pair'?selected:selected[0]??null;
@@ -612,18 +613,20 @@ function syncConfirmation(){if(stage!=='question'||!turn||turn.finished)return;u
 
 function refreshQuestion() {
     const { question, options, selected, guided } = turn;
+    if(question.skill==='sudoku')ensureSudokuTurn();
     ui.help.classList.toggle('needs-help', guided || turn.misses > 0);
     for (const [index, button] of [...ui.choices.children].entries()) {
         const option = options[index];
         const isSelected = Array.isArray(selected) ? selected.includes(option) : selected === option;
         button.classList.toggle('selected', isSelected);
         button.classList.toggle('tried', turn.tried.has(option.text));
-        button.classList.toggle('guided', guided && !isSelected && optionIsCorrect(option));
+        button.classList.toggle('guided', question.skill!=='sudoku' && guided && !isSelected && optionIsCorrect(option));
         if (question.type === 'memory') {
             const open = turn.memoryOpen.includes(index) || (guided && optionIsCorrect(option));
             button.classList.toggle('memory-open', open);
             button.setAttribute('aria-label', open ? `Thẻ ${option.text}` : `Thẻ úp ${index + 1}. Chạm để lật`);
         }
+        if(question.skill==='sudoku')button.disabled=turn.sudokuCell===null;
         if (turn.audible) button.setAttribute('aria-pressed', String(isSelected));
     }
     ui.primary.hidden = true;
@@ -727,7 +730,7 @@ function choose(option) {
     if(turn.question.type==='pair'){
         const selected=turn.selected??[];if(selected.includes(option))selected.splice(selected.indexOf(option),1);else selected.push(option);
         turn.selected=selected;refreshQuestion();saveTurnDraft();
-        if(selected.length===2){const keep=selected.filter(optionIsCorrect);checkAnswer(selected);if(!turn.finished){turn.selected=keep;refreshQuestion();saveTurnDraft();}}
+        if(selected.length===2){const keep=selected.filter(optionIsCorrect),currentTurn=turn;checkAnswer(selected);if(turn===currentTurn&&!turn.finished){turn.selected=keep;refreshQuestion();saveTurnDraft();}}
         return;
     }
     if(turn.audible){turn.selected=option;checkAnswer(option);return;}
@@ -740,18 +743,19 @@ function checkAnswer(option) {
     const correct = Array.isArray(option) ? option.length === 2 && option.every(optionIsCorrect) : optionIsCorrect(option);
     if (!correct) {
         turn.misses++;
+        turn.needsIndependentTry=true;
         for (const tried of (Array.isArray(option) ? option : [option])) if (!optionIsCorrect(tried)) turn.tried.add(tried.text);
-        turn.guided = turn.guided || turn.misses >= 2;
+        // Hints are requested through Rabbit, never revealed automatically after guessing.
         turn.selected = null;
         ui.feedback.dataset.kind='retry';
         playChildFeedback('retry');
-        ui.feedback.textContent = turn.guided ? (turn.question.type === 'thinking' ? turn.question.hint : modelLine) : `${retryLine} ${turn.question.hint}`;
+        ui.feedback.textContent = turn.guided ? (turn.question.type === 'thinking' ? turn.question.hint : modelLine) : retryLine;
         refreshQuestion();
         saveTurnDraft();
         waveRabbit();
         if (turn.guided) playLines([turn.question.type === 'thinking' ? turn.question.hint : modelLine], 0, ui.help);
         else if (turn.audible) playLines([retryLine, turn.question.sampleAudio ?? lesson.rhyme], samplePause);
-        else playLines([retryLine, turn.question.hint]);
+        else playLines([retryLine]);
         return;
     }
 
@@ -772,6 +776,16 @@ function checkAnswer(option) {
             ], { duration: 250, easing: 'ease-out' });
             return;
         }
+    }
+    if(turn.question.skill!=='sudoku'&&turn.needsIndependentTry){
+        trackPlay('Làm lại độc lập sau trợ giúp');
+        const oldOrder=turn.options;
+        writeRun(lesson,lesson.questions,bloomed);openQuestion();
+        if(turn.options.every((o,i)=>o===oldOrder[i])){turn.options.push(turn.options.shift());refreshQuestion();saveTurnDraft();}
+        ui.feedback.textContent=independentTryLine;
+        const lines=[independentTryLine,turn.question.spokenPrompt??turn.question.prompt];
+        if(lesson.subject!=='math')lines.push(turn.question.sampleAudio??lesson.rhyme);
+        playLines(lines,samplePause);return;
     }
     turn.finished = true;
     bloomed++;
@@ -875,6 +889,7 @@ function askRabbit() {
     if (stage !== 'question' || turn.finished) return;
     trackPlay('Nhờ Thỏ giúp');
     turn.guided = true;
+    turn.needsIndependentTry=true;
     turn.selected = null;
     if (turn.question.type === 'memory') turn.memoryOpen=[];
     ui.feedback.textContent = turn.question.type === 'thinking' ? turn.question.hint : modelLine;

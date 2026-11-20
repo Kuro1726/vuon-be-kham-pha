@@ -52,6 +52,12 @@
       "sha256": "72bb7837cae3e21d9fb72fb3e5358c636fd7f2d46a6f539294fb71d33e22855a"
     },
     {
+      "text": "Con chạm ô trống trước, rồi chọn hình để điền. Mỗi hàng và mỗi cột không lặp hình nhé.",
+      "file": "a1021f5a.wav",
+      "seconds": 4.691,
+      "sha256": "00b4a6bd974f33815a229ac661010a5bae007cba67f313978bf82746de989fcc"
+    },
+    {
       "text": "Con chỉ đếm những hình không bị gạch nhé.",
       "file": "7b580a2d.wav",
       "seconds": 2.029,
@@ -70,6 +76,12 @@
       "sha256": "234a693dd39e659e0fe69cd90440dac9542c7acf1b8d6c3a79a4b2a87f75268c"
     },
     {
+      "text": "Con nhìn cả hàng và cột của ô con chọn. Hình nào còn thiếu nhỉ?",
+      "file": "e233af7a.wav",
+      "seconds": 3.459,
+      "sha256": "1b78cfd8dcb653ca1aef9ddce25a4ca3dfb3fe779ce5f30945195e6e72cf5e7f"
+    },
+    {
       "text": "Con nhìn cặp hình lặp lại nhé.",
       "file": "d1555cef.wav",
       "seconds": 1.589,
@@ -86,12 +98,6 @@
       "file": "6ae1f8f7.wav",
       "seconds": 3.007,
       "sha256": "9a54ef57ad3a03c1f0bc937078049bd37e5f1c1937a31da8db6cb0d61b5fc8b5"
-    },
-    {
-      "text": "Con nhìn hàng và cột có ô đang sáng. Hình nào còn thiếu nhỉ?",
-      "file": "9a1387a1.wav",
-      "seconds": 3.452,
-      "sha256": "f741684c3d6c0a86f6f110fe76d4bfac0c33932050ac18d2acffb05146a2880d"
     },
     {
       "text": "Con nhìn kỹ các hình rồi chọn đáp án còn thiếu nhé.",
@@ -236,12 +242,6 @@
       "file": "8321b3fb.wav",
       "seconds": 2.042,
       "sha256": "b8bbdb38d4be022be7e347b21db2ce59f35fdf204e135724a7d1661555067e62"
-    },
-    {
-      "text": "Con điền hình vào ô trống. Mỗi hàng và mỗi cột có đủ năm hình, không lặp lại nhé.",
-      "file": "e4cb5cb2.wav",
-      "seconds": 4.61,
-      "sha256": "87abf7726c8d0afb9e228cefa6c7802cfafc5a62197928bdd57db504b79353e3"
     },
     {
       "text": "Con đếm chấm dưới từng hình, rồi tính theo dấu nhé.",
@@ -418,10 +418,10 @@
       "sha256": "d80a8a1e6f1702ab10b85504e923945d6045f89236f716a971adef25cf349bc6"
     },
     {
-      "text": "Đúng rồi! Con điền ô tiếp theo nhé.",
-      "file": "5065b87f.wav",
-      "seconds": 2.212,
-      "sha256": "a3cb79667d6a7b4d421524d29cd9cb88c49a04f28ded508a37400bc9aeca693b"
+      "text": "Đúng rồi! Con thử thêm một lần với các thẻ đổi chỗ nhé.",
+      "file": "87180998.wav",
+      "seconds": 3.097,
+      "sha256": "a86fb47ab5bdf02261a1c7a684bb1566c83b5ca5b8a513671f10d6d98b3d6a33"
     },
     {
       "text": "Đúng rồi! Con đã giải được mật mã hình.",

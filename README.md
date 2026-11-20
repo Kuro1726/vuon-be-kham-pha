@@ -15,9 +15,9 @@ Mở http://127.0.0.1:4173/. Giọng đọc, hình, font và hiệu ứng âm th
 ## Nội dung
 
 - Học vần: an/am/en/at/on; 9 câu đang dùng/8 kiểu hỏi mỗi vần, chọn 5 kiểu khác nhau mỗi lượt. Giữ ID câu cũ để tiếp tục dữ liệu đã lưu.
-- Toán: Tìm bạn (13), Xếp hình (16), Cộng trừ (16), Mật mã (16), Sudoku (7), tổng 68 câu/bảng; 7 câu mỗi lượt.
+- Toán: Tìm bạn (13), Xếp hình (16), Cộng trừ (16), Mật mã (16), Sudoku (7), Mật mã nâng cao (7), Cộng trừ dưới 30 (7), tổng 82 câu/bảng; 7 câu mỗi lượt.
 - Lượt toán ưu tiên bài thử thách: suy luận nhiều dấu hiệu, ma trận biến đổi, xoay/đổi chỗ hình, dãy lặp theo nhóm, tháp bốn tầng, cộng trừ nhiều bước và số còn thiếu. Cộng trừ có 4 câu cộng/điền số và 3 câu trừ, kết quả đến 9. Mật mã dùng ba ký hiệu, tổng đến 8.
-- Sudoku hình 5×5 theo hàng/cột, không có ô vùng: 11 ô trống và 14 ô cho sẵn; mỗi bảng có đúng một nghiệm.
+- Sudoku hình 5×5 theo hàng/cột, không có ô vùng: lần lượt5,5,6,6,7,8,9ô trống ở lượt mới, tổng46ô/lượt; mỗi bảng có một nghiệm và giải được bằng suy luận hàng/cột. Bé chọn ô, điền/sửa hình; chỉ kiểm tra khi đầy bảng. Không tự chọn ô hoặc đọc lời khen sau mỗi ô.
 - Hai giọng Bắc/Nam, điều chỉnh âm lượng, Thỏ gợi ý, lưu tiến độ trên thiết bị. Không có tài khoản hoặc backend.
 
 Nút **Chơi lại bài** bắt đầu lượt mới của một bài và giữ hoa cũ. **Cài đặt → Tiến độ chơi → Reset toàn bộ level** xóa tiến độ cả hai khu sau xác nhận, giữ cài đặt âm thanh và nhật ký.
@@ -53,3 +53,9 @@ Trong Safari, chọn Chia sẻ (có thể nằm trong menu …) → Thêm vào M
 ## Vào chơi trực tiếp
 
 Chạm một cây/vần là vào câu đầu hoặc tiếp tục đúng câu đang làm, không cần nút Bắt đầu. Lượt học vần mới đi từ tìm thẻ giống mẫu → nghe tên chọn tranh → nhà/hoa → điền/ghép chữ → lật thẻ/chọn đôi; hai câu đầu chỉ một chạm để hoàn thành. Thẻ mẫu là giấy tham khảo, nghe lại qua Nghe mẫu. Bàn tay chỉ vùng đáp án ở hai câu đầu, không chỉ đáp án đúng. Sau khi làm đúng, nút Chơi tiếp có mũi tên lớn nằm trước nghe lại/đánh vần/ghi âm; bé chủ động sang câu, không tự chuyển.
+
+## Hai level nâng cao và giảm dò đáp án
+
+Mật mã2 có7câu với ba ký hiệu, biểu thức cộng/trừ và hình lớn hơn. Cộng trừ2 có7câu (4cộng,3trừ), số/kết quả không âm dưới30, gồm tính một hoặc hai bước. Hình số trên9 gom theo nhóm10 và chấm lẻ để không bị cắt mất trong SVG.
+
+Sau khi sai hoặc dùng Thỏ trợ giúp, bé làm lại cùng câu với thẻ đổi vị trí trước khi nhận hoa. Tự làm đúng ngay vẫn được thưởng sau một lượt. Không tự bật gợi ý sau vài lần sai, không phạt/mất hoa hoặc tính giờ. Riêng Sudoku kiểm tra cả bảng, cho sửa ô sai và chỉ chỉ ra hàng/cột có hình lặp. Trắc nghiệm vẫn có thể được đoán đúng, cơ chế này không phải chứng nhận đã hiểu bài.

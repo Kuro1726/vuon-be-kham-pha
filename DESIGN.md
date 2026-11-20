@@ -183,3 +183,15 @@ Sau khi cho bé4tuổi chơi, người dùng báo bé chạm nghe vần liên t�
 Lượt vần mới mở bằng match rồi word-picture; mỗi câu một đáp án, tiếp đến nhà/hoa, điền/ghép chữ, cuối cùng lật/chọn đôi. Không đổi deck/draft cũ. Mẫu vần là span giấy nhạt, nghe lại qua nút Nghe mẫu. Vùng đáp án của2câu đầu có nét viền và bàn tay nhắc chạm hai nhịp, không chỉ riêng thẻ đúng, pointer-events none, không hoạt động liên tục. Trên điện thoại thu gọn Thỏ/phần chữ hướng dẫn lặp (vẫn có lời và nội dung hỗ trợ đọc màn hình),3thẻ match cùng hàng.
 
 Nút Chơi tiếp có mũi tên28px/vùng chạm62px và hai nhịp sáng, đặt ngay dưới kết quả đúng trước nghe đánh vần/ghi âm. Không chuyển tự động và không ép chờ nghe hết. Đánh vần vẫn chỉ sau đúng. Reduced motion bỏ nhắc động; giữ viền/bàn tay tĩnh. QA Chrome4viewport, giữ bài ghép dở và kiểm tra lỗi JS. Đây là thay đổi dựa trên quan sát, chưa xác nhận cải thiện chú ý ở lượt bé chơi lại.
+
+## Giảm dò đáp án và độ dài Sudoku — cập nhật20/11/2026
+
+Mục này thay thế quy tắc Sudoku11ô/tự chuyển ô/chấm từng ô và tự guided sau2lần sai trước đây. Người dùng thấy7bảng×11ô dễ nản và việc chọn sẵn ô + báo đúng/sai từng ô khuyến khích dò. Lượt Sudoku mới có5,5,6,6,7,8,9ô (46lần điền tối thiểu thay vì77), sắp theo độ khó; mỗi bảng đều một nghiệm và giải được bằng single-candidate hàng/cột. ID/solution giữ nguyên, holes là subset của mẫu11ô cũ, lượt đã lưu giữ thứ tự/hoa. Hình đã lưu ở các ô chuyển sang given được thay bằng given đúng; hình ở ô còn trống giữ nguyên kể cả sai, không tự sửa cho bé.
+
+Không tự chọn ô đầu/ô tiếp theo. Bé chạm ô cần điền hoặc sửa rồi chọn hình; sau điền bỏ chọn, mọi ô cần điền đều chỉnh được. Không chấm từng hình, không phát câu khen lặp. Khi đủ bảng kiểm tra tất cả hàng/cột; chỉ các dòng có lặp được tô hổ phách và chỉ dẫn sửa. Chỉ một lời nhắc lỗi cho cả đợt sửa, không lặp mỗi lần thay hình. Đúng cả bảng mới có hoa/chúc mừng. boardNeedsReview và mọi giá trị0..4 được lưu trong draft. Chạm Thỏ chỉ hướng dẫn hàng/cột của ô bé tự chọn; không tô đáp án.
+
+Các dạng khác lưu needsIndependentTry khi sai hoặc nhờ Thỏ. Sau khi tìm đúng thì giữ cùng slot, xóa hỗ trợ/tried/memory/letters và đổi vị trí thẻ (bảo đảm khác), chưa cộng hoa; bé tự làm lại mới cộng. Bản lưu giữ cờ này để reload không né được. Không giảm hoa cũ/timer/nút xác nhận. Vẫn có thể đoán đúng lần đầu hoặc hai lần, nên không gọi đây là đo/chấm mức hiểu.
+
+Thêm thinking-codes-advanced và thinking-arithmetic-30, mỗi nhóm7câu, tổng7nhóm/82câu và12level tính cả vần. Nhóm cộng trừ mới4addition/3subtraction, mọi giá trị trung gian/kết quả0..29; số hai chữ số dùng nhóm10+chấm lẻ trong SVG tránh clipping. Mật mã phóng to symbol/legend/biểu thức và bỏ bố cục hai cột ép nhỏ ở landscape. Thứ tự level cũ giữ nguyên, hai level mới ở cuối; reset duyệt allLessons nên xóa cả12.
+
+QA portable validate-thinking kiểm tra82câu, uniqueness và single-candidate Sudoku, phạm vi dưới30, đủ85audio/giọng. check-thinking-reasoning kiểm tra46ô, sai/sửa/reload, no-auto-pick/no-per-cell-oracle,14câu mới với thử lại độc lập,16bố cục; child-flow kiểm tra45câu vần; map-clearance144trạng thái với7nhóm toán. Chưa kiểm chứng lần chơi lại của bé.
