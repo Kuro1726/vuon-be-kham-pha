@@ -1,5 +1,5 @@
 const listenPrompt = 'Con chạm vào từng chiếc loa để nghe nhé. Chiếc loa nào đọc giống Thỏ nhỉ?';
-const picturePrompt = 'Con chạm vào từng bức tranh để nghe tên nhé. Tiếng nào có vần Thỏ đọc nhỉ?';
+const picturePrompt = 'Con nghe Thỏ gọi tên rồi tìm đúng bức tranh nhé.';
 const roundIntro = 'Cùng Thỏ chơi năm câu và làm hoa nở nhé!';
 const roundComplete = 'Năm cánh hoa đã nở rồi! Con nghỉ một chút hay chơi tiếp cùng Thỏ nhé.';
 const questionInstructions = {
@@ -9,10 +9,10 @@ const questionInstructions = {
     build: 'Con nhìn mẫu rồi chạm từng chữ để ghép giống Thỏ nhé.',
     missing: 'Một chữ đang trốn rồi! Con nhìn mẫu và tìm chữ còn thiếu nhé.',
     memory: 'Con lật từng thẻ để tìm hai thẻ giống mẫu của Thỏ nhé.',
-    sort: 'Con nghe tên bức tranh, rồi nghe từng ngôi nhà. Con chọn nhà có vần của tiếng đó nhé.',
-    water: 'Con chạm từng bông hoa để nghe. Chọn hoa giống mẫu rồi chạm bình tưới nhé.',
+    sort: 'Con đưa tiếng Thỏ đọc về ngôi nhà có vần giống nhé.',
+    water: 'Con nhìn thẻ của Thỏ rồi chạm vào thẻ giống hệt nhé!',
     'word-picture': 'Con nghe Thỏ gọi tên rồi tìm đúng bức tranh nhé.',
-    pair: 'Con nghe tên từng tranh rồi chọn hai tranh có vần Thỏ đọc nhé.',
+    pair: 'Con chọn hai tranh có vần Thỏ đọc nhé.',
 };
 const questionNames = {
     listen: 'Tai thỏ nghe tài', match: 'Tìm thẻ giống mẫu', picture: 'Bức tranh biết nói',
@@ -30,9 +30,9 @@ function makeLesson(rhyme, contrast, words, distractor) {
         spokenPrompt: questionInstructions[type], answer: rhyme, hint: questionHint, success: questionSuccess, ...extra,
     });
     const questionPool = [
-        make('listen', { options: [{text:rhyme},{text:otherRhyme}] }),
+        make('word-picture', {id:`${rhyme}:listen`,retired:true,options:[words[0],distractor],answer:words[0].text,sampleAudio:words[0].text,answerSpeech:words[0].text}),
         make('match', { options: [rhyme,otherRhyme, rhyme==='at'?'am':'at'].filter((x,i,a)=>a.indexOf(x)===i).map(text=>({text})) }),
-        make('picture', { options: [words[0],distractor], answer:words[0].text, answerSpeech:words[0].text }),
+        make('word-picture', {id:`${rhyme}:picture`,options:[words[0],distractor],answer:words[0].text,sampleAudio:words[0].text,answerSpeech:words[0].text}),
         make('build', { options:letters.map(text=>({text})), hint:'Con nhìn chữ trong mẫu ở ô đang sáng rồi thử lại nhé.' }),
         make('missing', { options:[...new Set([rhyme[1],...'nmt'])].slice(0,2).map(text=>({text})), answer:rhyme[1] }),
         make('memory', { options:[{text:rhyme},{text:rhyme},{text:otherRhyme},{text:otherRhyme}], hint:questionInstructions.match }),
@@ -54,16 +54,16 @@ const lessons = [anLesson,amLesson,enLesson,atLesson,onLesson];
 
 function chooseRound(entry, previous = []) {
     const choose = (items) => items[Math.floor(Math.random()*items.length)];
-    const pool=entry.questionPool;
+    const pool=entry.questionPool.filter(q=>!q.retired);
     const picks=[];
-    const add=(types)=>{const options=pool.filter(q=>types.includes(q.type)&&!picks.includes(q));if(options.length)picks.push(choose(options));};
-    add(['listen','match','word-picture']);
-    add(['picture','listen']);
+    const add=(types)=>{const options=pool.filter(q=>types.includes(q.type)&&!picks.includes(q)&&!picks.some(p=>p.type===q.type));if(options.length)picks.push(choose(options));};
+    add(['match','word-picture']);
     add(['sort','water']);
     add(['missing','build']);
-    add(['memory','pair','word-picture','match']);
+    add(['memory','pair']);
+    add(['word-picture','match','sort','water']);
     if(previous.length===5&&picks.every((q,i)=>q.id===previous[i])) {
-        const alternative=pool.find(q=>!picks.includes(q)&&!['memory','pair'].includes(q.type));
+        const alternative=pool.find(q=>!picks.includes(q)&&!picks.slice(0,4).some(p=>p.type===q.type)&&!['memory','pair'].includes(q.type));
         if(alternative)picks[4]=alternative;
     }
     return picks;

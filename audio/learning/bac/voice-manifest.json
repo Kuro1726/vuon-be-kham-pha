@@ -1,0 +1,19 @@
+{
+  "region": "bac",
+  "voice": "Trúc Ly",
+  "synthetic": true,
+  "clips": [
+    {
+      "text": "Con đưa tiếng Thỏ đọc về ngôi nhà có vần giống nhé.",
+      "file": "386b2201.wav",
+      "seconds": 2.744,
+      "sha256": "15638599058b7354cf6edada5d5cb14d97518ede358f47adcbbeecebe2ae2dd1"
+    },
+    {
+      "text": "Con chọn hai tranh có vần Thỏ đọc nhé.",
+      "file": "5debcd64.wav",
+      "seconds": 2.118,
+      "sha256": "0e64ffacfdfa379a53d0cee7dd0689a8e14c52ef36ca91fe2bc6d4931fdcf730"
+    }
+  ]
+}

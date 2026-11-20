@@ -1,0 +1,19 @@
+{
+  "region": "nam",
+  "voice": "Thỏ Nam",
+  "synthetic": true,
+  "clips": [
+    {
+      "text": "Con đưa tiếng Thỏ đọc về ngôi nhà có vần giống nhé.",
+      "file": "386b2201.wav",
+      "seconds": 3.551,
+      "sha256": "cd5065ae56694e7ea7efe58e7d4a9fe43213f3af0a200ee1415a2974ccfc3165"
+    },
+    {
+      "text": "Con chọn hai tranh có vần Thỏ đọc nhé.",
+      "file": "5debcd64.wav",
+      "seconds": 2.514,
+      "sha256": "ad34d1ad51df5a5912dd0388963766fe7c7c9428bd0e935a697b64b1251db84e"
+    }
+  ]
+}

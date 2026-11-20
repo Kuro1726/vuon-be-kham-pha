@@ -1,0 +1,16 @@
+[
+  {
+    "cue": "cue:applause",
+    "file": "58a4fef9.wav",
+    "seconds": 1.1,
+    "sha256": "734c661e06fdecbf3263515da625bbe04c9d8f0f83d79d338f48c4d25311101d",
+    "source": "Original local synthesis: layered handclap-like noise / soft retry chime"
+  },
+  {
+    "cue": "cue:try-again",
+    "file": "68dd2156.wav",
+    "seconds": 0.34,
+    "sha256": "3323cd363b4eb6ca1114f92fbe965dd4812e51c60eda147f8dca8e1e2f56a035",
+    "source": "Original local synthesis: layered handclap-like noise / soft retry chime"
+  }
+]

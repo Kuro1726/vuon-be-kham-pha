@@ -1,0 +1,19 @@
+// Only played after a correct answer, never as a pre-answer clue.
+const spellingPlans={
+ an:['a','nờ','an'], am:['a','mờ','am'], en:['e','nờ','en'], at:['a','tờ','at'], on:['o','nờ','on'],
+ 'bàn':['a','nờ','an','bờ','an','ban','huyền','bàn'],
+ 'đàn':['a','nờ','an','đờ','an','đan','huyền','đàn'],
+ cam:['a','mờ','am','cờ','am','cam'],
+ 'thảm':['a','mờ','am','thờ','am','tham','hỏi','thảm'],
+ 'đèn':['e','nờ','en','đờ','en','đen','huyền','đèn'],
+ sen:['e','nờ','en','sờ','en','sen'],
+ 'bát':['a','tờ','at','bờ','at','bát'],
+ 'quạt':['a','tờ','at','quờ','at','quát','nặng','quạt'],
+ 'nón':['o','nờ','on','nờ','on','non','sắc','nón'],
+ lon:['o','nờ','on','lờ','on','lon'],
+};
+function spellingTargets(){if(lesson.subject==='math')return [];const q=turn.question;const words=q.type==='pair'?q.correctTexts:[q.answerSpeech||q.sampleAudio||lesson.rhyme];return words.filter(w=>spellingPlans[w]);}
+function spellingLines(){return spellingTargets().map(word=>'spell:'+word);}
+function renderSpellingResult(){const box=document.getElementById('spelling-result');box.replaceChildren();box.hidden=lesson.subject==='math'||!turn.finished;if(box.hidden)return;box.append(element('p','spelling-caption','Cùng Thỏ đánh vần'));for(const word of spellingTargets()){const line=element('p','spelling-line');line.append(element('strong','',word),element('span','',spellingPlans[word].join(' · ')));box.append(line);}ui.sample.hidden=true;ui['answer-reveal'].hidden=true;ui.repeat.textContent='Nghe Thỏ đánh vần';}
+
+const learningSpeech=new Set([questionInstructions.sort,questionInstructions.pair]);

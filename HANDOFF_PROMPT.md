@@ -1,18 +1,18 @@
-# Prompt chuyển sang tài khoản/máy khác — Vườn Vần
+# Prompt chuyển sang tài khoản/máy khác — Vườn Bé Khám Phá
 
 Sao chép phần bên dưới vào cuộc trò chuyện mới. Đính kèm ZIP source-and-tools cùng phiên bản nếu muốn tiếp tục đúng bản mở rộng đang có ở máy cũ. Không cần mang model/venv/Chrome profile để chạy game.
 
 ---
 
-Bạn tiếp tục phát triển game web **Vườn Vần** của tôi. Tôi nói tiếng Việt. Máy này chưa cài gì về project; hãy kiểm tra công cụ thực tế rồi chủ động thiết lập và chạy project, đừng chỉ đưa kế hoạch. Nếu không có quyền/công cụ thao tác máy, nói rõ khả năng hiện có và bước cần tôi hỗ trợ.
+Bạn tiếp tục phát triển game web **Vườn Bé Khám Phá** của tôi. Tôi nói tiếng Việt. Máy này chưa cài gì về project; hãy kiểm tra công cụ thực tế rồi chủ động thiết lập và chạy project, đừng chỉ đưa kế hoạch. Nếu không có quyền/công cụ thao tác máy, nói rõ khả năng hiện có và bước cần tôi hỗ trợ.
 
 ## 1. Nguồn mã và trạng thái bàn giao
 
 - Repo GitHub private: https://github.com/Kuro1726/vuon-van
 - Web đang deploy: https://vuon-van.pages.dev/
 - Main đã push trước lượt mở rộng: `d2c14e4790525d0d2c3995a6e0afead0a8f842d7` (Improve preschool gameplay, rainbow UI, and regional voice controls).
-- **Nhánh phát triển bản mở rộng: `codex/garden-lessons`. Kiểm tra nhánh này trên GitHub; main cơ sở có thể chưa có bản mới.** Không suy ra clone main đã có toàn bộ bản mới. Hãy kiểm tra HEAD, file và ZIP. Nếu không có ZIP, nói rõ giới hạn rồi lấy bản đang có từ GitHub, không tự báo đã khôi phục bản mới.
-- Tại máy cũ thư mục đúng là `C:\Anhtupham\job\VuonVanWeb`; PixelFlowClone là project khác, không đặt code Vườn Vần vào đó và không áp quy tắc Unity cho web này. Máy mới chọn một thư mục riêng có quyền ghi, ví dụ `C:\Projects\VuonVanWeb`.
+- Nhánh hiện tại là `main`, các thay đổi toán/Sudoku đã merge. Kiểm tra remote HEAD và file thực tế; không dựa vào ZIP hoặc SHA cơ sở cũ.
+- Tại máy cũ thư mục đúng là `C:\Anhtupham\job\VuonVanWeb`; PixelFlowClone là project khác, không đặt code Vườn Bé Khám Phá vào đó và không áp quy tắc Unity cho web này. Máy mới chọn một thư mục riêng có quyền ghi, ví dụ `C:\Projects\VuonVanWeb`.
 - Nếu có quyền GitHub, clone repo trước rồi giải nén ZIP vào gốc repo, giữ `.git` của clone. ZIP không chứa `.git`, credentials, cookies, profile trình duyệt, venv hay model weights. Nếu repo/private chưa truy cập được, hỗ trợ đăng nhập bằng account có quyền; không yêu cầu tôi dán token/mật khẩu vào chat.
 - Main đang kết nối Cloudflare Pages tự deploy khi push main. Không tự tạo site/DNS mới hoặc bật dịch vụ trả phí. Chỉ báo deploy xong khi kiểm tra thấy bản online đã cập nhật.
 
@@ -30,7 +30,7 @@ ZIP có các script custom trong `.tools/`. Skill, thư viện và model không 
 
 - Cho bé khoảng 4 tuổi CHƯA BIẾT ĐỌC, học làm quen vần qua nghe, tranh, đối chiếu mẫu và chạm. Bé ở Nghệ An nhưng tôi muốn giọng Bắc rõ; không tự chuyển sang giọng Trung vì địa phương.
 - 5 vần: an, am, en, at, on. Tiếng/tranh: bàn/đàn; cam/thảm; đèn/sen; bát/quạt; nón/lon. Tranh nhiễu mèo/cua cũng phải có tiếng đọc. Dấu thanh khác dấu mũ/trăng; ví dụ đèn và kén vẫn vần en, bên là ên.
-- 10 kiểu trong ngân hàng mỗi vần: nghe chọn loa; tìm thẻ giống mẫu; nghe vần chọn tranh; ghép chữ; điền chữ thiếu; lật thẻ tìm cặp; đưa tiếng về nhà vần; tưới hoa; nghe tên chọn tranh; chọn hai tranh cùng vần.
+- Ngân hàng mỗi vần giữ10 ID migration nhưng9 câu đang dùng/8kiểu. Đã bỏ nghe chọn giữa hai loa; ID cũ :listen nghỉ dùng và chuyển thành word-picture cho bản lưu cũ.
 - Lượt mới chọn 5 kiểu khác nhau theo nhóm dễ/nghe/nhận diện/ghép/thử thách. Tối đa một câu lật thẻ/chọn đôi. Không random khó dễ vô trật tự. Lượt đang dở tiếp tục đúng bộ cũ.
 - Điền chữ chỉ 2 lựa chọn; ghép chữ 3 lựa chọn, chỉ chạm. Không ép kéo thả chính xác, không tính giờ, không phạt sai hoặc mất hoa. Hoàn thành lượt KHÔNG phải chứng nhận bé đã thuộc vần.
 - Giao diện mới nhất là trang trại toàn màn xuyên suốt (nhà kho, vườn cây, ao sen, hàng rào, luống đất/biển gỗ). `farm.css` tải sau style.css; `farm.js` dừng chuyển động khi ẩn tab. Nền WebP ngang/dọc tại assets/farm; PNG nguồn chỉ local. Câu hỏi/mở bài/đúng/kết thúc đều là bảng gỗ trong cùng cảnh, Thỏ đứng cạnh; bướm/gà chỉ hiện trang chính/cuối lượt. Nhật ký nằm trong cài đặt âm thanh mở từ bánh răng ở thanh trên, có cuộn riêng; không làm bảng nổi che cảnh. Trang chính có cây/hoa/biển vần, một đường đất uốn lượn nối các điểm vần đánh số. Cả nền, đường và đồ vật nằm trong `.farm-trail` và di chuyển cùng nhau qua camera `#choices` toàn màn. Vuốt cảm ứng hoặc giữ chuột kéo; không snap/chia nhóm luống/trang; có phím/mũi tên và nhớ vị trí. Thêm nhiều vần không được kéo dài danh sách trang chính. Mầm/cây/hoa và chấm tiến độ phân biệt mới/đang chơi/đã hoàn thành lượt. Màn thấp 320×568 thu gọn để thấy điều hướng.
@@ -40,7 +40,7 @@ ZIP có các script custom trong `.tools/`. Skill, thư viện và model không 
 - Bảy sắc cầu vồng tươi sáng, font Nunito mềm, Thỏ cùng phong cách SVG local. Cầu vồng thuộc nền trang trại mới; ẩn trời/đồi cũ trong meadow, giữ Thỏ/hoa tương tác. Không đổi sang một màu/dashboard vì skill gợi ý mặc định.
 - **Chạm trực tiếp vào Thỏ lớn trong cảnh để được giúp** (`#help` là button thật, có bàn tay gợi ý); đã bỏ nút chữ “Thỏ giúp con”. Lần đầu có lời “Nếu con cần giúp, chạm vào Thỏ nhé!”. Thỏ gợi ý, không tự trả lời và không trừ tiến độ.
 - Mẫu luôn thấy được; chạm thẻ mẫu để nghe riêng vần. “Nghe mẫu” chỉ phát mẫu âm/tên tranh, không trộn thêm lời nhắc tích. Hướng dẫn và mẫu cách nhau khoảng 550ms. Tranh/nhà/hoa nghe lại không giới hạn.
-- Câu nghe phải chờ lựa chọn đọc xong mới cho xác nhận, nhưng tắt tiếng/âm lượng 0%/lỗi audio không được khóa bé. Đổi giọng giữ câu và lựa chọn.
+- Chạm đáp án chấm ngay, không nút xác nhận. Chọn đôi chấm đủ hai hình, sai giữ hình đúng. Đổi giọng giữ câu/lựa chọn.
 - Chọn đôi có hai ô giỏ để bé thấy số tranh cần chọn; lật thẻ không tự úp nhanh theo giờ. Tranh đúng xuất hiện trước nút đi tiếp và có thể chạm nghe lại. Cuối lượt có ba hoa/tiếng để khám phá, nút nghỉ, không tự kéo bé vào bài mới.
 - Cursor lá và vệt lá dày/rõ khắp trang; mọi chạm cả khoảng trống có cánh hoa. Không chặn thao tác, tự dọn hiệu ứng, tôn trọng reduced motion. Summary nhật ký/cài đặt vẫn giữ cursor lá.
 - Mỗi bấm nút có SFX, kênh riêng không ngắt voice; bấm khoảng trống chỉ 25% mức nút thông thường, nhỏ thêm khi đang có lời đọc. Không phát đôi chuột/cảm ứng, tắt âm thanh phải im.
@@ -86,7 +86,7 @@ Dùng Chrome test riêng, không sao chép cookies/profile người dùng. QA sc
 
 Chưa kiểm thử trên bé thật hoặc thiết bị iOS/Android thật; mô phỏng trình duyệt không chứng minh hiệu quả học/giữ chân.
 
-Bắt đầu bằng việc kiểm tra source/ZIP/công cụ, mở game local cho tôi xem, xác nhận đúng 5 vần, 10 kiểu và Trúc Ly. Sau đó nói ngắn tình trạng đã khôi phục và làm tiếp yêu cầu mới của tôi; đừng tự chọn một kế hoạch lớn khác hoặc đẩy main khi tôi chưa yêu cầu.
+Bắt đầu bằng việc kiểm tra source/ZIP/công cụ, mở game local cho tôi xem, kiểm tra đúng5 vần,9 câu đang dùng/8kiểu mỗi vần và Trúc Ly. Sau đó nói ngắn tình trạng đã khôi phục và làm tiếp yêu cầu mới của tôi; đừng tự chọn một kế hoạch lớn khác hoặc đẩy main khi tôi chưa yêu cầu.
 
 QA trang trại: `.tools/check-farm-world.cjs`, 5 giai đoạn × 5 viewport, nền responsive, không tràn ngang, nút tối thiểu 44px và reduced motion.
 
@@ -109,3 +109,7 @@ Sudoku hình 5×5 đã thêm làm nhóm toán thứ năm (7 bảng; Latin square
 Sudoku: mỗi bảng đã tăng lên 11 ô trống cần điền từng ô, giữ 14 ô cho sẵn; có bộ đếm x/11. Mẫu cũ được mở rộng không xóa ô đã điền.
 
 Cập nhật độ khó: 68 câu/bảng toán (13/16/16/16/7), ưu tiên challenge trong lượt mới; toán hai bước đến 9, mật mã ba ký hiệu. 85 audio/giọng. Sau clone chạy node tests/validate-thinking.cjs.
+
+## Cập nhật mới nhất cần giữ
+
+Đọc README và mục Cập nhật trải nghiệm bé trong DESIGN trước các hướng dẫn lịch sử. Home Screen iPhone có manifest/icon/meta và hướng dẫn, tab thường vẫn có thanh Safari. Hai khu có nền khác nhau. Giọng runtime0.82 giữ cao độ; đánh vần chỉ sau đáp án đúng,15kế hoạch/giọng. Đúng có applause tổng hợp/confetti, sai có chime nhẹ. Local recording/playback6giây, chỉ bấm mới xin micro, không upload/chấm tự động; người dùng đã chọn chưa dùng dịch vụ. Không bật Apple/Siri/Azure. QA mới check-child-flow/check-child-platform và3portable test; expanded game/audio là script cũ có giả định xác nhận.

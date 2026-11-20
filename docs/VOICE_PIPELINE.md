@@ -38,3 +38,11 @@ Nhận dạng chỉ là đối chiếu lời, không xác nhận phương ngữ,
 
 
 Toán tư duy: .tools/thinking-voice-inventory.cjs xuất 85 câu (gồm mở đầu/kết thúc lượt bảy câu và bốn câu hướng dẫn Sudoku); .tools/generate-thinking-voices.py bac|nam dùng các môi trường hiện có, bỏ qua WAV đã sinh. Đầu ra audio/thinking/{bac,nam}/voice-manifest.json, mono 48kHz PCM16. Bắc .9 tốc độ, Nam .94; không thay WAV vần ngắn đã sửa phoneme.
+
+## Chậm hơn và đánh vần sau kết quả — 20/11/2026
+
+Runtime phát lời ở0.82, giữ cao độ, cue1.0; đặt defaultPlaybackRate trước đổi src rồi playbackRate sau đổi src. Thêm160ms giữa lời, giữ550ms trước mẫu. Đây là giảm tốc phát trên các WAV đã có, không đổi preset Bắc/Nam hay ghi đè bản sửa vần ngắn.
+
+.tools/generate-spelling.py ghép token từ audio hiện có và token tổng hợp riêng, khoảng nghỉ280ms, trim khoảng lặng với pad. Bắc dùng VieNeu và âm vị Việt ép riêng cho a/e/o/ban/đan/tham/đen/non; Nam dùng VoxCPM2. Cache token trong .tools/spelling-tokens không đưa lên GitHub. Audio/spelling/{bac,nam} gồm15 WAV+manifest token/hash, kế hoạch ở phonics-spelling.js. Chỉ phát sau đúng. .tools/learning-voice-inventory.cjs và generate-learning-voices.py sinh hai chỉ dẫn mới cho sort/pair vào audio/learning. tests/validate-spelling.cjs kiểm tra kế hoạch đèn/am chính xác,15+2file mỗi giọng, hash/duration và deck không có hai loa.
+
+Feedback vỗ tay/chime là tổng hợp tại chỗ, root audio/feedback-manifest.json, không dùng giọng vùng. Ghi âm bé là chức năng local-only riêng, không được đưa vào pipeline sinh giọng, ASR đối chiếu hoặc dịch vụ chấm phát âm. Chưa kiểm tra giọng trẻ thật; hash/transcript không chứng minh độ rõ hoặc phát âm chuẩn.

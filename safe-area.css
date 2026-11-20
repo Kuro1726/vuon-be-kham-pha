@@ -45,3 +45,8 @@ body.farm-world {
  .farm-world .game[data-stage="garden"] .garden-progress {top:auto;right:calc(12px + var(--safe-right));bottom:calc(30px + var(--safe-bottom));width:min(260px,calc(100% - 116px - var(--safe-left) - var(--safe-right)));}
  .farm-world .farm-swipe-hint {left:calc(12px + var(--safe-left));bottom:calc(114px + var(--safe-bottom));}
 }
+
+.install-help {margin:12px 10px;border:1px solid #d9c49a;border-radius:12px;background:#fff9e8;color:#65472f;}
+.farm-world .audio-settings .install-help summary {min-height:44px;font-size:.84rem;font-weight:850;padding:10px;}
+.install-help p,.install-help ol {margin:10px;font-size:.8rem;line-height:1.6;}
+.install-help ol {padding-left:21px;}.install-help li+li {margin-top:8px;}

@@ -1,4 +1,4 @@
-# Vườn Vần
+# Vườn Bé Khám Phá
 
 ## Tham khảo công cụ khi phù hợp với nhiệm vụ
 
@@ -21,20 +21,20 @@ Tự cân nhắc các repo trên khi đúng loại công việc. Đây là danh 
 
 ## Trạng thái game và quy tắc cần giữ
 
-- Đọc DESIGN.md trước khi sửa. Hiện có 5 vần an/am/en/at/on, 10 kiểu hỏi mỗi vần và một lượt ngẫu nhiên có kiểm soát gồm 5 kiểu khác nhau. Giao diện toàn màn là trang trại qua farm.css/farm.js/assets/farm; câu hỏi nằm trên bảng gỗ trong cùng cảnh. Trang chính là đường vần uốn lượn dài trong cùng nền trang trại; kéo chuột/vuốt để di chuyển cả nền, đường và vật. Không chia 4 luống/trang hoặc đặt level trong một khung riêng.
+- Đọc DESIGN.md trước khi sửa. Hiện có 5 vần an/am/en/at/on, 9 câu đang dùng/8 kiểu mỗi vần (10 ID gồm câu nghỉ dùng để giữ migration) và một lượt ngẫu nhiên có kiểm soát gồm 5 kiểu khác nhau. Giao diện toàn màn là trang trại qua farm.css/farm.js/assets/farm; câu hỏi nằm trên bảng gỗ trong cùng cảnh. Trang chính là đường vần uốn lượn dài trong cùng nền trang trại; kéo chuột/vuốt để di chuyển cả nền, đường và vật. Không chia 4 luống/trang hoặc đặt level trong một khung riêng.
 - Giữ deck và trạng thái chơi dở khi reload; không xáo lại giữa chừng, không xóa hoa hoàn thành cũ. Dữ liệu lượt phiên bản 2; khi thay ngân hàng phải xét migration.
 - Bé 4 tuổi chưa đọc chữ: nghe/hình/chạm là chính, có Thỏ lớn #help, không bắt kéo-thả, không tính giờ/phạt. Hoàn thành lượt không phải bằng chứng đã thuộc vần.
 - Bắc mặc định hiện tại là Trúc Ly, preset VieNeu-TTS v3 Turbo SDK 3.8.5, do người dùng chọn ngày 20/11/2026. Manifest audio/bac/voice-manifest.json (39 đoạn). Người dùng đã loại hai mẫu VoxCPM2 Hà Nội 1/2 và nhận xét Thỏ Nhẹ cũ lệch vùng; không dùng lại làm mặc định nếu chưa được yêu cầu.
 - Nam là Thỏ Nam, VoiceStudio/VoxCPM2, audio/nam/voice-manifest.json (37 đoạn). Thỏ Nhẹ và root WAV cũ giữ để khôi phục. cue: luôn dùng root audio, không đổi vùng.
 - Quy trình giọng và lỗi G2P an/am/at/cam tiếng Anh: docs/VOICE_PIPELINE.md. Không tự bỏ bước sửa phát âm vần ngắn. Đổi vùng phải im lặng; chỉ Nghe thử mới phát mẫu. Không yêu cầu phụ huynh tự ghi âm khi họ đang yêu cầu giọng tổng hợp.
 - Nhạc mặc định bật nhưng tuân thủ autoplay, tắt trong câu hỏi, voice/SFX có tắt và âm lượng riêng. Khoảng trống có tiếng ở 25% mức nút. Giữ vệt lá/cánh hoa và cursor lá trên các summary.
-- QA hiện tại: .tools/check-expanded-game.cjs và .tools/check-expanded-audio.cjs. Công cụ/model/skill trong .tools/.agents bị gitignore; không giả định clone mới đã có. Không tự cài framework/ML để chỉ chạy web tĩnh.
+- QA luồng hiện tại: .tools/check-child-flow.cjs và .tools/check-child-platform.cjs; portable tests/validate-spelling.cjs và tests/validate-app-shell.cjs. Expanded game/audio là script cũ có giả định nút xác nhận, không dùng làm gate luồng mới. Công cụ/model/skill trong .tools/.agents bị gitignore; không giả định clone mới đã có. Không tự cài framework/ML để chỉ chạy web tĩnh.
 - Dùng script local hoặc browser có kiểm chứng thật; không tuyên bố đã hỏi ChatGPT/đã nghe voice/đã kiểm tra thiết bị thật nếu chưa thực hiện. Mọi thay đổi cần tránh làm hỏng CSP tại _headers và nhật ký local opt-in.
 
 
 - Bản đồ và trang trí: `.tools/check-farm-trail.cjs` kiểm tra đường cong/toàn cảnh/vuốt/chạm; dùng `.tools/check-farm-world.cjs` và expanded game/edge cho hồi quy. Vật tương tác không đổi tiến độ, kéo không được mở bài hoặc kích hoạt vật. `check-farm-pan.cjs` chỉ là bản nhóm luống cũ.
 
-- Bố cục mới: farm.css là lớp thống nhất, nền active `assets/farm/world-map.webp`; không dùng lại cảnh cổng/hàng rào cũ. Nhật ký nằm trong nút bánh răng `#audio-settings`, không nổi riêng. Khi reset camera, cứu bướm/gà trước khi xóa children của #choices.
+- Bố cục mới: farm.css là lớp thống nhất, nền học vần `assets/farm/world-map.webp`, nền toán `assets/farm/math-world.webp`; không dùng lại cảnh cổng/hàng rào cũ. Nhật ký nằm trong nút bánh răng `#audio-settings`, không nổi riêng. Khi reset camera, cứu bướm/gà trước khi xóa children của #choices.
 
 - Tương tác cảnh: đọc mục Phản hồi đồ vật trong DESIGN.md; không áp transform :active chung lên .farm-prop. Giữ nước trong mặt hồ, cây không bật khỏi gốc. Farm sounds ở farm-sound.js/audio/farm, cùng mute, không ngắt voice; QA .tools/check-farm-play.cjs.
 
@@ -51,4 +51,12 @@ Sudoku hiện có 11 ô trống/bảng (14 ô cho sẵn), điền từng ô; gi�
 
 Lượt mới ưu tiên thử thách theo ảnh mẫu: Tìm bạn/Xếp hình/Mật mã ít nhất 5 câu challenge; Cộng trừ lấy 4 addition và 3 subtraction từ ngân hàng challenge. Giữ ID/câu cũ cho draft. Kiểm tra portable: node tests/validate-thinking.cjs; QA UI local .tools/check-thinking-challenge.cjs.
 
-Nền iPhone: safe-area.css là lớp cuối, root/body phải có ảnh nền, viewport-fit=cover và các inset cho HUD/Thỏ/điều hướng. Đọc mục Nền iPhone trong DESIGN.md; không hứa điều khiển hoàn toàn màu thanh Safari. QA .tools/check-safe-area.cjs dùng inset mô phỏng.
+Nền iPhone: safe-area.css xử lý inset; child-experience.css tải sau để đổi nền theo khu, root/body phải có ảnh nền, viewport-fit=cover và các inset cho HUD/Thỏ/điều hướng. Đọc mục Nền iPhone trong DESIGN.md; không hứa điều khiển hoàn toàn màu thanh Safari. QA .tools/check-safe-area.cjs dùng inset mô phỏng.
+
+## Luồng trẻ nhỏ và ghi âm — 20/11/2026
+
+- Tên hiển thị Vườn Bé Khám Phá; giữ origin và khóa vuon-van để không mất tiến độ. Manifest/app-mode.js/icon hỗ trợ mở từ Home Screen iPhone; không hứa giấu thanh Safari trong tab thường. Lưu trữ app cài có thể tách Safari.
+- Câu nghe hai loa đã nghỉ dùng, ID :listen giữ dạng word-picture retired để migration, không chọn vào lượt mới. Không có bước chọn rồi xác nhận; chạm đáp án chấm ngay, chọn đôi chấm khi đủ hai hình và giữ hình đúng khi sai.
+- Giọng đọc phát .82 có giữ cao độ; cue giữ tốc độ gốc. Đánh vần ở phonics-spelling.js/audio/spelling chỉ sau turn.finished, cùng kết quả đúng. Không phát trước đáp án. Không xóa bản sửa âm vần ngắn.
+- Người dùng đã chọn chỉ ghi âm/nghe lại trên thiết bị. reading-practice.js không dùng SpeechRecognition, upload, backend hoặc chấm tự động. Chỉ xin micro khi bấm, dừng track khi rời màn/ẩn tab, revoke Blob URL, không lưu audio vào nhật ký. CSP media-src self blob:, connect-src none; Permissions-Policy microphone self. Không tự bật dịch vụ giọng bên ngoài.
+- QA micro phải dùng thiết bị giả trong Chrome riêng, không bật micro thật của người dùng. QA bố cục và safe-area mô phỏng không thay thế iPhone thật.

@@ -1,4 +1,4 @@
-# Vườn Vần
+# Vườn Bé Khám Phá
 
 Game web tiếng Việt cho bé: học vần và toán tư duy trong một trang trại có thể kéo/vuốt.
 
@@ -14,7 +14,7 @@ Mở http://127.0.0.1:4173/. Giọng đọc, hình, font và hiệu ứng âm th
 
 ## Nội dung
 
-- Học vần: an/am/en/at/on; 10 kiểu hỏi mỗi vần, 5 câu mỗi lượt.
+- Học vần: an/am/en/at/on; 9 câu đang dùng/8 kiểu hỏi mỗi vần, chọn 5 kiểu khác nhau mỗi lượt. Giữ ID câu cũ để tiếp tục dữ liệu đã lưu.
 - Toán: Tìm bạn (13), Xếp hình (16), Cộng trừ (16), Mật mã (16), Sudoku (7), tổng 68 câu/bảng; 7 câu mỗi lượt.
 - Lượt toán ưu tiên bài thử thách: suy luận nhiều dấu hiệu, ma trận biến đổi, xoay/đổi chỗ hình, dãy lặp theo nhóm, tháp bốn tầng, cộng trừ nhiều bước và số còn thiếu. Cộng trừ có 4 câu cộng/điền số và 3 câu trừ, kết quả đến 9. Mật mã dùng ba ký hiệu, tổng đến 8.
 - Sudoku hình 5×5 theo hàng/cột, không có ô vùng: 11 ô trống và 14 ô cho sẵn; mỗi bảng có đúng một nghiệm.
@@ -28,8 +28,24 @@ Với Node.js có sẵn:
 
 ```sh
 node tests/validate-thinking.cjs
+node tests/validate-spelling.cjs
+node tests/validate-app-shell.cjs
 ```
 
 Kiểm tra ngân hàng, công thức, nghiệm duy nhất Sudoku và hash âm thanh. Kiểm thử trình duyệt khi phát triển được ghi trong DESIGN.md; các công cụ local tại `.tools/` không nằm trong repo.
 
 Đọc DESIGN.md, AGENTS.md và docs/VOICE_PIPELINE.md trước khi phát triển. Giữ HTML/CSS/JS, font Nunito, tiến độ cũ, CSP trong `_headers` và nhật ký local opt-in. Chưa xác nhận hiệu quả học trên trẻ thật.
+
+## Nghe, đánh vần và tập đọc
+
+Giọng hướng dẫn/mẫu đọc ở tốc độ phát 0.82, giữ cao độ và có khoảng nghỉ giữa câu. Bé chạm đáp án để chấm ngay; câu chọn đôi chấm sau hình thứ hai, ghép chữ/lật thẻ vẫn cần các bước của trò chơi. Bỏ bài nghe chọn giữa hai loa và nút xác nhận đáp án. Nút Câu tiếp theo vẫn do bé chủ động bấm.
+
+Sau đáp án đúng, Thỏ chúc mừng bằng âm thanh vỗ tay tổng hợp/pháo giấy rồi đọc đánh vần, ví dụ “a · mờ · am”, “e · nờ · en · đờ · en · đen · huyền · đèn”. Nút Nghe Thỏ đánh vần cho nghe lại. Khi sai có âm báo nhẹ và chỉ dẫn thử lại, không phạt.
+
+Phần Đọc thử chỉ xin micro khi bấm, ghi tối đa 6 giây và cho nghe lại trên máy. Không dùng nhận giọng/chấm phát âm tự động, không gửi bản ghi lên Apple/Microsoft hay server, không lưu bản ghi vào nhật ký/storage. Bản ghi tạm mất khi rời bài/ẩn tab; micro dừng khi thoát. Cần HTTPS hoặc localhost và trình duyệt hỗ trợ MediaRecorder. Từ chối micro vẫn chơi bình thường.
+
+Khu học vần dùng vườn cỏ; khu toán dùng vườn xanh bạc hà với cây hình học. Icon nhạc là nốt nhạc, giọng/hiệu ứng là loa; trạng thái tắt có gạch chéo riêng.
+
+## Mở toàn màn trên iPhone
+
+Trong Safari, chọn Chia sẻ (có thể nằm trong menu …) → Thêm vào Màn hình chính, rồi mở icon Vườn Bé Khám Phá. Manifest/icon và meta iOS đã cấu hình để mở dạng ứng dụng, khu vườn phủ vùng nền và điều khiển tránh tai thỏ/home indicator. Tab Safari thông thường vẫn có giao diện trình duyệt do iOS quản lý. Tiến độ ở ứng dụng màn hình chính có thể tách với tab Safari; giữ bản Safari cũ nếu còn bài đang chơi. Chưa xác nhận trên iPhone thật; QA dùng Chrome mô phỏng.

@@ -1,0 +1,30 @@
+/* Shared preschool interaction polish, after platform safe-area rules. */
+:root {--farm-scene:url('assets/farm/world-map.webp');}
+:root,body.farm-world,.farm-backdrop,.farm-trail {background-image:var(--farm-scene);}
+html[data-subject="math"] {--farm-scene:url('assets/farm/math-world.webp');--farm-canvas:#79ba9e;}
+body.farm-world[data-subject="math"] .garden-map.choices,body.farm-world[data-subject="math"] .farm-trail {background-color:#79ba9e;}
+.brand-name {line-height:1.15;}
+@media(max-width:700px){.brand-name{max-width:115px;font-size:.9rem;text-align:left;}}
+@media(max-width:350px){.brand-name{max-width:100px;font-size:.82rem;}}
+.spelling-result,.reading-practice {margin:16px auto 0;padding:14px;border:1px solid #b4cc8f;border-radius:16px;background:#eef5dc;}
+.spelling-caption,.reading-practice h2 {margin:0 0 8px;color:#416d32;font-weight:900;font-size:1rem;}
+.spelling-line {display:flex;flex-direction:column;gap:4px;margin:8px 0;line-height:1.6;}
+.spelling-line strong,.reading-target {font-size:1.25rem;color:#65472f;}
+.spelling-line span {font-size:.95rem;color:#526840;}
+.spelling-replay,.reading-actions button {min-height:44px;padding:8px 12px;border:1px solid #a7be83;border-radius:12px;background:#fff8e7;color:#486c34;font-weight:850;}
+.reading-actions {display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
+.reading-practice p {margin:8px 0;}.reading-status {font-size:.8rem;color:#63704f;}
+.reading-record[aria-pressed="true"] {background:#fff0cd;border-color:#b18a42;}
+.reading-actions button:disabled {opacity:.55;}
+.farm-world .panel[data-presentation="success"] .celebration-mark,.farm-world .panel[data-presentation="finish"] .celebration-mark {width:78px;height:78px;border:4px solid #9cc56e;background:#e9f8c9;box-shadow:0 0 0 8px #a4ce6720;}
+.panel[data-presentation="success"] .celebration-mark::after,.panel[data-presentation="finish"] .celebration-mark::after {width:39px;height:39px;}
+.feedback[data-kind="retry"] {padding:10px 12px;border:2px solid #dab96f;border-radius:14px;background:#fff1ce;color:#795c2e;font-weight:850;}
+.feedback[data-kind="retry"]::before {content:'↻';display:inline-block;margin-right:7px;font-size:1.4rem;vertical-align:middle;}
+
+.farm-world .game:not([data-subject="math"]) .panel[data-presentation="success"]>.prompt {display:none;}
+.spelling-result {padding:10px 12px;margin-top:12px;}
+.spelling-caption {font-size:.88rem;margin-bottom:3px;}
+.spelling-line {margin:4px 0;gap:2px;}
+.reading-practice {margin-top:8px;padding:8px 0 0;border:0;border-top:1px solid #cbdcab;border-radius:0;background:transparent;}
+.reading-practice .reading-target {font-size:1rem;font-weight:850;}
+.reading-status {font-size:.75rem;}

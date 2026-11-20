@@ -100,6 +100,7 @@ function saveTurnDraft() {
 function restoreTurnDraft() {
     const draft = readRun(lesson)?.draft;
     const options = turn.question.options;
+    if(turn.question.retired)return;
     if (!draft || draft.questionId !== turn.question.id || !Array.isArray(draft.optionOrder) || draft.optionOrder.length !== options.length ||
         new Set(draft.optionOrder).size !== options.length || draft.optionOrder.some(i=>!Number.isInteger(i)||i<0||i>=options.length)) return;
     turn.options = draft.optionOrder.map(i=>options[i]);
@@ -182,6 +183,8 @@ function audioFile(text) {
         hash = Math.imul(hash ^ character.codePointAt(0), 16777619);
     }
     const filename = `${(hash >>> 0).toString(16)}.wav`;
+    if(text.startsWith('spell:'))return `audio/spelling/${voiceRegion}/${filename}?v=spelling-1`;
+    if(learningSpeech.has(text))return `audio/learning/${voiceRegion}/${filename}?v=single-tap-1`;
     if (thinkingSpeech.has(text)) return `audio/thinking/${voiceRegion}/${filename}?v=thinking-1`;
     if (text.startsWith('cue:')) return `audio/${filename}?v=voice-eef3b246`;
     return `audio/${voiceRegion === 'nam' ? 'nam' : 'bac'}/${filename}?v=garden-voice-2`;
@@ -197,6 +200,7 @@ function playButtonTap(soft = false, volumeScale = 1) {
 document.addEventListener('click', (event) => {
     if (event.target.closest('#choices') && ui.choices.dataset.dragged === 'true') return;
     const button = event.target.closest('.game button, .masthead button, .game summary, #lesson-home, #lesson-reset, #subject-switch button');
+    if(button?.matches('.reading-record,.reading-play'))return;
     if (!button) {
         // A completed tap on empty scenery gets one sound; dragging controls and links stay native.
         if (event.button === 0 && !event.target.closest('button, summary, input, select, textarea, a, label')) playButtonTap(false, 0.25);
@@ -224,6 +228,8 @@ function clearSpeaking() {
 }
 
 function playLines(lines, pause = 0, owner = ui.repeat) {
+    readingPlayback.pause();
+    if(readingCapture?.state==='recording')readingCapture.stop();
     stopAudio();
     if (!soundOn || lines.length === 0) return;
 
@@ -239,11 +245,16 @@ function playLines(lines, pause = 0, owner = ui.repeat) {
         const line = lines[index++];
         currentLineIsCue = line.startsWith('cue:');
         speaker.volume = currentLineIsCue ? 1 : voiceVolume;
+        speaker.preservesPitch=true;
+        if('webkitPreservesPitch' in speaker)speaker.webkitPreservesPitch=true;
+        speaker.defaultPlaybackRate=currentLineIsCue?1:.82;
         speaker.src = audioFile(line);
+        speaker.playbackRate=currentLineIsCue?1:.82;
         speaker.onended = () => {
             if (request !== playback) return;
             if (index === lines.length) { clearSpeaking(); return; }
             if (pause > 0 && index === lines.length - 1) playbackTimer = setTimeout(playNext, pause);
+            else if(!currentLineIsCue)playbackTimer=setTimeout(playNext,160);
             else playNext();
         };
         const onFailure = () => {
@@ -341,7 +352,7 @@ function flyReward(origin) {
 function celebrate(origin = null) {
     if (reducedMotion.matches) return;
     const colors = ['#ff617d', '#ffa24d', '#ffdb4d', '#57d890', '#51baf3', '#7b72e8', '#bd73e8'];
-    const count = stage === 'finish' ? 20 : 12;
+    const count = stage === 'finish' ? 42 : 26;
     if (origin) flyReward(origin);
     for (let i = 0; i < count; i++) {
         const petal = element('i', '');
@@ -379,6 +390,9 @@ function showScreen(title, prompt, presentation = '') {
     ui.celebration.replaceChildren();
     gameSurface.dataset.stage = stage;
     gameSurface.dataset.subject = gardenSubject;
+    document.body.dataset.subject=gardenSubject;
+    document.documentElement.dataset.subject=gardenSubject;
+    document.querySelector('meta[name="theme-color"]').content=gardenSubject==='math'?'#79ba9e':'#98c70d';
     gardenMusic.setScene(presentation === 'success' ? 'success' : stage);
     if (!reducedMotion.matches && stage !== 'garden') ui.panel.animate([
         { opacity: 0, transform: 'translateY(9px)' },
@@ -388,6 +402,9 @@ function showScreen(title, prompt, presentation = '') {
     ui.title.textContent = title;
     ui.prompt.textContent = prompt;
     ui.feedback.textContent = '';
+    ui.feedback.removeAttribute('data-kind');
+    document.getElementById('spelling-result').hidden=true;
+    document.dispatchEvent(new Event('learning-screen-change'));
     ui.help.disabled = stage !== 'intro';
     ui.help.classList.remove('needs-help');
     ui.help.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
@@ -557,16 +574,16 @@ function makeOption(option, index) {
         button.append(back, element('span', 'memory-face', option.text));
     } else if (type === 'water') {
         button.classList.add('flower-choice'); button.append(artwork('flower'), element('span', 'flower-word', option.text));
-        button.setAttribute('aria-label', `Hoa ${index + 1}. Chạm để nghe`);
+        button.setAttribute('aria-label', `Chọn hoa ${index + 1}: ${option.text}`);
     } else if (type === 'sort') {
-        button.classList.add('house-choice'); button.append(element('span', 'house-word', option.text), icon('speaker-high'));
-        button.setAttribute('aria-label', `Nhà ${index + 1}. Chạm để nghe`);
+        button.classList.add('house-choice'); button.append(element('span', 'house-word', option.text));
+        button.setAttribute('aria-label', `Chọn nhà ${index + 1}: ${option.text}`);
     } else if (turn.audible) {
         const speakerIcon = element('span', 'speaker-icon'); speakerIcon.setAttribute('aria-hidden', 'true');
         if (option.picture) {
-            button.classList.add('picture'); const content = element('span', 'picture-art'); content.append(artwork(option.picture)); button.append(content, speakerIcon);
+            button.classList.add('picture'); const content = element('span', 'picture-art'); content.append(artwork(option.picture)); button.append(content);
         } else button.append(speakerIcon, element('span', 'choice-caption', `Loa ${index + 1}`));
-        button.setAttribute('aria-label', `${option.picture ? 'Tranh' : 'Loa'} ${index + 1}. Chạm để nghe`);
+        button.setAttribute('aria-label',`${option.picture?'Chọn tranh':'Chọn thẻ'} ${index+1}`);
     } else button.textContent = option.text;
     button.addEventListener('click', () => choose(option));
     return button;
@@ -580,37 +597,8 @@ function expected() {
     return turn.question.type === 'build' ? turn.question.answer[turn.letters.length] : turn.question.answer;
 }
 
-function syncConfirmation() {
-    if (stage !== 'question' || !turn || turn.finished || !turn.audible) return;
-    const hearingChoice = soundOn && voiceVolume > 0 && audioOwner !== null && ui.choices.contains(audioOwner);
-    const selectedCount = Array.isArray(turn.selected) ? turn.selected.length : turn.selected ? 1 : 0;
-    ui.primary.disabled = (turn.question.type === 'pair' ? selectedCount !== 2 : selectedCount === 0) || hearingChoice;
-    ui.primary.textContent = hearingChoice ? 'Đang nghe…' : turn.question.confirmLabel ?? '✓ Chọn đáp án';
-    ui.primary.classList.toggle('is-listening', hearingChoice);
-    ui['answer-instruction'].textContent = hearingChoice ? 'Con nghe hết tiếng rồi chọn nhé.'
-        : turn.question.type === 'pair' && selectedCount < 2 ? `Chọn ${2 - selectedCount} tranh nữa nhé`
-        : selectedCount ? turn.question.type === 'water' ? 'Chạm bình tưới để hoa nở' : 'Bấm dấu tích để chọn' : `Chạm ${turn.question.options.some(o=>o.picture) ? 'tranh' : 'loa'} để nghe`;
-    renderListeningSteps();
-}
+function syncConfirmation(){if(stage!=='question'||!turn||turn.finished)return;ui.primary.hidden=true;ui['answer-instruction'].hidden=true;}
 
-function renderListeningSteps() {
-    if (stage !== 'question' || !turn.audible || turn.finished) return;
-    const instruction = ui['answer-instruction'];
-    const text = instruction.textContent;
-    instruction.replaceChildren();
-    const path = element('span', 'listening-path');
-    path.setAttribute('aria-hidden', 'true');
-    const ready = turn.selected && !(soundOn && voiceVolume > 0 && audioOwner && ui.choices.contains(audioOwner));
-    for (const [index, name] of ['rabbit', 'speaker-high', 'check'].entries()) {
-        if (index) path.append(element('span', '', '→'));
-        const step = element('span', index === (ready ? 2 : 1) ? 'path-step active' : 'path-step');
-        const picture = name === 'rabbit' ? ui.help.querySelector('.rabbit-body').cloneNode(true) : icon(name);
-        if (name === 'rabbit') picture.setAttribute('class', 'artwork');
-        step.append(picture);
-        path.append(step);
-    }
-    instruction.append(path, element('span', '', text));
-}
 
 function refreshQuestion() {
     const { question, options, selected, guided } = turn;
@@ -628,12 +616,12 @@ function refreshQuestion() {
         }
         if (turn.audible) button.setAttribute('aria-pressed', String(isSelected));
     }
-    ui.primary.hidden = !turn.audible;
+    ui.primary.hidden = true;
     ui.primary.disabled = selected === null;
     ui.primary.textContent = '✓ Chọn đáp án';
     ui.repeat.textContent = 'Nghe mẫu';
     const instruction = ui['answer-instruction'];
-    instruction.hidden = !turn.audible;
+    instruction.hidden = true;
     if (!instruction.hidden) {
         instruction.textContent = selected ? 'Bấm ✓ để chọn' : 'Chạm ' + (question.type === 'picture' ? 'tranh' : 'loa') + ' để nghe';
     }
@@ -726,23 +714,13 @@ function choose(option) {
         } else playLines([option.text], 0, ui.choices.children[index]);
         return;
     }
-    if (turn.question.type === 'pair') {
-        const selected = turn.selected ?? [];
-        if (selected.includes(option)) selected.splice(selected.indexOf(option), 1);
-        else { if (selected.length === 2) selected.shift(); selected.push(option); }
-        turn.selected = selected; trackPlay(`Chọn tranh đôi ${option.text}`); refreshQuestion(); saveTurnDraft();
-        playLines([option.text], 0, ui.choices.children[turn.options.indexOf(option)]);
+    if(turn.question.type==='pair'){
+        const selected=turn.selected??[];if(selected.includes(option))selected.splice(selected.indexOf(option),1);else selected.push(option);
+        turn.selected=selected;refreshQuestion();saveTurnDraft();
+        if(selected.length===2){const keep=selected.filter(optionIsCorrect);checkAnswer(selected);if(!turn.finished){turn.selected=keep;refreshQuestion();saveTurnDraft();}}
         return;
     }
-    if (turn.audible) {
-        const label = option.picture ? 'Tranh' : turn.question.type === 'sort' ? 'Nhà' : turn.question.type === 'water' ? 'Hoa' : 'Loa';
-        trackPlay(`${label} ${turn.options.indexOf(option) + 1} (${option.text})`);
-        turn.selected = option;
-        refreshQuestion();
-        saveTurnDraft();
-        playLines([option.text], 0, ui.choices.children[turn.options.indexOf(option)]);
-        return;
-    }
+    if(turn.audible){turn.selected=option;checkAnswer(option);return;}
     const label = turn.question.type === 'build' ? 'Chạm chữ' : 'Chọn thẻ';
     trackPlay(`${label} ${option.text} (${option.text === expected() ? 'đúng' : 'sai'})`);
     checkAnswer(option);
@@ -755,6 +733,8 @@ function checkAnswer(option) {
         for (const tried of (Array.isArray(option) ? option : [option])) if (!optionIsCorrect(tried)) turn.tried.add(tried.text);
         turn.guided = turn.guided || turn.misses >= 2;
         turn.selected = null;
+        ui.feedback.dataset.kind='retry';
+        playChildFeedback('retry');
         ui.feedback.textContent = turn.guided ? (turn.question.type === 'thinking' ? turn.question.hint : modelLine) : `${retryLine} ${turn.question.hint}`;
         refreshQuestion();
         saveTurnDraft();
@@ -795,14 +775,14 @@ function checkAnswer(option) {
     renderSample();
     drawFlower();
     celebrate(answerBounds);
+    renderSpellingResult();
+    renderReadingPractice();
     playSuccess(true);
 }
 
 function playSuccess(withCue = false) {
-    const cue = bloomed >= 3 ? bloomCue : successCue;
-    const lines = [...(withCue ? [cue, turn.praise] : []), turn.question.success];
-    if (turn.question.answerSpeech) lines.push(turn.question.answerSpeech);
-    if (lesson.subject !== 'math') lines.push(lesson.rhyme);
+    const lines=[...(withCue?['cue:applause',turn.praise]:[]),turn.question.success];
+    if(lesson.subject!=='math')lines.push(...spellingLines());
     playLines(lines, samplePause);
 }
 
@@ -995,6 +975,7 @@ function toggleSound() {
         replay();
     } else {
         stopAudio();
+        childFeedbackAudio.pause();readingPlayback.pause();
         farmSounds.stop();
         buttonTap.pause();
         buttonTap.currentTime = 0;
@@ -1010,6 +991,7 @@ const voicePreview = document.getElementById('voice-preview');
 voiceRegionControl.value = voiceRegion;
 function previewVoice() {
     if (!soundOn) {
+        childFeedbackAudio.pause();readingPlayback.pause();
         ui.feedback.textContent = 'Âm thanh đang tắt. Bật âm thanh để nghe thử giọng nhé.';
         return;
     }
@@ -1055,6 +1037,7 @@ function syncMusicControls() {
     ui.music.setAttribute('aria-label', enabled ? 'Nhạc nền: đang bật. Tắt nhạc nền' : 'Nhạc nền: đang tắt. Bật nhạc nền');
     ui.music.title = waiting ? 'Nhạc đã bật và sẽ phát khi con chạm màn hình. Bấm để tắt nhạc.' : enabled ? 'Tắt nhạc nền' : 'Bật nhạc nền';
     ui['music-label'].textContent = enabled ? 'Tắt nhạc' : 'Bật nhạc';
+    document.getElementById('music-icon').src=`assets/icons/${enabled?'music-notes':'music-notes-slash'}.svg`;
 }
 gardenMusic.onStateChange = syncMusicControls;
 syncMusicControls();

@@ -1,11 +1,11 @@
-# Vườn Vần — thiết kế hiện tại
+# Vườn Bé Khám Phá — thiết kế hiện tại
 
 Web tĩnh HTML/CSS/JavaScript cho bé khoảng 4 tuổi chưa biết đọc. Giữ khu vườn cầu vồng, font Nunito local, Thỏ và bộ SVG local. Không chuyển sang Unity/React/Tailwind chỉ để theo mặc định của skill.
 
 ## Bài học và một lượt chơi
 
 - 5 vần: an, am, en, at, on. Tiếng mẫu: bàn/đàn; cam/thảm; đèn/sen; bát/quạt; nón/lon. Dấu thanh không đổi vần; dấu mũ/dấu trăng có thể đổi nguyên âm nên không bỏ chúng khi rà từ.
-- Ngân hàng 10 kiểu cho mỗi vần: nghe chọn loa, tìm thẻ giống mẫu, nghe vần chọn tranh, ghép chữ theo mẫu, điền chữ thiếu, lật thẻ tìm cặp, đưa tiếng về nhà, tưới hoa, nghe tên chọn tranh, chọn hai tranh cùng vần.
+- Ngân hàng mỗi vần có9 câu đang dùng/8kiểu: thẻ giống mẫu, nghe tên chọn tranh (hai tiếng), ghép chữ, điền chữ thiếu, lật thẻ, đưa tiếng về nhà, tưới hoa, chọn đôi. Giữ10 ID để migration, câu nghe hai loa đã nghỉ dùng.
 - Chọn 5 kiểu khác nhau theo nhóm: khởi động dễ; nghe; nhận diện/nhà/hoa; ghép/điền; thử thách nhẹ hoặc câu dễ. Tối đa một câu lật thẻ/chọn đôi. Không xáo lại khi chơi dở. Lượt mới tránh trùng nguyên bộ trước đó.
 - Mỗi màn một nhiệm vụ, mẫu luôn ở trước mắt và chạm mẫu được để nghe lại riêng vần, chạm thay kéo-thả. Ghép có tối đa 3 chữ chọn; điền chữ chỉ 2. Lật 4 thẻ không có đồng hồ hoặc tự úp nhanh; Thỏ có thể mở các thẻ đúng. Chọn đôi có hai ô giỏ minh họa và giữ lựa chọn đầu khi nghe tranh tiếp theo.
 - Hoàn thành 5 câu là hoàn thành lượt chơi, không phải chứng nhận đã thuộc vần. Không tính giờ, không phạt, không khóa bài, không tự bắt đầu lượt kế tiếp.
@@ -37,7 +37,7 @@ Web tĩnh HTML/CSS/JavaScript cho bé khoảng 4 tuổi chưa biết đọc. Gi�
 - Bắc hiện tại: **Trúc Ly**, preset nữ miền Bắc VieNeu-TTS v3 Turbo, người dùng chọn ngày 20/11/2026. 39 WAV tại `audio/bac/`, thông tin tại `voice-manifest.json`. Làm chậm nhẹ 10% giữ cao độ.
 - Nam hiện tại: **Thỏ Nam**, VoiceStudio/VoxCPM2, 37 WAV tại `audio/nam/`. Tham chiếu `voice-samples/tho-mien-nam.wav`. Giọng Nam chưa có xác nhận nghe về chất giọng từ người dùng.
 - Thỏ Nhẹ cũ (`voice-samples/tho-nhe.wav`, WAV root `audio/`) được giữ để khôi phục; người dùng nhận xét lệch giọng Bắc, nên không dùng làm Bắc mặc định nữa. Hai mẫu VoxCPM2 Bắc Hà Nội 1/2 cũng bị người dùng loại.
-- Chọn Bắc/Nam chỉ lưu và dừng giọng cũ; không tự phát. Muốn thử phải bấm Nghe thử. Giữ tiến độ khi đổi giọng. Âm lượng giọng 0–100%, mặc định 100%, lưu riêng; mức 0% không khóa xác nhận chờ tiếng không nghe được.
+- Chọn Bắc/Nam chỉ lưu và dừng giọng cũ; không tự phát. Muốn thử phải bấm Nghe thử. Giữ tiến độ khi đổi giọng. Âm lượng giọng 0–100%, mặc định 100%, lưu riêng; mức 0% vẫn chọn đáp án/chấm được ngay.
 - Vần/tiếng riêng có WAV riêng, không nối thêm câu nhắc tích. Câu hướng dẫn cách âm mẫu 550ms. Bộ G2P song ngữ có thể coi an/am/at/cam là tiếng Anh; các âm mẫu này đã ép phoneme tiếng Việt trong bộ Bắc. Xem docs/VOICE_PIPELINE.md; không bỏ qua bước này khi tạo lại.
 - SFX `cue:` luôn ở root `audio/`, không đổi theo vùng. Tiếng bấm nút dùng kênh Audio riêng; khoảng trống chỉ 25% mức nút thường, nhỏ thêm khi có giọng, không phát đôi ở cảm ứng. Tắt âm thanh dừng voice và SFX; nhạc có nút riêng.
 - Nhạc Web Audio gốc mặc định bật; thử autoplay, nếu bị chặn thì chờ lần chạm/phím đầu. Chủ động tắt không bị chạm khác bật lại. Âm lượng 0–100%, mặc định 80%, nhớ mức chọn. Giảm còn 22% dưới lời đọc; dừng trong câu hỏi và khi ẩn tab.
@@ -159,3 +159,19 @@ Web tĩnh HTML/CSS/JavaScript cho bé khoảng 4 tuổi chưa biết đọc. Gi�
 - Chỉ điều khiển được inset: HUD/cài đặt/chọn khu/nút về vườn theo safe-area-inset-top; Thỏ/điều hướng theo bottom; bề ngang né trái/phải khi xoay. Dải đặt level vẫn đo vị trí DOM thực nên tự theo các khoảng này. Không khóa zoom và không giả lập/vẽ đè thanh Safari.
 - Safari có thể tự tô màu giao diện trình duyệt; không cam kết ảnh nền sẽ thay thế hoàn toàn vùng status/address bar. Cần kiểm chứng trên phiên bản iOS thật của người dùng. Tham khảo chính thức: https://webkit.org/blog/7929/designing-websites-for-iphone-x/ và https://webkit.org/blog/11989/new-webkit-features-in-safari-15/.
 - QA .tools/check-safe-area.cjs: Chrome, 6 cỡ màn hình, mô phỏng inset 20–59px trên/21–34px dưới và inset ngang; 60 trạng thái bản đồ, màn bài/cài đặt. check-map-clearance và check-unified-ui kiểm tra hồi quy inset=0. Đây không phải kiểm chứng Safari trên thiết bị thật.
+
+## Cập nhật trải nghiệm bé — 20/11/2026
+
+Quy tắc trong mục này thay thế các hướng dẫn cũ về nghe hai loa/chọn rồi xác nhận. Tên hiển thị là Vườn Bé Khám Phá, không đổi khóa localStorage/origin. Mỗi vần giữ 10 ID migration, 9 câu được chọn/8 kiểu, mỗi lượt 5 kiểu khác nhau. :listen nghỉ dùng, bản lưu cũ hiển thị dạng nghe tiếng chọn tranh và bỏ draft loa cũ.
+
+Chạm một đáp án là chấm; chọn đôi đủ hai hình là chấm, giữ hình đúng khi chọn sai; ghép chữ và lật thẻ vẫn cần nhiều chạm theo nội dung. Không tự chuyển bài. Sai có màu hổ phách, ký hiệu thử lại và chime nhẹ; đúng có dấu tích lớn, 26 hạt giấy, tiếng vỗ tay tổng hợp, lời khen và đánh vần sau kết quả. Reduced motion giữ dấu tích nhưng bỏ chuyển động. Không gọi hiệu ứng tổng hợp là bản ghi vỗ tay thật.
+
+Giọng nói phát .82 giữ cao độ, nghỉ thêm160ms giữa câu; cue phát1. Đặt defaultPlaybackRate trước src và playbackRate sau src để trình duyệt không reset tốc độ. phonics-spelling.js có15 kế hoạch cho5 vần/10 tiếng; audio/spelling có15 đoạn/giọng, audio/learning có2 lời chỉ dẫn mới/giọng. Trên màn đúng chỉ giữ một nút Nghe Thỏ đánh vần, ẩn mẫu/đáp án trùng để rút chiều dài.
+
+Tập đọc là ghi âm/nghe lại, không chấm. Người dùng đã từ chối dịch vụ bên ngoài ở giai đoạn này. Bấm Đọc thử mới xin micro; tối đa6giây, MediaRecorder/Blob tạm trong RAM, URL bị hủy khi đổi màn/ẩn tab. Track dừng cả khi quyền mic trả về trễ sau điều hướng. Không gửi audio/transcript, không lưu audio vào nhật ký. Nhạc và lời dừng trong lúc ghi; thiết bị từ chối/không hỗ trợ vẫn bấm Câu tiếp theo bình thường. QA dùng fake device, không micro thật.
+
+child-experience.css tải sau safe-area.css, đổi ảnh bằng --farm-scene theo html[data-subject]. Toán có math-world.webp xanh bạc hà với cây hình học; học vần giữ world-map.webp. Logo hai dòng ở màn hẹp; nốt nhạc và loa có icon tắt riêng. Nền vẫn phủ cả root/body/safe area khi cuộn màn kết quả.
+
+manifest.webmanifest + meta apple-mobile-web-app-capable/status-bar-style black-translucent + icon180/192/512 cấu hình mở toàn màn từ Home Screen. app-mode.js chỉ hướng dẫn trên iOS tab thường, ẩn khi installed. Không thêm service worker/offline cache; không hứa kiểm soát Safari chrome. Ứng dụng Home Screen có thể dùng storage riêng; hướng dẫn cài nói rõ điều này.
+
+Kiểm chứng hiện tại: tests/validate-thinking.cjs, validate-spelling.cjs, validate-app-shell.cjs portable; .tools/check-child-flow.cjs kiểm tra45câu và2500deck, âm đánh vần sau đúng/tốc độ thực. check-child-platform kiểm tra4trạng thái icon, guide iOS/installed và từ chối micro. Hồi quy safe-area60trạng thái, map144trạng thái, cài đặt5viewport, Sudoku/reset. Ảnh mô phỏng320/390/ngang/desktop đã rà; chưa nghe thử với bé hoặc kiểm tra iPhone thật. Script expanded game/audio cũ có giả định xác nhận, cần cập nhật trước khi dùng lại.

@@ -1,0 +1,231 @@
+{
+  "region": "nam",
+  "voice": "Thỏ Nam",
+  "rate": 48000,
+  "pause_seconds": 0.28,
+  "synthetic": true,
+  "clips": [
+    {
+      "text": "spell:an",
+      "word": "an",
+      "tokens": [
+        "a",
+        "nờ",
+        "an"
+      ],
+      "file": "9d18ce62.wav",
+      "seconds": 2.552,
+      "sha256": "52d30d3889f64f1605d14e4268de4dcfe2a909333794f722bd49e281f6e6d310"
+    },
+    {
+      "text": "spell:am",
+      "word": "am",
+      "tokens": [
+        "a",
+        "mờ",
+        "am"
+      ],
+      "file": "9c18cccf.wav",
+      "seconds": 2.547,
+      "sha256": "3d5a3b7b55c6bc46804edb250f199eab39f51a51b94841ce1102b8a9570aa6fc"
+    },
+    {
+      "text": "spell:en",
+      "word": "en",
+      "tokens": [
+        "e",
+        "nờ",
+        "en"
+      ],
+      "file": "7d23295e.wav",
+      "seconds": 2.564,
+      "sha256": "5dc226bc038295849d79caf84d6bf9fa76a53c2ca5bcf0638f6ab4aaea109af9"
+    },
+    {
+      "text": "spell:at",
+      "word": "at",
+      "tokens": [
+        "a",
+        "tờ",
+        "at"
+      ],
+      "file": "9318bea4.wav",
+      "seconds": 2.962,
+      "sha256": "4dcb0b291b11778668f3d783088c32fc6d3cdc3fd9c4a103d7cf2be663c7f5e8"
+    },
+    {
+      "text": "spell:on",
+      "word": "on",
+      "tokens": [
+        "o",
+        "nờ",
+        "on"
+      ],
+      "file": "9d145134.wav",
+      "seconds": 2.597,
+      "sha256": "6147ec6b8d0b21925b586b7cc65e38296b7ae41c6a553de04de6777f867301d2"
+    },
+    {
+      "text": "spell:bàn",
+      "word": "bàn",
+      "tokens": [
+        "a",
+        "nờ",
+        "an",
+        "bờ",
+        "an",
+        "ban",
+        "huyền",
+        "bàn"
+      ],
+      "file": "a04b6757.wav",
+      "seconds": 7.086,
+      "sha256": "ef9769c7e893d225b2583a46c40ef6ee786af306d57ae2b06bb30d6f29a2dbba"
+    },
+    {
+      "text": "spell:đàn",
+      "word": "đàn",
+      "tokens": [
+        "a",
+        "nờ",
+        "an",
+        "đờ",
+        "an",
+        "đan",
+        "huyền",
+        "đàn"
+      ],
+      "file": "594b1ca2.wav",
+      "seconds": 7.137,
+      "sha256": "0cc61e7640d72bf4fb806acf76b6285548bf24ad41614d4f75e0b69a507b9c35"
+    },
+    {
+      "text": "spell:cam",
+      "word": "cam",
+      "tokens": [
+        "a",
+        "mờ",
+        "am",
+        "cờ",
+        "am",
+        "cam"
+      ],
+      "file": "32433dc0.wav",
+      "seconds": 5.281,
+      "sha256": "89ce946f17e1bd5556f6117c417faf5627f5c9f90776436edf025467b1f6cc06"
+    },
+    {
+      "text": "spell:thảm",
+      "word": "thảm",
+      "tokens": [
+        "a",
+        "mờ",
+        "am",
+        "thờ",
+        "am",
+        "tham",
+        "hỏi",
+        "thảm"
+      ],
+      "file": "fb26bbb5.wav",
+      "seconds": 6.921,
+      "sha256": "d1e89a3710f36d5f4e25ec506faf08ea1b03f6da34c28c99e643188118861236"
+    },
+    {
+      "text": "spell:đèn",
+      "word": "đèn",
+      "tokens": [
+        "e",
+        "nờ",
+        "en",
+        "đờ",
+        "en",
+        "đen",
+        "huyền",
+        "đèn"
+      ],
+      "file": "3937628a.wav",
+      "seconds": 7.175,
+      "sha256": "8372827dd3c4b1e96d9bce21b7b10662146711c5df0c3fd9a19a6022bedca8ca"
+    },
+    {
+      "text": "spell:sen",
+      "word": "sen",
+      "tokens": [
+        "e",
+        "nờ",
+        "en",
+        "sờ",
+        "en",
+        "sen"
+      ],
+      "file": "24e11e4d.wav",
+      "seconds": 5.629,
+      "sha256": "c347f43164ab49d9919a59b1dd248402f5b69cd1dad2ac61f83f466f92c746ef"
+    },
+    {
+      "text": "spell:bát",
+      "word": "bát",
+      "tokens": [
+        "a",
+        "tờ",
+        "at",
+        "bờ",
+        "at",
+        "bát"
+      ],
+      "file": "a4492f0c.wav",
+      "seconds": 5.961,
+      "sha256": "85cb291ee3625c40e8ebb48fdcdb4672cc0bb18b1e99011297c40ab1c365ad88"
+    },
+    {
+      "text": "spell:quạt",
+      "word": "quạt",
+      "tokens": [
+        "a",
+        "tờ",
+        "at",
+        "quờ",
+        "at",
+        "quát",
+        "nặng",
+        "quạt"
+      ],
+      "file": "51d4ed72.wav",
+      "seconds": 7.442,
+      "sha256": "ff52617486416b2bcc4ea86a5830ec45d50a3b5d87e6a8bafb0ce25f7c736934"
+    },
+    {
+      "text": "spell:nón",
+      "word": "nón",
+      "tokens": [
+        "o",
+        "nờ",
+        "on",
+        "nờ",
+        "on",
+        "non",
+        "sắc",
+        "nón"
+      ],
+      "file": "ec178ae4.wav",
+      "seconds": 6.698,
+      "sha256": "d0cda9cb90519588435d7ab04035c32a4648af0d65845c5588da7177a4b1ca73"
+    },
+    {
+      "text": "spell:lon",
+      "word": "lon",
+      "tokens": [
+        "o",
+        "nờ",
+        "on",
+        "lờ",
+        "on",
+        "lon"
+      ],
+      "file": "31fba6fa.wav",
+      "seconds": 5.321,
+      "sha256": "cfba577eec7dd5920cb2a4908a440a1d258f8d2e96637a79fbfe627b7732656a"
+    }
+  ]
+}
