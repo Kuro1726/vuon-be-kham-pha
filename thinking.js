@@ -152,6 +152,25 @@ const topViewPool=[
  topViewQuestion('top-view-five-a',['green','red','blue','yellow','purple']),
  topViewQuestion('top-view-five-b',['blue','yellow','purple','green','red'])
 ];
+// Each distractor needs two or three edits; only one choice needs exactly one.
+const detailColors={red:'đỏ',blue:'xanh dương',green:'xanh lá',yellow:'vàng'};
+function oneDetailQuestion(id,object,target,property){
+ const noun=object==='hat'?'Mũ':'Túi',other=target.color==='blue'?'red':'blue';
+ const keys=[property,...['color','bow','dots'].filter(key=>key!==property)];
+ const variant=count=>{const v={kind:'accessory',object,...target};for(const key of keys.slice(0,count))v[key]=key==='color'?other:!v[key];return v;};
+ const describe=v=>`${noun} ${detailColors[v.color]}, ${v.bow?'có nơ':'không có nơ'}, ${v.dots?'có chấm':'không có chấm'}`;
+ const options=[3,2,1].map(n=>{const v=variant(n);return sceneOption(describe(v),v);});
+ return challenge(tq(id,'one-detail','Sửa đúng một chi tiết',`${noun} cần màu ${detailColors[target.color]}, ${target.bow?'có nơ':'không có nơ'} và ${target.dots?'có chấm':'không có chấm'}. ${noun} nào chỉ cần sửa đúng một chi tiết?`,{kind:'one-detail',object,target},options,options[2].text,'Con so từng hình với ba yêu cầu. Chọn hình chỉ khác một chi tiết nhé.',challengeSuccess));
+}
+const oneDetailPool=[
+ oneDetailQuestion('detail-hat-red','hat',{color:'red',bow:true,dots:false},'dots'),
+ oneDetailQuestion('detail-hat-blue','hat',{color:'blue',bow:false,dots:true},'color'),
+ oneDetailQuestion('detail-hat-green','hat',{color:'green',bow:true,dots:true},'bow'),
+ oneDetailQuestion('detail-hat-yellow','hat',{color:'yellow',bow:false,dots:false},'color'),
+ oneDetailQuestion('detail-bag-blue','bag',{color:'blue',bow:true,dots:false},'bow'),
+ oneDetailQuestion('detail-bag-red','bag',{color:'red',bow:false,dots:true},'dots'),
+ oneDetailQuestion('detail-bag-green','bag',{color:'green',bow:true,dots:true},'color')
+];
 const thinkingSections=[
  {id:'observe-shapes',label:'Quan sát',title:'Quan sát & hình',symbol:'◉'},
  {id:'numbers',label:'Số & tính',title:'Số & phép tính',symbol:'123'},
@@ -159,6 +178,7 @@ const thinkingSections=[
 ];
 const thinkingLessons=[
  ['observe','Tìm bạn','Quan sát chi tiết',observePool,5,'observe-shapes'],
+ ['one-detail','Sửa một điểm','Sửa đúng một chi tiết',oneDetailPool,4,'observe-shapes'],
  ['logic','Quy luật','Hình và quy luật',logicPool,5,'observe-shapes'],
  ['top-view','Nhìn từ trên','Nhìn từ trên xuống',topViewPool,5,'observe-shapes'],
  ['arithmetic','Cộng trừ','Cộng trừ và số còn thiếu',arithmeticPool,6,'numbers'],
@@ -172,6 +192,7 @@ const thinkingLessons=[
 thinkingSpeech.add(thinkingHelp);
 function chooseThinkingRound(entry,previous=[]){
  const size=entry.roundSize,pool=entry.questionPool,pick=items=>shuffled(items)[0];let chosen=[];
+ if(entry.rhyme==='thinking-one-detail')return shuffled(['hat','bag'].flatMap(object=>shuffled(pool.filter(q=>q.model.object===object)).slice(0,2)));
  if(entry.rhyme==='thinking-sudoku')return [pick(pool.filter(q=>q.model.holes.length===5)),pick(pool.filter(q=>[6,7].includes(q.model.holes.length))),pick(pool.filter(q=>q.model.holes.length>=8))];
  if(entry.rhyme==='thinking-top-view')return [pick(pool.filter(q=>q.model.colors.length===2)),pick(pool.filter(q=>q.model.colors.length===3)),pick(pool.filter(q=>q.model.colors.length===4)),...shuffled(pool.filter(q=>q.model.colors.length===5))];
  if(entry.rhyme==='thinking-number-stories')chosen=['two-changes','parking','hidden-balls','hidden-coins'].map(f=>pick(pool.filter(q=>q.model.family===f)));
@@ -208,6 +229,7 @@ function thinkingDiagram(v){const svg=thinkingSvg('svg',{viewBox:v.zoom?(v.kind=
  return svg;}
 function thinkingCountGroup(n,key,removed=0){const group=element('span','thinking-token-row');turn.counted??=new Map();for(let i=0;i<n;i++){const crossed=i>=n-removed,id=`${key}-${i}`,button=element('button',`thinking-count-token${crossed?' removed':''}`);button.type='button';button.disabled=crossed;button.setAttribute('aria-label',crossed?'Hình đã bớt đi':'Chạm hình để đếm');const art=thinkingSvg('svg',{viewBox:'0 0 50 50','aria-hidden':'true'});art.append(thinkingShape({shape:'circle',color:crossed?'red':'blue'},25,25,19));if(crossed)art.append(thinkingSvg('path',{d:'M8 8 42 42M42 8 8 42',stroke:'#a44f42','stroke-width':4,'stroke-linecap':'round'}));button.append(art);const badge=element('span','count-badge');if(turn.counted.has(id)){badge.textContent=turn.counted.get(id);button.classList.add('counted');}button.append(badge);button.addEventListener('click',()=>{if(!turn.counted.has(id))turn.counted.set(id,turn.counted.size+1);const value=turn.counted.get(id);badge.textContent=value;button.classList.add('counted');saveTurnDraft();trackPlay(`Đếm hình ${value}`);playLines([thinkingCountLines[value-1]],0,button);});group.append(button);}return group;}
 function thinkingVisual(v,interactive=false){const box=element('span','thinking-visual');box.setAttribute('aria-hidden','true');if(!v)return box;
+ if(['one-detail','accessory'].includes(v.kind))return oneDetailVisual(v);
  if(['number-story','story-count'].includes(v.kind))return numberStoryVisual(v);
  if(['order-row','swap-task','change-task','flag','robot'].includes(v.kind))return twoStepVisual(v);
  if(v.kind==='sprite'||v.kind==='event'){box.classList.add(v.kind==='sprite'?'thinking-sprite':'thinking-event');const cols=v.kind==='sprite'?4:3,rows=v.kind==='sprite'?3:1;box.style.backgroundPosition=`${(v.index%cols)/(cols-1)*100}% ${rows===1?0:Math.floor(v.index/cols)/(rows-1)*100}%`;return box;}
@@ -219,7 +241,7 @@ function thinkingVisual(v,interactive=false){const box=element('span','thinking-
  return box;}
 function renderThinkingSample(){const {question,finished}=turn;if(question.skill==='sudoku'){ui.sample.replaceChildren();const filled=finished?question.model.holes.length:question.model.holes.filter(i=>turn.sudokuFilled?.[i]!==undefined).length;const status=element('p','sudoku-fill-progress',`Đã điền ${filled}/${question.model.holes.length} ô`);status.setAttribute('role','status');ui.sample.append(status,element('p','sudoku-select-note',finished?'':turn.sudokuCell===null?'Con chọn một ô để điền hoặc sửa nhé.':'Con chọn hình cho ô đang viền xanh nhé.'),renderSudokuGrid(question.model,finished));ui.sample.hidden=false;ui['answer-reveal'].replaceChildren();ui['answer-reveal'].hidden=true;return;}ui.sample.replaceChildren();ui.sample.hidden=finished||!question.model;if(!ui.sample.hidden)ui.sample.append(thinkingVisual(question.model,true));const reveal=ui['answer-reveal'];reveal.replaceChildren();reveal.hidden=!finished;if(finished){const correct=question.options.find(o=>o.text===question.answer);reveal.append(thinkingVisual(correct.visual));}}
 function renderThinkingKeepsakes(){ui.keepsakes.hidden=false;ui.keepsakes.append(element('p','keepsake-caption','Những điều con vừa khám phá'));const bed=element('div','keepsake-bed');for(const q of lesson.questions.slice(0,3)){const button=element('button','keepsake thinking-keepsake');button.type='button';button.setAttribute('aria-label',q.success);button.append(thinkingVisual(q.options.find(o=>o.text===q.answer).visual));button.addEventListener('click',()=>playLines([q.success],0,button));bed.append(button);}ui.keepsakes.append(bed);}
-function thinkingLessonIcon(entry){if(entry.rhyme==='thinking-observe'){const box=element('span','thinking-visual'),art=thinkingSvg('svg',{viewBox:'0 0 160 160','aria-hidden':'true'});art.append(thinkingSvg('circle',{cx:65,cy:60,r:40,fill:'#e1f2c8',stroke:'#638847','stroke-width':12}),thinkingSvg('path',{d:'M95 92 136 136',stroke:'#986b42','stroke-width':22,'stroke-linecap':'round'}));box.append(art);return box;}if(entry.rhyme==='thinking-logic')return thinkingVisual(rings(['green','red','blue']));if(entry.rhyme==='thinking-sudoku')return sudokuIcon();if(entry.rhyme==='thinking-top-view')return thinkingVisual(rings(['green','red','blue','yellow','purple']));if(entry.rhyme==='thinking-number-stories')return numberStoryVisual({kind:'story-count',item:'strawberry',count:3});if(entry.rhyme.startsWith('thinking-arithmetic'))return thinkingVisual({kind:'number',n:entry.rhyme.endsWith('-30')?20:3});return thinkingVisual(shape('star','yellow'));}
+function thinkingLessonIcon(entry){if(entry.rhyme==='thinking-one-detail')return oneDetailVisual({kind:'accessory',object:'hat',color:'red',bow:true,dots:false});if(entry.rhyme==='thinking-observe'){const box=element('span','thinking-visual'),art=thinkingSvg('svg',{viewBox:'0 0 160 160','aria-hidden':'true'});art.append(thinkingSvg('circle',{cx:65,cy:60,r:40,fill:'#e1f2c8',stroke:'#638847','stroke-width':12}),thinkingSvg('path',{d:'M95 92 136 136',stroke:'#986b42','stroke-width':22,'stroke-linecap':'round'}));box.append(art);return box;}if(entry.rhyme==='thinking-logic')return thinkingVisual(rings(['green','red','blue']));if(entry.rhyme==='thinking-sudoku')return sudokuIcon();if(entry.rhyme==='thinking-top-view')return thinkingVisual(rings(['green','red','blue','yellow','purple']));if(entry.rhyme==='thinking-number-stories')return numberStoryVisual({kind:'story-count',item:'strawberry',count:3});if(entry.rhyme.startsWith('thinking-arithmetic'))return thinkingVisual({kind:'number',n:entry.rhyme.endsWith('-30')?20:3});return thinkingVisual(shape('star','yellow'));}
 
 function sudokuIcon(){const box=element('span','thinking-visual'),svg=thinkingSvg('svg',{viewBox:'0 0 130 130','aria-hidden':'true'});for(let i=0;i<25;i++){svg.append(thinkingSvg('rect',{x:3+(i%5)*25,y:3+Math.floor(i/5)*25,width:23,height:23,rx:4,fill:i%3?'#fff5db':'#8bc175',stroke:'#8a7653','stroke-width':1.5}));}box.append(svg);return box;}
 function ensureSudokuTurn(){const m=turn.question.model;turn.sudokuFilled??={};if(!m.holes.includes(turn.sudokuCell))turn.sudokuCell=null;}
@@ -271,4 +293,30 @@ function numberStoryVisual(v){
  if(v.family==='hidden-balls'){for(let i=0;i<3;i++){svg.append(thinkingSvg('rect',{x:26+i*67,y:6,width:65,height:108,rx:9,fill:i%2?'#e1d8a3':'#d1d5a3',stroke:'#a58e60','stroke-width':3}),thinkingSvg('path',{d:`M${58+i*67} 97V27m0 30q-24-4-17-20 16 2 17 20m0 17q23-5 19-22-17 3-19 22`,fill:'#98b281',stroke:'#7c9d6d','stroke-width':2}));}scene.append(svg,numberStoryVisual({kind:'story-count',item:v.item,count:v.visible}));box.append(element('span','story-caption','Nhìn thấy phía trước'),scene);}
  else{svg.setAttribute('viewBox','20 0 150 130');svg.append(thinkingSvg('path',{d:'M72 27q-7-20 6-22 10 12 20 0 17 15 13 22 38 61 8 86-38 15-78-1-20-22 31-85Z',fill:'#8fa9c4',stroke:'#5f7d99','stroke-width':3}),thinkingSvg('path',{d:'M70 29q20 9 43 0m-20 5 22 27m-20-26L80 61',fill:'none',stroke:'#e0bc76','stroke-width':6,'stroke-linecap':'round'}),thinkingSvg('text',{x:86,y:91,'text-anchor':'middle','font-size':40,'font-weight':900,fill:'#fff8dc'},'?'));const table=numberStoryVisual({kind:'story-count',item:v.item,count:v.visible});scene.append(table,svg);box.append(element('span','story-caption','Trên bàn và trong túi'),scene);}
  return box;
+}
+
+
+function detailAccessorySvg(v){
+ const svg=thinkingSvg('svg',{viewBox:'0 0 200 150','aria-hidden':'true'}),fill=thinkingPalette[v.color],stroke='#78664f';
+ if(v.object==='bag')svg.append(thinkingSvg('path',{d:'M68 55V38a32 32 0 0 1 64 0v17',fill:'none',stroke,'stroke-width':9}),thinkingSvg('rect',{x:40,y:46,width:120,height:94,rx:17,fill,stroke,'stroke-width':3}));
+ else svg.append(thinkingSvg('ellipse',{cx:100,cy:116,rx:88,ry:24,fill,stroke,'stroke-width':3}),thinkingSvg('path',{d:'M48 111Q49 28 100 28Q151 28 152 111Z',fill,stroke,'stroke-width':3}),thinkingSvg('path',{d:'M51 100Q100 111 149 100',fill:'none',stroke,'stroke-width':4}));
+ if(v.dots)for(const [x,y]of [[75,61],[100,58],[125,61],[71,82],[96,80],[123,82]])svg.append(thinkingSvg('circle',{cx:x,cy:y,r:5.5,fill:'#fff9e8',stroke:'#78664f','stroke-width':.6}));
+ if(v.bow)twoStepBow(svg,131,107,12);
+ return svg;
+}
+function oneDetailVisual(v){
+ const box=element('span','thinking-visual one-detail-visual');box.setAttribute('aria-hidden','true');
+ if(v.kind==='accessory'){box.dataset.object=v.object;box.dataset.color=v.color;box.dataset.bow=String(v.bow);box.dataset.dots=String(v.dots);box.append(detailAccessorySvg(v));return box;}
+ box.classList.add('one-detail-requirements');box.removeAttribute('aria-hidden');box.setAttribute('role','group');box.setAttribute('aria-label','Ba yêu cầu cần có');
+ box.append(element('span','one-detail-caption',v.object==='hat'?'Chiếc mũ cần':'Chiếc túi cần'));
+ const row=element('span','one-detail-clues');
+ for(const key of ['color','bow','dots']){
+  const value=v.target[key],chip=element('span','one-detail-clue'),svg=thinkingSvg('svg',{viewBox:'0 0 64 54','aria-hidden':'true'});
+  if(key==='color')svg.append(thinkingSvg('rect',{x:9,y:7,width:46,height:40,rx:11,fill:thinkingPalette[value],stroke:'#78664f','stroke-width':2}));
+  if(key==='bow')twoStepBow(svg,32,27,12);
+  if(key==='dots')for(const [x,y]of [[21,17],[43,17],[21,38],[43,38]])svg.append(thinkingSvg('circle',{cx:x,cy:y,r:6,fill:'#fff9e8',stroke:'#78664f','stroke-width':2}));
+  if(key!=='color'&&!value)svg.append(thinkingSvg('path',{d:'M7 5 57 49',stroke:'#a14f43','stroke-width':5,'stroke-linecap':'round'}));
+  chip.append(svg,element('span','',key==='color'?detailColors[value]:key==='bow'?(value?'Có nơ':'Không nơ'):(value?'Có chấm':'Không chấm')));row.append(chip);
+ }
+ box.append(row);return box;
 }

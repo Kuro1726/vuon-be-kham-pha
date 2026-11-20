@@ -2,7 +2,7 @@
 
 ## Hiện trạng áp dụng
 
-Game có10vần và10nhóm toán (103câu/bảng toán), tổng20level. Mỗi lượt vần5câu; toán3–6câu/bảng theo level. Quy tắc chính tại docs/MATH_STRUCTURE.md; lượt đang dở giữ độ dài cũ. Các mục bổ sung bên dưới ghi lại lịch sử; khi số lượng cũ khác nhau, dùng hiện trạng này và mục cập nhật mới nhất. ID/progress cũ phải giữ nguyên.
+Game có10vần và11nhóm toán (110câu/bảng toán), tổng21level. Mỗi lượt vần5câu; toán3–6câu/bảng theo level. Quy tắc chính tại docs/MATH_STRUCTURE.md; lượt đang dở giữ độ dài cũ. Các mục bổ sung bên dưới ghi lại lịch sử; khi số lượng cũ khác nhau, dùng hiện trạng này và mục cập nhật mới nhất. ID/progress cũ phải giữ nguyên.
 
 ## Tham khảo công cụ khi phù hợp với nhiệm vụ
 
@@ -43,9 +43,9 @@ Tự cân nhắc các repo trên khi đúng loại công việc. Đây là danh 
 - Tương tác cảnh: đọc mục Phản hồi đồ vật trong DESIGN.md; không áp transform :active chung lên .farm-prop. Giữ nước trong mặt hồ, cây không bật khỏi gốc. Farm sounds ở farm-sound.js/audio/farm, cùng mute, không ngắt voice; QA .tools/check-farm-play.cjs.
 
 
-Khu Toán tư duy: thinking.js/thinking.css, 10 nhóm/103 câu gồm cộng trừ nhiều bước đến 9 và mật mã ≤8. Giữ tách tiến độ với 10 vần. Đọc mục Khu Toán tư duy trong DESIGN.md; QA check-thinking-game.cjs và check-thinking-flow.cjs.
+Khu Toán tư duy: thinking.js/thinking.css, 11 nhóm/110 câu gồm cộng trừ nhiều bước đến 9 và mật mã ≤8. Giữ tách tiến độ với 10 vần. Đọc mục Khu Toán tư duy trong DESIGN.md; QA check-thinking-game.cjs và check-thinking-flow.cjs.
 
-Toán mới có3phần và độ dài riêng: Tìm bạn5/Quy luật5/Nhìn từ trên5; Cộng trừ6/Chuyện số4/Dưới305; Mật mã5/Hai bước4/Mật mã khó4/Sudoku3. Giữ deck7/5cũ, không cắt hoặc nối thêm. QA tests/validate-math-paths.cjs và .tools/check-math-paths.cjs; đọc docs/MATH_STRUCTURE.md trước khi sửa lưu/tiến độ.
+Toán mới có3phần và độ dài riêng: Tìm bạn5/Sửa một điểm4/Quy luật5/Nhìn từ trên5; Cộng trừ6/Chuyện số4/Dưới305; Mật mã5/Hai bước4/Mật mã khó4/Sudoku3. Giữ deck7/5cũ, không cắt hoặc nối thêm. QA tests/validate-math-paths.cjs và .tools/check-math-paths.cjs; đọc docs/MATH_STRUCTURE.md trước khi sửa lưu/tiến độ.
 
 Sudoku hình 5×5 nằm cuối phần Suy luận: lượt mới 3 bảng, ngân hàng 7 bảng; hàng/cột không lặp, không có ô vùng. QA hiện tại .tools/check-thinking-reasoning.cjs cho kiểm tra cả bảng, sửa hình và draft sudokuFilled/sudokuCell/boardNeedsReview; check-sudoku.cjs cũ có giả định tự điền 11 ô cần cập nhật trước khi dùng. Tổng ngân hàng toán 103 câu/bảng.
 
@@ -126,3 +126,13 @@ UI hiện hành: xem DESIGN.md mục Làm rõ thao tác và phản hồi. Giữ 
 ## Địa chỉ và project — 20/11/2026
 
 Folder chính C:\Anhtupham\job\VuonBeKhamPha; repo https://github.com/Kuro1726/vuon-be-kham-pha (đổi tên cùng repository ID, private). Web chính https://vuon-be-kham-pha.pages.dev/; giữ vuon-van.pages.dev hoạt động bằng project Pages cũ. Cả hai nối main. Không đổi khóa vuon-van trong storage vì đó là định danh dữ liệu cũ. LocalStorage tách theo origin; chưa có cơ chế chuyển tiến độ giữa hai URL.
+
+
+## Sửa đúng một chi tiết — 20/11/2026
+
+- Level thinking-one-detail nằm sau Tìm bạn trong Quan sát & hình;7câu (4mũ/3túi), lượt4câu (2mũ/2túi). Tổng11nhóm toán/110câu/21level. ID/key cũ giữ nguyên, reset duyệt allLessons.
+- Model one-detail chứa object và target với color/bow/dots. Đáp án accessory khác target đúng1thuộc tính; nhiễu khác2và3, không có hình khớp0thuộc tính. Không coi màu từng chấm là thuộc tính riêng hoặc đếm mỗi chấm thành một sửa.
+- Chỉ vẽ3yêu cầu rời (màu/nơ/chấm có hoặc không), không ghép sẵn hình đích. SVG mũ/túi nhất quán, kích thước giống nhau, nhãn đáp án trung tính. Chữ và giọng đọc nêu đầy đủ3yêu cầu, kể cả phủ định.
+- Luyện độc lập chỉ đổi sang câu cùng loại mũ/túi; không hiện trước cần sửa chỗ nào. Clean pass mới nhận hoa theo luồng chung. Draft/practiceQuestionId/old decks giữ nguyên.
+- Speech111câu/giọng, chỉ bổ sung8WAV mỗi vùng từ localmodel; không đổi giọng có sẵn. Sau đổi folder, editable vieneu finder local phải trỏ VuonBeKhamPha. Khi sinh Nam, OMP/MKL/OPENBLAS_NUM_THREADS=4 tránh quá nhiều luồng; vẫn32diffusionsteps.
+- Portable validate-thinking kiểm tra khoảng cách thuộc tính1/2/3; validate-math-paths11.000deck. check-one-detail28bố cục/7câu/4câu hoàn thành; independent-practice193câu; map clearance144trạng thái và reset21level.

@@ -60,3 +60,5 @@ Hai bước: thinkingSpeech tăng85→94câu/giọng, gồm7hướng dẫn theo 
 Chuyện số: thinkingSpeech94→103câu/giọng (7prompt/2hint). Lời đọc nêu rõ tổng, thứ tự ra/vào hoặc bớt/thêm, và điều kiện không vật nào bị mang đi ở câu bóng. Không đọc số kết quả trước khi bé trả lời. generate-thinking-voices.py bac|nam bổ sung đúng file thiếu, giữ hash cũ.
 
 Tổ chức toán theo độ dài: thinkingIntro/Complete đã đổi thành câu chung “một lượt ngắn”/“những cánh hoa”, không nói7. generate-thinking-voices.py bac|nam chỉ sinh2WAV mới/giọng; manifest vẫn103câu. Lời chung đúng cả run cũ7/5và run mới3..6, không cắt nối số trong giọng. WAV bảy câu cũ giữ trên đĩa nhưng không thuộc inventory runtime hiện hành.
+
+Sửa một điểm: thinkingSpeech hiện111câu mỗi vùng; bổ sung8WAV Bắc/Nam, không ghi đè clip cũ. Khi repo đổi sang VuonBeKhamPha cần cập nhật editable vieneu finder trong venv local. Sinh VoxCPM2 dùng OMP/MKL/OPENBLAS_NUM_THREADS=4, giữ32bước và tham chiếu giọng Nam cũ.

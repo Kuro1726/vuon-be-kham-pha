@@ -1,10 +1,11 @@
 # Cơ cấu Toán tư duy hiện hành
 
-Áp dụng cho lượt mới. Ngân hàng giữ103câu/bảng và20level cả10vần; không xóa ID hoặc tiến độ cũ. Số câu là quyết định thiết kế theo độ dài thao tác, chưa phải kết luận từ thử nghiệm với trẻ.
+Áp dụng cho lượt mới. Ngân hàng có110câu/bảng và21level cả10vần; không xóa ID hoặc tiến độ cũ. Số câu là quyết định thiết kế theo độ dài thao tác, chưa phải kết luận từ thử nghiệm với trẻ.
 
 | Phần | Level theo thứ tự | Mỗi lượt mới | Cơ cấu |
 | --- | --- | --- | --- |
 | Quan sát & hình | Tìm bạn | 5 câu | 3 thử thách +2 quen, khi đủ dữ liệu |
+| Quan sát & hình | Sửa một điểm | 4 câu | 2 mũ +2 túi; chọn hình cần sửa đúng1thuộc tính |
 | Quan sát & hình | Quy luật | 5 câu | Có ma trận, dãy lặp, vị trí/kích thước; không lấy tháp vào lượt mới |
 | Quan sát & hình | Nhìn từ trên | 5 câu | 2,3,4,5,5tầng |
 | Số & phép tính | Cộng trừ | 6 câu | 3 cộng/điền số +3 trừ |
@@ -38,7 +39,7 @@ Không tính giờ/phạt/khóa bài hoặc tự chuyển câu. Giữ independen
 
 ## Kiểm chứng
 
-- Portable: tests/validate-math-paths.cjs kiểm tra10.000deck đúng count/cơ cấu/tầng/19–21ô; validate-thinking.cjs kiểm tra103câu/công thức/Sudoku/audio, validate-spelling và app-shell hồi quy.
+- Portable: tests/validate-math-paths.cjs kiểm tra11.000deck đúng count/cơ cấu/tầng/19–21ô; validate-thinking.cjs kiểm tra110câu/công thức/Sudoku/audio, validate-spelling và app-shell hồi quy.
 - .tools/check-math-paths.cjs: bảo toàn deck7/5cũ/Sudoku sai đang dở/hoa cũ thiếu flag; hoàn thành cả10độ dài mới; reload; nút nhóm5viewport/ẩn trong bài.
-- check-map-clearance144trạng thái và check-safe-area60trạng thái đã tính thanh phần mới; reset đủ20level và cache hoa. child-flow90câu/ghi âm giả vẫn qua.
+- check-map-clearance144trạng thái và check-safe-area60trạng thái đã tính thanh phần mới; reset đủ21level và cache hoa. child-flow90câu/ghi âm giả vẫn qua.
 - Các script round cũ check-math-seven/check-sudoku/check-top-view/check-number-stories/check-two-step có giả định7câu. Chỉ dùng sau khi đổi sang entry.roundSize hoặc chủ ý seed deck legacy7; không lấy chúng làm gate cho cấu trúc mới khi chưa cập nhật.

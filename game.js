@@ -742,6 +742,7 @@ function chooseIndependentQuestion(entry,current){
     let candidates=entry.questionPool.filter(q=>q!==current&&!q.retired&&q.skill!=='sudoku');
     if(entry.subject==='math'){
         candidates=candidates.filter(q=>q.skill===current.skill&&q.model?.kind===current.model?.kind);
+        if(current.model?.kind==='one-detail')candidates=candidates.filter(q=>q.model.object===current.model.object);
         if(current.model?.family)candidates=candidates.filter(q=>q.model.family===current.model.family);
         if(current.model?.kind==='swap-task')candidates=candidates.filter(q=>q.model.initial.includes('rabbit')===current.model.initial.includes('rabbit'));
         if(current.model?.kind==='change-task')candidates=candidates.filter(q=>q.model.initial.kind===current.model.initial.kind);

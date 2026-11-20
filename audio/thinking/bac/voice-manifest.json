@@ -202,6 +202,12 @@
       "sha256": "18f5c6c0f739b9d8ca39bee64730957cd1992ee43390ce72d595cd2acb3505d9"
     },
     {
+      "text": "Con so từng hình với ba yêu cầu. Chọn hình chỉ khác một chi tiết nhé.",
+      "file": "3cd33735.wav",
+      "seconds": 3.723,
+      "sha256": "7c98e1da92ee6ff33223784bdfd449a496a4d8f2823a588527fb56e3d10c3f08"
+    },
+    {
       "text": "Con so độ lớn của ba hình nhé.",
       "file": "cb35790b.wav",
       "seconds": 1.95,
@@ -394,6 +400,30 @@
       "sha256": "f416e0fca4a831dc057c5a2d49209c1d7e326236f7a8d85f380174376a4d9a50"
     },
     {
+      "text": "Mũ cần màu vàng, không có nơ và không có chấm. Mũ nào chỉ cần sửa đúng một chi tiết?",
+      "file": "3033413b.wav",
+      "seconds": 4.606,
+      "sha256": "71ed7f2af33dfaff329f7cc599269127372226c65c6e0a8a8f6cc0d7a37f008f"
+    },
+    {
+      "text": "Mũ cần màu xanh dương, không có nơ và có chấm. Mũ nào chỉ cần sửa đúng một chi tiết?",
+      "file": "741eafe1.wav",
+      "seconds": 4.609,
+      "sha256": "f8968826438e7dd30e0c202dcd18702f592f0479acb9f5abb0144b4a3fdaa353"
+    },
+    {
+      "text": "Mũ cần màu xanh lá, có nơ và có chấm. Mũ nào chỉ cần sửa đúng một chi tiết?",
+      "file": "ea2e8876.wav",
+      "seconds": 4.521,
+      "sha256": "5f3d8755ad4648ed985833e0d69898a0ef20e5afc10c2a029290e6a9e0874ad2"
+    },
+    {
+      "text": "Mũ cần màu đỏ, có nơ và không có chấm. Mũ nào chỉ cần sửa đúng một chi tiết?",
+      "file": "cbd1712a.wav",
+      "seconds": 4.618,
+      "sha256": "a1c12c4df328410a6ab48d64b0e80dddfe86e7cd2622e09ba049b30d2ce5ffe5"
+    },
+    {
       "text": "Mỗi hàng thêm một hình. Con chọn ô còn thiếu nhé.",
       "file": "f0e679f5.wav",
       "seconds": 2.929,
@@ -476,6 +506,24 @@
       "file": "472fdd8d.wav",
       "seconds": 0.525,
       "sha256": "981bc4fed784aad50152ab0036f2e4c620d7b1e34832dca6277f88473dc3add5"
+    },
+    {
+      "text": "Túi cần màu xanh dương, có nơ và không có chấm. Túi nào chỉ cần sửa đúng một chi tiết?",
+      "file": "789ec7bf.wav",
+      "seconds": 4.959,
+      "sha256": "7465f4f84b8d5ddaf506c6f4c2f446e0de4f633e44b239b2896629ccbbbafe79"
+    },
+    {
+      "text": "Túi cần màu xanh lá, có nơ và có chấm. Túi nào chỉ cần sửa đúng một chi tiết?",
+      "file": "fe2163d0.wav",
+      "seconds": 4.428,
+      "sha256": "e05c6c5c70c8bae319d64bb2e7dc140bbcf987a7a85f593a6195c3eabcab2547"
+    },
+    {
+      "text": "Túi cần màu đỏ, không có nơ và có chấm. Túi nào chỉ cần sửa đúng một chi tiết?",
+      "file": "855ae64a.wav",
+      "seconds": 4.257,
+      "sha256": "45abf4c1c627036b7889452e0e86ba65e0e76d6eeca6e480b5e0957bd2dd875d"
     },
     {
       "text": "Tầng dưới thành vòng ngoài. Tầng trên ở chính giữa nhé.",

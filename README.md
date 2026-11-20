@@ -17,7 +17,7 @@ Mở http://127.0.0.1:4173/. Giọng đọc, hình, font và hiệu ứng âm th
 ## Nội dung
 
 - Học vần: an/am/en/at/on/im/it/ut/uc/oc; 9 câu đang dùng/8 kiểu hỏi mỗi vần, chọn 5 kiểu khác nhau mỗi lượt. Giữ ID câu cũ để tiếp tục dữ liệu đã lưu.
-- Toán: Tìm bạn (13), Xếp hình (16), Cộng trừ (16), Mật mã (16), Sudoku (7), Mật mã nâng cao (7), Cộng trừ dưới 30 (7), Hai bước (7), Chuyện số (7), Nhìn từ trên xuống (7), tổng 103 câu/bảng; mỗi lượt3–6câu/bảng tùy level (xem bảng bên dưới).
+- Toán: Tìm bạn (13), Sửa một điểm (7), Quy luật (16), Cộng trừ (16), Mật mã (16), Sudoku (7), Mật mã nâng cao (7), Cộng trừ dưới 30 (7), Hai bước (7), Chuyện số (7), Nhìn từ trên xuống (7), tổng 110 câu/bảng; mỗi lượt3–6câu/bảng tùy level (xem bảng bên dưới).
 - Lượt toán ưu tiên bài thử thách: suy luận nhiều dấu hiệu, ma trận biến đổi, xoay/đổi chỗ hình, dãy lặp theo nhóm, tháp bốn tầng, cộng trừ nhiều bước và số còn thiếu. Cộng trừ cơ bản có3câu cộng/điền số và3câu trừ, kết quả đến9; Dưới30 có3cộng và2trừ. Mật mã dùng ba ký hiệu, tổng đến 8.
 - Sudoku hình 5×5 theo hàng/cột, không có ô vùng: 3bảng mỗi lượt mới:5ô,6–7ô,8–9ô, tổng19–21ô; mỗi bảng có một nghiệm và giải được bằng suy luận hàng/cột. Bé chọn ô, điền/sửa hình; chỉ kiểm tra khi đầy bảng. Không tự chọn ô hoặc đọc lời khen sau mỗi ô.
 - Hai giọng Bắc/Nam, điều chỉnh âm lượng, Thỏ gợi ý, lưu tiến độ trên thiết bị. Không có tài khoản hoặc backend.
@@ -98,3 +98,6 @@ Level riêng gồm7câu, tháp lần lượt2,3,3,4,4,5,5tầng. Bé chọn các
 Ba nút trên bản đồ đưa nhanh tới từng phần; biển bài ghi số câu/bảng. Chuyện số và Hai bước chọn đủ một câu cho mỗi dạng. Sudoku giảm số lượt điền để không kéo dài buổi chơi. Ngân hàng103câu vẫn giữ và luân phiên, không bỏ câu.
 
 Bài đang dở giữ số câu/đáp án/thứ tự cũ. Chơi lại bài để dùng ngay cấu trúc mới, hoa đã có vẫn giữ. Xem docs/MATH_STRUCTURE.md cho cơ cấu và quy tắc migration. Các phần ghi số7câu ở dưới là mốc ngân hàng lúc bổ sung, không còn là độ dài lượt mới hiện hành.
+
+
+Sửa một điểm nằm trong Quan sát & hình:7câu về mũ/túi, mỗi lượt4câu. Bé nghe3yêu cầu (màu, nơ, chấm) rồi chọn hình chỉ cần sửa đúng1chi tiết. Nhiễu cần sửa2hoặc3chi tiết. Tổng hiện hành11nhóm toán/110câu,10vần và21level; giữ nguyên tiến độ cũ.

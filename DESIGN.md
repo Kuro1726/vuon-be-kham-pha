@@ -255,3 +255,10 @@ Thông báo thử lại/luyện tương tự đứng ngay trước vùng đáp �
 Bài toán dùng Nghe lại đề, Sudoku dùng Bảng thay Câu. Màn dọc cao từ600px thu nhỏ khoảng trang trí Thỏ/hoa và padding bảng toán, giữ nguyên tranh và vùng chạm đáp án. Thu âm sau kết quả đổi nhãn Đọc thử thành Thu giọng con, trạng thái dừng vẫn rõ; chỉ ghi/nghe trên máy. CSS child-experience.css, không thay cơ chế chấm/lưu.
 
 QA Chrome15bố cục câu hỏi/luyện/kết quả ở5kích thước, safe-area mô phỏng60trạng thái, child-flow90câu và micro giả; chưa thử với bé hoặc iPhone thật.
+
+
+## Sửa đúng một chi tiết — 20/11/2026
+
+Level Sửa một điểm thuộc Quan sát & hình, sau Tìm bạn.7câu trong ngân hàng, lượt4câu gồm2mũ/2túi. Mẫu ảnh được chuyển thành bài gốc bằng SVG: yêu cầu gồm màu, có/không nơ, có/không chấm; chọn đồ vật khác đúng1thuộc tính. Hai nhiễu cần2và3thay đổi. Chỉ dùng3yêu cầu tách rời, không hiện hình đích hoàn chỉnh hoặc chỉ điểm cần sửa trước đáp án.
+
+Mỗi câu có giọng đọc đủ3điều kiện Bắc/Nam. Luyện độc lập sau sai đổi câu cùng object. Giữ một chạm/chọn, không kéo thả, không thêm xác nhận. Bản đồ thêm1node, reset21level tự duyệt chung; không xóa/deck/key cũ. UI28bố cục và logic khoảng cách thuộc tính được kiểm chứng, chưa thử với bé thật.
