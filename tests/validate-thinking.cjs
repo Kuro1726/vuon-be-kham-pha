@@ -7,20 +7,22 @@ const root=path.resolve(__dirname,'..');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
 const data=vm.runInNewContext(read('lesson.js')+'\n'+read('thinking.js')+';({lessons,thinkingLessons,thinkingSpeech})');
 assert.equal(data.lessons.length,10);
-assert.equal(data.thinkingLessons.length,9);
-assert.equal(data.thinkingLessons.reduce((n,l)=>n+l.questionPool.length,0),96);
+assert.equal(data.thinkingLessons.length,10);
+assert.equal(data.thinkingLessons.reduce((n,l)=>n+l.questionPool.length,0),103);
 const sudoku=data.thinkingLessons.find(l=>l.rhyme==='thinking-sudoku');
 assert.equal(sudoku.questionPool.map(q=>q.model.holes.length).join(','),'5,5,6,6,7,8,9');
 for(const name of ['thinking-arithmetic-30','thinking-codes-advanced']){
  const level=data.thinkingLessons.find(l=>l.rhyme===name);assert.equal(level.questionPool.length,7);
  for(const q of level.questionPool){assert(Number(q.answer)>=0&&Number(q.answer)<30);if(q.model.kind==='chain'){let n=q.model.values[0];q.model.values.slice(1).forEach((v,i)=>{n=q.model.ops[i]==='+'?n+v:n-v;assert(n>=0&&n<30)});}}
 }
+const topView=data.thinkingLessons.find(l=>l.rhyme==='thinking-top-view');assert.equal(topView.questionPool.length,7);assert.equal(topView.questionPool.map(q=>q.model.colors.length).join(','),'2,3,3,4,4,5,5');
 const ids=new Set();
 for(const lesson of data.thinkingLessons)for(const q of lesson.questionPool){
  assert(!ids.has(q.id),q.id);ids.add(q.id);
  assert.equal(new Set(q.options.map(o=>o.text)).size,q.options.length,q.id);
  assert.equal(q.options.filter(o=>o.text===q.answer).length,1,q.id);
  const m=q.model;
+ if(q.skill==='top-view'){assert(m.colors.length>=2&&m.colors.length<=5);assert.equal(new Set(m.colors).size,m.colors.length);assert.equal(q.options.find(o=>o.text===q.answer).visual.colors.join(','),m.colors.join(','));assert.equal(new Set(q.options.map(o=>o.visual.colors.join(','))).size,q.options.length);for(const o of q.options)assert.equal([...o.visual.colors].sort().join(','),[...m.colors].sort().join(','));}
  if(m?.kind==='chain'){
   const answer=m.values.slice(1).reduce((n,v,i)=>m.ops[i]==='+'?n+v:n-v,m.values[0]);
   assert.equal(String(answer),q.answer,q.id);
@@ -79,4 +81,4 @@ for(const region of ['bac','nam']){
   assert(clip.seconds>0&&clip.seconds<25);
  }
 }
-console.log('PASS 96 questions, arithmetic, 7 uniquely solvable Sudoku boards and both voice manifests');
+console.log('PASS 103 questions, arithmetic, 7 uniquely solvable Sudoku boards and both voice manifests');

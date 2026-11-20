@@ -212,3 +212,14 @@ body:has(.game[data-stage]:not([data-stage="garden"])) .lesson-navigation {displ
 
 .farm-world .garden-map .thinking-node-picture.story-count{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:center;}
 .thinking-node-picture.story-count>.story-item{width:100%;height:auto;aspect-ratio:1;}
+
+/* Five tiers need a positive-width top and rings large enough to compare on a phone. */
+.farm-world .game[data-skill="top-view"] .panel{display:block;}
+.farm-world .game[data-skill="top-view"] .sample>.thinking-visual{width:240px;height:210px;}
+.farm-world .game[data-skill="top-view"] .choices:has(>.thinking-choice){max-width:540px;}
+.farm-world .game[data-skill="top-view"] .thinking-choice{padding:7px;}
+@media(max-width:700px){
+ .farm-world .game[data-skill="top-view"] .meadow{height:58px;}.farm-world .game[data-skill="top-view"] .rabbit{width:58px;height:65px;}.farm-world .game[data-skill="top-view"] .flower{transform:scale(.29);}
+ .farm-world .game[data-skill="top-view"] .sample>.thinking-visual{width:220px;height:195px;}
+ .farm-world .game[data-skill="top-view"] .thinking-choice{padding:4px;min-height:100px;}
+}

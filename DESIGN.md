@@ -223,3 +223,11 @@ number-story lưu family/item/total/removed/added/visible, answer tính theo lo�
 SVG thêm strawberry/coin cùng palette; xe/bóng dùng toy-car/toy-ball. Thẻ đáp án một cột, height không thành ô vuông; model có thứ tự bước1/2 và từRa/Vào hoặcBớt/Thêm. Giữ vùng chạm44px, cho cuộn để không thu nhỏ dữ kiện. Story map icon có layout riêng tránh3ảnh tràn nhãn.
 
 QA portable validate-thinking96câu và công thức story; check-number-stories so sánh count DOM với model/đáp án, scene không vẽ vật ẩn, thử sai/đúng/tựthử,16bố cục và7câu hoàn thành. Map-clearance144trạng thái, reset19level. ThinkingSpeech103đoạn/giọng, thêm7prompt/2hint bằng mô hình local. Chưa thử nhóm câu mới với bé thật.
+
+## Level Nhìn từ trên xuống — 20/11/2026
+
+Thêm thinking-top-view ở cuối bản đồ,7câu với số tầng2,3,3,4,4,5,5; tối đa5. Lượt mới shuffle rồi sort theo số tầng để tăng dần, hai câu cùng mức có thể đổi thứ tự. Không đổi deck đã lưu hoặc ba câu tháp trong Xếp hình cũ. Tổng10nhóm toán/103câu,20level cả10vần.
+
+Colors lưu dưới→trên; target vòng ngoài→trong phải cùng thứ tự. Reverse và swap hai màu trong tạo nhiễu, không đổi palette/count. Hai tầng dùng2phươngán khác nhau, các câu3–5tầng có3. Bản vẽ cũ width178−45i sẽ âm ở tầng5, nên riêng5tầng giảm35/tầng, top38. Câu level mới có zoom viewBox để năm vòng hiện rõ, model tower240×210desktop/220×195mobile; không tự hiện hình top-view đúng cạnh tháp. Giữ cơ chế chạm chấm trực tiếp và thử lại sau sai/gợi ý.
+
+Tái dùng prompt/hint/success của dạng tháp cũ nên không sinh/đổi file âm thanh. QA portable kiểm tra count/hoánvị/đáp án103câu, check-top-view28bố cục và positive geometry, thứ tự mức/reload/full7câu; map144trạng thái và reset20level. Đã rà hình5tầng ở320px, chưa thử level mới với bé thật.

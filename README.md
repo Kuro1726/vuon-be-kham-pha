@@ -15,7 +15,7 @@ Mở http://127.0.0.1:4173/. Giọng đọc, hình, font và hiệu ứng âm th
 ## Nội dung
 
 - Học vần: an/am/en/at/on/im/it/ut/uc/oc; 9 câu đang dùng/8 kiểu hỏi mỗi vần, chọn 5 kiểu khác nhau mỗi lượt. Giữ ID câu cũ để tiếp tục dữ liệu đã lưu.
-- Toán: Tìm bạn (13), Xếp hình (16), Cộng trừ (16), Mật mã (16), Sudoku (7), Mật mã nâng cao (7), Cộng trừ dưới 30 (7), Hai bước (7), Chuyện số (7), tổng 96 câu/bảng; 7 câu mỗi lượt.
+- Toán: Tìm bạn (13), Xếp hình (16), Cộng trừ (16), Mật mã (16), Sudoku (7), Mật mã nâng cao (7), Cộng trừ dưới 30 (7), Hai bước (7), Chuyện số (7), Nhìn từ trên xuống (7), tổng 103 câu/bảng; 7 câu mỗi lượt.
 - Lượt toán ưu tiên bài thử thách: suy luận nhiều dấu hiệu, ma trận biến đổi, xoay/đổi chỗ hình, dãy lặp theo nhóm, tháp bốn tầng, cộng trừ nhiều bước và số còn thiếu. Cộng trừ có 4 câu cộng/điền số và 3 câu trừ, kết quả đến 9. Mật mã dùng ba ký hiệu, tổng đến 8.
 - Sudoku hình 5×5 theo hàng/cột, không có ô vùng: lần lượt5,5,6,6,7,8,9ô trống ở lượt mới, tổng46ô/lượt; mỗi bảng có một nghiệm và giải được bằng suy luận hàng/cột. Bé chọn ô, điền/sửa hình; chỉ kiểm tra khi đầy bảng. Không tự chọn ô hoặc đọc lời khen sau mỗi ô.
 - Hai giọng Bắc/Nam, điều chỉnh âm lượng, Thỏ gợi ý, lưu tiến độ trên thiết bị. Không có tài khoản hoặc backend.
@@ -70,7 +70,7 @@ Sau khi sai hoặc dùng Thỏ trợ giúp, bé làm lại cùng câu với th�
 | uc | cúc, trúc |
 | oc | cóc, sóc |
 
-Hiện có10vần, mỗi vần9câu đang dùng với8kiểu, chọn5kiểu mỗi lượt. Tranh SVG, âm mẫu và đánh vần sau đúng có đủ Bắc/Nam. Bản đồ kéo dài ngang, giữ nguyên tiến độ vần cũ. Reset toàn bộ bao gồm19level (10vần+9toán).
+Hiện có10vần, mỗi vần9câu đang dùng với8kiểu, chọn5kiểu mỗi lượt. Tranh SVG, âm mẫu và đánh vần sau đúng có đủ Bắc/Nam. Bản đồ kéo dài ngang, giữ nguyên tiến độ vần cũ. Reset toàn bộ bao gồm20level (10vần+10toán).
 
 ## Thử thách Hai bước
 
@@ -79,3 +79,7 @@ Level mới gồm7câu theo4dạng: đổi chỗ đồ chơi hai lượt, đổi
 ## Chuyện số
 
 7câu theo4dạng: thêm/bớt dâu qua hai lượt, xe ra/vào bãi, bóng bị che và đồng xu trong túi. Có tranh số lượng/lời đọc Bắc–Nam; đáp án là nhóm đồ vật để bé đếm. Màn hỏi giữ lại dữ kiện, không vẽ sẵn kết quả hoặc phần bị che. Dùng cùng cơ chế tự thử lại sau sai/trợ giúp.
+
+## Nhìn từ trên xuống
+
+Level riêng gồm7câu, tháp lần lượt2,3,3,4,4,5,5tầng. Bé chọn các vòng màu khi nhìn từ trên xuống: tầng dưới thành vòng ngoài, tầng trên ở giữa. Nhiễu đổi thứ tự màu, giữ nguyên các màu/số tầng. Tháp tối đa5tầng, có hướng dẫn nghe lại Bắc/Nam. Các câu tháp cũ vẫn nằm trong Xếp hình và giữ tiến độ.
