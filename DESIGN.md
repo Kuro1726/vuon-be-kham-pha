@@ -298,3 +298,8 @@ Mỗi vần có12ID (1retired,11active),9kiểu. Lượt mới vẫn5câu: match
 Scenery không còn tự ẩn khi đi sau HUD/Thỏ. Gà đi ở dải50% và căn giữa khoảng ngang, tách khỏi ao ở79%. Khu vần giữ cây/ao; khu Toán dùng tháp/vòng hình học với hiệu ứng sao. Thỏ ngoài vườn để chào/nhảy, có chú thích; trong bài vẫn là trợ giúp. Không sửa nhạc nền.
 
 QA:20từ đọc dùng recognizer giả (không bật mic thật), sai/quyền bị từ chối/không hỗ trợ/lưu retry/kết quả muộn/4layout;193câu không giọng hồi quy,90câu chỉ đánh vần đúng từ;88vị trí bản đồ và144vùng an toàn. Chưa xác minh chất lượng nhận giọng bé trên iPhone thật. Các mục cũ nói chưa bật ASR hoặc ẩn scenery/9câu8kiểu đã bị thay thế bởi cập nhật này.
+
+
+## QA câu đọc từ màn ngang — 21/11/2026
+
+Câu read-word dùng panel block để không thừa cột đáp án của layout cũ. Trên màn ngang từ600px/cao<=540px, tranh/từ ở cột trái, mic/trạng thái ở cột phải, chú thích trải hết chiều rộng. Khối bài đọc được căn tâm trong bảng; màn dọc giữ một cột. tests/check-reading-question.cjs kiểm tra thêm tâm khối ở4kích thước, quyền mic/lỗi và kết quả giả lập. Không thay xử lý âm thanh hoặc tiêu chí nhận từ.
