@@ -3,19 +3,27 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#e9f7ff">
+    <meta name="theme-color" content="#a8d569">
     <link rel="icon" type="image/svg+xml" href="assets/icons/plant.svg">
     <meta name="description" content="Cùng bạn Thỏ nghe, nhìn và ghép vần tiếng Việt qua năm câu chơi.">
     <title>Vườn Vần</title>
     <link rel="preload" href="fonts/Nunito.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="stylesheet" href="style.css?v=rabbit-help-1">
-    <script defer src="lesson.js"></script>
+    <link rel="stylesheet" href="style.css?v=garden-expansion-1">
+    <link rel="stylesheet" href="farm.css?v=map-safe-band-1">
+    <link rel="stylesheet" href="thinking.css?v=thinking-challenge-1">
+    <script defer src="lesson.js?v=garden-expansion-1"></script>
+    <script defer src="thinking.js?v=thinking-challenge-1"></script>
     <script defer src="observer.js"></script>
     <script defer src="music.js?v=autoplay-1"></script>
-    <script defer src="game.js?v=rabbit-help-1"></script>
+    <script defer src="farm-sound.js?v=farm-play-1"></script>
+    <script defer src="farm.js?v=map-safe-band-1"></script>
+    <script defer src="game.js?v=reset-all-1"></script>
     <script defer src="pointer.js?v=leaf-trail-2"></script>
 </head>
-<body>
+<body class="farm-world">
+    <div class="farm-backdrop" aria-hidden="true"></div>
+    <button type="button" class="farm-friend farm-friend--butterfly" data-farm-effect="butterfly" aria-label="Chạm bướm để bướm vỗ cánh"><svg viewBox="1448 0 724 724" aria-hidden="true"><image href="assets/farm/characters-atlas.webp" width="2172" height="724"/></svg></button>
+    <button type="button" class="farm-friend farm-friend--chick" data-farm-effect="chick" aria-label="Chạm gà con để gà nhảy"><svg viewBox="724 0 724 724" aria-hidden="true"><image href="assets/farm/characters-atlas.webp" width="2172" height="724"/></svg></button>
     <header class="masthead">
         <button id="garden" class="brand" type="button" aria-label="Về vườn">
             <svg class="brand-mark" aria-hidden="true"><use href="assets/garden-art.svg#flower"></use></svg>
@@ -32,10 +40,21 @@
             </button>
         </div>
     </header>
+    <nav class="subject-switch" id="subject-switch" aria-label="Chọn khu học">
+        <button type="button" data-subject="phonics" aria-pressed="true"><span class="subject-symbol" aria-hidden="true">a</span>Học vần</button>
+        <button type="button" data-subject="math" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="10" r="5" fill="#ed7c79"/><rect x="18" y="5" width="10" height="10" rx="2" fill="#67b7d7"/><path d="m16 19 7 10H9Z" fill="#e4b94d"/></svg>Toán tư duy</button>
+    </nav>
+    <nav class="lesson-navigation" aria-label="Điều hướng bài chơi">
+    <button id="lesson-home" class="lesson-home" type="button" aria-label="Về vườn, lưu lượt đang chơi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></svg>Về vườn</button>
+    <button id="lesson-reset" class="lesson-home" type="button" aria-label="Chơi lại bài này từ câu đầu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg>Chơi lại bài</button>
+    </nav>
+    <details id="audio-settings" class="audio-settings">
+        <summary aria-label="Cài đặt âm thanh, tiến độ và nhật ký"><svg class="settings-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 3-.6 2.1-1.9 1.1L4.4 6 2.9 8.6l1.5 1.7v2.2l-1.5 1.7L4.4 17l2.1-.3 1.9 1.1.6 2.2h3l.6-2.2 1.9-1.1 2.1.3 1.5-2.8-1.5-1.7v-2.2l1.5-1.7L16.6 6l-2.1.2-1.9-1.1L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="10.5" cy="11.5" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Cài đặt âm thanh</span></summary>
+    <div class="audio-settings-panel">
     <div class="music-volume voice-choice">
         <label for="voice-region">Giọng đọc</label>
         <select id="voice-region">
-            <option value="bac">Miền Bắc · Thỏ Nhẹ</option>
+            <option value="bac">Miền Bắc · Trúc Ly</option>
             <option value="nam">Miền Nam · Thỏ Nam</option>
         </select>
         <button id="voice-preview" class="voice-preview" type="button" aria-label="Nghe thử giọng đã chọn">Nghe thử</button>
@@ -50,6 +69,32 @@
         <input id="music-volume" type="range" min="0" max="100" step="5" value="80">
         <output id="music-volume-value" for="music-volume">80%</output>
     </div>
+    <section class="progress-reset" aria-labelledby="progress-reset-title">
+        <h2 id="progress-reset-title">Tiến độ chơi</h2>
+        <p>Đưa toàn bộ level Học vần và Toán tư duy về trạng thái mới.</p>
+        <button id="reset-all-progress" type="button" aria-expanded="false" aria-controls="reset-progress-confirm">Reset toàn bộ level</button>
+        <div id="reset-progress-confirm" hidden>
+            <p id="reset-progress-question">Xóa tất cả hoa, tiến độ và lượt đang chơi ở cả hai khu?</p>
+            <div class="reset-actions" role="group" aria-labelledby="reset-progress-question">
+                <button id="reset-progress-cancel" type="button">Giữ tiến độ</button>
+                <button id="reset-progress-apply" type="button">Reset tất cả</button>
+            </div>
+        </div>
+        <p id="reset-progress-status" role="status"></p>
+    </section>
+        <details class="observer" id="observer">
+            <summary>Nhật ký chơi dành cho phụ huynh</summary>
+            <p>Bật ghi trước khi cho bé chơi. Sau đó, mở lại mục này để xem lượt bấm hoặc tải bảng CSV mở bằng Excel hay Google Sheets. Tải lại trang sẽ dừng ghi.</p>
+            <div class="observer-actions">
+                <button class="secondary" id="observer-toggle" type="button" aria-pressed="false">Bật ghi lượt bấm</button>
+                <button class="secondary" id="observer-export" type="button" disabled>Xuất nhật ký CSV</button>
+                <button class="secondary" id="observer-clear" type="button" disabled>Xóa nhật ký</button>
+            </div>
+            <p id="observer-status" role="status">Đang tắt.</p>
+            <ol id="observer-events" aria-label="Lượt bấm mới nhất"></ol>
+        </details>
+    </div>
+    </details>
     <main class="game">
         <section class="meadow" aria-label="Bạn Thỏ và khu vườn">
             <div class="sun" aria-hidden="true"></div>
@@ -59,7 +104,7 @@
             <div class="hill hill-back" aria-hidden="true"></div>
             <div class="hill hill-front" aria-hidden="true"></div>
             <button id="help" class="rabbit rabbit-help" type="button" aria-label="Chạm vào Thỏ để được giúp" title="Chạm vào Thỏ để được giúp" disabled>
-                <svg class="rabbit-body" viewBox="0 0 160 180" aria-hidden="true"><use href="assets/garden-art.svg#rabbit"></use></svg>
+                <svg class="rabbit-body" viewBox="0 0 724 724" aria-hidden="true"><image href="assets/farm/characters-atlas.webp" width="2172" height="724"/></svg>
                 <span class="rabbit-touch" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M12 18V8a3 3 0 0 1 6 0v7l2-1 3 1 3 2v7c0 4-3 6-7 6h-2c-3 0-5-2-7-5l-5-6c-2-3 2-5 4-3l3 3" fill="#fffaf2" stroke="#654581" stroke-width="2" stroke-linejoin="round"/><path d="M8 9a7 7 0 0 1 14 0" fill="none" stroke="#654581" stroke-width="2" stroke-linecap="round"/></svg></span>
             </button>
             <div class="grass grass-left" aria-hidden="true"></div>
@@ -86,29 +131,20 @@
             </div>
             <div id="sample" class="sample" hidden></div>
             <div id="choices" class="choices" hidden></div>
+            <nav id="garden-pages" class="garden-pages" aria-label="Các khu vườn" hidden></nav>
             <p id="feedback" class="feedback" role="status"></p>
             <p id="answer-instruction" class="answer-instruction" hidden></p>
+            <div id="answer-reveal" class="sample answer-reveal" hidden></div>
             <div id="actions" class="actions">
                 <button id="primary" class="primary" type="button" hidden></button>
                 <button id="secondary" class="secondary" type="button" hidden>Về vườn</button>
             </div>
             <button id="rest" class="rest" type="button" hidden>Nghỉ một chút · Về vườn</button>
             <section id="keepsakes" class="keepsakes" aria-label="Những tiếng con vừa học" hidden></section>
-            <div id="answer-reveal" class="sample answer-reveal" hidden></div>
             <div id="celebration" class="celebration-layer" aria-hidden="true"></div>
         </section>
         <p class="garden-progress" id="progress" aria-live="polite"></p>
-        <details class="observer" id="observer">
-            <summary>Nhật ký chơi dành cho phụ huynh</summary>
-            <p>Bật ghi trước khi cho bé chơi. Sau đó, mở lại mục này để xem lượt bấm hoặc tải bảng CSV mở bằng Excel hay Google Sheets. Tải lại trang sẽ dừng ghi.</p>
-            <div class="observer-actions">
-                <button class="secondary" id="observer-toggle" type="button" aria-pressed="false">Bật ghi lượt bấm</button>
-                <button class="secondary" id="observer-export" type="button" disabled>Xuất nhật ký CSV</button>
-                <button class="secondary" id="observer-clear" type="button" disabled>Xóa nhật ký</button>
-            </div>
-            <p id="observer-status" role="status">Đang tắt.</p>
-            <ol id="observer-events" aria-label="Lượt bấm mới nhất"></ol>
-        </details>
+
     </main>
 </body>
 </html>

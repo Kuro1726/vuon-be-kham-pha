@@ -1,0 +1,111 @@
+# Prompt chuyển sang tài khoản/máy khác — Vườn Vần
+
+Sao chép phần bên dưới vào cuộc trò chuyện mới. Đính kèm ZIP source-and-tools cùng phiên bản nếu muốn tiếp tục đúng bản mở rộng đang có ở máy cũ. Không cần mang model/venv/Chrome profile để chạy game.
+
+---
+
+Bạn tiếp tục phát triển game web **Vườn Vần** của tôi. Tôi nói tiếng Việt. Máy này chưa cài gì về project; hãy kiểm tra công cụ thực tế rồi chủ động thiết lập và chạy project, đừng chỉ đưa kế hoạch. Nếu không có quyền/công cụ thao tác máy, nói rõ khả năng hiện có và bước cần tôi hỗ trợ.
+
+## 1. Nguồn mã và trạng thái bàn giao
+
+- Repo GitHub private: https://github.com/Kuro1726/vuon-van
+- Web đang deploy: https://vuon-van.pages.dev/
+- Main đã push trước lượt mở rộng: `d2c14e4790525d0d2c3995a6e0afead0a8f842d7` (Improve preschool gameplay, rainbow UI, and regional voice controls).
+- **Nhánh phát triển bản mở rộng: `codex/garden-lessons`. Kiểm tra nhánh này trên GitHub; main cơ sở có thể chưa có bản mới.** Không suy ra clone main đã có toàn bộ bản mới. Hãy kiểm tra HEAD, file và ZIP. Nếu không có ZIP, nói rõ giới hạn rồi lấy bản đang có từ GitHub, không tự báo đã khôi phục bản mới.
+- Tại máy cũ thư mục đúng là `C:\Anhtupham\job\VuonVanWeb`; PixelFlowClone là project khác, không đặt code Vườn Vần vào đó và không áp quy tắc Unity cho web này. Máy mới chọn một thư mục riêng có quyền ghi, ví dụ `C:\Projects\VuonVanWeb`.
+- Nếu có quyền GitHub, clone repo trước rồi giải nén ZIP vào gốc repo, giữ `.git` của clone. ZIP không chứa `.git`, credentials, cookies, profile trình duyệt, venv hay model weights. Nếu repo/private chưa truy cập được, hỗ trợ đăng nhập bằng account có quyền; không yêu cầu tôi dán token/mật khẩu vào chat.
+- Main đang kết nối Cloudflare Pages tự deploy khi push main. Không tự tạo site/DNS mới hoặc bật dịch vụ trả phí. Chỉ báo deploy xong khi kiểm tra thấy bản online đã cập nhật.
+
+## 2. Chạy lần đầu
+
+Đọc `AGENTS.md`, `DESIGN.md`, `docs/PLAY_REVIEW.md`, `docs/VOICE_PIPELINE.md` và `HANDOFF_PROMPT.md` trong source mới trước khi sửa.
+
+Game là HTML/CSS/JavaScript tĩnh, không Unity, không React, không cần npm build, tài khoản, API key hay TTS runtime để chơi. Chạy HTTP server tại gốc (ví dụ `python -m http.server 4173 --bind 127.0.0.1`) rồi mở http://127.0.0.1:4173/. Kiểm tra/cài Git, Python hoặc cách phục vụ static phù hợp máy thực tế; không mở file:// rồi coi lỗi SVG/audio là lỗi game.
+
+Để QA đúng security headers dùng `python .tools/serve-ui-check.py` tại 127.0.0.1:4174. `_headers` là cấu hình Cloudflare, server Python cơ bản không tự áp dụng nó.
+
+ZIP có các script custom trong `.tools/`. Skill, thư viện và model không nằm trên GitHub vì gitignore. Chỉ cài thứ cần cho việc hiện tại, tất cả trong project. Không cài model AI chỉ để sửa HTML/CSS hoặc chơi WAV có sẵn.
+
+## 3. Sản phẩm và nội dung hiện tại
+
+- Cho bé khoảng 4 tuổi CHƯA BIẾT ĐỌC, học làm quen vần qua nghe, tranh, đối chiếu mẫu và chạm. Bé ở Nghệ An nhưng tôi muốn giọng Bắc rõ; không tự chuyển sang giọng Trung vì địa phương.
+- 5 vần: an, am, en, at, on. Tiếng/tranh: bàn/đàn; cam/thảm; đèn/sen; bát/quạt; nón/lon. Tranh nhiễu mèo/cua cũng phải có tiếng đọc. Dấu thanh khác dấu mũ/trăng; ví dụ đèn và kén vẫn vần en, bên là ên.
+- 10 kiểu trong ngân hàng mỗi vần: nghe chọn loa; tìm thẻ giống mẫu; nghe vần chọn tranh; ghép chữ; điền chữ thiếu; lật thẻ tìm cặp; đưa tiếng về nhà vần; tưới hoa; nghe tên chọn tranh; chọn hai tranh cùng vần.
+- Lượt mới chọn 5 kiểu khác nhau theo nhóm dễ/nghe/nhận diện/ghép/thử thách. Tối đa một câu lật thẻ/chọn đôi. Không random khó dễ vô trật tự. Lượt đang dở tiếp tục đúng bộ cũ.
+- Điền chữ chỉ 2 lựa chọn; ghép chữ 3 lựa chọn, chỉ chạm. Không ép kéo thả chính xác, không tính giờ, không phạt sai hoặc mất hoa. Hoàn thành lượt KHÔNG phải chứng nhận bé đã thuộc vần.
+- Giao diện mới nhất là trang trại toàn màn xuyên suốt (nhà kho, vườn cây, ao sen, hàng rào, luống đất/biển gỗ). `farm.css` tải sau style.css; `farm.js` dừng chuyển động khi ẩn tab. Nền WebP ngang/dọc tại assets/farm; PNG nguồn chỉ local. Câu hỏi/mở bài/đúng/kết thúc đều là bảng gỗ trong cùng cảnh, Thỏ đứng cạnh; bướm/gà chỉ hiện trang chính/cuối lượt. Nhật ký nằm trong cài đặt âm thanh mở từ bánh răng ở thanh trên, có cuộn riêng; không làm bảng nổi che cảnh. Trang chính có cây/hoa/biển vần, một đường đất uốn lượn nối các điểm vần đánh số. Cả nền, đường và đồ vật nằm trong `.farm-trail` và di chuyển cùng nhau qua camera `#choices` toàn màn. Vuốt cảm ứng hoặc giữ chuột kéo; không snap/chia nhóm luống/trang; có phím/mũi tên và nhớ vị trí. Thêm nhiều vần không được kéo dài danh sách trang chính. Mầm/cây/hoa và chấm tiến độ phân biệt mới/đang chơi/đã hoàn thành lượt. Màn thấp 320×568 thu gọn để thấy điều hướng.
+
+## 4. Những quyết định UI/UX phải giữ
+
+- Bảy sắc cầu vồng tươi sáng, font Nunito mềm, Thỏ cùng phong cách SVG local. Cầu vồng thuộc nền trang trại mới; ẩn trời/đồi cũ trong meadow, giữ Thỏ/hoa tương tác. Không đổi sang một màu/dashboard vì skill gợi ý mặc định.
+- **Chạm trực tiếp vào Thỏ lớn trong cảnh để được giúp** (`#help` là button thật, có bàn tay gợi ý); đã bỏ nút chữ “Thỏ giúp con”. Lần đầu có lời “Nếu con cần giúp, chạm vào Thỏ nhé!”. Thỏ gợi ý, không tự trả lời và không trừ tiến độ.
+- Mẫu luôn thấy được; chạm thẻ mẫu để nghe riêng vần. “Nghe mẫu” chỉ phát mẫu âm/tên tranh, không trộn thêm lời nhắc tích. Hướng dẫn và mẫu cách nhau khoảng 550ms. Tranh/nhà/hoa nghe lại không giới hạn.
+- Câu nghe phải chờ lựa chọn đọc xong mới cho xác nhận, nhưng tắt tiếng/âm lượng 0%/lỗi audio không được khóa bé. Đổi giọng giữ câu và lựa chọn.
+- Chọn đôi có hai ô giỏ để bé thấy số tranh cần chọn; lật thẻ không tự úp nhanh theo giờ. Tranh đúng xuất hiện trước nút đi tiếp và có thể chạm nghe lại. Cuối lượt có ba hoa/tiếng để khám phá, nút nghỉ, không tự kéo bé vào bài mới.
+- Cursor lá và vệt lá dày/rõ khắp trang; mọi chạm cả khoảng trống có cánh hoa. Không chặn thao tác, tự dọn hiệu ứng, tôn trọng reduced motion. Summary nhật ký/cài đặt vẫn giữ cursor lá.
+- Mỗi bấm nút có SFX, kênh riêng không ngắt voice; bấm khoảng trống chỉ 25% mức nút thông thường, nhỏ thêm khi đang có lời đọc. Không phát đôi chuột/cảm ứng, tắt âm thanh phải im.
+- Giọng/âm lượng nằm trong details mở rộng dành cho phụ huynh để không chiếm màn chơi. Điều khiển tối thiểu 44px, có nhãn/focus, chữ 200% không tràn ngang.
+
+## 5. Voice hiện tại — rất quan trọng
+
+- Bắc mới: **Trúc Ly**, preset nữ/Bắc của **VieNeu-TTS v3 Turbo**, SDK 3.8.5. Tôi nghe hai mẫu rồi CHỌN “Dùng Trúc Ly” ngày 20/11/2026. Bộ game nằm ở `audio/bac/voice-manifest.json`, 39 WAV, nhịp chậm nhẹ 10% giữ cao độ. Mẫu đã chọn: `voice-samples/vieneu-bac-truc-ly.wav`.
+- Tôi đã loại hai mẫu VoxCPM2 mô tả Hà Nội 1/2 vì vẫn không ra Bắc. Thỏ Nhẹ cũ cũng bị nhận xét nghe lệch vùng; file `voice-samples/tho-nhe.wav` và root WAV cũ chỉ là lưu trữ/khôi phục, không dùng lại mặc định hoặc gọi là giọng Bắc mới.
+- Nam: Thỏ Nam, VoiceStudio/VoxCPM2, tham chiếu `voice-samples/tho-mien-nam.wav`, bộ 37 WAV tại `audio/nam/voice-manifest.json`. Chưa có xác nhận nghe chất giọng Nam từ tôi. Bộ Nam dùng hai lời khen rõ thay cho hai câu quá ngắn chưa ổn định.
+- `audioFile()` băm FNV-1a từ nguyên văn có dấu; lời đọc vào `audio/bac` hoặc `audio/nam`, `cue:` luôn dùng root `audio/`. Không trộn file Bắc vào Nam để che thiếu audio.
+- **Cạm bẫy G2P:** VieNeu có thể đọc an/am/at/cam đứng riêng như tiếng Anh (æ). Đã ép phoneme tiếng Việt trực tiếp qua engine với cùng preset Trúc Ly; xem docs/VOICE_PIPELINE.md và script fix-vieneu-rhyme-pronunciation.py. Không thay bằng file nối “vần...”/“bấm dấu tích” vào âm mẫu. Không bỏ bước này khi tạo lại.
+- Đổi giọng Bắc/Nam chỉ lưu lựa chọn và dừng giọng cũ, KHÔNG tự phát. Chỉ “Nghe thử” mới phát preview. Âm lượng giọng 0–100%, mặc định 100%, lưu riêng, cập nhật ngay khi đang nói. Không đổi âm lượng SFX/nhạc theo thanh này.
+- Tôi muốn giọng tổng hợp nhẹ, thân thiện, có cảm xúc, bớt AI; không phải giọng người quen và không muốn bị yêu cầu tự ghi âm. Không tự đổi thoại khi tôi chỉ góp ý chất giọng.
+- Voice được tạo sẵn local rồi đóng gói WAV; game không gọi API trả phí. Không tải cả hệ TTS nếu chỉ cần chỉnh UI. ASR chỉ rà nội dung, không chứng minh phát âm/vùng miền/tự nhiên; đừng nói đã nghe nếu chỉ xem waveform/transcript.
+
+## 6. Nhạc, lưu trữ và bảo mật
+
+- Nhạc Web Audio gốc trong music.js, mặc định bật mỗi lần mở web; nếu trình duyệt chặn autoplay, phát ngay ở lần chạm/phím đầu. Tắt chủ động không được bị thao tác khác bật lại. Mức nhạc 0–100% mặc định 80%, nhớ mức; giảm còn 22% khi có voice, tắt trong câu hỏi và khi ẩn tab. Không cố vượt chính sách trình duyệt.
+- Nút “Âm thanh” điều khiển voice + SFX; nhạc có nút riêng. Lời khen pop/bloom/finish và cánh hoa lấy cảm hứng cảm giác thưởng Block Blast nhưng âm/art được tạo riêng.
+- `vuon-van:round-v2:<vần>` lưu ID bộ 5 câu, số câu xong, thứ tự đáp án, lựa chọn, chữ ghép, thẻ lật và gợi ý. Khôi phục đúng bộ, kể cả dở câu đầu. Dấu completed/progress cũ giữ để không mất hoa an/am. Chơi lại không xóa thành tích cũ. localStorage bị chặn thì giữ trong phiên bằng Map.
+- Ngân hàng hiện dành cho vần 2 ký tự; muốn thêm 3 ký tự phải cập nhật ghép/ô/khôi phục. Xét migration/version khi thay ngân hàng.
+- Nhật ký chơi opt-in local tối đa 200 lượt, xuất CSV; không gửi dữ liệu bé lên server, không có trang quản trị tập trung. Tiến độ/nhật ký máy cũ không tự đồng bộ sang máy mới.
+- Giữ `_headers`: CSP tự-host, connect-src none, chặn iframe, camera/mic/geolocation. Không tùy tiện nới CSP để né lỗi hoặc cài analytics cho trẻ.
+
+## 7. Skill/công cụ và cách cộng tác
+
+- Chủ động dùng/cài công cụ phù hợp việc lặp lại TRONG PROJECT; tôi không muốn phải nhắc cài từng lần. Công cụ mới cần nói ngắn vì sao chọn, đọc nguồn chính thức, không dựa riêng số sao và không tự trả phí.
+- Có thể khôi phục skill từ nguồn trong AGENTS.md: Impeccable (critique/audit), frontend-dev MiniMax (UI/motion), UI UX Pro Max (touch/mobile/a11y), Taste Skill, karpathy-guidelines. Giữ kiến trúc/rainbow/Nunito theo yêu cầu của tôi, không theo mặc định framework/one-accent của skill.
+- HyperFrames đã từng cài 0.9.70 để làm video/timeline khi cần, chưa cần đưa nó vào runtime game. VieNeu mới cài để sửa Bắc vì có preset vùng miền thật; VoiceStudio cho bộ Nam cũ. Không cần cài mọi repo tôi star nếu không dùng.
+- Tôi cho phép tham khảo ChatGPT web/Gemini khi hữu ích. Khi dùng web, dùng Chrome/profile tôi đang có nếu có công cụ phù hợp, không tự mở phiên riêng rồi bắt đăng nhập lại; không giả vờ đã tham khảo. Bản phản biện hai lượt và các giả thuyết cho bé ở docs/PLAY_REVIEW.md. Không cần truy cập lịch sử chat cũ để tiếp tục.
+- Tự làm tiếp các bước đã được giao, kiểm tra và sửa lỗi, chỉ hỏi khi thiếu thông tin thật sự hoặc cần hành động trả phí/phá hủy. Tôi không thích hỏi xác nhận lặp lại cho việc đã cho phép. Nói tiếng Việt ngắn, rõ, không hứa suông.
+
+## 8. Kiểm chứng và bước bắt đầu
+
+Các kiểm tra chính có trong ZIP:
+- check-expanded-game.cjs: 5 vần × 10 kiểu, trả lời sai/trợ giúp, 5.000 bộ ngẫu nhiên, deck/thứ tự/chữ dở giữ qua reload, phân trang, 25 bố cục.
+- check-expanded-audio.cjs: 39 Bắc + 37 Nam, hash/HTTP, mọi đáp án đúng lẫn sai đều tải được audio, phát thật, đổi giọng im lặng, âm lượng, 10 lượt hoàn chỉnh, dữ liệu bị chặn.
+- check-expanded-edge.cjs: cảm ứng qua trình duyệt, chữ 200%, giả lập 25 vần giữ chiều cao map, bàn phím/reduced-motion, nhật ký.
+- check-button-sound.cjs và check-music-autoplay.cjs cho hành vi âm thanh.
+
+Dùng Chrome test riêng, không sao chép cookies/profile người dùng. QA scripts cần puppeteer-core 25.18.1 ở `.tools/hyperframes/node_modules` (tên thư mục lịch sử, không cần cài HyperFrames để test). Cài bằng `npm install --prefix .tools/hyperframes --ignore-scripts puppeteer-core@25.18.1` khi cần. Điều chỉnh đường dẫn Chrome Windows trong script theo máy/OS. Không coi mọi script cũ giả định 2 vần/5 câu cố định là gate đúng của bản mới.
+
+Chưa kiểm thử trên bé thật hoặc thiết bị iOS/Android thật; mô phỏng trình duyệt không chứng minh hiệu quả học/giữ chân.
+
+Bắt đầu bằng việc kiểm tra source/ZIP/công cụ, mở game local cho tôi xem, xác nhận đúng 5 vần, 10 kiểu và Trúc Ly. Sau đó nói ngắn tình trạng đã khôi phục và làm tiếp yêu cầu mới của tôi; đừng tự chọn một kế hoạch lớn khác hoặc đẩy main khi tôi chưa yêu cầu.
+
+QA trang trại: `.tools/check-farm-world.cjs`, 5 giai đoạn × 5 viewport, nền responsive, không tràn ngang, nút tối thiểu 44px và reduced motion.
+
+
+Bản đồ mới nhất là con đường vần uốn lượn hoà vào nền toàn màn, không phải nhóm 4 luống. `assets/farm/props-atlas.webp` có cây/ao/nhà kho/mảng đất/cỏ cùng art với nền; `characters-atlas.webp` có Thỏ/gà/bướm, SVG chỉ cắt atlas raster; phản ứng lá/sóng/sao, Thỏ/gà/bướm nhún. QA: `.tools/check-farm-trail.cjs`; `check-farm-pan.cjs` là bản cũ đã thay thế.
+
+Bản thống nhất giao diện mới nhất: dùng nền `assets/farm/world-map.webp` (không có cổng/hàng rào chắn điểm vần), thanh HUD kem duy nhất, tiến độ desktop ở giữa thanh/mobile giữa hai mũi tên. H1/lời nhắc màn chính chỉ cho accessibility; gợi ý kéo ở cạnh Thỏ. `farm.css` đã viết lại thống nhất, không khôi phục các lớp override bản cũ. #observer nằm trong #audio-settings. Bướm/gà được gắn vào world để cuộn cùng cảnh; reset phải đưa chúng ra TRƯỚC xóa camera children. Hoa tiến độ cũng dùng atlas art nhưng giữ DOM petal/flowerCenter cho logic và phần thưởng.
+
+Tương tác mới nhất: farm-sound.js + audio/farm có 8 WAV (gà con thật CC0, nước/lá/gỗ/chân/cánh foley local; SOURCES.md/manifest đi kèm). Hồ không nhảy, sóng nằm trong nước; cây đung đưa quanh gốc, lá rơi local. Không dùng button:active làm lệch hit target. Hiệu ứng đi cùng world, một sound channel, giảm dưới lời đọc, mute/đổi màn/ẩn tab dừng ngay. Kéo không phát click hoặc kích hoạt vật, hướng dẫn tự ẩn khi bé đã kéo. QA .tools/check-farm-play.cjs; generation .tools/make-farm-sounds.py (numpy/soundfile/imageio_ffmpeg chỉ cần nếu tạo lại; chạy game dùng WAV có sẵn).
+
+
+Khu Toán tư duy: thinking.js/thinking.css, 4 nhóm/33 câu gồm cộng trừ ≤5 và mật mã ≤8. Giữ tách tiến độ với 5 vần. Đọc mục Khu Toán tư duy trong DESIGN.md; QA check-thinking-game.cjs và check-thinking-flow.cjs.
+
+Cập nhật mới nhất: mỗi lượt toán 7 câu, học vần 5 câu; migration tự nối thêm 2 câu cho lượt toán 5 câu đang dở. Hai giọng toán có 72 câu/manifest. Kiểm tra check-math-seven.cjs.
+
+Sudoku hình 5×5 đã thêm làm nhóm toán thứ năm (7 bảng; Latin square hàng/cột, không ô vùng). QA check-sudoku.cjs. Audio toán hiện 76 đoạn/giọng.
+
+Đã thêm Cài đặt → Tiến độ chơi → Reset toàn bộ level (xác nhận Reset tất cả). Xóa hoa/progress/deck ở cả hai khu, giữ tùy chọn và nhật ký. QA check-reset-progress.cjs; tách biệt với nút Chơi lại bài.
+
+Sudoku: mỗi bảng đã tăng lên 11 ô trống cần điền từng ô, giữ 14 ô cho sẵn; có bộ đếm x/11. Mẫu cũ được mở rộng không xóa ô đã điền.
+
+Cập nhật độ khó: 68 câu/bảng toán (13/16/16/16/7), ưu tiên challenge trong lượt mới; toán hai bước đến 9, mật mã ba ký hiệu. 85 audio/giọng. Sau clone chạy node tests/validate-thinking.cjs.

@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-20",
+  "sample_rate": 32000,
+  "clips": [
+    {
+      "file": "chick-1.wav",
+      "seconds": 1.25,
+      "peak": 0.58,
+      "sha256": "4feeb2a3ad584cb8be3103a9e6cebc56acc596ee2d8bd8e3d46a98e17a1ad0e3",
+      "source": "AGFX, Chicks very young.wav, CC0; public high-quality preview excerpt 4.2–5.45s, filtered/trimmed/normalized"
+    },
+    {
+      "file": "chick-2.wav",
+      "seconds": 1.25,
+      "peak": 0.58,
+      "sha256": "3d04d1a3626f6d08bca41230709cfbf1111a11fc3d5d431cd63159e260c04bd8",
+      "source": "AGFX, Chicks very young.wav, CC0; public high-quality preview excerpt 8.7–9.95s, filtered/trimmed/normalized"
+    },
+    {
+      "file": "water-1.wav",
+      "seconds": 0.72,
+      "peak": 0.58,
+      "sha256": "9f99d39e12012b8dff69c4da3dd980c50e86ff0de06c2d17552b4b3e32da1ef8",
+      "source": "Original synthesized water-drop foley, deterministic local generation"
+    },
+    {
+      "file": "water-2.wav",
+      "seconds": 0.72,
+      "peak": 0.58,
+      "sha256": "1e23dd37bb750282e264d507f26b6c2d2aaae272b4dd07f7cd7ba6b9ba56996b",
+      "source": "Original synthesized water-drop foley, deterministic local generation"
+    },
+    {
+      "file": "leaves.wav",
+      "seconds": 0.65,
+      "peak": 0.58,
+      "sha256": "2bbfc6f72cfa729cb998f9c5b257037d666cd1160f6ad72bb9dd23e6e3685967",
+      "source": "Original filtered-noise leaf rustle, deterministic local synthesis"
+    },
+    {
+      "file": "wood.wav",
+      "seconds": 0.5,
+      "peak": 0.399,
+      "sha256": "500c3e6fe6431337dca43c969352eeaa9717189b20f039cda8ff6a44c3a42ae7",
+      "source": "Original soft wooden double knock, local synthesis"
+    },
+    {
+      "file": "rabbit.wav",
+      "seconds": 0.42,
+      "peak": 0.352,
+      "sha256": "a405f5b22f366c0de826e5273f797640a42b2faf6c4567af6848e28549465b6b",
+      "source": "Original quiet padded hop/landing, local synthesis; not a rabbit vocalisation"
+    },
+    {
+      "file": "flutter.wav",
+      "seconds": 0.48,
+      "peak": 0.58,
+      "sha256": "3710e8a88d9bee49c23910d759d2a41be3cbc6ec1d868b5c9b859fde78b74c97",
+      "source": "Original soft flutter foley, local synthesis; not an animal voice"
+    }
+  ]
+}

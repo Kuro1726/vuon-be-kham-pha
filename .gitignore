@@ -18,3 +18,19 @@ Thumbs.db
 !/voice-samples/tho-mien-nam.wav
 !/voice-samples/game-voice-eef3b246.csv
 !/voice-samples/game-voice-mien-nam.csv
+
+!/voice-samples/vieneu-bac-truc-ly.wav
+!/voice-samples/game-voice-bac-garden-v2.csv
+!/voice-samples/game-voice-nam-garden-v2.csv
+
+!/voice-samples/truc-ly-5-van.wav
+
+# Raw generated farm masters stay local; runtime uses optimized WebP
+/assets/farm/world-desktop.png
+/assets/farm/world-mobile.png
+
+/assets/farm/props-master.png
+
+/assets/farm/characters-master.png
+
+/assets/farm/world-map-master.png

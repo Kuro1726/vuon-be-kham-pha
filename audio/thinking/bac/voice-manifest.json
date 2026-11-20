@@ -1,0 +1,517 @@
+{
+  "region": "bac",
+  "voice": "Trúc Ly",
+  "synthetic": true,
+  "clips": [
+    {
+      "text": "Ba.",
+      "file": "ffbcb666.wav",
+      "seconds": 0.699,
+      "sha256": "814923a1416d4f22ccdee7c685c1e12a54674a4bd1e486e75ff3fd2c9dda7532"
+    },
+    {
+      "text": "Bóng lăn ra khỏi mép bàn thì sẽ rơi xuống nhé.",
+      "file": "e9015a9c.wav",
+      "seconds": 2.386,
+      "sha256": "8ca210b78b3274e3f9d4fb05f925bc10df302953a0619493dded018958cd34c1"
+    },
+    {
+      "text": "Bảy cánh hoa đã nở rồi! Con nghỉ một chút hay chơi tiếp cùng Thỏ nhé.",
+      "file": "513db876.wav",
+      "seconds": 3.982,
+      "sha256": "63ac094497583612e495c61788007b8523e580d4dcb97874219c511748c5d46d"
+    },
+    {
+      "text": "Bảy.",
+      "file": "d978f1cd.wav",
+      "seconds": 0.613,
+      "sha256": "621d07eb9d8ea9ed8e1fbee14e2d036e9ac13f82a9fcd5cfc20b3463ea7bf06f"
+    },
+    {
+      "text": "Bốn.",
+      "file": "6984a628.wav",
+      "seconds": 0.524,
+      "sha256": "1877e4472b2f8894a39f88cd5ade6c9ffd27052e33b026a8c7e57eb661906cd9"
+    },
+    {
+      "text": "Chiếc chổi gom rác lại. Mình dùng gì để hót rác nhỉ?",
+      "file": "9cdb7796.wav",
+      "seconds": 3.1,
+      "sha256": "e6e6466da9186ce9793670c6eb8217d821fd60b550d682e264833ffc7ea5d4c2"
+    },
+    {
+      "text": "Chín.",
+      "file": "a2e75dc1.wav",
+      "seconds": 0.607,
+      "sha256": "223ff8f6d888fdf8884b7092e33bf2f91aa9063c656747ca364b7b4503e71030"
+    },
+    {
+      "text": "Con chạm vào từng hình để đếm, rồi đếm cả hai nhóm nhé.",
+      "file": "1e16b4f2.wav",
+      "seconds": 2.74,
+      "sha256": "72bb7837cae3e21d9fb72fb3e5358c636fd7f2d46a6f539294fb71d33e22855a"
+    },
+    {
+      "text": "Con chỉ đếm những hình không bị gạch nhé.",
+      "file": "7b580a2d.wav",
+      "seconds": 2.029,
+      "sha256": "6ff6100c29d483dbb3c18856af43fa9dc3345913016d393404e6eec51b3f7901"
+    },
+    {
+      "text": "Con chọn hình tròn lớn nhất nhé.",
+      "file": "8975196c.wav",
+      "seconds": 1.588,
+      "sha256": "8a81820c52ed72f3acdd3515db1a41cb849b17ceb138edf5ae1fe92c9b058ae3"
+    },
+    {
+      "text": "Con nhìn chỗ bị cắn ở mép bánh nhé.",
+      "file": "8e54851b.wav",
+      "seconds": 2.215,
+      "sha256": "234a693dd39e659e0fe69cd90440dac9542c7acf1b8d6c3a79a4b2a87f75268c"
+    },
+    {
+      "text": "Con nhìn cặp hình lặp lại nhé.",
+      "file": "d1555cef.wav",
+      "seconds": 1.589,
+      "sha256": "850ca7c11c240294f3b876e73a0884844ca67c0bb45940d7ae9f72a7fa21ac95"
+    },
+    {
+      "text": "Con nhìn cặp màu lặp lại nhé.",
+      "file": "23cfe8cf.wav",
+      "seconds": 1.588,
+      "sha256": "1066f019c5a76f5dc171b57eed49d361f068617a06b3d4488643c53d33915b56"
+    },
+    {
+      "text": "Con nhìn hàng trên, rồi làm giống vậy cho hàng dưới nhé.",
+      "file": "6ae1f8f7.wav",
+      "seconds": 3.007,
+      "sha256": "9a54ef57ad3a03c1f0bc937078049bd37e5f1c1937a31da8db6cb0d61b5fc8b5"
+    },
+    {
+      "text": "Con nhìn hàng và cột có ô đang sáng. Hình nào còn thiếu nhỉ?",
+      "file": "9a1387a1.wav",
+      "seconds": 3.452,
+      "sha256": "f741684c3d6c0a86f6f110fe76d4bfac0c33932050ac18d2acffb05146a2880d"
+    },
+    {
+      "text": "Con nhìn kỹ các hình rồi chọn đáp án còn thiếu nhé.",
+      "file": "c73fbf96.wav",
+      "seconds": 2.654,
+      "sha256": "aca16a46badc4b15256145630134a29e220186f9ba1ab8c5d80f3cda1f6182ce"
+    },
+    {
+      "text": "Con nhìn màu chậu và đếm lá nhé.",
+      "file": "e8707a37.wav",
+      "seconds": 1.671,
+      "sha256": "5caff2cd299c780c1b5f8f2617626f48c8a7ed906d722b02379f0e0ac69ba2d9"
+    },
+    {
+      "text": "Con nhìn màu chậu, rồi đếm lá nhé.",
+      "file": "158f5e83.wav",
+      "seconds": 2.022,
+      "sha256": "4dfe4d58c91bb3fa4d3ba209736b4714627522e5bf68d823b6337919f346e771"
+    },
+    {
+      "text": "Con nhìn màu mũ trước nhé.",
+      "file": "dc3527e6.wav",
+      "seconds": 1.493,
+      "sha256": "a8e1029503e3f2c6fd522f0b4aef8b61cd36be02ed195265677fcd7bdfbce97a"
+    },
+    {
+      "text": "Con nhìn màu mũ, rồi nhìn màu ba lô nhé.",
+      "file": "df5f1119.wav",
+      "seconds": 2.212,
+      "sha256": "8f304771404d4aeee15aa3809f08ba85d7c5d2b949c7fda2c997962ff7c80476"
+    },
+    {
+      "text": "Con nhìn ngôi sao nằm ở phía nào của ô vuông nhé.",
+      "file": "b73d624e.wav",
+      "seconds": 2.567,
+      "sha256": "139bc198f05b00ffb5baab213a9190d8816cac65b818841824cc1ea90d9ebdce"
+    },
+    {
+      "text": "Con nhìn nhóm hình lặp lại nhé.",
+      "file": "ce73b74d.wav",
+      "seconds": 1.584,
+      "sha256": "97d08e4cba80d00f5ee67eeda679aadc7e76f49d73308c7f63180d29cf00b22e"
+    },
+    {
+      "text": "Con nhìn tháp từ trên xuống. Hình tròn nào đúng nhỉ?",
+      "file": "df746a55.wav",
+      "seconds": 2.829,
+      "sha256": "09f45f0bb5b4307828205ef59f9db6cd08620bc27974c0cfd66052f39c09dbe0"
+    },
+    {
+      "text": "Con nhìn từng chi tiết cùng Thỏ nhé.",
+      "file": "21480d6a.wav",
+      "seconds": 1.943,
+      "sha256": "fd0e39bbcf72897dbe28618174b6d1fddfc966aa04f2f6eb8896136019544e11"
+    },
+    {
+      "text": "Con nhìn vị trí của từng hình nhé.",
+      "file": "5a14849d.wav",
+      "seconds": 1.763,
+      "sha256": "88d88557065db83d9aa67dfe79d87c7cfe6c4f23d96e659a1b8f01dbe93b735a"
+    },
+    {
+      "text": "Con nhìn xem mép bánh nào vẫn tròn nguyên nhé.",
+      "file": "83cf44a4.wav",
+      "seconds": 2.3,
+      "sha256": "18f5c6c0f739b9d8ca39bee64730957cd1992ee43390ce72d595cd2acb3505d9"
+    },
+    {
+      "text": "Con so độ lớn của ba hình nhé.",
+      "file": "cb35790b.wav",
+      "seconds": 1.95,
+      "sha256": "ff215e62f81dc9935959e6cb2fd8384d9d172b98fbd4cc49a3ebed468b31d01f"
+    },
+    {
+      "text": "Con tìm bạn không đội mũ vàng và cũng không đeo ba lô vàng nhé.",
+      "file": "cc7f96ac.wav",
+      "seconds": 3.271,
+      "sha256": "393a9a4af7d50cc709cbc54c7ab825d0db61df184ab6138d467a5838c1062205"
+    },
+    {
+      "text": "Con tìm bạn đội mũ vàng và đeo ba lô xanh nhé.",
+      "file": "b74e2ed.wav",
+      "seconds": 2.568,
+      "sha256": "e20de1bc1a8849ad16dadd0282892ee6eae610ca5ed92ed8d5bfb9521ed7780b"
+    },
+    {
+      "text": "Con tìm bạn đội mũ đỏ và đeo ba lô xanh nhé.",
+      "file": "90c4711a.wav",
+      "seconds": 2.655,
+      "sha256": "f341005d0a8990d42e0b60e3bc126b946cc6dc452d195657e511ae927d735b88"
+    },
+    {
+      "text": "Con tìm chiếc bánh chưa bị cắn nhé.",
+      "file": "e52988b5.wav",
+      "seconds": 1.853,
+      "sha256": "372693dfff6abf3770641f46a7b68b3e8e60e9ab7eca5d7323d97d3ad20e02a1"
+    },
+    {
+      "text": "Con tìm chiếc bánh có vết cắn giống hệt mẫu nhé.",
+      "file": "15511963.wav",
+      "seconds": 2.659,
+      "sha256": "4884e889246cc154ce2cc3e591bc5c623449353613e1ee0a8086b09100f22c2f"
+    },
+    {
+      "text": "Con tìm chậu không màu xanh và cũng không có hoa nhé.",
+      "file": "c2ea64f8.wav",
+      "seconds": 2.652,
+      "sha256": "f273eb2bf06d492b6ba78b91532f8d1a45a0ed75e091e161328f4fd3bce8cd88"
+    },
+    {
+      "text": "Con tìm chậu xanh có ba lá nhé.",
+      "file": "d412c751.wav",
+      "seconds": 1.849,
+      "sha256": "db6d8c70196fccff3235433649abf54dd0ed49c176d85198a8013553a0907341"
+    },
+    {
+      "text": "Con tìm chậu đỏ có ba lá và không có hoa nhé.",
+      "file": "60d70192.wav",
+      "seconds": 2.564,
+      "sha256": "8885aa8a8ca587b5caa422b4567a9371ffebc519d2b533042c27a8f6236b23a3"
+    },
+    {
+      "text": "Con tìm hình có ngôi sao ở trên ô vuông giống mẫu nhé.",
+      "file": "ccf875e6.wav",
+      "seconds": 2.836,
+      "sha256": "74e5f865dc0778adf9bd8c815a398900ba12d0275bef4049c66bce00afb90c39"
+    },
+    {
+      "text": "Con tìm số hình còn thiếu để phép tính đúng nhé.",
+      "file": "6188d173.wav",
+      "seconds": 2.56,
+      "sha256": "bd9d44c1e58bfacc819e8357e7855b9801fc8d153a2cbd33f97fd65f1854b98a"
+    },
+    {
+      "text": "Con tìm vé màu xanh có hai chấm và một góc bị cắt nhé.",
+      "file": "41955938.wav",
+      "seconds": 3.094,
+      "sha256": "009363a1e831342715ca80d6a222425d4a7de0df97b127392771690512d308e0"
+    },
+    {
+      "text": "Con tính lần lượt từ trái sang phải nhé.",
+      "file": "8321b3fb.wav",
+      "seconds": 2.042,
+      "sha256": "b8bbdb38d4be022be7e347b21db2ce59f35fdf204e135724a7d1661555067e62"
+    },
+    {
+      "text": "Con điền hình vào ô trống. Mỗi hàng và mỗi cột có đủ năm hình, không lặp lại nhé.",
+      "file": "e4cb5cb2.wav",
+      "seconds": 4.61,
+      "sha256": "87abf7726c8d0afb9e228cefa6c7802cfafc5a62197928bdd57db504b79353e3"
+    },
+    {
+      "text": "Con đếm chấm dưới từng hình, rồi tính theo dấu nhé.",
+      "file": "81c51bbf.wav",
+      "seconds": 2.739,
+      "sha256": "12badf069c512a4ef3ced157226e01fd14dedf6aec02ee93feabf2f1c1212c9a"
+    },
+    {
+      "text": "Con đếm hai nhóm rồi gộp lại. Tất cả có mấy hình nhỉ?",
+      "file": "22d8abd6.wav",
+      "seconds": 3.1,
+      "sha256": "5f535d97ff8513811f548ba8c04a09dc9136084e1ef4f4514405b4320d6c25f0"
+    },
+    {
+      "text": "Con đếm hình rồi thêm một hình nữa nhé.",
+      "file": "e15f0ea6.wav",
+      "seconds": 2.041,
+      "sha256": "8ba0f4ac95ac84418b4d0563291e87d9340014543edb620385f92199527e7db4"
+    },
+    {
+      "text": "Cây đang cần nước. Con chọn đồ để tưới cây nhé.",
+      "file": "731ff503.wav",
+      "seconds": 2.743,
+      "sha256": "bf07ddfbd5b5ba57fe0d4ba5687a76a293172dfbe2b094504008608c64261308"
+    },
+    {
+      "text": "Có vài hình bị gạch đi rồi. Con đếm xem còn lại mấy hình nhé.",
+      "file": "127ada70.wav",
+      "seconds": 3.72,
+      "sha256": "4842dc319a32c2f6206e1bcd71c3a11444bb8b4238139a4efcc9a114dbe57525"
+    },
+    {
+      "text": "Cùng Thỏ chơi bảy câu và làm hoa nở nhé!",
+      "file": "f07e971a.wav",
+      "seconds": 2.297,
+      "sha256": "b3e90c2d6f8a453ff637d0a6a708b11e830b760543f07d4dd2d837ebb03e7232"
+    },
+    {
+      "text": "Cùng Thỏ chơi toán nhé! Con chạm vào một luống cây để bắt đầu.",
+      "file": "5eb3b22b.wav",
+      "seconds": 3.367,
+      "sha256": "c7165d7d3971d4e2148e876353b5cfc0bddae7eb9743bddb7d43d99ece0b93a2"
+    },
+    {
+      "text": "Cùng Thỏ học vần nhé! Con chạm vào một luống cây để bắt đầu.",
+      "file": "cd3e2fa1.wav",
+      "seconds": 3.36,
+      "sha256": "1fd474778130e2cebaf9ae17ff15eff10e1a97018e7bef3fb30db1d8d8e277d9"
+    },
+    {
+      "text": "Hai.",
+      "file": "30e41d2d.wav",
+      "seconds": 0.524,
+      "sha256": "f278f16179605bd3a7f1ccee75bdb20c55e535245dac140bdec336552e15dcee"
+    },
+    {
+      "text": "Mình cần đồ đựng nước để tưới cây nhé.",
+      "file": "68cc9c4a.wav",
+      "seconds": 2.024,
+      "sha256": "f416e0fca4a831dc057c5a2d49209c1d7e326236f7a8d85f380174376a4d9a50"
+    },
+    {
+      "text": "Mỗi hàng thêm một hình. Con chọn ô còn thiếu nhé.",
+      "file": "f0e679f5.wav",
+      "seconds": 2.929,
+      "sha256": "c1608ac9123cd382091f15b82b32b65c2a6eec04641137c2da4349fa8945db83"
+    },
+    {
+      "text": "Mỗi hàng đổi từ đỏ sang xanh. Con chọn hình còn thiếu nhé.",
+      "file": "b6ca2426.wav",
+      "seconds": 3.278,
+      "sha256": "f3232aa9eea1b35a69c959548a6d9bb8f39385b3891f79b53a8685400645271e"
+    },
+    {
+      "text": "Mỗi hình có số chấm riêng. Con bớt theo các hình ở dưới nhé.",
+      "file": "6e3216c7.wav",
+      "seconds": 3.454,
+      "sha256": "0a3f6c6d266279a26e1c98726e22abc2eb2cb395609f8d535c94f4bcd3a4f26a"
+    },
+    {
+      "text": "Mỗi hình có số chấm riêng. Con cộng các hình ở dưới nhé.",
+      "file": "38c0e027.wav",
+      "seconds": 3.187,
+      "sha256": "73c4e20fcb1bb68cdd214da48925e7c63ce4b09443ab1fd90bb741236e2a7c77"
+    },
+    {
+      "text": "Một.",
+      "file": "a6b47991.wav",
+      "seconds": 0.608,
+      "sha256": "2828fd0ee01a3d5a8dadf44dcd93b774549c4ada0570dd5d3b77fdb010251fda"
+    },
+    {
+      "text": "Năm.",
+      "file": "66bd429d.wav",
+      "seconds": 0.705,
+      "sha256": "70e8c4e1ccdc5eb9d0b61f5c2d5f6e529a990eecf19486589ccf7ebddd49008b"
+    },
+    {
+      "text": "Quả bóng đang lăn tới mép bàn. Con chọn chuyện có thể xảy ra tiếp nhé.",
+      "file": "b382c3d.wav",
+      "seconds": 3.9,
+      "sha256": "6e0556a844854a7224ab44a68968b71d9facaad0174d78754bea841041ff7350"
+    },
+    {
+      "text": "Sáu.",
+      "file": "d97edb7e.wav",
+      "seconds": 0.608,
+      "sha256": "a6bba7f6c240022fea3c2b2846645d96fc21f22ab4ffff79e580ec24a6056058"
+    },
+    {
+      "text": "Thỏ muốn quét sân. Con chọn đồ dùng cùng chiếc chổi nhé.",
+      "file": "98172352.wav",
+      "seconds": 3.004,
+      "sha256": "c0164375d376f9f19984833051566c1049d919eab707746e3300e0a4829a48cf"
+    },
+    {
+      "text": "Tròn rồi vuông, tròn rồi vuông. Con chọn hình tiếp theo nhé.",
+      "file": "79cdd4.wav",
+      "seconds": 3.006,
+      "sha256": "d5e34db5d8060a42874c1256e647cdeba29cd5492d72ff352da129ab4e4fa4e8"
+    },
+    {
+      "text": "Tám.",
+      "file": "472fdd8d.wav",
+      "seconds": 0.525,
+      "sha256": "981bc4fed784aad50152ab0036f2e4c620d7b1e34832dca6277f88473dc3add5"
+    },
+    {
+      "text": "Tầng dưới thành vòng ngoài. Tầng trên ở chính giữa nhé.",
+      "file": "25e30b9.wav",
+      "seconds": 2.651,
+      "sha256": "92af23b0d408a729365fd970e3e304d11762fb3388a35653b9ddc3307d3edee1"
+    },
+    {
+      "text": "Đúng rồi! Bình tưới giúp cây uống nước.",
+      "file": "4f099ca8.wav",
+      "seconds": 2.125,
+      "sha256": "5912276727d207d14aed305635434fd8f51a8f53b099951161db5785a9e547be"
+    },
+    {
+      "text": "Đúng rồi! Bạn có mũ vàng và ba lô xanh.",
+      "file": "cd83f9eb.wav",
+      "seconds": 2.743,
+      "sha256": "58f6723111a6c0cb2926339b16ae865e72be67ca8a9780842db61c070a25d59b"
+    },
+    {
+      "text": "Đúng rồi! Bạn có mũ đỏ và ba lô xanh.",
+      "file": "af925fb4.wav",
+      "seconds": 2.652,
+      "sha256": "40d5bd7d79f2957834de5cfe614d06c468f04f10523585b953a6dc9bac39087a"
+    },
+    {
+      "text": "Đúng rồi! Chiếc bánh này chưa bị cắn.",
+      "file": "6e2c8d8c.wav",
+      "seconds": 2.215,
+      "sha256": "cf31064bb6e5d04024477c777aecba62c88b3931c234f869f4094ed042818d57"
+    },
+    {
+      "text": "Đúng rồi! Chậu xanh có ba lá.",
+      "file": "937b9b2b.wav",
+      "seconds": 1.938,
+      "sha256": "68d52a8cb64bb1082feb8cccb0390e19d605db08cc403b381076a1270217b1cc"
+    },
+    {
+      "text": "Đúng rồi! Chậu đỏ có ba lá và không có hoa.",
+      "file": "28996764.wav",
+      "seconds": 2.834,
+      "sha256": "729ca3e63ad81ce303d1128b60ac30369cf06ef7c5bfe48bdc8654cae3b50b37"
+    },
+    {
+      "text": "Đúng rồi! Chổi và hót rác dùng cùng nhau.",
+      "file": "dae9667c.wav",
+      "seconds": 2.212,
+      "sha256": "d80a8a1e6f1702ab10b85504e923945d6045f89236f716a971adef25cf349bc6"
+    },
+    {
+      "text": "Đúng rồi! Con điền ô tiếp theo nhé.",
+      "file": "5065b87f.wav",
+      "seconds": 2.212,
+      "sha256": "a3cb79667d6a7b4d421524d29cd9cb88c49a04f28ded508a37400bc9aeca693b"
+    },
+    {
+      "text": "Đúng rồi! Con đã giải được mật mã hình.",
+      "file": "85602222.wav",
+      "seconds": 2.298,
+      "sha256": "b07d92f8d1b9c615ad1b38fc3f547045eb07b74e11bfed1f535aee46320c585e"
+    },
+    {
+      "text": "Đúng rồi! Con đã gộp hai nhóm lại.",
+      "file": "86783a93.wav",
+      "seconds": 1.94,
+      "sha256": "c09844e76c23fb452c5925554383f6c73cc3f4bf9ed4a57e5c7f9b09dbfe26c9"
+    },
+    {
+      "text": "Đúng rồi! Con đã tìm được số hình còn lại.",
+      "file": "dd748410.wav",
+      "seconds": 2.568,
+      "sha256": "1df6348db28e9121e207ce6363c5194e4c6790b6f3649dc749c5be9a0cf988fb"
+    },
+    {
+      "text": "Đúng rồi! Con đã tìm được đáp án.",
+      "file": "288eb47a.wav",
+      "seconds": 2.121,
+      "sha256": "e09482cb79e9d3fe45db622cd22ce7192144e271801fb74fdf29f622da67c8a8"
+    },
+    {
+      "text": "Đúng rồi! Con đã điền đủ bảng, không có hình nào lặp trong hàng hay cột.",
+      "file": "95ead853.wav",
+      "seconds": 3.892,
+      "sha256": "5111fc78905e4cce359af5d9f5829a24634dbd846c0332b19a871d33e8a2e233"
+    },
+    {
+      "text": "Đúng rồi! Hai chiếc bánh có vết cắn giống nhau.",
+      "file": "610f197b.wav",
+      "seconds": 2.741,
+      "sha256": "730f8c668e4c2d724bb44ff00be0af2bd1a0c95e81f5bb7cf0b0e2631a3e9885"
+    },
+    {
+      "text": "Đúng rồi! Hai hình thêm một thành ba hình.",
+      "file": "9bd7dcdd.wav",
+      "seconds": 2.388,
+      "sha256": "12f460dec8bc0c746c9c9a2f8ffcef94da799dc179c92810eb5fea61aa21f47f"
+    },
+    {
+      "text": "Đúng rồi! Hình vuông đến sau hình tròn.",
+      "file": "7ea57062.wav",
+      "seconds": 2.297,
+      "sha256": "ff525a57c117a37488436104c87d8743aa42ed321e57f1dd8244593a345bee6e"
+    },
+    {
+      "text": "Đúng rồi! Hình vuông đổi từ đỏ sang xanh.",
+      "file": "71a223e7.wav",
+      "seconds": 2.56,
+      "sha256": "df5f78f8caf3eea2f0b3d179d16ce6acefc58f8211adc4afe993327b617bebd5"
+    },
+    {
+      "text": "Đúng rồi! Màu của tầng trên nằm ở chính giữa.",
+      "file": "1c3df207.wav",
+      "seconds": 2.657,
+      "sha256": "14e3189aac9031741a9f938382a245ef14b7a94d69b11aa14ce3621834e48fac"
+    },
+    {
+      "text": "Đúng rồi! Màu vàng đến sau màu đỏ.",
+      "file": "d291cbb1.wav",
+      "seconds": 2.121,
+      "sha256": "a5c833247ba4252aedc5e3f276c563608ea656372668bc9cd89dd49a7f4a30af"
+    },
+    {
+      "text": "Đúng rồi! Ngôi sao ở trên ô vuông.",
+      "file": "f666fabf.wav",
+      "seconds": 2.204,
+      "sha256": "5c269be8d8e02d39cdf7e0ec623fcb7eba35873d0f543eec3fd7da598d3e6cdc"
+    },
+    {
+      "text": "Đúng rồi! Quả bóng rơi xuống dưới.",
+      "file": "ab86fd0d.wav",
+      "seconds": 2.024,
+      "sha256": "b7ecb8a9c084a32d09dc408886fbfc02354c102fbbd214beee74e5a9529d9596"
+    },
+    {
+      "text": "Đúng rồi! Đây là hình tròn lớn nhất.",
+      "file": "d1f8bb7a.wav",
+      "seconds": 2.039,
+      "sha256": "a15ca3bb2657cbc8514488540c68c125dea7709e0360bd478d7970562a76e4ce"
+    },
+    {
+      "text": "Đỏ rồi vàng, đỏ rồi vàng. Con chọn màu tiếp theo nhé.",
+      "file": "29b82b85.wav",
+      "seconds": 2.741,
+      "sha256": "2a8983ef735168b7cdceeee88d98b4f3b0cac0e3e88715074f84eb621e3452d9"
+    }
+  ]
+}

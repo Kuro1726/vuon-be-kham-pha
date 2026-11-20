@@ -1,0 +1,157 @@
+'use strict';
+// Original tasks inspired by the skill families in the supplied worksheets.
+const thinkingHelp='Con nhìn từng chi tiết cùng Thỏ nhé.';
+const thinkingIntro='Cùng Thỏ chơi bảy câu và làm hoa nở nhé!';
+const thinkingComplete='Bảy cánh hoa đã nở rồi! Con nghỉ một chút hay chơi tiếp cùng Thỏ nhé.';
+const thinkingSpeech=new Set([thinkingIntro,thinkingComplete]);
+const thinkingAsset='assets/thinking/objects.webp';
+const thinkingPalette={red:'#ed7c79',blue:'#67b7d7',yellow:'#f2ce69',green:'#8bc175',purple:'#b19ada'};
+const sprite=index=>({kind:'sprite',index});
+const tokens=(n,shape='circle',color='blue')=>({kind:'tokens',n,shape,color});
+const numeric=n=>({text:String(n),visual:{kind:'number',n}});
+const sceneOption=(text,visual)=>({text,visual});
+function thinkingQuestion(id,skill,title,prompt,model,options,answer,hint,success){
+    [prompt,hint,success].forEach(text=>thinkingSpeech.add(text));
+    return {id:`thinking:${id}`,type:'thinking',skill,title,prompt,spokenPrompt:prompt,model,options,answer,hint,success};
+}
+const tq=thinkingQuestion;
+const observePool=[
+ tq('dog-red-blue','detail','Tìm bạn của Thỏ','Con tìm bạn đội mũ đỏ và đeo ba lô xanh nhé.',null,[sceneOption('đỏ xanh',sprite(0)),sceneOption('đỏ vàng',sprite(1)),sceneOption('vàng xanh',sprite(2))],'đỏ xanh','Con nhìn màu mũ, rồi nhìn màu ba lô nhé.','Đúng rồi! Bạn có mũ đỏ và ba lô xanh.'),
+ tq('plant-red','detail','Chậu cây nào nhỉ?','Con tìm chậu đỏ có ba lá và không có hoa nhé.',null,[sceneOption('đỏ ba lá',sprite(6)),sceneOption('xanh ba lá',sprite(7)),sceneOption('đỏ có hoa',sprite(8))],'đỏ ba lá','Con nhìn màu chậu và đếm lá nhé.','Đúng rồi! Chậu đỏ có ba lá và không có hoa.'),
+ tq('sweep','association','Đồ nào dùng cùng nhau?','Thỏ muốn quét sân. Con chọn đồ dùng cùng chiếc chổi nhé.',sprite(3),[sceneOption('hót rác',sprite(4)),sceneOption('bình tưới',sprite(5))],'hót rác','Chiếc chổi gom rác lại. Mình dùng gì để hót rác nhỉ?','Đúng rồi! Chổi và hót rác dùng cùng nhau.'),
+ tq('cookie','match','Chiếc bánh bị cắn','Con tìm chiếc bánh có vết cắn giống hệt mẫu nhé.',sprite(9),[sceneOption('cắn trên phải',sprite(9)),sceneOption('nguyên',sprite(10)),sceneOption('cắn dưới trái',sprite(11))],'cắn trên phải','Con nhìn chỗ bị cắn ở mép bánh nhé.','Đúng rồi! Hai chiếc bánh có vết cắn giống nhau.'),
+ tq('plant-blue','detail','Tìm chậu màu xanh','Con tìm chậu xanh có ba lá nhé.',null,[sceneOption('đỏ ba lá',sprite(6)),sceneOption('xanh ba lá',sprite(7))],'xanh ba lá','Con nhìn màu chậu, rồi đếm lá nhé.','Đúng rồi! Chậu xanh có ba lá.'),
+ tq('water-plant','association','Giúp cây uống nước','Cây đang cần nước. Con chọn đồ để tưới cây nhé.',sprite(6),[sceneOption('bình tưới',sprite(5)),sceneOption('hót rác',sprite(4))],'bình tưới','Mình cần đồ đựng nước để tưới cây nhé.','Đúng rồi! Bình tưới giúp cây uống nước.'),
+ tq('whole-cookie','classify','Chiếc bánh còn nguyên','Con tìm chiếc bánh chưa bị cắn nhé.',null,[sceneOption('cắn trên phải',sprite(9)),sceneOption('nguyên',sprite(10))],'nguyên','Con nhìn xem mép bánh nào vẫn tròn nguyên nhé.','Đúng rồi! Chiếc bánh này chưa bị cắn.'),
+ tq('dog-yellow','detail','Mũ vàng, ba lô xanh','Con tìm bạn đội mũ vàng và đeo ba lô xanh nhé.',null,[sceneOption('đỏ xanh',sprite(0)),sceneOption('vàng xanh',sprite(2))],'vàng xanh','Con nhìn màu mũ trước nhé.','Đúng rồi! Bạn có mũ vàng và ba lô xanh.'),
+];
+const tower=(colors)=>({kind:'tower',colors});const rings=colors=>({kind:'rings',colors});
+const shape=(name,color='blue',scale=1)=>({kind:'shape',shape:name,color,scale});
+const logicPool=[
+ tq('tower-two','spatial','Nhìn từ trên xuống','Con nhìn tháp từ trên xuống. Hình tròn nào đúng nhỉ?',tower(['blue','yellow']),[sceneOption('xanh ngoài vàng trong',rings(['blue','yellow'])),sceneOption('vàng ngoài xanh trong',rings(['yellow','blue']))],'xanh ngoài vàng trong','Tầng dưới thành vòng ngoài. Tầng trên ở chính giữa nhé.','Đúng rồi! Màu của tầng trên nằm ở chính giữa.'),
+ tq('tower-three','spatial','Tháp ba màu','Con nhìn tháp từ trên xuống. Hình tròn nào đúng nhỉ?',tower(['green','red','blue']),[sceneOption('vòng xanh lá, đỏ, xanh dương',rings(['green','red','blue'])),sceneOption('vòng xanh dương, đỏ, xanh lá',rings(['blue','red','green']))],'vòng xanh lá, đỏ, xanh dương','Tầng dưới thành vòng ngoài. Tầng trên ở chính giữa nhé.','Đúng rồi! Màu của tầng trên nằm ở chính giữa.'),
+ tq('matrix-color','matrix','Ô nào còn thiếu?','Mỗi hàng đổi từ đỏ sang xanh. Con chọn hình còn thiếu nhé.',{kind:'matrix',cells:[shape('circle','red'),shape('circle','blue'),shape('square','red'),null]},[sceneOption('vuông xanh',shape('square','blue')),sceneOption('tròn xanh',shape('circle','blue')),sceneOption('vuông đỏ',shape('square','red'))],'vuông xanh','Con nhìn hàng trên, rồi làm giống vậy cho hàng dưới nhé.','Đúng rồi! Hình vuông đổi từ đỏ sang xanh.'),
+ tq('matrix-add','matrix','Thêm một hình','Mỗi hàng thêm một hình. Con chọn ô còn thiếu nhé.',{kind:'matrix',cells:[tokens(1),tokens(2),tokens(2,'square','yellow'),null]},[sceneOption('ba vuông',tokens(3,'square','yellow')),sceneOption('hai vuông',tokens(2,'square','yellow'))],'ba vuông','Con đếm hình rồi thêm một hình nữa nhé.','Đúng rồi! Hai hình thêm một thành ba hình.'),
+ tq('pattern-color','pattern','Màu nào tiếp theo?','Đỏ rồi vàng, đỏ rồi vàng. Con chọn màu tiếp theo nhé.',{kind:'sequence',items:[shape('circle','red'),shape('circle','yellow'),shape('circle','red'),null]},[sceneOption('vàng',shape('circle','yellow')),sceneOption('đỏ',shape('circle','red'))],'vàng','Con nhìn cặp màu lặp lại nhé.','Đúng rồi! Màu vàng đến sau màu đỏ.'),
+ tq('pattern-shape','pattern','Hình nào tiếp theo?','Tròn rồi vuông, tròn rồi vuông. Con chọn hình tiếp theo nhé.',{kind:'sequence',items:[shape('circle'),shape('square'),shape('circle'),null]},[sceneOption('vuông',shape('square')),sceneOption('tròn',shape('circle'))],'vuông','Con nhìn cặp hình lặp lại nhé.','Đúng rồi! Hình vuông đến sau hình tròn.'),
+ tq('big-circle','size','Hình tròn lớn nhất','Con chọn hình tròn lớn nhất nhé.',null,[sceneOption('nhỏ',shape('circle','red',.38)),sceneOption('vừa',shape('circle','red',.62)),sceneOption('lớn',shape('circle','red',.9))],'lớn','Con so độ lớn của ba hình nhé.','Đúng rồi! Đây là hình tròn lớn nhất.'),
+ tq('same-position','position','Ngôi sao ở đâu?','Con tìm hình có ngôi sao ở trên ô vuông giống mẫu nhé.',{kind:'position',where:'above'},[sceneOption('trên', {kind:'position',where:'above'}),sceneOption('dưới',{kind:'position',where:'below'}),sceneOption('bên',{kind:'position',where:'left'})],'trên','Con nhìn ngôi sao nằm ở phía nào của ô vuông nhé.','Đúng rồi! Ngôi sao ở trên ô vuông.'),
+];
+function calc(id,left,op,right){const answer=op==='+'?left+right:left-right;return tq(id,op==='+'?'addition':'subtraction',op==='+'?'Gộp lại được mấy?':'Còn lại bao nhiêu?',op==='+'?'Con đếm hai nhóm rồi gộp lại. Tất cả có mấy hình nhỉ?':'Có vài hình bị gạch đi rồi. Con đếm xem còn lại mấy hình nhé.',{kind:op==='+'?'addition':'subtract',left,right},[answer,answer===1?2:answer-1,answer===1?3:answer+1].map(numeric),String(answer),op==='+'?'Con chạm vào từng hình để đếm, rồi đếm cả hai nhóm nhé.':'Con chỉ đếm những hình không bị gạch nhé.',op==='+'?'Đúng rồi! Con đã gộp hai nhóm lại.':'Đúng rồi! Con đã tìm được số hình còn lại.');}
+const arithmeticPool=[calc('add-2-1',2,'+',1),calc('add-3-1',3,'+',1),calc('add-2-2',2,'+',2),calc('add-3-2',3,'+',2),calc('sub-3-1',3,'-',1),calc('sub-4-1',4,'-',1),calc('sub-5-2',5,'-',2),calc('sub-3-2',3,'-',2)];
+function code(id,values,terms,op='+'){const total=terms.slice(1).reduce((a,i)=>op==='+'?a+values[i]:a-values[i],values[terms[0]]);return tq(id,'symbols',op==='+'?'Mật mã cộng hình':'Mật mã bớt hình',op==='+'?'Mỗi hình có số chấm riêng. Con cộng các hình ở dưới nhé.':'Mỗi hình có số chấm riêng. Con bớt theo các hình ở dưới nhé.',{kind:'code',values,terms,op},[total,Math.max(0,total-1),total+1].filter((n,i,a)=>a.indexOf(n)===i).map(numeric),String(total),'Con đếm chấm dưới từng hình, rồi tính theo dấu nhé.','Đúng rồi! Con đã giải được mật mã hình.');}
+const codePool=[code('code-1-2',[1,2],[0,1]),code('code-2-1',[2,1],[0,1]),code('code-2-3',[2,3],[0,1]),code('code-3-1',[3,1],[0,1],'-'),code('code-4-2',[4,2],[0,1],'-'),code('code-three-1',[1,2],[0,0,1]),code('code-three-2',[2,1],[0,1,0]),code('code-three-3',[3,2],[0,1,0])];
+// Challenge rounds retain old questions for saved decks and add worksheet-style reasoning.
+const challengePrompt='Con nhìn kỹ các hình rồi chọn đáp án còn thiếu nhé.';
+const challengeSuccess='Đúng rồi! Con đã tìm được đáp án.';
+const challengeHint='Con nhìn hàng trên, rồi làm giống vậy cho hàng dưới nhé.';
+const challenge=q=>({...q,difficulty:'challenge'});
+observePool.filter(q=>['thinking:dog-red-blue','thinking:plant-red','thinking:cookie'].includes(q.id)).forEach(q=>q.difficulty='challenge');
+observePool.push(
+ challenge(tq('detail-not-yellow','detail','Tìm đủ hai dấu hiệu','Con tìm bạn không đội mũ vàng và cũng không đeo ba lô vàng nhé.',null,[sceneOption('đỏ xanh',sprite(0)),sceneOption('đỏ vàng',sprite(1)),sceneOption('vàng xanh',sprite(2))],'đỏ xanh',observePool[0].hint,observePool[0].success)),
+ challenge(tq('detail-no-flower','detail','Chậu cây bí mật','Con tìm chậu không màu xanh và cũng không có hoa nhé.',null,[sceneOption('đỏ ba lá',sprite(6)),sceneOption('xanh ba lá',sprite(7)),sceneOption('đỏ có hoa',sprite(8))],'đỏ ba lá',observePool[1].hint,observePool[1].success)),
+ challenge(tq('cookie-bottom','match','Nhìn đúng vết cắn',observePool[3].prompt,sprite(11),[sceneOption('cắn trên phải',sprite(9)),sceneOption('nguyên',sprite(10)),sceneOption('cắn dưới trái',sprite(11))],'cắn dưới trái',observePool[3].hint,observePool[3].success)),
+ challenge(tq('ticket-three-clues','detail','Vé vào khu vườn','Con tìm vé màu xanh có hai chấm và một góc bị cắt nhé.',null,[sceneOption('xanh hai chấm nguyên góc',{kind:'ticket',color:'blue',dots:2,cut:false}),sceneOption('xanh ba chấm cắt góc',{kind:'ticket',color:'blue',dots:3,cut:true}),sceneOption('đỏ hai chấm cắt góc',{kind:'ticket',color:'red',dots:2,cut:true}),sceneOption('xanh hai chấm cắt góc',{kind:'ticket',color:'blue',dots:2,cut:true})],'xanh hai chấm cắt góc',thinkingHelp,challengeSuccess))
+);
+const arrangement=items=>({kind:'arrangement',items});
+const placed=(name,color,x,y)=>({...shape(name,color),x,y});
+const vertical=(a,b,swap=false)=>arrangement([{...a,x:120,y:swap?137:43},{...b,x:120,y:swap?43:137}]);
+const star=shape('star','yellow'),square=shape('square','blue'),circle=shape('circle','red'),triangle=shape('triangle','green');
+const matrixChallenge=(id,title,cells,options,answer)=>challenge(tq(id,'matrix',title,challengePrompt,{kind:'matrix',cells},options,answer,challengeHint,challengeSuccess));
+logicPool.push(
+ matrixChallenge('matrix-flip','Ô nào còn thiếu?',[vertical(star,square),vertical(star,square,true),vertical(circle,triangle),null],[sceneOption('đổi chỗ',vertical(circle,triangle,true)),sceneOption('giữ nguyên',vertical(circle,triangle)),sceneOption('đổi màu',vertical(shape('circle','green'),shape('triangle','red'),true))],'đổi chỗ'),
+ matrixChallenge('matrix-less-two','Ô nào còn thiếu?',[tokens(4),tokens(2),tokens(5,'square','yellow'),null],[sceneOption('ba vuông',tokens(3,'square','yellow')),sceneOption('bốn vuông',tokens(4,'square','yellow')),sceneOption('hai vuông',tokens(2,'square','yellow'))],'ba vuông'),
+ matrixChallenge('matrix-turn','Ô nào còn thiếu?',[{kind:'arrow',angle:0},{kind:'arrow',angle:90},{kind:'arrow',angle:180},null],[sceneOption('trái',{kind:'arrow',angle:270}),sceneOption('phải',{kind:'arrow',angle:90}),sceneOption('lên',{kind:'arrow',angle:0})],'trái'),
+ matrixChallenge('matrix-shrink','Ô nào còn thiếu?',[shape('circle','red',1),shape('circle','red',.5),shape('square','blue',1),null],[sceneOption('vuông nhỏ',shape('square','blue',.5)),sceneOption('vuông lớn',shape('square','blue',1)),sceneOption('tròn nhỏ',shape('circle','blue',.5))],'vuông nhỏ'),
+ challenge(tq('pattern-aab','pattern','Tìm nhóm màu lặp lại',challengePrompt,{kind:'sequence',items:[circle,circle,shape('circle','yellow'),circle,circle,null]},[sceneOption('vàng',shape('circle','yellow')),sceneOption('đỏ',circle),sceneOption('xanh',shape('circle','blue'))],'vàng','Con nhìn nhóm hình lặp lại nhé.',challengeSuccess)),
+ challenge(tq('pattern-abc','pattern','Ba hình lặp lại',challengePrompt,{kind:'sequence',items:[circle,square,triangle,circle,square,null]},[sceneOption('tam giác',triangle),sceneOption('vuông',square),sceneOption('tròn',circle)],'tam giác','Con nhìn nhóm hình lặp lại nhé.',challengeSuccess)),
+ challenge(tq('tower-four','spatial','Nhìn tháp bốn tầng từ trên',logicPool[0].prompt,tower(['green','red','blue','yellow']),[sceneOption('xanh lá, đỏ, xanh dương, vàng',rings(['green','red','blue','yellow'])),sceneOption('xanh lá, xanh dương, đỏ, vàng',rings(['green','blue','red','yellow'])),sceneOption('vàng, xanh dương, đỏ, xanh lá',rings(['yellow','blue','red','green']))],'xanh lá, đỏ, xanh dương, vàng',logicPool[0].hint,logicPool[0].success)),
+ challenge(tq('position-three','position','Ba hình đứng thế nào?',challengePrompt,arrangement([placed('star','yellow',40,90),placed('circle','red',120,90),placed('triangle','green',200,90)]),[sceneOption('sao tròn tam giác',arrangement([placed('star','yellow',40,90),placed('circle','red',120,90),placed('triangle','green',200,90)])),sceneOption('tròn sao tam giác',arrangement([placed('circle','red',40,90),placed('star','yellow',120,90),placed('triangle','green',200,90)])),sceneOption('sao tam giác tròn',arrangement([placed('star','yellow',40,90),placed('triangle','green',120,90),placed('circle','red',200,90)]))],'sao tròn tam giác','Con nhìn vị trí của từng hình nhé.',challengeSuccess))
+);
+function chainQuestion(id,values,ops){const total=values.slice(1).reduce((n,v,i)=>ops[i]==='+'?n+v:n-v,values[0]);return challenge(tq(id,ops[0]==='+'?'addition':'subtraction','Tính từng bước','Con tính lần lượt từ trái sang phải nhé.',{kind:'chain',values,ops,total},[total,total-1,total+1].map(numeric),String(total),'Con đếm chấm dưới từng hình, rồi tính theo dấu nhé.',challengeSuccess));}
+function missingQuestion(id,values,ops,answer){return challenge(tq(id,'addition','Điền số còn thiếu','Con tìm số hình còn thiếu để phép tính đúng nhé.',{kind:'equation',values,ops},[answer,answer-1,answer+1].map(numeric),String(answer),'Con đếm chấm dưới từng hình, rồi tính theo dấu nhé.',challengeSuccess));}
+arithmeticPool.push(
+ chainQuestion('chain-add-321',[3,2,1],['+','+']),chainQuestion('chain-add-432',[4,3,2],['+','+']),
+ missingQuestion('missing-add-4',[4,null,8],['+','='],4),missingQuestion('missing-add-3',[null,3,7],['+','='],4),
+ challenge(calc('sub-8-3',8,'-',3)),challenge(calc('sub-9-4',9,'-',4)),
+ chainQuestion('chain-sub-721',[7,2,1],['−','−']),chainQuestion('chain-sub-832',[8,3,2],['−','−'])
+);
+codePool.push(
+ challenge(code('code-three-values-1',[1,2,3],[0,1,2])),challenge(code('code-three-values-2',[2,3,1],[0,1,2])),
+ challenge(code('code-repeat-3',[3,1,2],[0,0,2])),challenge(code('code-three-values-4',[2,2,3],[2,0,1])),
+ challenge(code('code-sub-three-1',[4,1,2],[0,1,2],'-')),challenge(code('code-sub-three-2',[5,2,1],[0,1,2],'-')),
+ challenge(code('code-sub-repeat',[3,1,2],[0,1,1],'-')),challenge(code('code-sub-three-4',[4,2,1],[0,1,2],'-'))
+);
+const sudokuSymbols=[
+ {text:'Tròn đỏ',visual:shape('circle','red')},
+ {text:'Vuông xanh',visual:shape('square','blue')},
+ {text:'Tam giác vàng',visual:shape('triangle','yellow')},
+ {text:'Sao xanh lá',visual:shape('star','green')},
+ {text:'Thoi tím',visual:shape('diamond','purple')},
+];
+const sudokuNextLine='Đúng rồi! Con điền ô tiếp theo nhé.';
+thinkingSpeech.add(sudokuNextLine);
+const sudokuHolePatterns=[[0, 6, 12, 13, 23, 21, 8, 1, 22, 14, 4], [1, 7, 13, 19, 5, 0, 11, 22, 21, 24, 2], [2, 8, 14, 20, 1, 23, 15, 10, 17, 6, 24], [3, 9, 15, 21, 2, 6, 0, 18, 19, 8, 10], [4, 10, 16, 22, 3, 7, 13, 23, 14, 1, 6], [5, 11, 17, 23, 4, 8, 14, 13, 19, 15, 20], [6, 12, 18, 24, 5, 9, 15, 13, 22, 1, 3]];
+const sudokuPool=Array.from({length:7},(_,k)=>{
+ const solution=Array.from({length:25},(_,i)=>(Math.floor(i/5)+(i%5)*[1,2,3,4][k%4]+k)%5);
+ const holes=sudokuHolePatterns[k];
+ const q=tq(`sudoku-${k+1}`,'sudoku','Sudoku hình 5 × 5','Con điền hình vào ô trống. Mỗi hàng và mỗi cột có đủ năm hình, không lặp lại nhé.',{kind:'sudoku',solution,holes},sudokuSymbols.map((o,value)=>({...o,value})),sudokuSymbols[solution[holes[0]]].text,'Con nhìn hàng và cột có ô đang sáng. Hình nào còn thiếu nhỉ?','Đúng rồi! Con đã điền đủ bảng, không có hình nào lặp trong hàng hay cột.');
+ return q;
+});
+const thinkingLessons=[
+ ['observe','Tìm bạn','Quan sát chi tiết',observePool],['logic','Xếp hình','Hình và quy luật',logicPool],['arithmetic','Cộng trừ','Cộng trừ và số còn thiếu',arithmeticPool],['codes','Mật mã','Mật mã hình',codePool],['sudoku','Sudoku','Sudoku hình 5 × 5',sudokuPool]
+].map(([id,mapLabel,title,pool])=>({rhyme:`thinking-${id}`,subject:'math',mapLabel,title,intro:thinkingIntro,complete:thinkingComplete,words:[],questionPool:pool,questions:pool.slice(0,7)}));
+thinkingSpeech.add(thinkingHelp);
+function chooseThinkingRound(entry,previous=[]){
+ const hard=entry.questionPool.filter(q=>q.difficulty==='challenge');let chosen;
+ if(entry.rhyme==='thinking-arithmetic'){const pool=hard.length>=7?hard:entry.questionPool;chosen=[...shuffled(pool.filter(q=>q.skill==='addition')).slice(0,4),...shuffled(pool.filter(q=>q.skill==='subtraction')).slice(0,3)];}
+ else if(hard.length>=5)chosen=[...shuffled(hard).slice(0,5),...shuffled(entry.questionPool.filter(q=>q.difficulty!=='challenge')).slice(0,2)];
+ else chosen=shuffled(entry.questionPool).slice(0,7);
+ chosen=shuffled(chosen);if(chosen.every((q,i)=>q.id===previous[i]))[chosen[0],chosen[1]]=[chosen[1],chosen[0]];return chosen;
+}
+
+const thinkingWelcome='Cùng Thỏ chơi toán nhé! Con chạm vào một luống cây để bắt đầu.';
+const phonicsWelcome='Cùng Thỏ học vần nhé! Con chạm vào một luống cây để bắt đầu.';
+const thinkingCountLines=['Một.','Hai.','Ba.','Bốn.','Năm.','Sáu.','Bảy.','Tám.','Chín.'];
+[thinkingWelcome,phonicsWelcome,...thinkingCountLines].forEach(text=>thinkingSpeech.add(text));
+const nextEventQuestion=tq('ball-next','cause','Điều gì xảy ra tiếp?','Quả bóng đang lăn tới mép bàn. Con chọn chuyện có thể xảy ra tiếp nhé.',{kind:'event',index:0},[sceneOption('rơi xuống',{kind:'event',index:1}),sceneOption('bay lên',{kind:'event',index:2})],'rơi xuống','Bóng lăn ra khỏi mép bàn thì sẽ rơi xuống nhé.','Đúng rồi! Quả bóng rơi xuống dưới.');
+observePool.push(nextEventQuestion);
+function thinkingSvg(tag,attributes={},text){const node=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [key,value]of Object.entries(attributes))node.setAttribute(key,String(value));if(text!==undefined)node.textContent=text;return node;}
+function thinkingShape(v,cx=120,cy=90,size=47){const fill=thinkingPalette[v.color]||thinkingPalette.blue,s=size*(v.scale||1),attrs={fill,stroke:'#66705b','stroke-width':2};if(v.shape==='square')return thinkingSvg('rect',{x:cx-s,y:cy-s,width:s*2,height:s*2,rx:9,...attrs});if(v.shape==='diamond')return thinkingSvg('polygon',{points:`${cx},${cy-s} ${cx+s},${cy} ${cx},${cy+s} ${cx-s},${cy}`,...attrs});if(v.shape==='triangle')return thinkingSvg('polygon',{points:`${cx},${cy-s} ${cx+s},${cy+s} ${cx-s},${cy+s}`,...attrs});if(v.shape==='star'){let points='';for(let i=0;i<10;i++){const r=i%2?s*.46:s,a=-Math.PI/2+i*Math.PI/5;points+=`${cx+Math.cos(a)*r},${cy+Math.sin(a)*r} `;}return thinkingSvg('polygon',{points,...attrs});}return thinkingSvg('circle',{cx,cy,r:s,...attrs});}
+function thinkingDiagram(v){const svg=thinkingSvg('svg',{viewBox:'0 0 240 180','aria-hidden':'true'});
+ if(v.kind==='shape')svg.append(thinkingShape(v));
+ if(v.kind==='ticket'){const fill=thinkingPalette[v.color];svg.append(v.cut?thinkingSvg('path',{d:'M45 20H165L195 50V160H45Z',fill,stroke:'#66705b','stroke-width':3}):thinkingSvg('rect',{x:45,y:20,width:150,height:140,rx:6,fill,stroke:'#66705b','stroke-width':3}));for(let i=0;i<v.dots;i++)svg.append(thinkingSvg('circle',{cx:120,cy:90+(i-(v.dots-1)/2)*40,r:12,fill:'#fffaf0'}));}
+ if(v.kind==='arrangement')v.items.forEach(item=>svg.append(thinkingShape(item,item.x,item.y,25)));
+ if(v.kind==='arrow')svg.append(thinkingSvg('path',{d:'M120 23 174 83H140V157H100V83H66Z',fill:thinkingPalette.blue,stroke:'#66705b','stroke-width':2,transform:`rotate(${v.angle} 120 90)`}));
+ if(v.kind==='tokens'||v.kind==='number'){if(v.kind==='number')svg.append(thinkingSvg('text',{x:120,y:v.large?80:63,'text-anchor':'middle','font-size':v.large?96:50,'font-weight':900,fill:'#65472f'},v.n));for(let i=0;i<v.n;i++){const cols=Math.min(v.n,3),x=120+(i%cols-(cols-1)/2)*(v.kind==='number'?25:48),y=(v.kind==='number'?102:58)+Math.floor(i/cols)*(v.kind==='number'?23:48);svg.append(thinkingShape({shape:v.shape||'circle',color:v.color||'blue'},x,y,v.kind==='number'?8:17));}}
+ if(v.kind==='tower'){v.colors.forEach((color,i)=>{const width=178-i*45;svg.append(thinkingSvg('rect',{x:120-width/2,y:139-i*25,width,height:25,rx:9,fill:thinkingPalette[color],stroke:'#71805a','stroke-width':2}));svg.append(thinkingSvg('ellipse',{cx:120,cy:139-i*25,rx:width/2,ry:13,fill:thinkingPalette[color],stroke:'#71805a','stroke-width':2}));});}
+ if(v.kind==='rings')v.colors.forEach((color,i)=>svg.append(thinkingSvg('circle',{cx:120,cy:90,r:75-i*(65/v.colors.length),fill:thinkingPalette[color],stroke:'#fff5db','stroke-width':3})));
+ if(v.kind==='position'){svg.append(thinkingShape({shape:'square',color:'blue'},120,100,30));const [x,y]=v.where==='above'?[120,35]:v.where==='below'?[120,156]:[50,100];svg.append(thinkingShape({shape:'star',color:'yellow'},x,y,24));}
+ return svg;}
+function thinkingCountGroup(n,key,removed=0){const group=element('span','thinking-token-row');turn.counted??=new Map();for(let i=0;i<n;i++){const crossed=i>=n-removed,id=`${key}-${i}`,button=element('button',`thinking-count-token${crossed?' removed':''}`);button.type='button';button.disabled=crossed;button.setAttribute('aria-label',crossed?'Hình đã bớt đi':'Chạm hình để đếm');const art=thinkingSvg('svg',{viewBox:'0 0 50 50','aria-hidden':'true'});art.append(thinkingShape({shape:'circle',color:crossed?'red':'blue'},25,25,19));if(crossed)art.append(thinkingSvg('path',{d:'M8 8 42 42M42 8 8 42',stroke:'#a44f42','stroke-width':4,'stroke-linecap':'round'}));button.append(art);const badge=element('span','count-badge');if(turn.counted.has(id)){badge.textContent=turn.counted.get(id);button.classList.add('counted');}button.append(badge);button.addEventListener('click',()=>{if(!turn.counted.has(id))turn.counted.set(id,turn.counted.size+1);const value=turn.counted.get(id);badge.textContent=value;button.classList.add('counted');saveTurnDraft();trackPlay(`Đếm hình ${value}`);playLines([thinkingCountLines[value-1]],0,button);});group.append(button);}return group;}
+function thinkingVisual(v,interactive=false){const box=element('span','thinking-visual');box.setAttribute('aria-hidden','true');if(!v)return box;
+ if(v.kind==='sprite'||v.kind==='event'){box.classList.add(v.kind==='sprite'?'thinking-sprite':'thinking-event');const cols=v.kind==='sprite'?4:3,rows=v.kind==='sprite'?3:1;box.style.backgroundPosition=`${(v.index%cols)/(cols-1)*100}% ${rows===1?0:Math.floor(v.index/cols)/(rows-1)*100}%`;return box;}
+ if(['shape','tokens','number','tower','rings','position','arrangement','arrow','ticket'].includes(v.kind)){box.append(thinkingDiagram(v));return box;}
+ if(v.kind==='matrix'||v.kind==='sequence'){box.classList.add(v.kind==='matrix'?'thinking-matrix':'thinking-sequence');if(v.kind==='sequence'&&v.items.length>4)box.classList.add('thinking-sequence-long');for(const cell of v.cells||v.items){const slot=element('span','thinking-cell');if(cell)slot.append(thinkingVisual(cell));else slot.append(element('span','thinking-question-mark','?'));box.append(slot);}return box;}
+ if(v.kind==='addition'||v.kind==='subtract'){box.classList.add('thinking-operation');if(interactive){box.removeAttribute('aria-hidden');if(v.kind==='addition')box.append(thinkingCountGroup(v.left,'left'),element('span','thinking-op','+'),thinkingCountGroup(v.right,'right'));else box.append(thinkingCountGroup(v.left,'all',v.right));}else{box.append(thinkingVisual(tokens(v.left)),element('span','thinking-op',v.kind==='addition'?'+':'−'),thinkingVisual(tokens(v.right,'circle','red')));}return box;}
+ if(v.kind==='chain'||v.kind==='equation'){box.classList.add('thinking-equation');const equation=element('span','thinking-equation-line');v.values.forEach((n,i)=>{if(i)equation.append(element('span','thinking-op',v.ops[i-1]));equation.append(n===null?element('span','thinking-question-mark','?'):thinkingVisual({kind:'number',n,large:true}));});if(v.kind==='chain')equation.append(element('span','thinking-op','='),element('span','thinking-question-mark','?'));box.append(equation);if(v.kind==='chain'&&interactive){box.removeAttribute('aria-hidden');const addition=v.ops[0]==='+';box.append(thinkingCountGroup(addition?v.total:v.values[0],'all',addition?0:v.values.slice(1).reduce((a,b)=>a+b,0)));}return box;}
+ if(v.kind==='code'){box.classList.add('thinking-code');const legend=element('span','thinking-code-key');const shapes=['circle','square','triangle'];v.values.forEach((n,i)=>{const item=element('span','thinking-key-item');item.append(thinkingVisual(shape(shapes[i],['red','blue','green'][i])),element('span','thinking-equals','='),thinkingVisual(tokens(n,'circle','purple')));legend.append(item);});const expression=element('span','thinking-code-expression');v.terms.forEach((index,i)=>{if(i)expression.append(element('span','thinking-op',v.op==='+'?'+':'−'));expression.append(thinkingVisual(shape(shapes[index],['red','blue','green'][index])));});expression.append(element('span','thinking-op','='),element('span','thinking-question-mark','?'));box.append(legend,expression);}
+ return box;}
+function renderThinkingSample(){const {question,finished}=turn;if(question.skill==='sudoku'){ui.sample.replaceChildren();const filled=finished?question.model.holes.length:question.model.holes.filter(i=>turn.sudokuFilled?.[i]!==undefined).length;const status=element('p','sudoku-fill-progress',`Đã điền ${filled}/${question.model.holes.length} ô`);status.setAttribute('role','status');ui.sample.append(status,renderSudokuGrid(question.model,finished));ui.sample.hidden=false;ui['answer-reveal'].replaceChildren();ui['answer-reveal'].hidden=true;return;}ui.sample.replaceChildren();ui.sample.hidden=finished||!question.model;if(!ui.sample.hidden)ui.sample.append(thinkingVisual(question.model,true));const reveal=ui['answer-reveal'];reveal.replaceChildren();reveal.hidden=!finished;if(finished){const correct=question.options.find(o=>o.text===question.answer);reveal.append(thinkingVisual(correct.visual));}}
+function renderThinkingKeepsakes(){ui.keepsakes.hidden=false;ui.keepsakes.append(element('p','keepsake-caption','Những điều con vừa khám phá'));const bed=element('div','keepsake-bed');for(const q of lesson.questions.slice(0,3)){const button=element('button','keepsake thinking-keepsake');button.type='button';button.setAttribute('aria-label',q.success);button.append(thinkingVisual(q.options.find(o=>o.text===q.answer).visual));button.addEventListener('click',()=>playLines([q.success],0,button));bed.append(button);}ui.keepsakes.append(bed);}
+function thinkingLessonIcon(entry){if(entry.rhyme==='thinking-observe'){const box=element('span','thinking-visual'),art=thinkingSvg('svg',{viewBox:'0 0 160 160','aria-hidden':'true'});art.append(thinkingSvg('circle',{cx:65,cy:60,r:40,fill:'#e1f2c8',stroke:'#638847','stroke-width':12}),thinkingSvg('path',{d:'M95 92 136 136',stroke:'#986b42','stroke-width':22,'stroke-linecap':'round'}));box.append(art);return box;}if(entry.rhyme==='thinking-logic')return thinkingVisual(rings(['green','red','blue']));if(entry.rhyme==='thinking-sudoku')return sudokuIcon();if(entry.rhyme==='thinking-arithmetic')return thinkingVisual({kind:'number',n:3});return thinkingVisual(shape('star','yellow'));}
+
+function sudokuIcon(){const box=element('span','thinking-visual'),svg=thinkingSvg('svg',{viewBox:'0 0 130 130','aria-hidden':'true'});for(let i=0;i<25;i++){svg.append(thinkingSvg('rect',{x:3+(i%5)*25,y:3+Math.floor(i/5)*25,width:23,height:23,rx:4,fill:i%3?'#fff5db':'#8bc175',stroke:'#8a7653','stroke-width':1.5}));}box.append(svg);return box;}
+function ensureSudokuTurn(){const model=turn.question.model;turn.sudokuFilled??={};if(!model.holes.includes(turn.sudokuCell)||turn.sudokuFilled[turn.sudokuCell]!==undefined)turn.sudokuCell=model.holes.find(i=>turn.sudokuFilled[i]===undefined)??model.holes[model.holes.length-1];}
+function renderSudokuGrid(model,finished=false){
+ ensureSudokuTurn();const grid=element('div','sudoku-grid');grid.setAttribute('role','group');grid.setAttribute('aria-label','Bảng năm hàng, năm cột. Điền hình không lặp trong hàng và cột.');
+ for(let i=0;i<25;i++){
+  const hole=model.holes.includes(i),value=hole&&!finished?turn.sudokuFilled[i]:model.solution[i],empty=value===undefined;
+  const cell=element(empty?'button':'span',`sudoku-cell${hole?' sudoku-editable':''}${empty&&i===turn.sudokuCell?' sudoku-current':''}${turn.guided&&(Math.floor(i/5)===Math.floor(turn.sudokuCell/5)||i%5===turn.sudokuCell%5)?' sudoku-line':''}`);
+  cell.dataset.cell=i;cell.setAttribute('aria-label',`Hàng ${Math.floor(i/5)+1}, cột ${i%5+1}: ${empty?'ô trống':sudokuSymbols[value].text}`);
+  if(empty){cell.type='button';cell.setAttribute('aria-pressed',String(i===turn.sudokuCell));cell.append(element('span','','?'));cell.addEventListener('click',()=>{turn.sudokuCell=i;turn.tried.clear();turn.guided=false;refreshQuestion();saveTurnDraft();ui.sample.querySelector(`[data-cell="${i}"]`)?.focus({preventScroll:true});});}
+  else cell.append(thinkingVisual(sudokuSymbols[value].visual));grid.append(cell);
+ }
+ return grid;
+}
+function chooseSudoku(option){ensureSudokuTurn();if(!optionIsCorrect(option)){checkAnswer(option);return;}turn.sudokuFilled[turn.sudokuCell]=option.value;turn.guided=false;turn.tried.clear();trackPlay('Điền hình Sudoku');const next=turn.question.model.holes.find(i=>turn.sudokuFilled[i]===undefined);if(next===undefined){checkAnswer(option);return;}turn.sudokuCell=next;refreshQuestion();saveTurnDraft();playLines([sudokuNextLine],0,ui.sample);}

@@ -1,0 +1,40 @@
+# Tạo và kiểm tra giọng đọc
+
+## Nguồn và lựa chọn
+
+- VieNeu: https://github.com/pnnbao97/VieNeu-TTS, source commit `6566468cf14974807050495036ab75cd041143f7`, SDK 3.8.5. Mô hình v3 Turbo, preset Trúc Ly có metadata Bắc/nữ, được người dùng chọn sau nghe thử. Dùng bản open-source local, không dùng API v4 trả phí.
+- Đã thiết lập `.tools/VieNeu-TTS/.venv` bằng uv sync --frozen --no-dev (CPU/ONNX fp32). Model cache `.tools/model-cache`; không có model, venv, profile trình duyệt hoặc khóa API trên GitHub.
+- Nam giữ VoiceStudio/VoxCPM2 từ https://github.com/debpalash/VoiceStudio; nguồn và bộ tham chiếu cũ giữ trong project. Không trộn giọng Bắc cũ vào lựa chọn Nam hoặc ngược lại để che thiếu WAV.
+
+## Quy trình hiện tại
+
+Từ thư mục gốc, thiết lập PYTHONUTF8=1 trên Windows.
+
+1. `node .tools/expanded-voice-inventory.cjs bac` hoặc `nam`: lấy toàn bộ lời thực tế từ ngân hàng và game, tên WAV FNV-1a phải khớp audioFile().
+2. Bắc: Python của VieNeu chạy `.tools/generate-expanded-north-vieneu.py` → Python có imageio-ffmpeg chạy `.tools/slow-expanded-north.py` → Python VieNeu chạy `.tools/fix-vieneu-rhyme-pronunciation.py`.
+3. Nam: Python môi trường VoxCPM2 chạy `.tools/generate-expanded-voices.py nam`. Chỉ tái dùng file cũ nếu text/hash khớp.
+4. Python có faster-whisper chạy `.tools/check-expanded-voices.py bac` và `nam`. Cache ASR `.tools/speech-check-models`. Rà câu bị đánh dấu, không hạ ngưỡng hoặc sửa kết quả để qua kiểm tra.
+5. Python có numpy/soundfile chạy `.tools/apply-expanded-voices.py`: chỉ đưa bộ đủ file, WAV hợp lệ và câu đối chiếu đạt vào `audio/bac`/`audio/nam`.
+6. `node .tools/check-expanded-audio.cjs` trên server CSP 4174. Mẫu Trúc Ly đã chọn: `voice-samples/vieneu-bac-truc-ly.wav`. Bảng lời hiện tại: `voice-samples/game-voice-{bac,nam}-garden-v2.csv`.
+
+## Vì sao phải sửa vần ngắn riêng
+
+SDK dùng sea-g2p song ngữ, có thể trả `æn`, `æm`, `æt`, `kˈæm` cho an/am/at/cam đứng riêng. Trong câu tiếng Việt các từ này có thể được xử lý khác. Chỉ đặt lang=vi hoặc truyền phoneme_dict qua pipeline vẫn chưa sửa được những đầu vào ngắn này trong phiên bản đã thử.
+
+Các mẫu tiếng Việt được đưa thẳng vào engine.infer(phonemes=..., speaker_emb=..., ref_codes=...) với cùng preset Trúc Ly. Bảng đang dùng:
+
+- an: ˈaːn
+- am: ˈaːm
+- en: ˈɛn
+- at: ˈaːɜt̪ (cách đọc vần kiểm tra âm cuối theo “át”)
+- on: ˈɔn
+- cam: kˈaːm
+
+Không ghép câu “vần...” hoặc nhắc bấm tích vào file âm mẫu để né vấn đề. Phoneme là định dạng của engine này, không tự coi bảng trên là API chung cho mọi mô hình. Manifest ghi âm vị thực dùng để kiểm chứng; kiểm thử chặn quay lại æ ở an/am/at/cam.
+
+Nhận dạng chỉ là đối chiếu lời, không xác nhận phương ngữ, tự nhiên hay độ đúng của âm/vần đứng riêng. Vẫn cần nghe kiểm tra. Không nói đã nghe nếu mới kiểm tra file hoặc transcript.
+
+- V3 Turbo bỏ qua tham số style; không tuyên bố đã đổi cảm xúc chỉ vì truyền style vào SDK. Chọn preset và nghe kiểm tra.
+
+
+Toán tư duy: .tools/thinking-voice-inventory.cjs xuất 85 câu (gồm mở đầu/kết thúc lượt bảy câu và bốn câu hướng dẫn Sudoku); .tools/generate-thinking-voices.py bac|nam dùng các môi trường hiện có, bỏ qua WAV đã sinh. Đầu ra audio/thinking/{bac,nam}/voice-manifest.json, mono 48kHz PCM16. Bắc .9 tốc độ, Nam .94; không thay WAV vần ngắn đã sửa phoneme.

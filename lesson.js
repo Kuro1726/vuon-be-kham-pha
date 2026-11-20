@@ -1,114 +1,70 @@
 const listenPrompt = 'Con chạm vào từng chiếc loa để nghe nhé. Chiếc loa nào đọc giống Thỏ nhỉ?';
 const picturePrompt = 'Con chạm vào từng bức tranh để nghe tên nhé. Tiếng nào có vần Thỏ đọc nhỉ?';
-
-const anLesson = {
-    rhyme: 'an',
-    intro: 'Chào con! Cùng Thỏ học vần an và làm hoa nở nhé. Khi nghe xong và muốn trả lời, con bấm dấu tích nha!',
-    complete: 'Năm cánh hoa đã nở rồi! Thỏ vui vì được chơi vần an cùng con.',
-    questions: [
-        {
-            type: 'listen',
-            title: 'Tai thỏ nghe tài',
-            prompt: listenPrompt,
-            options: [{ text: 'an' }, { text: 'am' }],
-            answer: 'an',
-            hint: 'Nghe mẫu rồi chạm từng loa nhé.',
-            success: 'Con nghe đúng rồi! Chiếc loa đó đọc vần an.',
-        },
-        {
-            type: 'match',
-            title: 'Tìm thẻ giống mẫu',
-            prompt: 'Con nhìn thẻ của Thỏ rồi chạm vào thẻ giống hệt nhé!',
-            options: [{ text: 'am' }, { text: 'an' }, { text: 'at' }],
-            answer: 'an',
-            hint: 'Con nhìn kỹ chữ cuối trên thẻ của Thỏ nhé.',
-            success: 'Con tìm được hai thẻ giống nhau rồi! Đây là vần an.',
-        },
-        {
-            type: 'picture',
-            title: 'Bức tranh biết nói',
-            prompt: 'Con chạm vào từng tranh để nghe tên nhé. Tiếng nào có vần an nhỉ?',
-            spokenPrompt: picturePrompt,
-            options: [{ text: 'bàn', picture: 'table' }, { text: 'mèo', picture: 'cat' }],
-            answer: 'bàn',
-            hint: 'Nghe mẫu rồi chạm từng tranh nhé.',
-            success: 'Con tìm đúng rồi! Tiếng bàn có vần an.',
-        },
-        {
-            type: 'build',
-            title: 'Ghép chữ cùng Thỏ',
-            prompt: 'Con ghép vần an giống thẻ của Thỏ nhé. Chạm chữ cho ô đầu, rồi chạm chữ cho ô sau.',
-            options: [{ text: 'n' }, { text: 'a' }, { text: 'm' }],
-            answer: 'an',
-            hint: 'Con nhìn chữ trong mẫu ở ô đang sáng rồi thử lại nhé.',
-            success: 'Hai chữ đã về đúng chỗ rồi!',
-        },
-        {
-            type: 'picture',
-            title: 'Thử với tiếng mới',
-            prompt: 'Con chạm vào từng tranh để nghe tên nhé. Tiếng nào có vần an nhỉ?',
-            spokenPrompt: picturePrompt,
-            options: [{ text: 'đàn', picture: 'guitar' }, { text: 'đèn', picture: 'lamp' }],
-            answer: 'đàn',
-            hint: 'Nghe mẫu rồi chạm từng tranh nhé.',
-            success: 'Hay quá! Tiếng đàn có vần an.',
-        },
-    ],
+const roundIntro = 'Cùng Thỏ chơi năm câu và làm hoa nở nhé!';
+const roundComplete = 'Năm cánh hoa đã nở rồi! Con nghỉ một chút hay chơi tiếp cùng Thỏ nhé.';
+const questionInstructions = {
+    listen: listenPrompt,
+    match: 'Con nhìn thẻ của Thỏ rồi chạm vào thẻ giống hệt nhé!',
+    picture: picturePrompt,
+    build: 'Con nhìn mẫu rồi chạm từng chữ để ghép giống Thỏ nhé.',
+    missing: 'Một chữ đang trốn rồi! Con nhìn mẫu và tìm chữ còn thiếu nhé.',
+    memory: 'Con lật từng thẻ để tìm hai thẻ giống mẫu của Thỏ nhé.',
+    sort: 'Con nghe tên bức tranh, rồi nghe từng ngôi nhà. Con chọn nhà có vần của tiếng đó nhé.',
+    water: 'Con chạm từng bông hoa để nghe. Chọn hoa giống mẫu rồi chạm bình tưới nhé.',
+    'word-picture': 'Con nghe Thỏ gọi tên rồi tìm đúng bức tranh nhé.',
+    pair: 'Con nghe tên từng tranh rồi chọn hai tranh có vần Thỏ đọc nhé.',
 };
-
-const amLesson = {
-    rhyme: 'am',
-    intro: 'Chào con! Cùng Thỏ học vần am và làm hoa nở nhé. Khi nghe xong và muốn trả lời, con bấm dấu tích nha!',
-    complete: 'Năm cánh hoa đã nở rồi! Thỏ vui vì được chơi vần am cùng con.',
-    questions: [
-        {
-            type: 'listen',
-            title: 'Tai thỏ nghe tài',
-            prompt: listenPrompt,
-            options: [{ text: 'am' }, { text: 'an' }],
-            answer: 'am',
-            hint: 'Nghe mẫu rồi chạm từng loa nhé.',
-            success: 'Con nghe đúng rồi! Chiếc loa đó đọc vần am.',
-        },
-        {
-            type: 'match',
-            title: 'Tìm thẻ giống mẫu',
-            prompt: 'Con nhìn thẻ của Thỏ rồi chạm vào thẻ giống hệt nhé!',
-            options: [{ text: 'an' }, { text: 'am' }, { text: 'at' }],
-            answer: 'am',
-            hint: 'Con nhìn kỹ chữ cuối trên thẻ của Thỏ nhé.',
-            success: 'Con tìm được hai thẻ giống nhau rồi! Đây là vần am.',
-        },
-        {
-            type: 'picture',
-            title: 'Bức tranh biết nói',
-            prompt: 'Con chạm vào từng tranh để nghe tên nhé. Tiếng nào có vần am nhỉ?',
-            spokenPrompt: picturePrompt,
-            options: [{ text: 'cam', picture: 'orange' }, { text: 'cua', picture: 'crab' }],
-            answer: 'cam',
-            hint: 'Nghe mẫu rồi chạm từng tranh nhé.',
-            success: 'Con tìm đúng rồi! Tiếng cam có vần am.',
-        },
-        {
-            type: 'build',
-            title: 'Ghép chữ cùng Thỏ',
-            prompt: 'Con ghép vần am giống thẻ của Thỏ nhé. Chạm chữ cho ô đầu, rồi chạm chữ cho ô sau.',
-            options: [{ text: 'n' }, { text: 'a' }, { text: 'm' }],
-            answer: 'am',
-            hint: 'Con nhìn chữ trong mẫu ở ô đang sáng rồi thử lại nhé.',
-            success: 'Hai chữ đã về đúng chỗ rồi!',
-        },
-        {
-            type: 'picture',
-            title: 'Thử với tiếng mới',
-            prompt: 'Con chạm vào từng tranh để nghe tên nhé. Tiếng nào có vần am nhỉ?',
-            spokenPrompt: picturePrompt,
-            options: [{ text: 'thảm', picture: 'rug' }, { text: 'thỏ', picture: 'rabbit' }],
-            answer: 'thảm',
-            hint: 'Nghe mẫu rồi chạm từng tranh nhé.',
-            success: 'Hay quá! Tiếng thảm có vần am.',
-        },
-    ],
+const questionNames = {
+    listen: 'Tai thỏ nghe tài', match: 'Tìm thẻ giống mẫu', picture: 'Bức tranh biết nói',
+    build: 'Ghép chữ cùng Thỏ', missing: 'Chữ nào trốn rồi?', memory: 'Lật thẻ tìm bạn',
+    sort: 'Đưa tiếng về nhà', water: 'Tưới hoa cùng Thỏ', 'word-picture': 'Thỏ đang gọi ai?', pair: 'Hai bạn cùng vần',
 };
+const questionHint = 'Con nhìn kỹ chữ cuối trên thẻ của Thỏ nhé.';
+const questionSuccess = 'Con tìm đúng rồi!';
 
-const lessons = [anLesson, amLesson];
+function makeLesson(rhyme, contrast, words, distractor) {
+    const letters = [...new Set([rhyme[1], rhyme[0], ...'nmt'])].slice(0, 3);
+    const otherRhyme = contrast;
+    const make = (type, extra = {}) => ({
+        id: `${rhyme}:${type}`, type, title: questionNames[type], prompt: questionInstructions[type],
+        spokenPrompt: questionInstructions[type], answer: rhyme, hint: questionHint, success: questionSuccess, ...extra,
+    });
+    const questionPool = [
+        make('listen', { options: [{text:rhyme},{text:otherRhyme}] }),
+        make('match', { options: [rhyme,otherRhyme, rhyme==='at'?'am':'at'].filter((x,i,a)=>a.indexOf(x)===i).map(text=>({text})) }),
+        make('picture', { options: [words[0],distractor], answer:words[0].text, answerSpeech:words[0].text }),
+        make('build', { options:letters.map(text=>({text})), hint:'Con nhìn chữ trong mẫu ở ô đang sáng rồi thử lại nhé.' }),
+        make('missing', { options:[...new Set([rhyme[1],...'nmt'])].slice(0,2).map(text=>({text})), answer:rhyme[1] }),
+        make('memory', { options:[{text:rhyme},{text:rhyme},{text:otherRhyme},{text:otherRhyme}], hint:questionInstructions.match }),
+        make('sort', { options:[{text:rhyme},{text:otherRhyme}], modelPicture:words[0].picture, sampleAudio:words[0].text }),
+        make('water', { options:[...new Set([rhyme,otherRhyme,rhyme==='at'?'am':'at'])].map(text=>({text})), confirmLabel:'Tưới hoa' }),
+        make('word-picture', { options:[words[1],distractor], answer:words[1].text, sampleAudio:words[1].text, answerSpeech:words[1].text }),
+        make('pair', { options:[...words,distractor], correctTexts:words.map(w=>w.text) }),
+    ];
+    return { rhyme, intro:roundIntro, complete:roundComplete, words, questionPool,
+        // Five slots remain the public lesson contract; the chosen deck is stored separately.
+        questions:[questionPool[0],questionPool[1],questionPool[2],questionPool[3],questionPool[8]] };
+}
+const anLesson = makeLesson('an','am',[{text:'bàn',picture:'table'},{text:'đàn',picture:'guitar'}],{text:'mèo',picture:'cat'});
+const amLesson = makeLesson('am','an',[{text:'cam',picture:'orange'},{text:'thảm',picture:'rug'}],{text:'cua',picture:'crab'});
+const enLesson = makeLesson('en','an',[{text:'đèn',picture:'lamp'},{text:'sen',picture:'lotus'}],{text:'cam',picture:'orange'});
+const atLesson = makeLesson('at','an',[{text:'bát',picture:'bowl'},{text:'quạt',picture:'fan'}],{text:'mèo',picture:'cat'});
+const onLesson = makeLesson('on','an',[{text:'nón',picture:'hat'},{text:'lon',picture:'can'}],{text:'cua',picture:'crab'});
+const lessons = [anLesson,amLesson,enLesson,atLesson,onLesson];
+
+function chooseRound(entry, previous = []) {
+    const choose = (items) => items[Math.floor(Math.random()*items.length)];
+    const pool=entry.questionPool;
+    const picks=[];
+    const add=(types)=>{const options=pool.filter(q=>types.includes(q.type)&&!picks.includes(q));if(options.length)picks.push(choose(options));};
+    add(['listen','match','word-picture']);
+    add(['picture','listen']);
+    add(['sort','water']);
+    add(['missing','build']);
+    add(['memory','pair','word-picture','match']);
+    if(previous.length===5&&picks.every((q,i)=>q.id===previous[i])) {
+        const alternative=pool.find(q=>!picks.includes(q)&&!['memory','pair'].includes(q.type));
+        if(alternative)picks[4]=alternative;
+    }
+    return picks;
+}

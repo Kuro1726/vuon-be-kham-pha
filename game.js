@@ -3,10 +3,10 @@
 const ui = Object.fromEntries(
     ['garden', 'sound', 'sound-label', 'flower', 'panel', 'step', 'repeat', 'title', 'prompt', 'sample',
         'choices', 'feedback', 'answer-instruction', 'primary', 'secondary', 'answer-reveal', 'progress',
-        'music', 'music-label', 'sound-icon', 'trail', 'celebration', 'help', 'rest', 'keepsakes']
+        'music', 'music-label', 'sound-icon', 'trail', 'celebration', 'help', 'rest', 'keepsakes', 'garden-pages']
         .map((id) => [id, document.getElementById(id)]),
 );
-const petals = [...ui.flower.querySelectorAll('.petals i')];
+let petals = [...ui.flower.querySelectorAll('.petals i')];
 const flowerCenter = ui.flower.querySelector('.flower-center');
 const speaker = new Audio();
 let voiceVolume = 1;
@@ -33,7 +33,7 @@ const successCue = 'cue:reward-pop';
 const bloomCue = 'cue:reward-bloom';
 const finishCue = 'cue:reward-finish';
 const letterCue = 'cue:letter-place';
-const rewardPraises = ['Hay quá!', 'Giỏi lắm, con ơi!', 'Tuyệt vời!', 'Con làm được rồi!'];
+const rewardPraises = ['Giỏi lắm, con ơi!', 'Con làm được rồi!', 'Hay quá, con làm được rồi!', 'Tuyệt vời, con giỏi lắm!'];
 const southernPraises = ['Giỏi lắm, con ơi!', 'Con làm được rồi!'];
 function activePraises() { return voiceRegion === 'nam' ? southernPraises : rewardPraises; }
 const samplePause = 550;
@@ -50,6 +50,70 @@ let bloomed = 0;
 let turn;
 let praiseCursor = 0;
 const sessionProgress = new Map();
+const sessionRuns = new Map();
+let gardenSubject = 'phonics';
+try { if (localStorage.getItem('vuon-van:subject') === 'math') gardenSubject = 'math'; } catch {}
+const gardenPositions = {phonics:0,math:0};
+function getMapLessons() { return gardenSubject === 'math' ? thinkingLessons : lessons; }
+function allLessons() { return [...lessons,...thinkingLessons]; }
+let gardenPage = 0;
+try { const savedPage=Number(localStorage.getItem(gardenSubject === 'math' ? 'vuon-van:math-page' : 'vuon-van:garden-page')); if (Number.isInteger(savedPage) && savedPage >= 0) gardenPage=savedPage; } catch { /* Optional preference. */ }
+
+function roundSize(entry) { return entry.subject === 'math' ? 7 : 5; }
+function runKey(entry) { return `vuon-van:round-v2:${entry.rhyme}`; }
+function readRun(entry) {
+    let saved = sessionRuns.get(entry.rhyme);
+    try { saved = JSON.parse(localStorage.getItem(runKey(entry)) ?? 'null') ?? saved; } catch { /* Optional storage. */ }
+    const size=roundSize(entry);
+    if (!saved || saved.version !== 2 || !Array.isArray(saved.ids) ||
+        ![size,...(entry.subject==='math'?[5]:[])].includes(saved.ids.length) || new Set(saved.ids).size !== saved.ids.length ||
+        !Number.isInteger(saved.done) || saved.done < 0 || saved.done > saved.ids.length ||
+        saved.ids.some(id => !entry.questionPool.some(q => q.id === id))) return null;
+    if(entry.subject==='math' && saved.ids.length===5) {
+        if(saved.done===5 && wasCompleted(entry.rhyme))return null;
+        const extra=shuffled(entry.questionPool.filter(q=>!saved.ids.includes(q.id))).slice(0,2);
+        return writeRun(entry,[...saved.ids.map(id=>entry.questionPool.find(q=>q.id===id)),...extra],saved.done,saved.draft);
+    }
+    return saved;
+}
+function writeRun(entry, questions, done, draft = null) {
+    const run = { version: 2, ids: questions.map(q => q.id), done, draft };
+    sessionRuns.set(entry.rhyme, run);
+    try { localStorage.setItem(runKey(entry), JSON.stringify(run)); } catch { /* Keep the in-session deck. */ }
+    return run;
+}
+
+
+function saveTurnDraft() {
+    if (stage !== 'question' || !turn || turn.finished) return;
+    const chosen = Array.isArray(turn.selected) ? turn.selected : turn.selected ? [turn.selected] : [];
+    writeRun(lesson, lesson.questions, bloomed, {
+        questionId: turn.question.id,
+        optionOrder: turn.options.map(option => turn.question.options.indexOf(option)),
+        selected: chosen.map(option => turn.options.indexOf(option)),
+        letters: turn.letters, misses: turn.misses, guided: turn.guided,
+        memoryOpen: turn.memoryOpen, tried: [...turn.tried],
+        counted: turn.counted ? [...turn.counted] : [],
+        sudokuFilled:turn.sudokuFilled, sudokuCell:turn.sudokuCell,
+    });
+}
+function restoreTurnDraft() {
+    const draft = readRun(lesson)?.draft;
+    const options = turn.question.options;
+    if (!draft || draft.questionId !== turn.question.id || !Array.isArray(draft.optionOrder) || draft.optionOrder.length !== options.length ||
+        new Set(draft.optionOrder).size !== options.length || draft.optionOrder.some(i=>!Number.isInteger(i)||i<0||i>=options.length)) return;
+    turn.options = draft.optionOrder.map(i=>options[i]);
+    if (turn.question.type==='build' && typeof draft.letters==='string' && turn.question.answer.startsWith(draft.letters) && draft.letters.length<2) turn.letters=draft.letters;
+    if (turn.question.type === 'thinking' && Array.isArray(draft.counted)) turn.counted = new Map(draft.counted.filter(pair=>Array.isArray(pair)&&/^(left|right|all)-[0-8]$/.test(pair[0])&&Number.isInteger(pair[1])&&pair[1]>0&&pair[1]<=9).slice(0,9));
+    if(turn.question.skill==='sudoku'){const m=turn.question.model;turn.sudokuFilled={};if(draft.sudokuFilled&&typeof draft.sudokuFilled==='object')for(const i of m.holes)if(draft.sudokuFilled[i]===m.solution[i])turn.sudokuFilled[i]=m.solution[i];turn.sudokuCell=m.holes.includes(draft.sudokuCell)?draft.sudokuCell:m.holes[0];}
+    turn.misses=Number.isInteger(draft.misses)&&draft.misses>=0&&draft.misses<100?draft.misses:0;
+    turn.guided=draft.guided===true;
+    const validIndices = values => Array.isArray(values) ? [...new Set(values.filter(i=>Number.isInteger(i)&&i>=0&&i<options.length))].slice(0,2) : [];
+    const selected=validIndices(draft.selected).map(i=>turn.options[i]);
+    turn.selected=turn.question.type==='pair'?selected:selected[0]??null;
+    turn.memoryOpen=validIndices(draft.memoryOpen);
+    turn.tried=new Set(Array.isArray(draft.tried)?draft.tried.filter(text=>options.some(o=>o.text===text)):[]);
+}
 
 function completionKey(rhyme) {
     return `vuon-van:${rhyme}:completed`;
@@ -74,6 +138,7 @@ function lessonProgress(entry) {
 function saveLessonProgress(entry, count) {
     const progress = Math.max(lessonProgress(entry), Math.min(entry.questions.length, count));
     sessionProgress.set(entry.rhyme, progress);
+    writeRun(entry, entry.questions, count);
     try {
         localStorage.setItem(progressKey(entry.rhyme), String(progress));
         if (progress === entry.questions.length) localStorage.setItem(completionKey(entry.rhyme), 'yes');
@@ -83,7 +148,7 @@ function saveLessonProgress(entry, count) {
 }
 
 function wasCompleted(rhyme) {
-    const entry = lessons.find((item) => item.rhyme === rhyme);
+    const entry = allLessons().find((item) => item.rhyme === rhyme);
     if (entry && lessonProgress(entry) === entry.questions.length) return true;
     try {
         return localStorage.getItem(completionKey(rhyme)) === 'yes';
@@ -92,15 +157,21 @@ function wasCompleted(rhyme) {
     }
 }
 
-function enterLesson(entry, restart = false) {
-    lesson = entry;
-    const saved = lessonProgress(entry);
-    if (!restart && !wasCompleted(entry.rhyme) && saved > 0 && saved < entry.questions.length) {
-        questionIndex = saved;
-        bloomed = saved;
+function enterLesson(entry, restart = false, startImmediately = false) {
+    gardenSubject = entry.subject === 'math' ? 'math' : 'phonics';
+    let run = readRun(entry);
+    const legacy = lessonProgress(entry);
+    if (!run && !wasCompleted(entry.rhyme) && legacy > 0 && legacy < roundSize(entry)) run = writeRun(entry, entry.questions, legacy);
+    if (!restart && run && run.done < roundSize(entry) && (run.done > 0 || run.draft)) {
+        lesson = { ...entry, questions: run.ids.map(id => entry.questionPool.find(q => q.id === id)) };
+        questionIndex = bloomed = run.done;
         openQuestion();
     } else {
-        openIntro();
+        const questions = entry.subject === 'math' ? chooseThinkingRound(entry, run?.ids ?? []) : chooseRound(entry, run?.ids ?? []);
+        lesson = { ...entry, questions };
+        writeRun(entry, questions, 0);
+        if(startImmediately){questionIndex=bloomed=0;openQuestion();}
+        else openIntro();
     }
 }
 
@@ -111,8 +182,9 @@ function audioFile(text) {
         hash = Math.imul(hash ^ character.codePointAt(0), 16777619);
     }
     const filename = `${(hash >>> 0).toString(16)}.wav`;
-    if (!text.startsWith('cue:') && voiceRegion === 'nam') return `audio/nam/${filename}?v=south-1`;
-    return `audio/${filename}?v=voice-eef3b246`;
+    if (thinkingSpeech.has(text)) return `audio/thinking/${voiceRegion}/${filename}?v=thinking-1`;
+    if (text.startsWith('cue:')) return `audio/${filename}?v=voice-eef3b246`;
+    return `audio/${voiceRegion === 'nam' ? 'nam' : 'bac'}/${filename}?v=garden-voice-2`;
 }
 
 function playButtonTap(soft = false, volumeScale = 1) {
@@ -123,14 +195,15 @@ function playButtonTap(soft = false, volumeScale = 1) {
 }
 
 document.addEventListener('click', (event) => {
-    const button = event.target.closest('.game button, .masthead button, .game summary');
+    if (event.target.closest('#choices') && ui.choices.dataset.dragged === 'true') return;
+    const button = event.target.closest('.game button, .masthead button, .game summary, #lesson-home, #lesson-reset, #subject-switch button');
     if (!button) {
         // A completed tap on empty scenery gets one sound; dragging controls and links stay native.
         if (event.button === 0 && !event.target.closest('button, summary, input, select, textarea, a, label')) playButtonTap(false, 0.25);
         return;
     }
-    if (button.disabled || (button === ui.sound && soundOn)) return;
-    playButtonTap(button.id === 'repeat' || Boolean(button.closest('#choices')));
+    if (button.disabled || button.matches('[data-farm-effect]') || (button === ui.help && stage === 'garden') || (button === ui.sound && soundOn)) return;
+    playButtonTap(button.id === 'repeat' || button.matches('.answer-picture, .sorting-model, .model, .thinking-count-token') || Boolean(button.closest('#choices')));
 }, { capture: true });
 
 function stopAudio() {
@@ -219,6 +292,13 @@ function icon(name) {
     return image;
 }
 
+function rhymeModel() {
+    const model = element('button', 'model'); model.type='button';
+    model.setAttribute('aria-label', `Nghe vần ${lesson.rhyme}`);
+    model.addEventListener('click',()=>{trackPlay(`Nghe thẻ mẫu ${lesson.rhyme}`);playLines([lesson.rhyme],0,model);});
+    return model;
+}
+
 function nextPraise(explanation) {
     const praises = activePraises();
     let praise;
@@ -298,8 +378,9 @@ function showScreen(title, prompt, presentation = '') {
     ui.panel.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
     ui.celebration.replaceChildren();
     gameSurface.dataset.stage = stage;
+    gameSurface.dataset.subject = gardenSubject;
     gardenMusic.setScene(presentation === 'success' ? 'success' : stage);
-    if (!reducedMotion.matches) ui.panel.animate([
+    if (!reducedMotion.matches && stage !== 'garden') ui.panel.animate([
         { opacity: 0, transform: 'translateY(9px)' },
         { opacity: 1, transform: 'translateY(0)' },
     ], { duration: 240, easing: 'cubic-bezier(.16,1,.3,1)' });
@@ -317,7 +398,13 @@ function showScreen(title, prompt, presentation = '') {
     ui['answer-reveal'].hidden = true;
     ui['answer-reveal'].replaceChildren();
     ui.sample.replaceChildren();
+    if (typeof resetFarmExplore === 'function') resetFarmExplore();
     ui.choices.replaceChildren();
+    ui.choices.className = 'choices';
+    ui.choices.removeAttribute('aria-label');
+    ui['garden-pages'].hidden = true;
+    ui['garden-pages'].replaceChildren();
+    gameSurface.dataset.type = '';
     ui.sample.hidden = true;
     ui.choices.hidden = true;
     ui.step.hidden = true;
@@ -334,8 +421,10 @@ function showScreen(title, prompt, presentation = '') {
 }
 
 function drawFlower() {
+    const size=stage==='garden'?5:lesson.questions.length;
+    if(petals.length!==size){const bed=ui.flower.querySelector('.petals');bed.replaceChildren(...Array.from({length:size},()=>element('i','')));petals=[...bed.children];}
     petals.forEach((petal, index) => petal.classList.toggle('bloom', index < bloomed));
-    flowerCenter.textContent = stage === 'garden' ? '' : lesson.rhyme;
+    flowerCenter.textContent = stage === 'garden' ? '' : lesson.subject === 'math' ? '★' : lesson.rhyme;
     ui.trail.replaceChildren();
     if (stage !== 'garden') for (let index = 0; index < lesson.questions.length; index++) {
         const item = element('li', index < bloomed ? 'complete' : '', String(index + 1));
@@ -351,53 +440,72 @@ function drawFlower() {
 
 function openGarden() {
     stopAudio();
-    stage = 'garden';
-    bloomed = 0;
-    showScreen('Cùng Thỏ trồng hoa!', 'Con chọn mầm cây để học. Hoa nở là bài con đã học xong!');
+    stage = 'garden'; bloomed = 0;
+    showScreen('Trang trại của con', 'Chạm cây để cùng Thỏ chơi nhé!');
     ui.primary.hidden = true;
     ui.choices.hidden = false;
-    for (const entry of lessons) {
-        const card = element('button', 'choice lesson-choice');
-        card.type = 'button';
+    ui.choices.classList.add('garden-map');
+    const entries = getMapLessons();
+    document.querySelectorAll('#subject-switch button[data-subject]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.subject===gardenSubject)));
+    const pages = entries.length;
+    gardenPage = Math.max(0, Math.min(gardenPage, pages - 1));
+    const trail = createFarmTrail(entries.length);
+    ui.choices.append(trail);
+    for (const [entryIndex, entry] of entries.entries()) {
         const completed = wasCompleted(entry.rhyme);
-        const saved = completed ? entry.questions.length : lessonProgress(entry);
-        const inProgress = !completed && saved > 0;
-        card.classList.add(completed ? 'is-complete' : inProgress ? 'is-in-progress' : 'is-new');
-        const label = completed ? 'Đã học xong' : inProgress ? `Đang học ${saved}/${entry.questions.length}` : 'Chưa học xong';
-        const top = element('span', 'lesson-topline', 'Vần');
-        const hero = element('span', 'lesson-hero');
-        const art = artwork(completed ? 'flower' : 'seedling', 'lesson-art');
-        hero.append(element('span', 'lesson-letter', entry.rhyme), art);
-        const status = element('span', 'lesson-status', label);
-        status.prepend(icon(completed ? 'check-circle' : inProgress ? 'arrow-right' : 'plant'));
-        const petalProgress = element('span', 'lesson-petals');
-        petalProgress.setAttribute('aria-label', `${saved}/${entry.questions.length} cánh hoa`);
-        for (let index = 0; index < entry.questions.length; index++) petalProgress.append(element('i', index < saved ? 'earned' : ''));
-        const actionLabel = completed ? 'Chơi lại' : inProgress ? 'Chơi tiếp' : 'Cùng học';
-        const action = element('span', 'lesson-action', actionLabel);
-        action.append(icon('arrow-right'));
-        card.append(top, hero, status, petalProgress, action);
-        card.setAttribute('aria-label', `Vần ${entry.rhyme}, ${label}. ${actionLabel}`);
-        card.addEventListener('click', () => {
-            trackPlay(`${inProgress ? 'Chơi tiếp' : 'Chọn'} vần ${entry.rhyme}`);
-            enterLesson(entry);
-        });
-        ui.choices.append(card);
+        const run = readRun(entry);
+        const hasRun = run && run.done < roundSize(entry) && (run.done > 0 || run.draft);
+        const saved = hasRun ? run.done : completed ? roundSize(entry) : lessonProgress(entry);
+        const inProgress = Boolean(hasRun) || (saved > 0 && saved < roundSize(entry));
+        const card = element('button', `choice lesson-choice garden-plant ${completed ? 'is-complete' : inProgress ? 'is-in-progress' : 'is-new'}`);
+        card.type = 'button'; card.dataset.rhyme = entry.rhyme;
+        card.style.left = `${farmNodeX(entryIndex)}px`;
+        card.style.top = `${entryIndex % 2 ? 27 : 70}%`;
+        card.append(element('span', 'farm-level-number', String(entryIndex + 1)));
+        const art = artwork(completed ? 'flower' : 'seedling', 'plant-art');
+        const cropRow=element('span','crop-row');cropRow.setAttribute('aria-hidden','true');
+        for(let i=0;i<3;i++)cropRow.append(artwork('seedling'));
+        const sign = element('span', 'plant-sign', entry.mapLabel || entry.rhyme);
+        if (entry.subject === 'math') {card.classList.add('thinking-node');const picture=thinkingLessonIcon(entry);picture.classList.add('thinking-node-picture');card.append(picture);}
+        const state = completed ? inProgress ? `Chơi tiếp ${saved}/${roundSize(entry)}` : 'Hoa đã nở' : inProgress ? `Chơi tiếp ${saved}/${roundSize(entry)}` : 'Mầm mới';
+        const status = element('span', 'plant-status', state);
+        if (completed) status.prepend(icon('check-circle'));
+        const progress = element('span', 'lesson-petals'); progress.setAttribute('aria-hidden', 'true');
+        for (let i = 0; i < roundSize(entry); i++) progress.append(element('i', i < saved ? 'earned' : ''));
+        card.append(cropRow, art, sign, status, progress);
+        card.setAttribute('aria-label', `${entry.subject === 'math' ? entry.title : 'Vần '+entry.rhyme}. ${state}. ${inProgress ? 'Chơi tiếp' : completed ? 'Chơi lượt mới' : 'Bắt đầu'}`);
+        card.addEventListener('click', () => { trackPlay(`${inProgress ? 'Chơi tiếp' : 'Chọn'} vần ${entry.rhyme}`); enterLesson(entry); });
+        trail.append(card);
     }
+    const nav = ui['garden-pages']; nav.hidden = pages <= 1;
+    const previous = element('button', 'garden-arrow', '←'); previous.type = 'button'; previous.id = 'garden-previous'; previous.disabled = gardenPage === 0; previous.setAttribute('aria-label', 'Vườn phía trước');
+    const next = element('button', 'garden-arrow', '→'); next.type = 'button'; next.id = 'garden-next'; next.disabled = gardenPage === pages - 1; next.setAttribute('aria-label', 'Sang vườn bên cạnh');
+    const position = element('span', 'garden-position', `Vườn ${gardenPage + 1}/${pages}`);
+    previous.addEventListener('click', () => moveFarmRegion(-1));
+    next.addEventListener('click', () => moveFarmRegion(1));
+    nav.append(previous, position, next);
+    const hint = element('span', 'farm-swipe-hint');
+    hint.append(ui.help.querySelector('.rabbit-touch svg').cloneNode(true));
+    const swipeArrow=icon('arrow-right');hint.append(swipeArrow, element('span', '', 'Kéo để khám phá'));
+    hint.setAttribute('aria-hidden', 'true'); ui.panel.append(hint);
+    if (typeof setupFarmExplore === 'function') setupFarmExplore();
+    ui.help.disabled = false;
     drawFlower();
+    ui.progress.replaceChildren(icon('plant'), element('span', '', `${entries.filter(entry => wasCompleted(entry.rhyme)).length}/${entries.length} hoa`));
 }
 
 function openIntro() {
     stage = 'intro';
     questionIndex = 0;
     bloomed = 0;
-    showScreen(`Cùng Thỏ học vần ${lesson.rhyme}!`, lesson.intro, 'intro');
+    showScreen(lesson.subject === 'math' ? lesson.title : `Cùng Thỏ học vần ${lesson.rhyme}!`, lesson.intro, 'intro');
     ui.sample.hidden = false;
-    ui.sample.append(element('span', 'model', lesson.rhyme));
+    if (lesson.subject === 'math') ui.sample.append(thinkingLessonIcon(lesson));
+    else {const introModel=rhymeModel();introModel.textContent=lesson.rhyme;ui.sample.append(introModel);}
     ui.repeat.hidden = false;
     ui.primary.textContent = 'Chơi câu đầu →';
     drawFlower();
-    playLines([entryCue, ...introduceRabbit(), lesson.intro], 100);
+    playLines([entryCue, ...introduceRabbit(), ...(lesson.subject === 'math' ? [] : [lesson.rhyme]), lesson.intro], samplePause);
 }
 
 function openQuestion(turnPage = false) {
@@ -406,16 +514,20 @@ function openQuestion(turnPage = false) {
     turn = {
         question,
         options: shuffled(question.options),
-        audible: question.type === 'listen' || question.type === 'picture',
+        audible: ['listen','picture','word-picture','sort','water','pair'].includes(question.type),
         selected: null,
         letters: '',
         misses: 0,
         guided: false,
         tried: new Set(),
+        memoryOpen: [],
         finished: false,
     };
 
+    restoreTurnDraft();
     showScreen(question.title, question.prompt, turnPage ? 'page' : '');
+    gameSurface.dataset.type = question.type;
+    gameSurface.dataset.skill = question.skill || '';
     ui.step.hidden = false;
     ui.step.textContent = `Câu ${questionIndex + 1}/${lesson.questions.length}`;
     ui.repeat.hidden = false;
@@ -427,32 +539,41 @@ function openQuestion(turnPage = false) {
     }
     refreshQuestion();
     drawFlower();
+    saveTurnDraft();
     const prompt = question.spokenPrompt ?? question.prompt;
     const lines = [...(turnPage ? [pageCue] : []), ...introduceRabbit(), prompt];
-    if (turn.audible) lines.push(lesson.rhyme);
-    playLines(lines, turn.audible ? samplePause : 0);
+    if (question.type !== 'thinking') lines.push(question.sampleAudio ?? lesson.rhyme);
+    playLines(lines, samplePause);
 }
 
 function makeOption(option, index) {
-    const button = element('button', 'choice');
-    button.type = 'button';
-    if (turn.audible) {
-        const speakerIcon = element('span', 'speaker-icon');
-        speakerIcon.setAttribute('aria-hidden', 'true');
+    const button = element('button', 'choice'); button.type = 'button';
+    const type = turn.question.type;
+    if (type === 'thinking') {
+        button.classList.add('thinking-choice');button.append(thinkingVisual(option.visual));button.setAttribute('aria-label',option.text);
+    } else if (type === 'memory') {
+        button.classList.add('memory-card');
+        const back = element('span', 'memory-back'); back.append(icon('plant'));
+        button.append(back, element('span', 'memory-face', option.text));
+    } else if (type === 'water') {
+        button.classList.add('flower-choice'); button.append(artwork('flower'), element('span', 'flower-word', option.text));
+        button.setAttribute('aria-label', `Hoa ${index + 1}. Chạm để nghe`);
+    } else if (type === 'sort') {
+        button.classList.add('house-choice'); button.append(element('span', 'house-word', option.text), icon('speaker-high'));
+        button.setAttribute('aria-label', `Nhà ${index + 1}. Chạm để nghe`);
+    } else if (turn.audible) {
+        const speakerIcon = element('span', 'speaker-icon'); speakerIcon.setAttribute('aria-hidden', 'true');
         if (option.picture) {
-            button.classList.add('picture');
-            const content = element('span', 'picture-art');
-            content.append(artwork(option.picture));
-            button.append(content, speakerIcon);
-        } else {
-            button.append(speakerIcon, element('span', 'choice-caption', `Loa ${index + 1}`));
-        }
+            button.classList.add('picture'); const content = element('span', 'picture-art'); content.append(artwork(option.picture)); button.append(content, speakerIcon);
+        } else button.append(speakerIcon, element('span', 'choice-caption', `Loa ${index + 1}`));
         button.setAttribute('aria-label', `${option.picture ? 'Tranh' : 'Loa'} ${index + 1}. Chạm để nghe`);
-    } else {
-        button.textContent = option.text;
-    }
+    } else button.textContent = option.text;
     button.addEventListener('click', () => choose(option));
     return button;
+}
+function optionIsCorrect(option) {
+    if(turn.question.skill==='sudoku')return option.value===turn.question.model.solution[turn.sudokuCell];
+    return turn.question.type === 'pair' ? turn.question.correctTexts.includes(option.text) : option.text === expected();
 }
 
 function expected() {
@@ -462,11 +583,13 @@ function expected() {
 function syncConfirmation() {
     if (stage !== 'question' || !turn || turn.finished || !turn.audible) return;
     const hearingChoice = soundOn && voiceVolume > 0 && audioOwner !== null && ui.choices.contains(audioOwner);
-    ui.primary.disabled = turn.selected === null || hearingChoice;
-    ui.primary.textContent = hearingChoice ? 'Đang nghe…' : '✓ Chọn đáp án';
+    const selectedCount = Array.isArray(turn.selected) ? turn.selected.length : turn.selected ? 1 : 0;
+    ui.primary.disabled = (turn.question.type === 'pair' ? selectedCount !== 2 : selectedCount === 0) || hearingChoice;
+    ui.primary.textContent = hearingChoice ? 'Đang nghe…' : turn.question.confirmLabel ?? '✓ Chọn đáp án';
     ui.primary.classList.toggle('is-listening', hearingChoice);
     ui['answer-instruction'].textContent = hearingChoice ? 'Con nghe hết tiếng rồi chọn nhé.'
-        : turn.selected ? 'Bấm dấu tích để chọn' : `Chạm ${turn.question.type === 'picture' ? 'tranh' : 'loa'} để nghe`;
+        : turn.question.type === 'pair' && selectedCount < 2 ? `Chọn ${2 - selectedCount} tranh nữa nhé`
+        : selectedCount ? turn.question.type === 'water' ? 'Chạm bình tưới để hoa nở' : 'Bấm dấu tích để chọn' : `Chạm ${turn.question.options.some(o=>o.picture) ? 'tranh' : 'loa'} để nghe`;
     renderListeningSteps();
 }
 
@@ -481,7 +604,9 @@ function renderListeningSteps() {
     for (const [index, name] of ['rabbit', 'speaker-high', 'check'].entries()) {
         if (index) path.append(element('span', '', '→'));
         const step = element('span', index === (ready ? 2 : 1) ? 'path-step active' : 'path-step');
-        step.append(name === 'rabbit' ? artwork('rabbit') : icon(name));
+        const picture = name === 'rabbit' ? ui.help.querySelector('.rabbit-body').cloneNode(true) : icon(name);
+        if (name === 'rabbit') picture.setAttribute('class', 'artwork');
+        step.append(picture);
         path.append(step);
     }
     instruction.append(path, element('span', '', text));
@@ -492,16 +617,21 @@ function refreshQuestion() {
     ui.help.classList.toggle('needs-help', guided || turn.misses > 0);
     for (const [index, button] of [...ui.choices.children].entries()) {
         const option = options[index];
-        const isSelected = selected === option;
+        const isSelected = Array.isArray(selected) ? selected.includes(option) : selected === option;
         button.classList.toggle('selected', isSelected);
         button.classList.toggle('tried', turn.tried.has(option.text));
-        button.classList.toggle('guided', guided && !isSelected && option.text === expected());
+        button.classList.toggle('guided', guided && !isSelected && optionIsCorrect(option));
+        if (question.type === 'memory') {
+            const open = turn.memoryOpen.includes(index) || (guided && optionIsCorrect(option));
+            button.classList.toggle('memory-open', open);
+            button.setAttribute('aria-label', open ? `Thẻ ${option.text}` : `Thẻ úp ${index + 1}. Chạm để lật`);
+        }
         if (turn.audible) button.setAttribute('aria-pressed', String(isSelected));
     }
     ui.primary.hidden = !turn.audible;
     ui.primary.disabled = selected === null;
     ui.primary.textContent = '✓ Chọn đáp án';
-    ui.repeat.textContent = turn.audible ? 'Nghe mẫu' : 'Nghe lại';
+    ui.repeat.textContent = 'Nghe mẫu';
     const instruction = ui['answer-instruction'];
     instruction.hidden = !turn.audible;
     if (!instruction.hidden) {
@@ -512,17 +642,27 @@ function refreshQuestion() {
 }
 
 function renderSample() {
+    if (turn.question.type === 'thinking') {renderThinkingSample();return;}
     const { question, finished, letters, misses, guided } = turn;
     ui.sample.replaceChildren();
-    const showsModel = question.type === 'match' || question.type === 'build';
+    const showsModel = ['match','build','missing','memory','water','sort'].includes(question.type);
     const showAnswer = finished && turn.audible;
     const answerReveal = ui['answer-reveal'];
     ui.sample.hidden = !showsModel;
     answerReveal.hidden = !showAnswer;
     answerReveal.replaceChildren();
 
-    if (showsModel) {
-        const model = element('span', 'model');
+    if (question.type === 'pair' && !finished) {
+        ui.sample.hidden=false;
+        const basket=element('span','pair-basket'); basket.setAttribute('aria-label', 'Chọn hai tranh');
+        for (let i=0;i<2;i++) { const word=turn.selected?.[i];const slot=element('span',`basket-slot${word?' filled':''}`); slot.setAttribute('aria-label',word?`Giỏ ${i+1}: ${word.text}`:`Giỏ ${i+1}: còn trống`);if(word)slot.append(artwork(word.picture));basket.append(slot); }
+        ui.sample.append(basket);
+    }
+    if (question.type === 'sort') {
+        const picture = element('button', 'sorting-model'); picture.type='button'; picture.setAttribute('aria-label','Nghe lại tên bức tranh của Thỏ'); picture.append(artwork(question.modelPicture),icon('speaker-high')); picture.addEventListener('click',()=>{trackPlay('Nghe lại tên tranh của Thỏ');playLines([question.sampleAudio],0,picture);}); ui.sample.append(picture);
+    }
+    if (showsModel && question.type !== 'sort') {
+        const model = rhymeModel();
         const row = element('span', 'model-text');
         const highlight = question.type === 'build' ? letters.length : lesson.rhyme.length - 1;
         for (const [index, character] of [...lesson.rhyme].entries()) {
@@ -534,42 +674,72 @@ function renderSample() {
         group.append(element('span', 'sample-caption', 'Thẻ của Thỏ'), model);
         ui.sample.append(group);
     }
-    if (question.type === 'build') {
+    if (question.type === 'build' || question.type === 'missing') {
         const group = element('span', 'sample-group');
         const slots = element('span', 'slot-row');
         group.append(element('span', 'sample-caption', 'Con ghép ở đây'), slots);
-        for (const index of [...question.answer].keys()) {
-            const slot = element('span', index === letters.length ? 'slot current' : 'slot', letters[index]);
-            slot.setAttribute('aria-label', `Ô ${index + 1}: ${letters[index] ?? 'trống'}`);
+        const filled = question.type === 'missing' ? (finished ? lesson.rhyme : lesson.rhyme[0]) : letters;
+        for (const index of [...lesson.rhyme].keys()) {
+            const slot = element('span', index === filled.length ? 'slot current' : 'slot', filled[index]);
+            slot.setAttribute('aria-label', `Ô ${index + 1}: ${filled[index] ?? 'trống'}`);
             slot.dataset.position = String(index + 1);
             slots.append(slot);
         }
         ui.sample.append(group);
     }
     if (showAnswer) {
-        if (question.type === 'picture') {
+        const pictures = question.type === 'pair' ? question.options.filter(o=>question.correctTexts.includes(o.text))
+            : ['picture','word-picture','sort'].includes(question.type) ? question.options.filter(o=>o.text===question.answer && o.picture) : [];
+        for (const option of pictures) {
+            const preview=element('button','answer-picture');preview.type='button';preview.setAttribute('aria-label',`Nghe lại ${option.text}`);preview.append(artwork(option.picture));
+            preview.addEventListener('click',()=>{trackPlay(`Nghe đáp án ${option.text}`);playLines([option.text],0,preview);});answerReveal.append(preview);
+        }
+        if (['picture','word-picture'].includes(question.type)) {
             const word = element('span', 'reveal');
             const wordText = element('span', 'model-text', question.answer.slice(0, -lesson.rhyme.length));
             wordText.append(element('mark', '', question.answer.slice(-lesson.rhyme.length)));
             word.append(wordText);
             answerReveal.append(word);
         }
-        answerReveal.append(element('span', 'model', lesson.rhyme));
+        const answerModel=rhymeModel();answerModel.textContent=lesson.rhyme;answerReveal.append(answerModel);
     }
 }
 
 function trackPlay(action) {
-    const context = stage === 'question' ? `Vần ${lesson.rhyme}, câu ${questionIndex + 1} · ` : '';
+    const context = stage === 'question' ? `${lesson.subject === 'math' ? lesson.title : 'Vần '+lesson.rhyme}, câu ${questionIndex + 1} · ` : '';
     recordObservation(`${context}${action}`);
 }
 
 function choose(option) {
     if (turn.finished) return;
+    if(turn.question.skill==='sudoku'){chooseSudoku(option);return;}
+    if (turn.question.type === 'memory') {
+        const index = turn.options.indexOf(option);
+        if (turn.memoryOpen.includes(index)) return;
+        if (turn.memoryOpen.length === 2) turn.memoryOpen = [];
+        turn.memoryOpen.push(index); refreshQuestion(); saveTurnDraft();
+        trackPlay(`Lật thẻ ${index + 1}`);
+        if (turn.memoryOpen.length === 2) {
+            const pair = turn.memoryOpen.map(i => turn.options[i]);
+            trackPlay(`Ghép cặp (${pair.every(optionIsCorrect) ? 'đúng' : 'sai'})`);
+            checkAnswer(pair.every(optionIsCorrect) ? pair[1] : pair.find(o => !optionIsCorrect(o)));
+        } else playLines([option.text], 0, ui.choices.children[index]);
+        return;
+    }
+    if (turn.question.type === 'pair') {
+        const selected = turn.selected ?? [];
+        if (selected.includes(option)) selected.splice(selected.indexOf(option), 1);
+        else { if (selected.length === 2) selected.shift(); selected.push(option); }
+        turn.selected = selected; trackPlay(`Chọn tranh đôi ${option.text}`); refreshQuestion(); saveTurnDraft();
+        playLines([option.text], 0, ui.choices.children[turn.options.indexOf(option)]);
+        return;
+    }
     if (turn.audible) {
-        const label = option.picture ? 'Tranh' : 'Loa';
+        const label = option.picture ? 'Tranh' : turn.question.type === 'sort' ? 'Nhà' : turn.question.type === 'water' ? 'Hoa' : 'Loa';
         trackPlay(`${label} ${turn.options.indexOf(option) + 1} (${option.text})`);
         turn.selected = option;
         refreshQuestion();
+        saveTurnDraft();
         playLines([option.text], 0, ui.choices.children[turn.options.indexOf(option)]);
         return;
     }
@@ -579,21 +749,24 @@ function choose(option) {
 }
 
 function checkAnswer(option) {
-    if (option.text !== expected()) {
+    const correct = Array.isArray(option) ? option.length === 2 && option.every(optionIsCorrect) : optionIsCorrect(option);
+    if (!correct) {
         turn.misses++;
-        turn.tried.add(option.text);
+        for (const tried of (Array.isArray(option) ? option : [option])) if (!optionIsCorrect(tried)) turn.tried.add(tried.text);
         turn.guided = turn.guided || turn.misses >= 2;
         turn.selected = null;
-        ui.feedback.textContent = turn.guided ? modelLine : `${retryLine} ${turn.question.hint}`;
+        ui.feedback.textContent = turn.guided ? (turn.question.type === 'thinking' ? turn.question.hint : modelLine) : `${retryLine} ${turn.question.hint}`;
         refreshQuestion();
+        saveTurnDraft();
         waveRabbit();
-        if (turn.guided) playLines([modelLine], 0, ui.help);
-        else if (turn.audible) playLines([retryLine, lesson.rhyme], samplePause);
+        if (turn.guided) playLines([turn.question.type === 'thinking' ? turn.question.hint : modelLine], 0, ui.help);
+        else if (turn.audible) playLines([retryLine, turn.question.sampleAudio ?? lesson.rhyme], samplePause);
         else playLines([retryLine, turn.question.hint]);
         return;
     }
 
-    const answerBounds = ui.choices.children[turn.options.indexOf(option)].getBoundingClientRect();
+    const rewardOption = Array.isArray(option) ? option[option.length - 1] : option;
+    const answerBounds = ui.choices.children[turn.options.indexOf(rewardOption)].getBoundingClientRect();
     if (turn.question.type === 'build') {
         turn.letters += option.text;
         turn.misses = 0;
@@ -602,6 +775,7 @@ function checkAnswer(option) {
         if (turn.letters !== turn.question.answer) {
             ui.feedback.textContent = '';
             refreshQuestion();
+            saveTurnDraft();
             playLines([letterCue], 0, ui.sample);
             if (!reducedMotion.matches) ui.sample.querySelectorAll('.slot')[turn.letters.length - 1].animate([
                 { transform: 'scale(.85)' }, { transform: 'scale(1.1)' }, { transform: 'scale(1)' },
@@ -615,7 +789,7 @@ function checkAnswer(option) {
     turn.praise = nextPraise(turn.question.success);
     showScreen(turn.praise, turn.question.success, 'success');
     ui.step.hidden = false;
-    ui.step.textContent = bloomed === lesson.questions.length ? 'Đủ 5 cánh hoa rồi!' : `Thêm một cánh hoa · ${bloomed}/${lesson.questions.length}`;
+    ui.step.textContent = bloomed === lesson.questions.length ? `Đủ ${lesson.questions.length} cánh hoa rồi!` : `Thêm một cánh hoa · ${bloomed}/${lesson.questions.length}`;
     ui.repeat.hidden = false;
     ui.primary.textContent = bloomed === lesson.questions.length ? 'Xem vườn hoa →' : 'Câu tiếp theo →';
     renderSample();
@@ -627,9 +801,9 @@ function checkAnswer(option) {
 function playSuccess(withCue = false) {
     const cue = bloomed >= 3 ? bloomCue : successCue;
     const lines = [...(withCue ? [cue, turn.praise] : []), turn.question.success];
-    const isBuild = turn.question.type === 'build';
-    if (isBuild) lines.push(lesson.rhyme);
-    playLines(lines, isBuild ? samplePause : 0);
+    if (turn.question.answerSpeech) lines.push(turn.question.answerSpeech);
+    if (lesson.subject !== 'math') lines.push(lesson.rhyme);
+    playLines(lines, samplePause);
 }
 
 function openFinish() {
@@ -639,9 +813,9 @@ function openFinish() {
     } catch {
         // The lesson is playable even when the browser blocks storage.
     }
-    showScreen('Vườn hoa nở rồi!', lesson.complete, 'finish');
-    const nextLesson = lessons.find((entry) => entry !== lesson && !wasCompleted(entry.rhyme));
-    ui.primary.textContent = nextLesson ? `Học vần ${nextLesson.rhyme} →` : 'Chơi lại ↻';
+    showScreen('Con đã làm hoa nở!', lesson.complete, 'finish');
+    const nextLesson = getMapLessons().find((entry) => entry.rhyme !== lesson.rhyme && !wasCompleted(entry.rhyme));
+    ui.primary.textContent = nextLesson ? `${nextLesson.subject === 'math' ? nextLesson.mapLabel : 'Học vần '+nextLesson.rhyme} →` : 'Chơi lại ↻';
     if (nextLesson) {
         ui.primary.dataset.nextLesson = nextLesson.rhyme;
         ui.secondary.textContent = 'Chơi lại';
@@ -658,15 +832,12 @@ function openFinish() {
 
 // A small, explorable reminder of real lesson content, with no new rewards to chase.
 function renderKeepsakes() {
+    if (lesson.subject === 'math') {renderThinkingKeepsakes();return;}
     ui.keepsakes.hidden = false;
     ui.keepsakes.append(element('p', 'keepsake-caption', 'Hoa của con biết nói! Chạm hoa để nghe lại nhé.'));
     const bed = element('div', 'keepsake-bed');
     const words = [{ text: lesson.rhyme, picture: 'flower' }];
-    for (const question of lesson.questions) {
-        if (question.type !== 'picture') continue;
-        const answer = question.options.find((option) => option.text === question.answer);
-        if (answer && !words.some((word) => word.text === answer.text)) words.push(answer);
-    }
+    for (const word of lesson.words) if (!words.some(item=>item.text===word.text)) words.push(word);
     for (const word of words) {
         const flower = element('button', 'keepsake');
         flower.type = 'button';
@@ -703,6 +874,7 @@ function introduceRabbit() {
 }
 
 function askRabbit() {
+    if (stage === 'garden') { reactFarm(ui.help, 'rabbit'); return; }
     if (stage === 'intro') {
         trackPlay('Chạm Thỏ ở màn chào');
         waveRabbit();
@@ -713,10 +885,12 @@ function askRabbit() {
     trackPlay('Nhờ Thỏ giúp');
     turn.guided = true;
     turn.selected = null;
-    ui.feedback.textContent = modelLine;
+    if (turn.question.type === 'memory') turn.memoryOpen=[];
+    ui.feedback.textContent = turn.question.type === 'thinking' ? turn.question.hint : modelLine;
     refreshQuestion();
+    saveTurnDraft();
     waveRabbit();
-    playLines([modelLine], 0, ui.help);
+    playLines([turn.question.type === 'thinking' ? turn.question.hint : modelLine], 0, ui.help);
 }
 ui.help.addEventListener('click', askRabbit);
 ui.rest.addEventListener('click', returnToGarden);
@@ -726,15 +900,14 @@ function replay() {
     if (stage === 'finish') playLines([lesson.complete]);
     if (stage === 'question') {
         if (turn.finished) playSuccess();
-        else if (turn.audible) playLines([lesson.rhyme]);
-        else playLines([turn.guided ? modelLine : turn.question.prompt]);
+        else playLines([turn.question.type === 'thinking' ? turn.question.spokenPrompt : turn.question.sampleAudio ?? lesson.rhyme]);
     }
 }
 
 ui.primary.addEventListener('click', () => {
     if (stage === 'garden') return;
     if (stage === 'finish') {
-        const nextLesson = lessons.find((entry) => entry.rhyme === ui.primary.dataset.nextLesson);
+        const nextLesson = allLessons().find((entry) => entry.rhyme === ui.primary.dataset.nextLesson);
         trackPlay(nextLesson ? `Học tiếp vần ${nextLesson.rhyme}` : `Chơi lại vần ${lesson.rhyme}`);
         enterLesson(nextLesson ?? lesson, !nextLesson);
     } else if (stage === 'intro') {
@@ -746,7 +919,7 @@ ui.primary.addEventListener('click', () => {
         if (questionIndex === lesson.questions.length) openFinish();
         else openQuestion(true);
     } else if (turn.audible && turn.selected) {
-        trackPlay(`Bấm ✓ chọn ${turn.selected.text} (${turn.selected.text === expected() ? 'đúng' : 'sai'})`);
+        trackPlay(`Xác nhận ${Array.isArray(turn.selected) ? turn.selected.map(o=>o.text).join(', ') : turn.selected.text} (${(Array.isArray(turn.selected) ? turn.selected.length === 2 && turn.selected.every(optionIsCorrect) : optionIsCorrect(turn.selected)) ? 'đúng' : 'sai'})`);
         checkAnswer(turn.selected);
     }
 });
@@ -756,6 +929,48 @@ function returnToGarden() {
 }
 
 ui.garden.addEventListener('click', returnToGarden);
+document.getElementById('lesson-home').addEventListener('click',returnToGarden);
+const resetProgressButton=document.getElementById('reset-all-progress');
+const resetProgressConfirm=document.getElementById('reset-progress-confirm');
+const resetProgressStatus=document.getElementById('reset-progress-status');
+function closeProgressReset(){resetProgressConfirm.hidden=true;resetProgressButton.setAttribute('aria-expanded','false');}
+resetProgressButton.addEventListener('click',()=>{
+    resetProgressStatus.textContent='';resetProgressConfirm.hidden=false;
+    resetProgressButton.setAttribute('aria-expanded','true');
+    document.getElementById('reset-progress-cancel').focus();
+});
+document.getElementById('reset-progress-cancel').addEventListener('click',()=>{closeProgressReset();resetProgressButton.focus();});
+document.getElementById('audio-settings').addEventListener('toggle',event=>{if(!event.currentTarget.open)closeProgressReset();});
+document.getElementById('reset-progress-apply').addEventListener('click',()=>{
+    const keys=new Set(allLessons().flatMap(entry=>[runKey(entry),progressKey(entry.rhyme),completionKey(entry.rhyme)]));
+    keys.add('vuon-van:garden-page');keys.add('vuon-van:math-page');
+    let storageFailed=false;
+    try{
+        for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(/^vuon-van:(?:round-v\d+:|[^:]+:(?:completed|progress)$)/.test(key))keys.add(key);}
+        for(const key of keys)localStorage.removeItem(key);
+    }catch{storageFailed=true;}
+    sessionRuns.clear();sessionProgress.clear();
+    gardenPositions.phonics=gardenPositions.math=gardenPage=0;
+    turn=null;lesson=undefined;questionIndex=bloomed=0;
+    closeProgressReset();openGarden();
+    resetProgressStatus.textContent=storageFailed?'Đã reset trong phiên này. Trình duyệt chưa cho phép xóa dữ liệu đã lưu.':'Đã reset toàn bộ level ở cả hai khu.';
+    resetProgressButton.focus();
+    trackPlay('Reset toàn bộ tiến độ học vần và toán');
+});
+
+document.getElementById('lesson-reset').addEventListener('click',()=>{
+    if(stage==='garden')return;
+    trackPlay('Chơi lại bài từ câu đầu');
+    enterLesson(lesson,true,true);
+});
+document.querySelectorAll('#subject-switch button[data-subject]').forEach(button=>button.addEventListener('click',()=>{
+    if(stage !== 'garden' || gardenSubject === button.dataset.subject)return;
+    gardenPositions[gardenSubject]=gardenPage;gardenSubject=button.dataset.subject;
+    let saved=gardenPositions[gardenSubject];try{const raw=localStorage.getItem(gardenSubject==='math'?'vuon-van:math-page':'vuon-van:garden-page');if(raw!==null)saved=Number(raw);localStorage.setItem('vuon-van:subject',gardenSubject);}catch{}
+    gardenPage=Number.isInteger(saved)&&saved>=0?saved:0;openGarden();
+    trackPlay(gardenSubject==='math'?'Chọn khu Toán tư duy':'Chọn khu Học vần');
+    playLines([gardenSubject==='math'?thinkingWelcome:phonicsWelcome]);
+}));
 ui.secondary.addEventListener('click', () => {
     if (ui.secondary.dataset.action === 'replay') {
         trackPlay(`Chơi lại vần ${lesson.rhyme}`);
@@ -780,6 +995,7 @@ function toggleSound() {
         replay();
     } else {
         stopAudio();
+        farmSounds.stop();
         buttonTap.pause();
         buttonTap.currentTime = 0;
     }

@@ -19,16 +19,34 @@
 Tự cân nhắc các repo trên khi đúng loại công việc. Đây là danh sách tham khảo theo nhu cầu của dự án.
 
 
-## Giọng đọc đã duyệt
+## Trạng thái game và quy tắc cần giữ
 
-- **Thỏ Nhẹ**: giọng nữ miền Bắc được người dùng duyệt; file tham chiếu `voice-samples/tho-nhe.wav` (tên cũ `voicestudio-eef3b246.wav`). Khi người dùng yêu cầu giọng này, dùng WAV này làm tham chiếu. Bộ 32 đoạn đọc bài học và 4 lời khen ngắn hiện tại được tạo từ mẫu này; cấu hình nằm trong `audio/voice-manifest.json`, công cụ tạo lại tại `.tools/generate-game-voices.py`.
+- Đọc DESIGN.md trước khi sửa. Hiện có 5 vần an/am/en/at/on, 10 kiểu hỏi mỗi vần và một lượt ngẫu nhiên có kiểm soát gồm 5 kiểu khác nhau. Giao diện toàn màn là trang trại qua farm.css/farm.js/assets/farm; câu hỏi nằm trên bảng gỗ trong cùng cảnh. Trang chính là đường vần uốn lượn dài trong cùng nền trang trại; kéo chuột/vuốt để di chuyển cả nền, đường và vật. Không chia 4 luống/trang hoặc đặt level trong một khung riêng.
+- Giữ deck và trạng thái chơi dở khi reload; không xáo lại giữa chừng, không xóa hoa hoàn thành cũ. Dữ liệu lượt phiên bản 2; khi thay ngân hàng phải xét migration.
+- Bé 4 tuổi chưa đọc chữ: nghe/hình/chạm là chính, có Thỏ lớn #help, không bắt kéo-thả, không tính giờ/phạt. Hoàn thành lượt không phải bằng chứng đã thuộc vần.
+- Bắc mặc định hiện tại là Trúc Ly, preset VieNeu-TTS v3 Turbo SDK 3.8.5, do người dùng chọn ngày 20/11/2026. Manifest audio/bac/voice-manifest.json (39 đoạn). Người dùng đã loại hai mẫu VoxCPM2 Hà Nội 1/2 và nhận xét Thỏ Nhẹ cũ lệch vùng; không dùng lại làm mặc định nếu chưa được yêu cầu.
+- Nam là Thỏ Nam, VoiceStudio/VoxCPM2, audio/nam/voice-manifest.json (37 đoạn). Thỏ Nhẹ và root WAV cũ giữ để khôi phục. cue: luôn dùng root audio, không đổi vùng.
+- Quy trình giọng và lỗi G2P an/am/at/cam tiếng Anh: docs/VOICE_PIPELINE.md. Không tự bỏ bước sửa phát âm vần ngắn. Đổi vùng phải im lặng; chỉ Nghe thử mới phát mẫu. Không yêu cầu phụ huynh tự ghi âm khi họ đang yêu cầu giọng tổng hợp.
+- Nhạc mặc định bật nhưng tuân thủ autoplay, tắt trong câu hỏi, voice/SFX có tắt và âm lượng riêng. Khoảng trống có tiếng ở 25% mức nút. Giữ vệt lá/cánh hoa và cursor lá trên các summary.
+- QA hiện tại: .tools/check-expanded-game.cjs và .tools/check-expanded-audio.cjs. Công cụ/model/skill trong .tools/.agents bị gitignore; không giả định clone mới đã có. Không tự cài framework/ML để chỉ chạy web tĩnh.
+- Dùng script local hoặc browser có kiểm chứng thật; không tuyên bố đã hỏi ChatGPT/đã nghe voice/đã kiểm tra thiết bị thật nếu chưa thực hiện. Mọi thay đổi cần tránh làm hỏng CSP tại _headers và nhật ký local opt-in.
 
-## Bộ giọng theo vùng
 
-- Lựa chọn mặc định `bac`: Thỏ Nhẹ đã duyệt, giữ bộ WAV gốc trong `audio/`.
-- Lựa chọn `nam`: bộ tổng hợp riêng hướng giọng miền Nam, mẫu `voice-samples/tho-mien-nam.wav`, bộ lời đọc `audio/nam/voice-manifest.json`. Chưa được người dùng duyệt chất giọng; không gọi đây là giọng đã duyệt.
-- `audioFile()` chọn thư mục theo vùng cho lời đọc; `cue:` luôn dùng bộ âm hiệu ứng gốc. Script dựng giọng Nam `.tools/generate-southern-voices.py`, đối chiếu lời `.tools/check-southern-voices.py`, kiểm thử chọn giọng `.tools/check-voice-regions.cjs`.
+- Bản đồ và trang trí: `.tools/check-farm-trail.cjs` kiểm tra đường cong/toàn cảnh/vuốt/chạm; dùng `.tools/check-farm-world.cjs` và expanded game/edge cho hồi quy. Vật tương tác không đổi tiến độ, kéo không được mở bài hoặc kích hoạt vật. `check-farm-pan.cjs` chỉ là bản nhóm luống cũ.
 
-- Bộ Nam phát 34 WAV (32 lời bài học, hai lời khen). `activePraises()` chọn bộ khen theo vùng. Không bật lại hai lời khen ngắn đã loại nếu chưa kiểm tra lời và nghe xác nhận.
+- Bố cục mới: farm.css là lớp thống nhất, nền active `assets/farm/world-map.webp`; không dùng lại cảnh cổng/hàng rào cũ. Nhật ký nằm trong nút bánh răng `#audio-settings`, không nổi riêng. Khi reset camera, cứu bướm/gà trước khi xóa children của #choices.
 
-- Trợ giúp: Thỏ lớn `#help` trong khu vườn là nút thật, không còn nút chữ trong panel. Lời nhắc “Nếu con cần giúp, chạm vào Thỏ nhé!” lưu riêng ở `audio/help-voice-manifest.json` và `audio/nam/help-voice-manifest.json`. Khi tạo lại giọng, nhớ chạy `.tools/generate-rabbit-help.py` và `.tools/check-apply-rabbit-help.py` cho lời bổ sung này; không ghi đè bộ gốc đã duyệt.
+- Tương tác cảnh: đọc mục Phản hồi đồ vật trong DESIGN.md; không áp transform :active chung lên .farm-prop. Giữ nước trong mặt hồ, cây không bật khỏi gốc. Farm sounds ở farm-sound.js/audio/farm, cùng mute, không ngắt voice; QA .tools/check-farm-play.cjs.
+
+
+Khu Toán tư duy: thinking.js/thinking.css, 5 nhóm/68 câu gồm cộng trừ nhiều bước đến 9 và mật mã ≤8. Giữ tách tiến độ với 5 vần. Đọc mục Khu Toán tư duy trong DESIGN.md; QA check-thinking-game.cjs và check-thinking-flow.cjs.
+
+Toán mỗi lượt 7 câu (Cộng trừ 4 cộng + 3 trừ); học vần 5 câu. Giữ migration lượt toán v2 cũ 5 ID và draft khi bổ sung 2 câu; QA .tools/check-math-seven.cjs.
+
+Sudoku hình 5×5 là nhóm toán thứ năm: 7 bảng/lượt, hàng/cột không lặp, không có ô vùng. Cần QA nghiệm duy nhất và draft sudokuFilled/sudokuCell bằng .tools/check-sudoku.cjs. Tổng ngân hàng toán 68 câu/bảng.
+
+Reset toàn bộ là thao tác riêng được người dùng yêu cầu: trong Cài đặt → Tiến độ chơi, có xác nhận; xóa hoa/progress/deck cả 10 level, giữ âm thanh và nhật ký. Quy tắc giữ hoa khi Chơi lại bài vẫn áp dụng. QA .tools/check-reset-progress.cjs; không tự reset dữ liệu thật khi phát triển.
+
+Sudoku hiện có 11 ô trống/bảng (14 ô cho sẵn), điền từng ô; giữ bộ đếm x/11 và nghiệm duy nhất. Mẫu mới là tập mở rộng các ô trống cũ để bảo toàn draft.
+
+Lượt mới ưu tiên thử thách theo ảnh mẫu: Tìm bạn/Xếp hình/Mật mã ít nhất 5 câu challenge; Cộng trừ lấy 4 addition và 3 subtraction từ ngân hàng challenge. Giữ ID/câu cũ cho draft. Kiểm tra portable: node tests/validate-thinking.cjs; QA UI local .tools/check-thinking-challenge.cjs.

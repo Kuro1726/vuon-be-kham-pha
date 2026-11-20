@@ -1,0 +1,382 @@
+{
+  "region": "bac",
+  "label": "Thỏ Bắc · Trúc Ly",
+  "engine": "VieNeu-TTS v3 Turbo",
+  "sdk": "3.8.5",
+  "voice": "Trúc Ly",
+  "region_from_preset": "Bắc",
+  "user_selected": true,
+  "synthetic": true,
+  "sample_rate": 48000,
+  "clips": [
+    {
+      "text": "Cùng Thỏ chơi năm câu và làm hoa nở nhé!",
+      "kind": "intro",
+      "file": "8aad3c6a.wav",
+      "seconds": 2.21,
+      "sample_rate": 48000,
+      "peak": 0.5688,
+      "sha256": "26862eba27bb68980a2d0e7cda732cd09a3895ac9da0ad50aadc7b9d6ab7b9c3"
+    },
+    {
+      "text": "Năm cánh hoa đã nở rồi! Con nghỉ một chút hay chơi tiếp cùng Thỏ nhé.",
+      "kind": "complete",
+      "file": "e5c2b626.wav",
+      "seconds": 3.896,
+      "sample_rate": 48000,
+      "peak": 0.5275,
+      "sha256": "5777bf85aaeec1d4e8c0ba340ad2317dd834060b5237604169b16bfae240baf5"
+    },
+    {
+      "text": "an",
+      "kind": "sample",
+      "file": "4124f2e6.wav",
+      "seconds": 0.704,
+      "sample_rate": 48000,
+      "peak": 0.563,
+      "sha256": "b7008eda33662dea1d1a44fdcbf761d354a71e0df5868e2027c38a9eea38781e",
+      "phonemes": "ˈaːn."
+    },
+    {
+      "text": "bàn",
+      "kind": "sample",
+      "file": "7b7c90a3.wav",
+      "seconds": 0.715,
+      "sample_rate": 48000,
+      "peak": 0.821,
+      "sha256": "1b068bdebdef14ff8240b27d1048c71d423fc1de4871f05b0777183eb7a82f7f"
+    },
+    {
+      "text": "đàn",
+      "kind": "sample",
+      "file": "b8941dce.wav",
+      "seconds": 0.523,
+      "sample_rate": 48000,
+      "peak": 0.5438,
+      "sha256": "ab6ab907cd2f07a88ba1f94269848ca11abd9045878f12802207eb2347052b5f"
+    },
+    {
+      "text": "Con chạm vào từng chiếc loa để nghe nhé. Chiếc loa nào đọc giống Thỏ nhỉ?",
+      "kind": "instruction",
+      "file": "61cf16a5.wav",
+      "seconds": 4.071,
+      "sample_rate": 48000,
+      "peak": 0.6361,
+      "sha256": "71eebb2c2084565d678c353af6977cfd7624d8385b5043b9d2ce388c6ae18be3"
+    },
+    {
+      "text": "Con tìm đúng rồi!",
+      "kind": "success",
+      "file": "1ee7a21d.wav",
+      "seconds": 1.233,
+      "sample_rate": 48000,
+      "peak": 0.6191,
+      "sha256": "58b21176079c88a43ac66ecc211a69582b564ee340ff34d0047b9e5995552887"
+    },
+    {
+      "text": "Con nhìn kỹ chữ cuối trên thẻ của Thỏ nhé.",
+      "kind": "hint",
+      "file": "2c6855f3.wav",
+      "seconds": 2.303,
+      "sample_rate": 48000,
+      "peak": 0.7716,
+      "sha256": "e7b39222fbcbc8a0b230bc186935da5913219be98b0ec22c0efcf1ad1ae64e9f"
+    },
+    {
+      "text": "Con nhìn thẻ của Thỏ rồi chạm vào thẻ giống hệt nhé!",
+      "kind": "instruction",
+      "file": "bd9eb6ba.wav",
+      "seconds": 2.74,
+      "sample_rate": 48000,
+      "peak": 0.7204,
+      "sha256": "ab847dc528d5e06c2ff7d6fdb92a3b8e053aa35758a8fbc005ce4f8c0e76e256"
+    },
+    {
+      "text": "Con chạm vào từng bức tranh để nghe tên nhé. Tiếng nào có vần Thỏ đọc nhỉ?",
+      "kind": "instruction",
+      "file": "94fe9858.wav",
+      "seconds": 3.809,
+      "sample_rate": 48000,
+      "peak": 0.8183,
+      "sha256": "0b0a65427c85db73220f83e8abd1d976893723e3d8366dba2eece26a71ae6ce1"
+    },
+    {
+      "text": "Con nhìn mẫu rồi chạm từng chữ để ghép giống Thỏ nhé.",
+      "kind": "instruction",
+      "file": "815d1e2b.wav",
+      "seconds": 2.655,
+      "sample_rate": 48000,
+      "peak": 0.8871,
+      "sha256": "5452291d28460f071a07ef8f4f847e7804bbb0c21e884caee2228aa3bb462070"
+    },
+    {
+      "text": "Con nhìn chữ trong mẫu ở ô đang sáng rồi thử lại nhé.",
+      "kind": "hint",
+      "file": "7b645a59.wav",
+      "seconds": 2.648,
+      "sample_rate": 48000,
+      "peak": 0.7923,
+      "sha256": "d81cff4c6aaf06978aa7e24a9c152118e84d70b91fab5669966817f80f084c71"
+    },
+    {
+      "text": "Một chữ đang trốn rồi! Con nhìn mẫu và tìm chữ còn thiếu nhé.",
+      "kind": "instruction",
+      "file": "ed50ab.wav",
+      "seconds": 3.459,
+      "sample_rate": 48000,
+      "peak": 0.8101,
+      "sha256": "3c0e5e81753f258f7baa114ca68278d11fadf27136ad2b3af9a00373b2510e09"
+    },
+    {
+      "text": "Con lật từng thẻ để tìm hai thẻ giống mẫu của Thỏ nhé.",
+      "kind": "instruction",
+      "file": "4be1767d.wav",
+      "seconds": 2.833,
+      "sample_rate": 48000,
+      "peak": 0.7278,
+      "sha256": "4aa423d90f55b3b039341fd7fdf954c37e6a924af9378565af54b6c48a06218e"
+    },
+    {
+      "text": "Con nghe tên bức tranh, rồi nghe từng ngôi nhà. Con chọn nhà có vần của tiếng đó nhé.",
+      "kind": "instruction",
+      "file": "4882ef60.wav",
+      "seconds": 4.437,
+      "sample_rate": 48000,
+      "peak": 0.6758,
+      "sha256": "26f1818f1d8f0c700f5220cda5ecaa359409a7af5e31613ce4e7a5b9f7374b6c"
+    },
+    {
+      "text": "Con chạm từng bông hoa để nghe. Chọn hoa giống mẫu rồi chạm bình tưới nhé.",
+      "kind": "instruction",
+      "file": "8cd16a76.wav",
+      "seconds": 3.723,
+      "sample_rate": 48000,
+      "peak": 0.7992,
+      "sha256": "2a35c30f394c9a199980c6a8b647a6d00176e6e8d80223e6208a3d4a48d2be36"
+    },
+    {
+      "text": "Con nghe Thỏ gọi tên rồi tìm đúng bức tranh nhé.",
+      "kind": "instruction",
+      "file": "c43e9234.wav",
+      "seconds": 2.474,
+      "sample_rate": 48000,
+      "peak": 0.6565,
+      "sha256": "b5733e3165d483d0b05f4cd9d8e54e4076d19d47341a57edebfceb6f5745d02f"
+    },
+    {
+      "text": "Con nghe tên từng tranh rồi chọn hai tranh có vần Thỏ đọc nhé.",
+      "kind": "instruction",
+      "file": "b5468801.wav",
+      "seconds": 3.098,
+      "sample_rate": 48000,
+      "peak": 0.5843,
+      "sha256": "30db2772fb6d5965951495303cdfccdd1b70308ee3136a157e7ec5cf5eb4b72a"
+    },
+    {
+      "text": "am",
+      "kind": "sample",
+      "file": "4024f153.wav",
+      "seconds": 0.608,
+      "sample_rate": 48000,
+      "peak": 0.5276,
+      "sha256": "35c65d2dc784e4c1a9ec09726df6e9f321a41c7040459d39cafea40dd7449acf",
+      "phonemes": "ˈaːm."
+    },
+    {
+      "text": "cam",
+      "kind": "sample",
+      "file": "ed7434ac.wav",
+      "seconds": 0.526,
+      "sample_rate": 48000,
+      "peak": 0.618,
+      "sha256": "cb1d870ed4d264175431f20b007bc919a2b875723bf0eb9fa229a6d50bcce59d",
+      "phonemes": "kˈaːm."
+    },
+    {
+      "text": "thảm",
+      "kind": "sample",
+      "file": "12dd3ac1.wav",
+      "seconds": 0.523,
+      "sample_rate": 48000,
+      "peak": 0.5692,
+      "sha256": "bba04eb247002d5fe17a90009e435ee3015403d660864344eb32d2399c6ff58a"
+    },
+    {
+      "text": "en",
+      "kind": "sample",
+      "file": "411a658a.wav",
+      "seconds": 0.527,
+      "sample_rate": 48000,
+      "peak": 0.4916,
+      "sha256": "f9a75253d7b2e75cc80ac76e15ff7167565c789d2565a79dae8380e72010f70d",
+      "phonemes": "ˈɛn."
+    },
+    {
+      "text": "đèn",
+      "kind": "sample",
+      "file": "b8809616.wav",
+      "seconds": 0.516,
+      "sample_rate": 48000,
+      "peak": 0.3551,
+      "sha256": "9ac7c3ff36f8e83923ccb1d27af85c0effa01d14b8dfb3da0f33b7da90b2ec5c"
+    },
+    {
+      "text": "sen",
+      "kind": "sample",
+      "file": "c026fd91.wav",
+      "seconds": 0.614,
+      "sample_rate": 48000,
+      "peak": 0.5883,
+      "sha256": "62e09800f2b9805231699ac88de2ad92a9be791d50cfece42fe9c7e41f065852"
+    },
+    {
+      "text": "at",
+      "kind": "sample",
+      "file": "57251588.wav",
+      "seconds": 0.612,
+      "sample_rate": 48000,
+      "peak": 0.4692,
+      "sha256": "99126ccc964edfadf07a29882ad2740bdae28191446839548bcbac889926a8e5",
+      "phonemes": "ˈaːɜt̪."
+    },
+    {
+      "text": "bát",
+      "kind": "sample",
+      "file": "6f7a3f28.wav",
+      "seconds": 0.525,
+      "sample_rate": 48000,
+      "peak": 0.7068,
+      "sha256": "b5763897c585bf47eea9251f4b0b475442052f680b22b8d98a2dcf76dc10d6d9"
+    },
+    {
+      "text": "quạt",
+      "kind": "sample",
+      "file": "825b84de.wav",
+      "seconds": 0.61,
+      "sample_rate": 48000,
+      "peak": 0.7356,
+      "sha256": "a3cd54632136fe328bf8bb374abbb4cff80481549c18c053f84a416f249e4634"
+    },
+    {
+      "text": "on",
+      "kind": "sample",
+      "file": "61342fd0.wav",
+      "seconds": 0.695,
+      "sample_rate": 48000,
+      "peak": 0.6592,
+      "sha256": "a8bec7ea9b28396d873ac19a1c1c22bd451849254c2c3b0c0ed74ec90b8359da",
+      "phonemes": "ˈɔn."
+    },
+    {
+      "text": "nón",
+      "kind": "sample",
+      "file": "10a98398.wav",
+      "seconds": 0.701,
+      "sample_rate": 48000,
+      "peak": 0.6411,
+      "sha256": "67be1772faedaadd602458deac00e156ca9338a0d1a6e317784b008457bd1684"
+    },
+    {
+      "text": "lon",
+      "kind": "sample",
+      "file": "36514326.wav",
+      "seconds": 0.606,
+      "sample_rate": 48000,
+      "peak": 0.661,
+      "sha256": "280c3c9dc07c84b73c96e8f266927c4ca2b629e62e39dc128b3406670b4d6a4c"
+    },
+    {
+      "text": "Không sao đâu, con thử lại cùng Thỏ nhé!",
+      "kind": "retryLine",
+      "file": "26f848d5.wav",
+      "seconds": 2.119,
+      "sample_rate": 48000,
+      "peak": 0.709,
+      "sha256": "5c17cb5e46a81aaf43ca00b4caf8f36663c6b6cce60c14b68284062d98fc17da"
+    },
+    {
+      "text": "Thỏ làm mẫu nè! Con chạm vào thẻ có viền xanh nhé.",
+      "kind": "modelLine",
+      "file": "a0881d68.wav",
+      "seconds": 2.917,
+      "sample_rate": 48000,
+      "peak": 0.6081,
+      "sha256": "689109df8cb06860ed0aac61975c4a7e0bb83d1f5dd40e49b90cd06277efce1a"
+    },
+    {
+      "text": "Nếu con cần giúp, chạm vào Thỏ nhé!",
+      "kind": "helpIntroLine",
+      "file": "d454efba.wav",
+      "seconds": 2.026,
+      "sample_rate": 48000,
+      "peak": 0.6001,
+      "sha256": "0f9e5bbda1a4fe40b0e0e84811facf5cf6a558034c0861ef05ddab90395daa13"
+    },
+    {
+      "text": "Giỏi lắm, con ơi!",
+      "kind": "praise",
+      "file": "84807352.wav",
+      "seconds": 1.319,
+      "sample_rate": 48000,
+      "peak": 0.8321,
+      "sha256": "cbf3446e70b8d5d93b2d786d3c1f29ffea8cca1cc9e4b760c4f1e030b206e09e"
+    },
+    {
+      "text": "Con làm được rồi!",
+      "kind": "praise",
+      "file": "8ac1bce8.wav",
+      "seconds": 1.056,
+      "sample_rate": 48000,
+      "peak": 0.646,
+      "sha256": "0a053cedc4ec7481f9745b5747774457fe20a7d8593303195b6535f90968fc65"
+    },
+    {
+      "text": "Hay quá, con làm được rồi!",
+      "kind": "praise",
+      "file": "b2087603.wav",
+      "seconds": 1.857,
+      "sample_rate": 48000,
+      "peak": 0.5346,
+      "sha256": "8625d04abb96519017159a1a7ac7ca0b4839cf4e0fcf8ae6f36a3992c3ea2202"
+    },
+    {
+      "text": "Tuyệt vời, con giỏi lắm!",
+      "kind": "praise",
+      "file": "cd93055.wav",
+      "seconds": 1.492,
+      "sample_rate": 48000,
+      "peak": 0.5758,
+      "sha256": "e7a55bbc6682d35fd3e9b7804eda7ab9537bec31a392efc87a4a356910b412f2"
+    },
+    {
+      "text": "mèo",
+      "kind": "sample",
+      "file": "e9ca6c0d.wav",
+      "seconds": 0.525,
+      "sample_rate": 48000,
+      "peak": 0.6823,
+      "sha256": "9faeabff46950113e86a73d3381ea7e5bc63bf73e0339e0a4fe8d169b449ecf2"
+    },
+    {
+      "text": "cua",
+      "kind": "sample",
+      "file": "e956194c.wav",
+      "seconds": 0.522,
+      "sample_rate": 48000,
+      "peak": 0.8148,
+      "sha256": "da92e6b31beafc069c61a572421f618839e241aac85b4b50655cbf50bbab059f"
+    }
+  ],
+  "speed": 0.9,
+  "timing": "10 percent slower than generated audio, preserving pitch, for preschool listening",
+  "pronunciation_overrides": {
+    "an": "ˈaːn",
+    "am": "ˈaːm",
+    "en": "ˈɛn",
+    "at": "ˈaːɜt̪",
+    "on": "ˈɔn",
+    "cam": "kˈaːm"
+  },
+  "pronunciation_note": "Vietnamese vowel/consonant phonemes for isolated lesson samples; at uses the standard checked-syllable reading át. No spoken instruction is appended.",
+  "review": "Utterance text checked by local ASR; isolated rhyme/word pronunciation requires listening. Northern preset Trúc Ly selected by user; English G2P ambiguity overridden for rhyme samples."
+}

@@ -1,0 +1,38 @@
+﻿File,Loại,Lời đọc,Giây,Nhận dạng tham khảo,Kiểm tra
+8aad3c6a.wav,intro,Cùng Thỏ chơi năm câu và làm hoa nở nhé!,3.211,Cùng thỏ chơi 5 câu và làm hoa nỡ nhé!,pass
+e5c2b626.wav,complete,Năm cánh hoa đã nở rồi! Con nghỉ một chút hay chơi tiếp cùng Thỏ nhé.,4.727,"Nằm cánh hoa đã nở rồi, con nghĩ một chút, hay chơi tiếp cùng thỏ nhé.",pass
+4124f2e6.wav,sample,an,0.657,,isolated word: listening required
+7b7c90a3.wav,sample,bàn,0.657,,isolated word: listening required
+b8941dce.wav,sample,đàn,0.647,,isolated word: listening required
+61cf16a5.wav,instruction,Con chạm vào từng chiếc loa để nghe nhé. Chiếc loa nào đọc giống Thỏ nhỉ?,4.913,Còn chạm vào từng chiếc loa để nghe nhé. Chiếc loa nào đọc giống thỏ nhỉ?,pass
+1ee7a21d.wav,success,Con tìm đúng rồi!,1.352,Còn tìm đúng rồi.,pass
+2c6855f3.wav,hint,Con nhìn kỹ chữ cuối trên thẻ của Thỏ nhé.,2.687,Con nhìn kỹ giữ cuối trên thẻ của thỏ nhé.,pass
+bd9eb6ba.wav,instruction,Con nhìn thẻ của Thỏ rồi chạm vào thẻ giống hệt nhé!,3.389,Con nhìn thẻ của thỏ rồi chạm vào thẻ giống hệt nhé!,pass
+94fe9858.wav,instruction,Con chạm vào từng bức tranh để nghe tên nhé. Tiếng nào có vần Thỏ đọc nhỉ?,4.914,"Còn chạm vào từng bức tranh để nghe tên nhé, kiến nào có vận khỏa độc nhỉ?",pass
+815d1e2b.wav,instruction,Con nhìn mẫu rồi chạm từng chữ để ghép giống Thỏ nhé.,3.365,Còn nhìn mẫu rồi chạm từng chữ để ghép giống thỏ nhé.,pass
+7b645a59.wav,hint,Con nhìn chữ trong mẫu ở ô đang sáng rồi thử lại nhé.,3.381,Còn nhìn chữ trong mẫu ở ôo đang sáng rồi thử lại nhé.,pass
+ed50ab.wav,instruction,Một chữ đang trốn rồi! Con nhìn mẫu và tìm chữ còn thiếu nhé.,4.246,"Một chữ đang trốn rồi, con nhìn mẫu và tìm chữ còn thiếu nhé.",pass
+4be1767d.wav,instruction,Con lật từng thẻ để tìm hai thẻ giống mẫu của Thỏ nhé.,3.363,Còn lật từng thể để tìm hai thể giống mẫu của thỏ nhé.,pass
+4882ef60.wav,instruction,"Con nghe tên bức tranh, rồi nghe từng ngôi nhà. Con chọn nhà có vần của tiếng đó nhé.",5.272,"Còn nghe tên Bức Tranh, rồi nghe từng ngôi nhà, còn chọn nhà có vận của tiếng đó nhé.",pass
+8cd16a76.wav,instruction,Con chạm từng bông hoa để nghe. Chọn hoa giống mẫu rồi chạm bình tưới nhé.,5.254,Còn chạm từng bông hoa để nghe. Chọn hoa giống mẫu rồi chạm bình tứa nhé.,pass
+c43e9234.wav,instruction,Con nghe Thỏ gọi tên rồi tìm đúng bức tranh nhé.,3.211,Còn nghe thỏ gọi tên rồi tìm đúng bức tranh nhé!,pass
+b5468801.wav,instruction,Con nghe tên từng tranh rồi chọn hai tranh có vần Thỏ đọc nhé.,4.062,"Còn nghe tin từng tranh, rồi chọn hai tranh có vận khỏa độc nhé.",pass
+4024f153.wav,sample,am,0.651,,isolated word: listening required
+ed7434ac.wav,sample,cam,0.649,,isolated word: listening required
+12dd3ac1.wav,sample,thảm,0.657,,isolated word: listening required
+411a658a.wav,sample,en,0.657,,isolated word: listening required
+b8809616.wav,sample,đèn,0.657,,isolated word: listening required
+c026fd91.wav,sample,sen,0.657,,isolated word: listening required
+57251588.wav,sample,at,0.998,,isolated word: listening required
+6f7a3f28.wav,sample,bát,0.657,,isolated word: listening required
+825b84de.wav,sample,quạt,0.657,,isolated word: listening required
+61342fd0.wav,sample,on,0.657,,isolated word: listening required
+10a98398.wav,sample,nón,0.657,,isolated word: listening required
+36514326.wav,sample,lon,0.657,,isolated word: listening required
+26f848d5.wav,retryLine,"Không sao đâu, con thử lại cùng Thỏ nhé!",2.891,"Không sao đâu, con thử lại cùng thỏ nhé!",pass
+a0881d68.wav,modelLine,Thỏ làm mẫu nè! Con chạm vào thẻ có viền xanh nhé.,3.721,"Thỏ là mẫu nè, con chạm vào thẻ có viền xanh nhé!",pass
+d454efba.wav,helpIntroLine,"Nếu con cần giúp, chạm vào Thỏ nhé!",2.203,"Nếu con cần giúp, chạm vào thỏa nhé!",pass
+84807352.wav,praise,"Giỏi lắm, con ơi!",1.168,Giỏi lắm con ơi!,pass
+8ac1bce8.wav,praise,Con làm được rồi!,1.169,Con làm được rồi.,pass
+e9ca6c0d.wav,sample,mèo,0.657,,
+e956194c.wav,sample,cua,0.657,,

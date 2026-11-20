@@ -1,0 +1,62 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const assert=require('node:assert/strict');
+const crypto=require('node:crypto');
+const root=path.resolve(__dirname,'..');
+const read=name=>fs.readFileSync(path.join(root,name),'utf8');
+const data=vm.runInNewContext(read('lesson.js')+'\n'+read('thinking.js')+';({lessons,thinkingLessons,thinkingSpeech})');
+assert.equal(data.lessons.length,5);
+assert.equal(data.thinkingLessons.length,5);
+assert.equal(data.thinkingLessons.reduce((n,l)=>n+l.questionPool.length,0),68);
+const ids=new Set();
+for(const lesson of data.thinkingLessons)for(const q of lesson.questionPool){
+ assert(!ids.has(q.id),q.id);ids.add(q.id);
+ assert.equal(new Set(q.options.map(o=>o.text)).size,q.options.length,q.id);
+ assert.equal(q.options.filter(o=>o.text===q.answer).length,1,q.id);
+ const m=q.model;
+ if(m?.kind==='chain'){
+  const answer=m.values.slice(1).reduce((n,v,i)=>m.ops[i]==='+'?n+v:n-v,m.values[0]);
+  assert.equal(String(answer),q.answer,q.id);
+ }
+ if(m?.kind==='equation'){
+  const v=m.values.map(n=>n===null?Number(q.answer):n);
+  assert.equal(v[0]+v[1],v[2],q.id);
+ }
+ if(m?.kind==='code'){
+  const answer=m.terms.slice(1).reduce((n,i)=>m.op==='+'?n+m.values[i]:n-m.values[i],m.values[m.terms[0]]);
+  assert.equal(String(answer),q.answer,q.id);
+ }
+ if(m?.kind!=='sudoku')continue;
+ assert.equal(m.solution.length,25);
+ assert.equal(m.holes.length,11);
+ assert.equal(new Set(m.holes).size,11);
+ for(let r=0;r<5;r++){
+  assert.equal(new Set(m.solution.slice(r*5,r*5+5)).size,5);
+  assert.equal(new Set(m.solution.filter((_,i)=>i%5===r)).size,5);
+ }
+ const board=m.solution.map((n,i)=>m.holes.includes(i)?null:n);let solutions=0;
+ function solve(){
+  if(solutions>1)return;
+  let index=-1,candidates=[];
+  for(let i=0;i<25;i++){
+   if(board[i]!==null)continue;
+   const choices=[0,1,2,3,4].filter(n=>!board.some((v,j)=>v===n&&(Math.floor(j/5)===Math.floor(i/5)||j%5===i%5)));
+   if(!choices.length)return;
+   if(index<0||choices.length<candidates.length){index=i;candidates=choices;}
+  }
+  if(index<0){solutions++;return;}
+  for(const n of candidates){board[index]=n;solve();board[index]=null;}
+ }
+ solve();assert.equal(solutions,1,q.id+' unique solution');
+}
+for(const region of ['bac','nam']){
+ const manifest=JSON.parse(read('audio/thinking/'+region+'/voice-manifest.json'));
+ for(const text of data.thinkingSpeech){
+  const clip=manifest.clips.find(c=>c.text===text);assert(clip,region+': '+text);
+  const raw=fs.readFileSync(path.join(root,'audio/thinking',region,clip.file));
+  assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),clip.sha256,clip.file);
+  assert(clip.seconds>0&&clip.seconds<25);
+ }
+}
+console.log('PASS 68 questions, arithmetic, 7 uniquely solvable Sudoku boards and both voice manifests');
