@@ -10,6 +10,18 @@
       "sha256": "d65847be56f47aa02df5fca605c1d903f70f992f59e0be6a26119bae26efcc4d"
     },
     {
+      "text": "Ban đầu là bóng, ô tô, gấu bông. Đổi bóng với ô tô, rồi đổi ô tô với gấu bông. Con chọn hàng cuối cùng nhé.",
+      "file": "619bff3b.wav",
+      "seconds": 8.146,
+      "sha256": "773904b6b5bdbce13a7580cd714fdbe4b099f5ddd62ce111576ef6403993abd5"
+    },
+    {
+      "text": "Ban đầu là gấu bông, bóng, ô tô. Đổi gấu bông với ô tô, rồi đổi bóng với ô tô. Con chọn hàng cuối cùng nhé.",
+      "file": "e1c9caf.wav",
+      "seconds": 8.829,
+      "sha256": "56931655923d971c6152b2d67e866d9bc04b9cd62d1a4507741e1295c8abecdd"
+    },
+    {
       "text": "Bóng lăn ra khỏi mép bàn thì sẽ rơi xuống nhé.",
       "file": "e9015a9c.wav",
       "seconds": 2.856,
@@ -68,6 +80,12 @@
       "file": "8975196c.wav",
       "seconds": 2.002,
       "sha256": "a25ccbcd8fe202f812483ff73d1bd630ec7f70464be99dcc94c1045feef44497"
+    },
+    {
+      "text": "Con làm lần lượt hai thay đổi và giữ nguyên các chi tiết còn lại nhé.",
+      "file": "145d7f0a.wav",
+      "seconds": 4.062,
+      "sha256": "549eda274d5b35aa382379469284ed24f36685056281e08ce5a6402faa88fced"
     },
     {
       "text": "Con nhìn chỗ bị cắn ở mép bánh nhé.",
@@ -262,6 +280,18 @@
       "sha256": "ed1c31eefcc81dc8ca75c030e0d335c2ecf54a58c29b067fabcb53e359a913a6"
     },
     {
+      "text": "Con đổi lượt một trước, rồi tìm đúng hai bạn của lượt hai nhé.",
+      "file": "19549718.wav",
+      "seconds": 3.738,
+      "sha256": "432820a79a85ccd6c84a66de742990d32d1117a42efcc76b44cec0b3957537ec"
+    },
+    {
+      "text": "Cáo, thỏ, gấu ngồi từ trái sang phải. Đổi cáo với gấu, rồi đổi thỏ với cáo. Con chọn hàng cuối cùng nhé.",
+      "file": "e3283b7.wav",
+      "seconds": 7.818,
+      "sha256": "c807209a340352fa9baaa2545b804da9eae32006088bcf46834cbc1b41582eb4"
+    },
+    {
       "text": "Cây đang cần nước. Con chọn đồ để tưới cây nhé.",
       "file": "731ff503.wav",
       "seconds": 3.055,
@@ -290,6 +320,18 @@
       "file": "cd3e2fa1.wav",
       "seconds": 4.232,
       "sha256": "501d9be871463e5bb0d2056e6de31d83614be57d9fa201fdd203bf1a1ba11478"
+    },
+    {
+      "text": "Cờ xanh dương có hai ngôi sao. Đổi nền sang xanh lá, thêm nơ và giữ hai sao. Con chọn lá cờ sau khi đổi nhé.",
+      "file": "82ab6b17.wav",
+      "seconds": 8.504,
+      "sha256": "077d4af7839aa9aa433538dba3eee7bdcacc93ddbb44581dd5a93808c73692f9"
+    },
+    {
+      "text": "Cờ đỏ có một ngôi sao. Đổi nền sang xanh dương, thêm nơ và giữ một sao. Con chọn lá cờ sau khi đổi nhé.",
+      "file": "7ebce9c3.wav",
+      "seconds": 7.806,
+      "sha256": "aaff22ae4252e0e91e8ec57edcd20fcde41b3a1b94e8bb7394a28a9eb9a49d06"
     },
     {
       "text": "Hai.",
@@ -346,6 +388,12 @@
       "sha256": "0f89729594d878f40d0ace3e196c604c84f4326854b31acce34163ef40a24e27"
     },
     {
+      "text": "Robot đổi mũ tròn thành mũ vuông và đeo thêm nơ. Áo xanh giữ nguyên. Con chọn robot sau khi thay nhé.",
+      "file": "6e0d99a6.wav",
+      "seconds": 7.65,
+      "sha256": "86b0816dba2ecaa7fced8d0131e2413b3da27af8f98856775b1a30fec63ff918"
+    },
+    {
       "text": "Sáu.",
       "file": "d97edb7e.wav",
       "seconds": 0.657,
@@ -356,6 +404,12 @@
       "file": "98172352.wav",
       "seconds": 3.739,
       "sha256": "46e40c42db7b74d139f559fef710115c87d14932be48a5e21b0cee4b2d192d1e"
+    },
+    {
+      "text": "Thỏ, gấu, cáo ngồi từ trái sang phải. Đổi thỏ với gấu, rồi đổi gấu với cáo. Con chọn hàng cuối cùng nhé.",
+      "file": "c4e558a5.wav",
+      "seconds": 8.494,
+      "sha256": "93fc25e47e7c2afafb9f09f86ac118c303e7aa79cc13ad9e761a66d3b1cf7798"
     },
     {
       "text": "Tròn rồi vuông, tròn rồi vuông. Con chọn hình tiếp theo nhé.",

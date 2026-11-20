@@ -4,10 +4,10 @@ Web tĩnh HTML/CSS/JavaScript cho bé khoảng 4 tuổi chưa biết đọc. Gi�
 
 ## Bài học và một lượt chơi
 
-- 5 vần: an, am, en, at, on. Tiếng mẫu: bàn/đàn; cam/thảm; đèn/sen; bát/quạt; nón/lon. Dấu thanh không đổi vần; dấu mũ/dấu trăng có thể đổi nguyên âm nên không bỏ chúng khi rà từ.
+- 10 vần: an, am, en, at, on, im, it, ut, uc, oc. Tiếng mẫu cũ: bàn/đàn; cam/thảm; đèn/sen; bát/quạt; nón/lon. Mới: chim/tim; vịt/mít; bút/nút; cúc/trúc; cóc/sóc. Dấu thanh không đổi vần; dấu mũ/dấu trăng có thể đổi nguyên âm nên không bỏ chúng khi rà từ.
 - Ngân hàng mỗi vần có9 câu đang dùng/8kiểu: thẻ giống mẫu, nghe tên chọn tranh (hai tiếng), ghép chữ, điền chữ thiếu, lật thẻ, đưa tiếng về nhà, tưới hoa, chọn đôi. Giữ10 ID để migration, câu nghe hai loa đã nghỉ dùng.
 - Chọn 5 kiểu khác nhau theo nhóm: khởi động dễ; nghe; nhận diện/nhà/hoa; ghép/điền; thử thách nhẹ hoặc câu dễ. Tối đa một câu lật thẻ/chọn đôi. Không xáo lại khi chơi dở. Lượt mới tránh trùng nguyên bộ trước đó.
-- Mỗi màn một nhiệm vụ, mẫu luôn ở trước mắt và chạm mẫu được để nghe lại riêng vần, chạm thay kéo-thả. Ghép có tối đa 3 chữ chọn; điền chữ chỉ 2. Lật 4 thẻ không có đồng hồ hoặc tự úp nhanh; Thỏ có thể mở các thẻ đúng. Chọn đôi có hai ô giỏ minh họa và giữ lựa chọn đầu khi nghe tranh tiếp theo.
+- Mỗi màn một nhiệm vụ, mẫu luôn ở trước mắt; nghe lại qua nút Nghe mẫu, thẻ tham khảo trong câu chưa xong không là nút, chạm thay kéo-thả. Ghép có tối đa 3 chữ chọn; điền chữ chỉ 2. Lật 4 thẻ không có đồng hồ hoặc tự úp nhanh; Thỏ có thể mở các thẻ đúng. Chọn đôi có hai ô giỏ minh họa và giữ lựa chọn đầu khi nghe tranh tiếp theo.
 - Hoàn thành 5 câu là hoàn thành lượt chơi, không phải chứng nhận đã thuộc vần. Không tính giờ, không phạt, không khóa bài, không tự bắt đầu lượt kế tiếp.
 
 ## Trang trại xuyên suốt và màn nhỏ
@@ -195,3 +195,21 @@ Các dạng khác lưu needsIndependentTry khi sai hoặc nhờ Thỏ. Sau khi t
 Thêm thinking-codes-advanced và thinking-arithmetic-30, mỗi nhóm7câu, tổng7nhóm/82câu và12level tính cả vần. Nhóm cộng trừ mới4addition/3subtraction, mọi giá trị trung gian/kết quả0..29; số hai chữ số dùng nhóm10+chấm lẻ trong SVG tránh clipping. Mật mã phóng to symbol/legend/biểu thức và bỏ bố cục hai cột ép nhỏ ở landscape. Thứ tự level cũ giữ nguyên, hai level mới ở cuối; reset duyệt allLessons nên xóa cả12.
 
 QA portable validate-thinking kiểm tra82câu, uniqueness và single-candidate Sudoku, phạm vi dưới30, đủ85audio/giọng. check-thinking-reasoning kiểm tra46ô, sai/sửa/reload, no-auto-pick/no-per-cell-oracle,14câu mới với thử lại độc lập,16bố cục; child-flow kiểm tra45câu vần; map-clearance144trạng thái với7nhóm toán. Chưa kiểm chứng lần chơi lại của bé.
+
+## Mở rộng thành10vần — 20/11/2026
+
+Append im,it,ut,uc,oc vào lessons, giữ5vần đầu cùng ID/deck/progress. Các vần mới đều hai chữ, dùng cơ chế ghép/điền hiện có không cần thay hợp đồng lưu. Hai tiếng/vần và một tranh nhiễu: chim/tim(mèo),vịt/mít(cam),bút/nút(cua),cúc/trúc(nón),cóc/sóc(đàn). Kiểm tra bỏ dấu thanh vẫn kết thúc bằng đúng vần, không bỏ dấu mũ/trăng để né khác vần.10tranh SVG mới kế thừa nét viền/màu hiện có, không thêm thư viện/raster hoặc asset ngoài.
+
+Giữ câu đầu match, câu2word-picture rồi mới tăng thao tác;5câu/lượt. Tổng90câu đang dùng/100ID,30kếhoạch spelling(10vần+20tiếng) cho mỗi giọng. Bắc thêm15mẫu thành54, Nam thành52; không ghi đè mẫu cũ. North sea-g2p hiểu im/it/ut/uc/oc/i/u là English nên ép âm vị Việt; manifest ghi phonemes. Spelling dùng cùng mẫu vần và token mới(i,u,chờ,trờ,vờ,vít), chỉ sau đúng. Cách đọc vần kết thúc t/c theo ít/út/úc/óc như mẫu át đã dùng; không thêm lời hướng dẫn vào âm mẫu.
+
+Bản đồ vẫn camera ngang liên tục,10điểm tự tính chiều rộng và safe band. Reset duyệt17level; giữ các khóa cũ. QA validate-spelling10.000deck/30spellplans/ảnh và âm/hash, child-flow90câu, check-new-rhymes trọn5lượt mới/giữ run an/bấm oc cuối bản đồ, map144trạng thái và reset17level. Tranh đã rà ở browser riêng; chưa xác nhận nghe cùng người dùng hoặc thử với bé.
+
+## Hai bước theo4bài mẫu mới — 20/11/2026
+
+Thêm level thinking-two-step/Hai bước ở cuối bản đồ toán,7câu gồm2swap đồ chơi,2swap bạn,2cờ,1robot. Tổng8nhóm/89câu toán,18level cả10vần. Các ID cũ giữ nguyên. Ảnh lá cờ có vòng khoanhC nhưng điều kiện thêm nơ/giữ1sao cho đáp ánA, dữ liệu dùng quy tắc thay vì vòng khoanh.
+
+Swap lưu initial và2cặp tên; applySwaps tìm vị trí hiện tại của từng đồ vật ở mỗi bước. Hàng ban đầu cùng chip bước1/2 hỗ trợ nghe/nhìn, không tự chạy demo đáp án hoặc hiện trung gian. Phương án nhiễu là chỉ swap đầu và đảo thứ tự; vì hai phép đổi chung một đối tượng, ba kết quả khác nhau. Change-task lưu initial và hai thuộc tính cần đổi; target giữ mọi thuộc tính khác. Cờ đổi nền/thêmnơ/giữsao, robot đổi mũ/thêmnơ/giữáo. Nhãn aria mô tả từng hình, không bật mí lựa chọn đúng.
+
+SVG thêm toy-ball/toy-car/toy-bear/seat-bear/seat-fox vào cùng atlas code-native; cờ/robot vẽ SVG qua thinkingSvg, giữ palette/viền. Thẻ đáp án swap một hàng ngang mỗi phương án, rộng cả panel, chiều cao dưới145px; phải override aspect-ratio cả outer và inner visual. Thu gọn meadow trên điện thoại; vẫn cho cuộn để giữ hình/chữ đủ lớn. Chọn đáp án chấm ngay, dùng cùng cơ chế tự thử lại sau sai/gợi ý.
+
+Portable validate-thinking kiểm tra applySwaps và mergechanges đúng, không trùng phương án; check-two-step kiểm tra7câu/sai/đúng/tựthử/16bố cục/whole-round persist. Map-clearance và reset mở rộng8nhóm/18level. Bắc/Nam thinkingSpeech94đoạn (9câu đọc mới); không đổi giọng hay vần cũ. Chưa kiểm tra4dạng mới với bé thật.

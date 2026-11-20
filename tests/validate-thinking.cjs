@@ -6,9 +6,9 @@ const crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
 const data=vm.runInNewContext(read('lesson.js')+'\n'+read('thinking.js')+';({lessons,thinkingLessons,thinkingSpeech})');
-assert.equal(data.lessons.length,5);
-assert.equal(data.thinkingLessons.length,7);
-assert.equal(data.thinkingLessons.reduce((n,l)=>n+l.questionPool.length,0),82);
+assert.equal(data.lessons.length,10);
+assert.equal(data.thinkingLessons.length,8);
+assert.equal(data.thinkingLessons.reduce((n,l)=>n+l.questionPool.length,0),89);
 const sudoku=data.thinkingLessons.find(l=>l.rhyme==='thinking-sudoku');
 assert.equal(sudoku.questionPool.map(q=>q.model.holes.length).join(','),'5,5,6,6,7,8,9');
 for(const name of ['thinking-arithmetic-30','thinking-codes-advanced']){
@@ -32,6 +32,16 @@ for(const lesson of data.thinkingLessons)for(const q of lesson.questionPool){
  if(m?.kind==='code'){
   const answer=m.terms.slice(1).reduce((n,i)=>m.op==='+'?n+m.values[i]:n-m.values[i],m.values[m.terms[0]]);
   assert.equal(String(answer),q.answer,q.id);
+ }
+ if(m?.kind==='swap-task'){
+  const expected=[...m.initial];for(const [a,b]of m.swaps){const x=expected.indexOf(a),y=expected.indexOf(b);assert(x>=0&&y>=0);[expected[x],expected[y]]=[expected[y],expected[x]];}
+  assert.equal(q.options.find(o=>o.text===q.answer).visual.items.join(','),expected.join(','),q.id);
+  assert.equal(new Set(q.options.map(o=>o.visual.items.join(','))).size,3,q.id);
+ }
+ if(m?.kind==='change-task'){
+  const expected={...m.initial};for(const change of m.changes)expected[change.property]=change.value;
+  assert.equal(JSON.stringify(q.options.find(o=>o.text===q.answer).visual),JSON.stringify(expected),q.id);
+  assert.equal(new Set(q.options.map(o=>JSON.stringify(o.visual))).size,3,q.id);
  }
  if(m?.kind!=='sudoku')continue;
  assert.equal(m.solution.length,25);
@@ -68,4 +78,4 @@ for(const region of ['bac','nam']){
   assert(clip.seconds>0&&clip.seconds<25);
  }
 }
-console.log('PASS 82 questions, arithmetic, 7 uniquely solvable Sudoku boards and both voice manifests');
+console.log('PASS 89 questions, arithmetic, 7 uniquely solvable Sudoku boards and both voice manifests');

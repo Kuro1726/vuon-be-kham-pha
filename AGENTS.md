@@ -21,11 +21,11 @@ Tự cân nhắc các repo trên khi đúng loại công việc. Đây là danh 
 
 ## Trạng thái game và quy tắc cần giữ
 
-- Đọc DESIGN.md trước khi sửa. Hiện có 5 vần an/am/en/at/on, 9 câu đang dùng/8 kiểu mỗi vần (10 ID gồm câu nghỉ dùng để giữ migration) và một lượt ngẫu nhiên có kiểm soát gồm 5 kiểu khác nhau. Giao diện toàn màn là trang trại qua farm.css/farm.js/assets/farm; câu hỏi nằm trên bảng gỗ trong cùng cảnh. Trang chính là đường vần uốn lượn dài trong cùng nền trang trại; kéo chuột/vuốt để di chuyển cả nền, đường và vật. Không chia 4 luống/trang hoặc đặt level trong một khung riêng.
+- Đọc DESIGN.md trước khi sửa. Hiện có 10 vần an/am/en/at/on/im/it/ut/uc/oc, 9 câu đang dùng/8 kiểu mỗi vần (10 ID gồm câu nghỉ dùng để giữ migration) và một lượt ngẫu nhiên có kiểm soát gồm 5 kiểu khác nhau. Giao diện toàn màn là trang trại qua farm.css/farm.js/assets/farm; câu hỏi nằm trên bảng gỗ trong cùng cảnh. Trang chính là đường vần uốn lượn dài trong cùng nền trang trại; kéo chuột/vuốt để di chuyển cả nền, đường và vật. Không chia 4 luống/trang hoặc đặt level trong một khung riêng.
 - Giữ deck và trạng thái chơi dở khi reload; không xáo lại giữa chừng, không xóa hoa hoàn thành cũ. Dữ liệu lượt phiên bản 2; khi thay ngân hàng phải xét migration.
 - Bé 4 tuổi chưa đọc chữ: nghe/hình/chạm là chính, có Thỏ lớn #help, không bắt kéo-thả, không tính giờ/phạt. Hoàn thành lượt không phải bằng chứng đã thuộc vần.
-- Bắc mặc định hiện tại là Trúc Ly, preset VieNeu-TTS v3 Turbo SDK 3.8.5, do người dùng chọn ngày 20/11/2026. Manifest audio/bac/voice-manifest.json (39 đoạn). Người dùng đã loại hai mẫu VoxCPM2 Hà Nội 1/2 và nhận xét Thỏ Nhẹ cũ lệch vùng; không dùng lại làm mặc định nếu chưa được yêu cầu.
-- Nam là Thỏ Nam, VoiceStudio/VoxCPM2, audio/nam/voice-manifest.json (37 đoạn). Thỏ Nhẹ và root WAV cũ giữ để khôi phục. cue: luôn dùng root audio, không đổi vùng.
+- Bắc mặc định hiện tại là Trúc Ly, preset VieNeu-TTS v3 Turbo SDK 3.8.5, do người dùng chọn ngày 20/11/2026. Manifest audio/bac/voice-manifest.json (54 đoạn). Người dùng đã loại hai mẫu VoxCPM2 Hà Nội 1/2 và nhận xét Thỏ Nhẹ cũ lệch vùng; không dùng lại làm mặc định nếu chưa được yêu cầu.
+- Nam là Thỏ Nam, VoiceStudio/VoxCPM2, audio/nam/voice-manifest.json (52 đoạn). Thỏ Nhẹ và root WAV cũ giữ để khôi phục. cue: luôn dùng root audio, không đổi vùng.
 - Quy trình giọng và lỗi G2P an/am/at/cam tiếng Anh: docs/VOICE_PIPELINE.md. Không tự bỏ bước sửa phát âm vần ngắn. Đổi vùng phải im lặng; chỉ Nghe thử mới phát mẫu. Không yêu cầu phụ huynh tự ghi âm khi họ đang yêu cầu giọng tổng hợp.
 - Nhạc mặc định bật nhưng tuân thủ autoplay, tắt trong câu hỏi, voice/SFX có tắt và âm lượng riêng. Khoảng trống có tiếng ở 25% mức nút. Giữ vệt lá/cánh hoa và cursor lá trên các summary.
 - QA luồng hiện tại: .tools/check-child-flow.cjs và .tools/check-child-platform.cjs; portable tests/validate-spelling.cjs và tests/validate-app-shell.cjs. Expanded game/audio là script cũ có giả định nút xác nhận, không dùng làm gate luồng mới. Công cụ/model/skill trong .tools/.agents bị gitignore; không giả định clone mới đã có. Không tự cài framework/ML để chỉ chạy web tĩnh.
@@ -39,13 +39,13 @@ Tự cân nhắc các repo trên khi đúng loại công việc. Đây là danh 
 - Tương tác cảnh: đọc mục Phản hồi đồ vật trong DESIGN.md; không áp transform :active chung lên .farm-prop. Giữ nước trong mặt hồ, cây không bật khỏi gốc. Farm sounds ở farm-sound.js/audio/farm, cùng mute, không ngắt voice; QA .tools/check-farm-play.cjs.
 
 
-Khu Toán tư duy: thinking.js/thinking.css, 7 nhóm/82 câu gồm cộng trừ nhiều bước đến 9 và mật mã ≤8. Giữ tách tiến độ với 5 vần. Đọc mục Khu Toán tư duy trong DESIGN.md; QA check-thinking-game.cjs và check-thinking-flow.cjs.
+Khu Toán tư duy: thinking.js/thinking.css, 8 nhóm/89 câu gồm cộng trừ nhiều bước đến 9 và mật mã ≤8. Giữ tách tiến độ với 10 vần. Đọc mục Khu Toán tư duy trong DESIGN.md; QA check-thinking-game.cjs và check-thinking-flow.cjs.
 
 Toán mỗi lượt 7 câu (Cộng trừ 4 cộng + 3 trừ); học vần 5 câu. Giữ migration lượt toán v2 cũ 5 ID và draft khi bổ sung 2 câu; QA .tools/check-math-seven.cjs.
 
-Sudoku hình 5×5 là nhóm toán thứ năm: 7 bảng/lượt, hàng/cột không lặp, không có ô vùng. QA hiện tại .tools/check-thinking-reasoning.cjs cho kiểm tra cả bảng, sửa hình và draft sudokuFilled/sudokuCell/boardNeedsReview; check-sudoku.cjs cũ có giả định tự điền 11 ô cần cập nhật trước khi dùng. Tổng ngân hàng toán 82 câu/bảng.
+Sudoku hình 5×5 là nhóm toán thứ năm: 7 bảng/lượt, hàng/cột không lặp, không có ô vùng. QA hiện tại .tools/check-thinking-reasoning.cjs cho kiểm tra cả bảng, sửa hình và draft sudokuFilled/sudokuCell/boardNeedsReview; check-sudoku.cjs cũ có giả định tự điền 11 ô cần cập nhật trước khi dùng. Tổng ngân hàng toán 89 câu/bảng.
 
-Reset toàn bộ là thao tác riêng được người dùng yêu cầu: trong Cài đặt → Tiến độ chơi, có xác nhận; xóa hoa/progress/deck cả 12 level, giữ âm thanh và nhật ký. Quy tắc giữ hoa khi Chơi lại bài vẫn áp dụng. QA .tools/check-reset-progress.cjs; không tự reset dữ liệu thật khi phát triển.
+Reset toàn bộ là thao tác riêng được người dùng yêu cầu: trong Cài đặt → Tiến độ chơi, có xác nhận; xóa hoa/progress/deck cả 18 level, giữ âm thanh và nhật ký. Quy tắc giữ hoa khi Chơi lại bài vẫn áp dụng. QA .tools/check-reset-progress.cjs; không tự reset dữ liệu thật khi phát triển.
 
 Sudoku hiện có 5,5,6,6,7,8,9 ô trống theo thứ tự lượt mới (46 ô/lượt). Bé tự chọn ô/đổi hình, không tự chọn ô tiếp. Kiểm tra cả bảng, không chấm/bật mí từng ô. Giữ bộ đếm theo model.holes.length, nghiệm duy nhất và khả năng giải bằng single-candidate hàng/cột. Draft lưu mọi hình hợp lệ kể cả sai để sửa.
 
@@ -71,7 +71,21 @@ Nền iPhone: safe-area.css xử lý inset; child-experience.css tải sau để
 
 ## Mật mã/Cộng trừ nâng cao và chống dò — 20/11/2026
 
-- Hai level mới thinking-codes-advanced và thinking-arithmetic-30, mỗi level7câu, tách tiến độ. Level cộng trừ dưới30 có4cộng/3trừ; toán hiện7nhóm/82câu. Giữ các level nhỏ trước đó. Tất cả key reset phải duyệt allLessons (12level).
+- Hai level mới thinking-codes-advanced và thinking-arithmetic-30, mỗi level7câu, tách tiến độ. Level cộng trừ dưới30 có4cộng/3trừ; toán hiện7nhóm/82câu. Giữ các level nhỏ trước đó. Tất cả key reset phải duyệt allLessons (18level).
 - Sudoku bớt tải theo phản hồi người dùng: 5,5,6,6,7,8,9ô; lượt mới luôn dễ→khó, lượt cũ giữ ID/draft. Bé tự chọn ô, được sửa cả hình đã điền, không lời khen/tự chọn/gợi ý đúng sau từng ô. Đầy bảng mới kiểm tra hàng/cột; lỗi chỉ đánh dấu các hàng/cột có hình lặp, không chỉ ra đúng hình. Thỏ chỉ trợ giúp khi yêu cầu, không tô đáp án hình.
 - Mọi dạng khác: không tự bật guided sau2lần sai. Nếu đã sai/nhờ Thỏ, chọn đúng chưa nhận hoa ngay: làm lại cùng câu với vị trí thẻ thay đổi, không trợ giúp. Clean pass mới nhận hoa; không mất hoa cũ/không timer/không thêm nút xác nhận. needsIndependentTry được lưu qua reload, kể cả lỗi ở chữ đầu của build. Đây là giảm dò, không chứng minh bé hiểu hay loại bỏ khả năng đoán đúng lần đầu.
 - .tools/check-thinking-reasoning.cjs kiểm tra46ô/cả7bảng, hình sai reload/sửa được,14câu mới, lượt thử độc lập và16bố cục. validate-thinking portable kiểm tra82câu, số<30, nghiệm duy nhất/không cần đoán. Local check-reset-progress đã cập nhật12level. Không dùng old check-sudoku hoặc check-thinking-challenge làm gate nếu còn hardcode68/11ô/tự gợi ý.
+
+## Năm vần mới — 20/11/2026
+
+- Thêm im(chim/tim),it(vịt/mít),ut(bút/nút),uc(cúc/trúc),oc(cóc/sóc) sau5vần cũ, không đổi ID/thứ tự/dữ liệu cũ. Tổng10vần,100ID(90câu đang dùng),5câu/lượt. Cộng8nhóm toán là18level.
+- Tranh thêm bằng SVG cùng phong cách trong garden-art.svg: bird/heart/duck/jackfruit/pen/button/daisy/bamboo/toad/squirrel. artwork() có queryversion để trình duyệt tải symbol mới.
+- Âm mẫu Bắc54đoạn/Nam52đoạn, spelling30kếhoạch/giọng. Không chạy lại pipeline cũ ghi đè giọng/vần. .tools/generate-five-rhyme-voices.py bổ sung15mẫu; generate-spelling.py đọc lesson.js rồi phonics-spelling.js. North ép phonemes cho im/it/ut/uc/oc,i/u vì sea-g2p mặc định ra tiếng Anh; các vần đóng đọc theo ít/út/úc/óc, tương tự át trước đây.
+- Portable validate-spelling kiểm tra10vần/10.000deck, chữ đúng vần, tranh/30spellplans/hash và âm vị Việt. QA check-new-rhymes chơi trọn5vần mới, last-map click và giữ run cũ; child-flow90câu, map-clearance10vần và reset18level. Không báo đã nghe giọng hoặc quan sát bé nếu chỉ kiểm tra file/phonemes/UI.
+
+## Hai bước theo ảnh mới — 20/11/2026
+
+- Level thinking-two-step (Hai bước) có7câu:2đổi đồ chơi,2đổi bạn ngồi,2lá cờ,1robot. Tổng8nhóm toán/89câu và18level với10vần. Không đổi ID/pool cũ.
+- Swap-task đổi theo danh tính đồ vật/bạn, không theo vị trí cố định sau bước đầu. Model chỉ có hàng ban đầu và2cặp cần đổi, không hiện trạng thái trung gian/đáp án. Phương án nhiễu là chỉ làm bước đầu hoặc đảo thứ tự hai bước.
+- Change-task áp đúng2thay đổi và giữ chi tiết khác: cờ giữ số sao, robot giữ màu áo. Nhãn lựa chọn mô tả hình trung tính, không chứa đúng/sai. Ảnh cờ mẫu khoanhC nhưng yêu cầu thêm nơ/giữ1sao cho đáp ánA; không lấy vòng khoanh làm ground truth.
+- Tranh dùng SVG local, hàng đáp án swap full-width thấp, không để aspect-ratio:1 làm thẻ cao. QA check-two-step.cjs kiểm tra7câu/16bố cục/lượt hoàn thành/tự thử lại, portable validate-thinking kiểm chứng phép đổi và giữ thuộc tính. Thinking speech94câu/giọng; generate-thinking-voices.py chỉ bổ sung WAV thiếu.

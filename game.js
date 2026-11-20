@@ -291,7 +291,7 @@ function artwork(name, className = '') {
     if (className) svg.classList.add(className);
     svg.setAttribute('aria-hidden', 'true');
     const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-    use.setAttribute('href', `assets/garden-art.svg#${name}`);
+    use.setAttribute('href', `assets/garden-art.svg?v=ten-rhymes-1#${name}`);
     svg.append(use);
     return svg;
 }

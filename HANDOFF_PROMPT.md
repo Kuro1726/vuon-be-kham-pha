@@ -117,3 +117,7 @@ Cập nhật độ khó: 68 câu/bảng toán (13/16/16/16/7), ưu tiên challen
 Mở bài hiện tại: chạm level vào câu đầu ngay, không có bước Start bắt buộc. Lượt vần mới có match rồi word-picture trước3kiểu khó hơn; giữ thứ tự lượt cũ. Mẫu vần không là nút trong câu đang làm; Nghe mẫu vẫn dùng được. Có bàn tay vùng đáp án2câu đầu, Chơi tiếp lớn ở trên các phần tùy chọn. Người dùng đã cho bé4tuổi thử và báo vướng màn chào; chưa đánh giá lại bản mới. QA check-quick-start.cjs.
 
 Cập nhật toán mới nhất:7nhóm/82câu, thêm Mật mã2/Cộng trừ2(<30),7câu/level; tổng12level. Sudoku5,5,6,6,7,8,9ô, tự chọn/sửa, chỉ kiểm tra cả bảng, không tự chọn ô/đọc khen lặp. Sai/dùngThỏ ở dạng khác thì thử lại cùng câu với thẻ đổi chỗ trước khi thưởng; needsIndependentTry phải persist. Đọc mục mới nhất DESIGN thay quy tắc Sudoku11ô cũ. QA check-thinking-reasoning/validate-thinking, oldcheck-sudoku cần cập nhật.
+
+Mới nhất:10vần (an/am/en/at/on +im/it/ut/uc/oc),5câu/lượt,90câu đang dùng;10tranh SVG mới, Bắc54mẫu/Nam52mẫu và30kếhoạch spelling/giọng. Tổng17level gồm7toán. Không đổi vần cũ/keys. QA check-new-rhymes, child-flow90cases, validate-spelling10.000deck; pipeline bổ sung/âm vị và giới hạn xác minh ở docs/VOICE_PIPELINE.md.
+
+Bổ sung ảnh mới: level Hai bước7câu(2đồ chơi/2đổi bạn/2cờ/1robot), nâng toán lên8nhóm/89câu, tổng18level. Model chỉ hiện ban đầu+2thao tác, không lộ trạng thái sau bước1. Đổi đồ vật theo danh tính hiện tại, giữ thuộc tính không yêu cầu đổi. ThinkingSpeech94câu/giọng; QA check-two-step+validate-thinking. Giữ đủ5vần mới của cùng đợt cập nhật.

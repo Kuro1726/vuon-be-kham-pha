@@ -11,6 +11,13 @@ const spellingPlans={
  'quạt':['a','tờ','at','quờ','at','quát','nặng','quạt'],
  'nón':['o','nờ','on','nờ','on','non','sắc','nón'],
  lon:['o','nờ','on','lờ','on','lon'],
+ im:['i','mờ','im'],it:['i','tờ','it'],ut:['u','tờ','ut'],uc:['u','cờ','uc'],oc:['o','cờ','oc'],
+ chim:['i','mờ','im','chờ','im','chim'],tim:['i','mờ','im','tờ','im','tim'],
+ 'vịt':['i','tờ','it','vờ','it','vít','nặng','vịt'],
+ 'mít':['i','tờ','it','mờ','it','mít'],
+ 'bút':['u','tờ','ut','bờ','ut','bút'],'nút':['u','tờ','ut','nờ','ut','nút'],
+ 'cúc':['u','cờ','uc','cờ','uc','cúc'],'trúc':['u','cờ','uc','trờ','uc','trúc'],
+ 'cóc':['o','cờ','oc','cờ','oc','cóc'],'sóc':['o','cờ','oc','sờ','oc','sóc'],
 };
 function spellingTargets(){if(lesson.subject==='math')return [];const q=turn.question;const words=q.type==='pair'?q.correctTexts:[q.answerSpeech||q.sampleAudio||lesson.rhyme];return words.filter(w=>spellingPlans[w]);}
 function spellingLines(){return spellingTargets().map(word=>'spell:'+word);}

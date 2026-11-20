@@ -341,6 +341,141 @@
       "sample_rate": 48000,
       "peak": 0.8984,
       "sha256": "5e55cbda3cc4c2fa276e9021e8a4e33d28977cd6122aaa9a1126bee661885aff"
+    },
+    {
+      "text": "im",
+      "kind": "sample",
+      "file": "4038790b.wav",
+      "seconds": 0.657,
+      "sha256": "a17565a0f766078b067ded780aebf34ac950b80304f0f2f9bd799e0ba656876f",
+      "synthetic": true,
+      "spoken_text": "im."
+    },
+    {
+      "text": "chim",
+      "kind": "sample",
+      "file": "89384a98.wav",
+      "seconds": 0.657,
+      "sha256": "9400ab9775d936fa5c356c6faad428475fffe9a34047a82291fbba5b527d642d",
+      "synthetic": true,
+      "spoken_text": "chim."
+    },
+    {
+      "text": "tim",
+      "kind": "sample",
+      "file": "c00af369.wav",
+      "seconds": 0.657,
+      "sha256": "b0583b6e6f623ac8a4a4db1615a17661b70f142a17d1981566e7b6a409999e5c",
+      "synthetic": true,
+      "spoken_text": "tim."
+    },
+    {
+      "text": "it",
+      "kind": "sample",
+      "file": "47388410.wav",
+      "seconds": 0.657,
+      "sha256": "985b1315704e7f0eef6a3e62f6cc1125b4473345d1d2d824ec4ea9df88050e69",
+      "synthetic": true,
+      "spoken_text": "ít."
+    },
+    {
+      "text": "vịt",
+      "kind": "sample",
+      "file": "c8e3c816.wav",
+      "seconds": 0.657,
+      "sha256": "97c41a261f92618242223e24627338c6a1768b0fd082ec4d422bd31e5770dfcc",
+      "synthetic": true,
+      "spoken_text": "vịt."
+    },
+    {
+      "text": "mít",
+      "kind": "sample",
+      "file": "e4d73021.wav",
+      "seconds": 0.657,
+      "sha256": "3e57ac95f498f3c7a69ffe2fe9c239783a3c6ed89819090f7179f11aa8633284",
+      "synthetic": true,
+      "spoken_text": "mít."
+    },
+    {
+      "text": "ut",
+      "kind": "sample",
+      "file": "4743116c.wav",
+      "seconds": 0.657,
+      "sha256": "ef5c5129340e0ea74ba3f17d9d5c992ddb5b1d2796f1a4da31c929e863164556",
+      "synthetic": true,
+      "spoken_text": "út."
+    },
+    {
+      "text": "bút",
+      "kind": "sample",
+      "file": "71bd283b.wav",
+      "seconds": 0.657,
+      "sha256": "1160ff8992180a8568e7f8d17a60809eef67fc2f2c2933bfb6c2810ce8f22d58",
+      "synthetic": true,
+      "spoken_text": "bút."
+    },
+    {
+      "text": "nút",
+      "kind": "sample",
+      "file": "18c0e97f.wav",
+      "seconds": 0.657,
+      "sha256": "d9fac2c0a6841b068120343deb86da53516fe09deb61a3bcbf8d17e7452a1cc5",
+      "synthetic": true,
+      "spoken_text": "nút."
+    },
+    {
+      "text": "uc",
+      "kind": "sample",
+      "file": "56432909.wav",
+      "seconds": 0.657,
+      "sha256": "36a90f2e92f156866535798b20b3c47d392b607d2f3b5aac76aab7f5b341c355",
+      "synthetic": true,
+      "spoken_text": "úc."
+    },
+    {
+      "text": "cúc",
+      "kind": "sample",
+      "file": "1495ce81.wav",
+      "seconds": 0.657,
+      "sha256": "c2e383a413e7e38260b1b0ec68e5b376f0eabca36c5550744d6ff7e3ebf09f0d",
+      "synthetic": true,
+      "spoken_text": "cúc."
+    },
+    {
+      "text": "trúc",
+      "kind": "sample",
+      "file": "78f64448.wav",
+      "seconds": 0.844,
+      "sha256": "5ed48fdcf6c8c95ff6b3bee8f903f636575bd53293d2151ac3cc70219ea8445f",
+      "synthetic": true,
+      "spoken_text": "trúc."
+    },
+    {
+      "text": "oc",
+      "kind": "sample",
+      "file": "6e344447.wav",
+      "seconds": 0.657,
+      "sha256": "0fd5873bb0a3b6e6cf6cb7f32481e28c1d0e9a8f6006ea4dd6e01bd208f53a59",
+      "synthetic": true,
+      "spoken_text": "óc."
+    },
+    {
+      "text": "cóc",
+      "kind": "sample",
+      "file": "4846c30.wav",
+      "seconds": 0.657,
+      "sha256": "639b908dd0f83c401f3dc13dc623509dfd16949bd211bb928bda9df5cb2e5f2a",
+      "synthetic": true,
+      "spoken_text": "cóc."
+    },
+    {
+      "text": "sóc",
+      "kind": "sample",
+      "file": "b201b980.wav",
+      "seconds": 0.657,
+      "sha256": "c49ad586f18deda2ece73e2053517d8663b0216c82bba1bd0e4a1e1ece21b31c",
+      "synthetic": true,
+      "spoken_text": "sóc."
     }
   ],
   "review": "Utterance text checked by local ASR; isolated rhyme/word pronunciation requires listening. Northern preset Trúc Ly selected by user; English G2P ambiguity overridden for rhyme samples."

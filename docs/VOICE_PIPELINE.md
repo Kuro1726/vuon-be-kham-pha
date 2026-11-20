@@ -48,3 +48,11 @@ Runtime phát lời ở0.82, giữ cao độ, cue1.0; đặt defaultPlaybackRate
 Feedback vỗ tay/chime là tổng hợp tại chỗ, root audio/feedback-manifest.json, không dùng giọng vùng. Ghi âm bé là chức năng local-only riêng, không được đưa vào pipeline sinh giọng, ASR đối chiếu hoặc dịch vụ chấm phát âm. Chưa kiểm tra giọng trẻ thật; hash/transcript không chứng minh độ rõ hoặc phát âm chuẩn.
 
 20/11/2026: thinkingSpeech hiện85câu/giọng. Bỏ câu đọc sau từng ô Sudoku khỏi inventory runtime, đổi prompt/hint Sudoku để nói rõ chạm ô trước. Thêm independentTryLine cho lượt tự thử sau sai/gợi ý (dùng chung cả vần). Sinh bằng generate-thinking-voices.py bac|nam; không đổi vần/voice khác. Các level dưới30 dùng prompt/hint đã có, không đọc những số hai chữ số bằng cơ chế chạm đếm9số cũ. WAV bỏ dùng giữ trên đĩa để migration/cache, manifest chỉ liệt kê runtime hiện tại.
+
+## Bổ sung5vần — 20/11/2026
+
+.tools/generate-five-rhyme-voices.py bac|nam bổ sung im/chim/tim,it/vịt/mít,ut/bút/nút,uc/cúc/trúc,oc/cóc/sóc, bảo toàn hash file cũ. North Trúc Ly tăng39→54mẫu; Nam37→52. North ép im=ˈim.,it=ˈiɜt̪.,ut=ˈuɜt̪.,uc=ˈuɜc.,oc=ˈɔɜk.; sea-g2p mặc định trả aɪm/ɪt/ʌt/ʌk/ɑːk nên không dùng. South phát ít/út/úc/óc cho vần đóng. Runtime vẫn0.82 giữ cao độ.
+
+Generate-spelling.py đọc cả lesson.js và phonics-spelling.js;30kếhoạch thay15. Token mới i/u cần ép i/u tiếng Việt thay tên chữ tiếng Anh, vít giữ âm sắc trước nặng/vịt, các token chờ/trờ/vờ lấy tiếng Việt. Cache token .tools/spelling-tokens giữ local, WAV runtime và manifest nằm audio/spelling. Chạy mẫu từ trước rồi spelling để dùng lại mẫu đúng. Portable validate-spelling kiểm tra đủ nguồn/sample/hash/phonemes; kiểm tra tệp không thay thế nghe giọng thật.
+
+Hai bước: thinkingSpeech tăng85→94câu/giọng, gồm7hướng dẫn theo câu và2gợi ý theo dạng. generate-thinking-voices.py bac|nam bổ sung file thiếu, giữ file cũ. Mỗi swap đọc rõ thứ tự hai lượt theo tên đồ vật; hướng dẫn cờ/robot đọc cả chi tiết cần giữ. Không đọc tên ID hoặc tự mô tả đáp án cuối.

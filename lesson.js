@@ -50,7 +50,12 @@ const amLesson = makeLesson('am','an',[{text:'cam',picture:'orange'},{text:'th�
 const enLesson = makeLesson('en','an',[{text:'đèn',picture:'lamp'},{text:'sen',picture:'lotus'}],{text:'cam',picture:'orange'});
 const atLesson = makeLesson('at','an',[{text:'bát',picture:'bowl'},{text:'quạt',picture:'fan'}],{text:'mèo',picture:'cat'});
 const onLesson = makeLesson('on','an',[{text:'nón',picture:'hat'},{text:'lon',picture:'can'}],{text:'cua',picture:'crab'});
-const lessons = [anLesson,amLesson,enLesson,atLesson,onLesson];
+const imLesson = makeLesson('im','it',[{text:'chim',picture:'bird'},{text:'tim',picture:'heart'}],{text:'mèo',picture:'cat'});
+const itLesson = makeLesson('it','im',[{text:'vịt',picture:'duck'},{text:'mít',picture:'jackfruit'}],{text:'cam',picture:'orange'});
+const utLesson = makeLesson('ut','uc',[{text:'bút',picture:'pen'},{text:'nút',picture:'button'}],{text:'cua',picture:'crab'});
+const ucLesson = makeLesson('uc','ut',[{text:'cúc',picture:'daisy'},{text:'trúc',picture:'bamboo'}],{text:'nón',picture:'hat'});
+const ocLesson = makeLesson('oc','on',[{text:'cóc',picture:'toad'},{text:'sóc',picture:'squirrel'}],{text:'đàn',picture:'guitar'});
+const lessons = [anLesson,amLesson,enLesson,atLesson,onLesson,imLesson,itLesson,utLesson,ucLesson,ocLesson];
 
 function chooseRound(entry, previous = []) {
     const choose = (items) => items[Math.floor(Math.random()*items.length)];
