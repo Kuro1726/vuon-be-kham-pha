@@ -50,3 +50,5 @@ Reset toàn bộ là thao tác riêng được người dùng yêu cầu: trong 
 Sudoku hiện có 11 ô trống/bảng (14 ô cho sẵn), điền từng ô; giữ bộ đếm x/11 và nghiệm duy nhất. Mẫu mới là tập mở rộng các ô trống cũ để bảo toàn draft.
 
 Lượt mới ưu tiên thử thách theo ảnh mẫu: Tìm bạn/Xếp hình/Mật mã ít nhất 5 câu challenge; Cộng trừ lấy 4 addition và 3 subtraction từ ngân hàng challenge. Giữ ID/câu cũ cho draft. Kiểm tra portable: node tests/validate-thinking.cjs; QA UI local .tools/check-thinking-challenge.cjs.
+
+Nền iPhone: safe-area.css là lớp cuối, root/body phải có ảnh nền, viewport-fit=cover và các inset cho HUD/Thỏ/điều hướng. Đọc mục Nền iPhone trong DESIGN.md; không hứa điều khiển hoàn toàn màu thanh Safari. QA .tools/check-safe-area.cjs dùng inset mô phỏng.

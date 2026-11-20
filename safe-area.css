@@ -1,0 +1,47 @@
+/* Full-bleed canvas; only controls are inset from the iPhone safe areas. */
+:root {
+ --safe-top:env(safe-area-inset-top,0px);
+ --safe-bottom:env(safe-area-inset-bottom,0px);
+ --safe-left:env(safe-area-inset-left,0px);
+ --safe-right:env(safe-area-inset-right,0px);
+ --farm-canvas:#98c70d;
+ background:var(--farm-canvas) url('assets/farm/world-map.webp') center/cover no-repeat fixed;
+ min-height:100%;
+}
+body.farm-world {
+ min-height:100dvh;
+ background:var(--farm-canvas) url('assets/farm/world-map.webp') center/cover no-repeat fixed;
+}
+.farm-backdrop {background-color:var(--farm-canvas);height:100lvh;min-height:100%;}
+.farm-world .garden-map.choices,.farm-trail {background-color:var(--farm-canvas);}
+.farm-world .masthead {
+ top:calc(14px + var(--safe-top));
+ left:calc(50% + (var(--safe-left) - var(--safe-right))/2);
+ width:min(calc(100% - 24px - var(--safe-left) - var(--safe-right)),1180px);
+}
+.farm-world .audio-settings {top:calc(24px + var(--safe-top));right:max(calc(23px + var(--safe-right)),calc((100vw - 1180px)/2 + 11px));}
+.audio-settings-panel {max-width:calc(100vw - 36px - var(--safe-left) - var(--safe-right));max-height:calc(100dvh - 100px - var(--safe-top) - var(--safe-bottom));}
+.subject-switch,.lesson-navigation {top:calc(94px + var(--safe-top));left:calc(50% + (var(--safe-left) - var(--safe-right))/2);max-width:calc(100% - 24px - var(--safe-left) - var(--safe-right));}
+.farm-world .game[data-stage]:not([data-stage="garden"]) {padding-top:calc(152px + var(--safe-top));padding-bottom:calc(42px + var(--safe-bottom));padding-left:max(22px,calc(12px + var(--safe-left)));padding-right:max(22px,calc(12px + var(--safe-right)));}
+.farm-world .game[data-stage="garden"] .meadow {left:calc(20px + var(--safe-left));bottom:calc(78px + var(--safe-bottom));}
+.farm-world .game[data-stage="garden"] .garden-pages {bottom:calc(18px + var(--safe-bottom));}
+.farm-world .game[data-stage="garden"] .garden-progress {top:calc(28px + var(--safe-top));}
+.farm-world .farm-swipe-hint {left:calc(137px + var(--safe-left));bottom:calc(129px + var(--safe-bottom));}
+@media(max-width:900px){
+ .farm-world .game[data-stage]:not([data-stage="garden"]) {padding-top:calc(140px + var(--safe-top));padding-bottom:calc(30px + var(--safe-bottom));padding-left:max(14px,calc(12px + var(--safe-left)));padding-right:max(14px,calc(12px + var(--safe-right)));}
+}
+@media(max-width:700px){
+ .farm-world .masthead {top:calc(10px + var(--safe-top));width:calc(100% - 20px - var(--safe-left) - var(--safe-right));}
+ .farm-world .audio-settings {top:calc(17px + var(--safe-top));right:calc(18px + var(--safe-right));}
+ .subject-switch,.lesson-navigation {top:calc(80px + var(--safe-top));}
+ .farm-world .game[data-stage="garden"] .meadow {left:calc(9px + var(--safe-left));bottom:calc(83px + var(--safe-bottom));}
+ .farm-world .game[data-stage="garden"] .garden-progress {top:auto;bottom:calc(30px + var(--safe-bottom));}
+ .farm-world .farm-swipe-hint {left:calc(94px + var(--safe-left));bottom:calc(91px + var(--safe-bottom));}
+}
+@media(max-height:650px){
+ .subject-switch,.lesson-navigation {top:calc(80px + var(--safe-top));}
+ .farm-world .game[data-stage="garden"] .meadow {left:calc(12px + var(--safe-left));bottom:calc(12px + var(--safe-bottom));}
+ .farm-world .game[data-stage="garden"] .garden-pages {right:calc(12px + var(--safe-right));bottom:calc(14px + var(--safe-bottom));width:min(260px,calc(100% - 116px - var(--safe-left) - var(--safe-right)));}
+ .farm-world .game[data-stage="garden"] .garden-progress {top:auto;right:calc(12px + var(--safe-right));bottom:calc(30px + var(--safe-bottom));width:min(260px,calc(100% - 116px - var(--safe-left) - var(--safe-right)));}
+ .farm-world .farm-swipe-hint {left:calc(12px + var(--safe-left));bottom:calc(114px + var(--safe-bottom));}
+}

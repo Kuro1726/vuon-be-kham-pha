@@ -151,3 +151,11 @@ Web tĩnh HTML/CSS/JavaScript cho bé khoảng 4 tuổi chưa biết đọc. Gi�
 - Cộng trừ đến 9, phép tính hai bước và số hạng còn thiếu, vẫn có hình/chạm đếm hỗ trợ. Mật mã có ba ký hiệu, ba số hạng và phép trừ liên tiếp. Sudoku giữ đúng 11 ô trống và nghiệm duy nhất.
 - Lượt mới Tìm bạn/Xếp hình/Mật mã chọn ít nhất 5 câu challenge + 2 câu quen. Cộng trừ chọn 4 addition và 3 subtraction từ challenge. Lượt đang lưu vẫn giữ câu cũ.
 - Audio thinking có 85 câu/giọng; bổ sung lời hướng dẫn theo dạng, dùng lại đoạn đúng nội dung. UI đã kiểm tra 61 câu không phải Sudoku, 4000 deck và 36 bố cục; Sudoku/reset/tiến độ được kiểm tra riêng. tests/validate-thinking.cjs dùng Node chuẩn, không cần thư viện/model, có thể chạy sau clone.
+
+
+## Nền iPhone và safe area — 20/11/2026
+
+- index.html bật viewport-fit=cover; safe-area.css tải sau các lớp giao diện. Root và body dùng cùng ảnh world-map.webp thay vì chỉ màu xanh pastel; màu dự phòng/theme-color #98c70d lấy gần màu cỏ thực trong ảnh. Backdrop cao ít nhất viewport và dùng 100lvh để không hụt nền khi thanh Safari co giãn.
+- Chỉ điều khiển được inset: HUD/cài đặt/chọn khu/nút về vườn theo safe-area-inset-top; Thỏ/điều hướng theo bottom; bề ngang né trái/phải khi xoay. Dải đặt level vẫn đo vị trí DOM thực nên tự theo các khoảng này. Không khóa zoom và không giả lập/vẽ đè thanh Safari.
+- Safari có thể tự tô màu giao diện trình duyệt; không cam kết ảnh nền sẽ thay thế hoàn toàn vùng status/address bar. Cần kiểm chứng trên phiên bản iOS thật của người dùng. Tham khảo chính thức: https://webkit.org/blog/7929/designing-websites-for-iphone-x/ và https://webkit.org/blog/11989/new-webkit-features-in-safari-15/.
+- QA .tools/check-safe-area.cjs: Chrome, 6 cỡ màn hình, mô phỏng inset 20–59px trên/21–34px dưới và inset ngang; 60 trạng thái bản đồ, màn bài/cài đặt. check-map-clearance và check-unified-ui kiểm tra hồi quy inset=0. Đây không phải kiểm chứng Safari trên thiết bị thật.
