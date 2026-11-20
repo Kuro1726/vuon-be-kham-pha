@@ -122,3 +122,7 @@ Cơ cấu mới, migration và QA được hợp nhất tại docs/MATH_STRUCTUR
 - Sudoku giữ kiểm tra cả bảng, không thêm câu xác minh. Không tính giờ, trừ hoa hay tuyên bố loại bỏ mọi khả năng đoán đúng. QA tests/check-independent-practice.cjs (186 câu,125 câu có biến thể khác, reload và click burst); child-flow và math-paths hồi quy.
 
 UI hiện hành: xem DESIGN.md mục Làm rõ thao tác và phản hồi. Giữ feedback trước choices, nhãn Nghe lại đề/Bảng/Thu giọng con và vùng chạm44px; không chuyển thu âm sang dịch vụ bên ngoài.
+
+## Địa chỉ và project — 20/11/2026
+
+Folder chính C:\Anhtupham\job\VuonBeKhamPha; repo https://github.com/Kuro1726/vuon-be-kham-pha (đổi tên cùng repository ID, private). Web chính https://vuon-be-kham-pha.pages.dev/; giữ vuon-van.pages.dev hoạt động bằng project Pages cũ. Cả hai nối main. Không đổi khóa vuon-van trong storage vì đó là định danh dữ liệu cũ. LocalStorage tách theo origin; chưa có cơ chế chuyển tiến độ giữa hai URL.
