@@ -249,3 +249,11 @@ body:has(.game[data-stage]:not([data-stage="garden"])) .lesson-navigation {displ
 .farm-world .game[data-skill="one-detail"] .thinking-choice>.one-detail-visual{width:100%;height:auto;aspect-ratio:4/3;max-width:200px;}
 .one-detail-visual>svg{width:100%;height:100%;}
 @media(max-width:350px){.one-detail-clue>svg{width:46px;height:42px;}.one-detail-clue>span{font-size:.71rem;}.farm-world .game[data-skill="one-detail"] .thinking-choice{min-height:94px;}}
+
+.one-detail-result{display:flex;flex-direction:column;gap:10px;width:100%;max-width:400px;}
+.one-detail-repair-caption{font-size:1rem;font-weight:900;color:#416d32;}
+.one-detail-repair-row{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);align-items:center;gap:7px;}
+.one-detail-repair-item{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:7px;border:1px solid #c3cda7;border-radius:14px;background:#f8f6e9;font-size:.8rem;font-weight:800;}
+.one-detail-repair-item:last-child{background:#eaf4d9;border-color:#a9c582;}
+.one-detail-repair-item>.thinking-visual{width:100%;height:auto;aspect-ratio:4/3;max-width:150px;}
+.one-detail-repair-arrow{font-size:1.6rem;color:#628648;}

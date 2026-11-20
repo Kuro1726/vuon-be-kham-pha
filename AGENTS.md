@@ -136,3 +136,5 @@ Folder chính C:\Anhtupham\job\VuonBeKhamPha; repo https://github.com/Kuro1726/v
 - Luyện độc lập chỉ đổi sang câu cùng loại mũ/túi; không hiện trước cần sửa chỗ nào. Clean pass mới nhận hoa theo luồng chung. Draft/practiceQuestionId/old decks giữ nguyên.
 - Speech111câu/giọng, chỉ bổ sung8WAV mỗi vùng từ localmodel; không đổi giọng có sẵn. Sau đổi folder, editable vieneu finder local phải trỏ VuonBeKhamPha. Khi sinh Nam, OMP/MKL/OPENBLAS_NUM_THREADS=4 tránh quá nhiều luồng; vẫn32diffusionsteps.
 - Portable validate-thinking kiểm tra khoảng cách thuộc tính1/2/3; validate-math-paths11.000deck. check-one-detail28bố cục/7câu/4câu hoàn thành; independent-practice193câu; map clearance144trạng thái và reset21level.
+
+Căn tâm desktop: child-experience.css từ901px dành một cột cho bảng, Thỏ/hoa fixed bên trái và tách dọc, tính safe inset và chừa chỗ ở màn hẹp. Không phục hồi cột Thỏ làm lệch tâm. Sửa một điểm chỉ hiện sơ đồ con chọn→hình đích sau đúng; xem DESIGN.md và tests/check-lesson-layout.cjs.

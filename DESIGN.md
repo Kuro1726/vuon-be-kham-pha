@@ -262,3 +262,12 @@ QA Chrome15bố cục câu hỏi/luyện/kết quả ở5kích thước, safe-ar
 Level Sửa một điểm thuộc Quan sát & hình, sau Tìm bạn.7câu trong ngân hàng, lượt4câu gồm2mũ/2túi. Mẫu ảnh được chuyển thành bài gốc bằng SVG: yêu cầu gồm màu, có/không nơ, có/không chấm; chọn đồ vật khác đúng1thuộc tính. Hai nhiễu cần2và3thay đổi. Chỉ dùng3yêu cầu tách rời, không hiện hình đích hoàn chỉnh hoặc chỉ điểm cần sửa trước đáp án.
 
 Mỗi câu có giọng đọc đủ3điều kiện Bắc/Nam. Luyện độc lập sau sai đổi câu cùng object. Giữ một chạm/chọn, không kéo thả, không thêm xác nhận. Bản đồ thêm1node, reset21level tự duyệt chung; không xóa/deck/key cũ. UI28bố cục và logic khoảng cách thuộc tính được kiểm chứng, chưa thử với bé thật.
+
+
+## Căn tâm bài học và giải thích sửa một điểm — 20/11/2026
+
+Màn desktop từ901px dùng một cột cho bảng chính trong child-experience.css; cột Thỏ cũ không còn đẩy bảng lệch tâm. Tâm bảng theo tâm vùng an toàn của HUD. Thỏ/chậu hoa thành hai vị trí tách dọc bên trái, không chồng nhau hoặc chắn bảng. Khi vùng an toàn hẹp, giới hạn chiều rộng bảng để chừa đủ chỗ cho Thỏ; mobile giữ bố cục cũ. Không đổi bản đồ hay dữ liệu tiến độ.
+
+Sau khi trả lời đúng Sửa một điểm, hiển thị hình con chọn → hình đáp ứng yêu cầu và ghi đúng thao tác duy nhất (đổi màu/thêm,bỏ nơ/chấm). Sơ đồ chỉ xuất hiện sau turn.finished; không chỉ đáp án trước khi bé làm, không thay điều kiện luyện độc lập/giọng có sẵn. Nút Chơi tiếp giữ vị trí ưu tiên trước phần giải thích.
+
+QA tests/check-lesson-layout.cjs:30bố cục bài/luyện/kết quả và9cấu hình safe inset bất đối xứng, kiểm tra tâm với HUD, không tràn ngang/Thỏ-chậu-bảng không chồng; check-one-detail28bố cục và independent-practice193câu hồi quy. Vẫn cần thử trên thiết bị thật.
