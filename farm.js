@@ -58,7 +58,7 @@ function createFarmTrail(count) {
         const type=['tree','pond'][i%2];
         const prop=document.createElement('button');prop.type='button';prop.className=`farm-prop farm-prop--${type}`;
         prop.dataset.farmEffect=type;prop.style.left=`${farmNodeX(i)+farmGap*.52}px`;
-        prop.style.top=`${i%2?79:28}%`;prop.setAttribute('aria-label', {tree:'Chạm cây táo để lá bay',pond:'Chạm ao sen để tạo sóng',barn:'Chạm nhà kho để sao bay'}[type]);prop.append(farmPropArt(type));world.append(prop);
+        prop.style.top=`${i%2?79:28}%`;prop.setAttribute('aria-label', {tree:'Chạm cây táo để lá bay',pond:'Chạm ao sen để tạo sóng',barn:'Chạm nhà kho để sao bay'}[type]);prop.append(farmPropArt(type));if(gardenSubject==='math'){const art=thinkingVisual(type==='tree'?tower(['blue','yellow','red']):rings(['purple','yellow','green']));art.style.width=art.style.height='100%';prop.replaceChildren(art);prop.dataset.farmEffect='barn';prop.setAttribute('aria-label',type==='tree'?'Chạm tháp hình để xem sao bay':'Chạm vòng màu để xem sao bay');}world.append(prop);
         const tuft=document.createElement('span');tuft.className='farm-grass-tuft';tuft.setAttribute('aria-hidden','true');tuft.style.left=`${farmNodeX(i)+farmGap*.22}px`;tuft.style.top=`${i%2?32:80}%`;world.append(tuft);
     }
     for(const [type,box] of Object.entries({barn:[.01,.01,.16,.24],tree:[.76,.01,.23,.23]})) {
@@ -94,8 +94,9 @@ function drawFarmRoad(view) {
         prop.style.left=`${farmNodeX(i)+farmGap*.5}px`;
     });
     world.querySelectorAll('.farm-friend').forEach((friend,i)=>{
-        friend.style.left=`${farmNodeX(i)+farmGap*.5}px`;
-        friend.style.width=friend.style.height=`${Math.min(i?70:55,sceneryWidth)}px`;
+        const size=Math.min(i?70:55,sceneryWidth);
+        friend.style.left=`${farmNodeX(i)+farmGap*.5-size/2}px`;
+        friend.style.width=friend.style.height=`${size}px`;
     });
     const scale=Math.max(w/farmMapSize.width,h/farmMapSize.height),ox=(w-farmMapSize.width*scale)/2,oy=(h-farmMapSize.height*scale)/2;
     world.querySelectorAll('.farm-image-hit').forEach(hit=>{const [x,y,bw,bh]=JSON.parse(hit.dataset.box);Object.assign(hit.style,{left:`${ox+x*farmMapSize.width*scale}px`,top:`${oy+y*farmMapSize.height*scale}px`,width:`${bw*farmMapSize.width*scale}px`,height:`${bh*farmMapSize.height*scale}px`});});
@@ -114,18 +115,13 @@ function setupFarmExplore() {
         document.getElementById('garden-next').disabled=view.scrollLeft>=max-2;
         document.querySelector('.garden-position').textContent='Đường khám phá';
         if(gardenSubject==='math')syncMathSections(Math.max(0,Math.min(thinkingLessons.length-1,Math.round((view.scrollLeft+view.clientWidth/2-farmStart)/farmGap))));
-        const fixed=['.masthead','#subject-switch','#math-sections','#help','#garden-pages'].map(s=>document.querySelector(s)).filter(e=>e&&!e.hidden&&getComputedStyle(e).display!=='none').map(e=>e.getBoundingClientRect());
-        world.querySelectorAll('.farm-prop,.farm-friend').forEach(prop=>{
-            const r=prop.getBoundingClientRect();
-            prop.style.visibility=fixed.some(f=>r.left<f.right&&r.right>f.left&&r.top<f.bottom&&r.bottom>f.top)?'hidden':'';
-        });
         if (view.scrollLeft > 60) farmExplored = true;
         const hint = document.querySelector('.farm-swipe-hint');
         if (hint) hint.hidden = farmExplored;
         try{localStorage.setItem(gardenSubject === 'math' ? 'vuon-van:math-page' : 'vuon-van:garden-page',String(gardenPage));}catch{}
     };
     const world=view.querySelector('.farm-trail');
-    document.querySelectorAll('.farm-friend').forEach((friend,i)=>{world.append(friend);Object.assign(friend.style,{position:'absolute',left:`${farmNodeX(0)+farmGap*(i?.75:.18)}px`,top:`${i?76:18}%`,right:'auto',bottom:'auto'});});
+    document.querySelectorAll('.farm-friend').forEach((friend,i)=>{world.append(friend);Object.assign(friend.style,{position:'absolute',left:`${farmNodeX(0)+farmGap*(i?.75:.18)}px`,top:`${i?50:18}%`,right:'auto',bottom:'auto'});});
     drawFarmRoad(view);view.scrollLeft=gardenPage*farmGap;update();
     view.addEventListener('scroll',update,{signal,passive:true});
     let drag=null,suppressClick=false;

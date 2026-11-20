@@ -8,3 +8,5 @@ assert(headers.includes('microphone=(self)'));assert(headers.includes("media-src
 assert(!html.includes('src="reading-practice.js'),'Post-result recording module must not load');
 assert(!html.includes('id="reading-practice"'),'Post-result recording UI must not render');
 console.log('PASS app manifest, iOS full-screen tags, three app icons and no post-result recording UI');
+
+assert(html.includes('reading-question.js'));assert(read('reading-question.js').includes("recognizer.lang='vi-VN'"));assert(!/fetch\(|new MediaRecorder|new WebSocket|localStorage|recordObservation/.test(read('reading-question.js')),'Browser recognition must not upload/store raw audio or transcripts itself');

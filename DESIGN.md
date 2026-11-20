@@ -287,3 +287,14 @@ QA nội bộ88vị trí trên8kích thước,144trạng thái bản đồ và60
 Người dùng yêu cầu bỏ thu âm ở màn kết quả và muốn câu tập đọc riêng. Bản sửa hiện bỏ DOM/script/lời gọi thu âm sau đáp án; không thêm dịch vụ tự chấm khi chưa thống nhất nơi xử lý giọng. Không thay nhạc nền.
 
 Cả10vần dùng cùng quy tắc: có từ cụ thể trong câu thì chỉ đánh vần đúng từ đó sau kết quả đúng (nút→nút, sen→sen, cặp hai tranh→hai từ của cặp). Các câu chỉ nhận diện/ghép vần không thêm từ ví dụ và không hiện khung đánh vần rỗng. Không lấy mặc định từ đầu tiên của lesson. Màn kết quả không có lời mời đọc bút khi câu không hỏi bút. Câu tập đọc riêng/chấm đúng từ hoặc phát âm là hạng mục đang chốt phương án, chưa bật.
+
+
+## Cập nhật hiện hành — 21/11/2026
+
+Người dùng chọn Đọc từ cho Thỏ nghe bằng nhận giọng trình duyệt, biết giọng có thể gửi tới dịch vụ hãng. reading-question.js dùng SpeechRecognition/webkitSpeechRecognition vi-VN, không MediaRecorder/upload API riêng/lưu bản ghi hoặc transcript vào storage/nhật ký. Chỉ khởi động khi bấm mic; dừng lời mẫu/cue trước nghe; abort khi rời màn, nghe mẫu, ẩn tab hoặc hết thời gian. So khớp đúng toàn bộ từ NFC có dấu; không phải điểm phát âm chuẩn. Sai phải luyện độc lập theo luồng chung; im lặng/lỗi không thưởng hoa. Không hỗ trợ hoặc lỗi quyền/dịch vụ có câu tranh thay thế cùng từ, không tự đánh dấu đúng.
+
+Mỗi vần có12ID (1retired,11active),9kiểu. Lượt mới vẫn5câu: match→word-picture→sort/water→missing/build/memory/pair→read-word. Ưu tiên từ đọc khác câu tranh. Thêm2câu đọc mỗi vần; không đổi ID/deck/draft cũ. Lời hướng dẫn learningSpeech3đoạn/miền. Đánh vần chỉ từ thực sự của câu, không fallback vần/từ đầu; không còn recorder sau kết quả.
+
+Scenery không còn tự ẩn khi đi sau HUD/Thỏ. Gà đi ở dải50% và căn giữa khoảng ngang, tách khỏi ao ở79%. Khu vần giữ cây/ao; khu Toán dùng tháp/vòng hình học với hiệu ứng sao. Thỏ ngoài vườn để chào/nhảy, có chú thích; trong bài vẫn là trợ giúp. Không sửa nhạc nền.
+
+QA:20từ đọc dùng recognizer giả (không bật mic thật), sai/quyền bị từ chối/không hỗ trợ/lưu retry/kết quả muộn/4layout;193câu không giọng hồi quy,90câu chỉ đánh vần đúng từ;88vị trí bản đồ và144vùng an toàn. Chưa xác minh chất lượng nhận giọng bé trên iPhone thật. Các mục cũ nói chưa bật ASR hoặc ẩn scenery/9câu8kiểu đã bị thay thế bởi cập nhật này.

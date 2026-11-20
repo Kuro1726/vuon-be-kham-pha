@@ -34,4 +34,4 @@ function renderSpellingResult(){
  ui.sample.hidden=true;ui['answer-reveal'].hidden=true;ui.repeat.textContent='Nghe Thỏ đánh vần';
 }
 
-const learningSpeech=new Set([questionInstructions.sort,questionInstructions.pair]);
+const learningSpeech=new Set([questionInstructions.sort,questionInstructions.pair,questionInstructions['read-word']]);

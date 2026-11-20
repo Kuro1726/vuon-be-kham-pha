@@ -13,11 +13,12 @@ const questionInstructions = {
     water: 'Con nhìn thẻ của Thỏ rồi chạm vào thẻ giống hệt nhé!',
     'word-picture': 'Con nghe Thỏ gọi tên rồi tìm đúng bức tranh nhé.',
     pair: 'Con chọn hai tranh có vần Thỏ đọc nhé.',
+    'read-word': 'Con bấm micro rồi đọc từ trong tranh cho Thỏ nghe nhé.',
 };
 const questionNames = {
     listen: 'Tai thỏ nghe tài', match: 'Tìm thẻ giống mẫu', picture: 'Bức tranh biết nói',
     build: 'Ghép chữ cùng Thỏ', missing: 'Chữ nào trốn rồi?', memory: 'Lật thẻ tìm bạn',
-    sort: 'Đưa tiếng về nhà', water: 'Tưới hoa cùng Thỏ', 'word-picture': 'Thỏ đang gọi ai?', pair: 'Hai bạn cùng vần',
+    sort: 'Đưa tiếng về nhà', water: 'Tưới hoa cùng Thỏ', 'word-picture': 'Thỏ đang gọi ai?', pair: 'Hai bạn cùng vần', 'read-word':'Đọc từ cho Thỏ nghe',
 };
 const questionHint = 'Con nhìn kỹ chữ cuối trên thẻ của Thỏ nhé.';
 const questionSuccess = 'Con tìm đúng rồi!';
@@ -41,6 +42,7 @@ function makeLesson(rhyme, contrast, words, distractor) {
         make('word-picture', { options:[words[1],distractor], answer:words[1].text, sampleAudio:words[1].text, answerSpeech:words[1].text }),
         make('pair', { options:[...words,distractor], correctTexts:words.map(w=>w.text) }),
     ];
+    words.forEach((word,index)=>questionPool.push(make('read-word',{id:`${rhyme}:read-word-${index+1}`,options:[word],answer:word.text,answerSpeech:word.text,sampleAudio:word.text,modelPicture:word.picture})));
     return { rhyme, intro:roundIntro, complete:roundComplete, words, questionPool,
         // Five slots remain the public lesson contract; the chosen deck is stored separately.
         questions:[questionPool[0],questionPool[1],questionPool[2],questionPool[3],questionPool[8]] };
@@ -66,10 +68,12 @@ function chooseRound(entry, previous = []) {
     add(['match']);
     add(['word-picture']);
     add(['sort','water']);
-    add(['missing','build']);
-    add(['memory','pair']);
+    add(['missing','build','memory','pair']);
+    const reading=pool.filter(q=>q.type==='read-word');
+    const newWord=reading.filter(q=>!picks.some(p=>p.answerSpeech===q.answer));
+    picks.push(choose(newWord.length?newWord:reading));
     if(previous.length===5&&picks.every((q,i)=>q.id===previous[i])) {
-        const alternative=pool.find(q=>!picks.includes(q)&&['memory','pair'].includes(q.type));
+        const alternative=pool.find(q=>!picks.includes(q)&&q.type==='read-word');
         if(alternative)picks[4]=alternative;
     }
     return picks;

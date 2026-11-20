@@ -147,3 +147,14 @@ Bản đồ mobile: icon/tên/chấm/số câu của thinking-node phải là c�
 Áp dụng cả10vần. spellingTargets chỉ lấy từ cụ thể thuộc lesson.words của chính câu: word-picture dùng answerSpeech/sampleAudio/answer, sort dùng sampleAudio, pair dùng correctTexts. Không fallback sang lesson.rhyme hoặc lesson.words[0]. Match/build/missing/memory/water không có từ cụ thể thì không hiện/đọc đánh vần. spellingLines chỉ trả audio sau turn.finished. Câu nút chỉ đọc spell:nút, không tự đọc bút; điều kiện tương tự cho mọi vần.
 
 Đã bỏ lời gọi renderReadingPractice và DOM/script thu âm sau đáp án. File recording cũ chưa dùng được giữ làm tham khảo, không được tải lại như một câu hỏi chấm phát âm. Chưa thêm câu tự chấm khi chưa chốt phương án nhận giọng. tests/check-word-specific-spelling.cjs kiểm tra90câu, đúng từ/không lộ audio trước đáp án/no recorder; tests/validate-spelling kiểm tra WAV cũ và10.000deck. Các QA cũ bắt mọi câu có đánh vần/micro sau kết quả cần cập nhật trước khi dùng.
+
+
+## Cập nhật hiện hành — 21/11/2026
+
+Người dùng chọn Đọc từ cho Thỏ nghe bằng nhận giọng trình duyệt, biết giọng có thể gửi tới dịch vụ hãng. reading-question.js dùng SpeechRecognition/webkitSpeechRecognition vi-VN, không MediaRecorder/upload API riêng/lưu bản ghi hoặc transcript vào storage/nhật ký. Chỉ khởi động khi bấm mic; dừng lời mẫu/cue trước nghe; abort khi rời màn, nghe mẫu, ẩn tab hoặc hết thời gian. So khớp đúng toàn bộ từ NFC có dấu; không phải điểm phát âm chuẩn. Sai phải luyện độc lập theo luồng chung; im lặng/lỗi không thưởng hoa. Không hỗ trợ hoặc lỗi quyền/dịch vụ có câu tranh thay thế cùng từ, không tự đánh dấu đúng.
+
+Mỗi vần có12ID (1retired,11active),9kiểu. Lượt mới vẫn5câu: match→word-picture→sort/water→missing/build/memory/pair→read-word. Ưu tiên từ đọc khác câu tranh. Thêm2câu đọc mỗi vần; không đổi ID/deck/draft cũ. Lời hướng dẫn learningSpeech3đoạn/miền. Đánh vần chỉ từ thực sự của câu, không fallback vần/từ đầu; không còn recorder sau kết quả.
+
+Scenery không còn tự ẩn khi đi sau HUD/Thỏ. Gà đi ở dải50% và căn giữa khoảng ngang, tách khỏi ao ở79%. Khu vần giữ cây/ao; khu Toán dùng tháp/vòng hình học với hiệu ứng sao. Thỏ ngoài vườn để chào/nhảy, có chú thích; trong bài vẫn là trợ giúp. Không sửa nhạc nền.
+
+QA:20từ đọc dùng recognizer giả (không bật mic thật), sai/quyền bị từ chối/không hỗ trợ/lưu retry/kết quả muộn/4layout;193câu không giọng hồi quy,90câu chỉ đánh vần đúng từ;88vị trí bản đồ và144vùng an toàn. Chưa xác minh chất lượng nhận giọng bé trên iPhone thật. Các mục cũ nói chưa bật ASR hoặc ẩn scenery/9câu8kiểu đã bị thay thế bởi cập nhật này.

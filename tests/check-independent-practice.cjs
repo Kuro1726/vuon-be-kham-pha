@@ -10,7 +10,7 @@ const puppeteer=require(require.resolve('puppeteer-core',{paths:[process.cwd(),p
    soundOn=false;localStorage.clear();sessionRuns.clear();sessionProgress.clear();sessionCompleted.clear();
    window.solveAttempt=()=>{const current=turn;let guard=0;while(turn===current&&!turn.finished&&guard++<12){let options=turn.options.filter(optionIsCorrect);if(turn.question.type==='memory')options=options.filter(o=>!turn.memoryOpen.includes(turn.options.indexOf(o)));if(turn.question.type==='pair')options=options.filter(o=>!turn.selected?.includes(o));choose(options[0]);}if(guard>=12)throw Error('stuck '+current.question.id);};
   });
-  const cases=await page.evaluate(()=>allLessons().flatMap(e=>e.questionPool.filter(q=>!q.retired&&q.skill!=='sudoku').map(q=>({rhyme:e.rhyme,id:q.id}))));
+  const cases=await page.evaluate(()=>allLessons().flatMap(e=>e.questionPool.filter(q=>!q.retired&&q.skill!=='sudoku'&&q.type!=='read-word').map(q=>({rhyme:e.rhyme,id:q.id}))));
   let transfers=0;
   for(const item of cases){
    const changed=await page.evaluate(({rhyme,id})=>{

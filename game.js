@@ -202,7 +202,7 @@ function playButtonTap(soft = false, volumeScale = 1) {
 document.addEventListener('click', (event) => {
     if (event.target.closest('#choices') && ui.choices.dataset.dragged === 'true') return;
     const button = event.target.closest('.game button, .masthead button, .game summary, #lesson-home, #lesson-reset, #subject-switch button, #math-sections button');
-    if(button?.matches('.reading-record,.reading-play'))return;
+    if(button?.matches('.reading-record,.reading-play,.reading-word-mic'))return;
     if (!button) {
         // A completed tap on empty scenery gets one sound; dragging controls and links stay native.
         if (event.button === 0 && !event.target.closest('button, summary, input, select, textarea, a, label')) playButtonTap(false, 0.25);
@@ -230,8 +230,7 @@ function clearSpeaking() {
 }
 
 function playLines(lines, pause = 0, owner = ui.repeat) {
-    readingPlayback.pause();
-    if(readingCapture?.state==='recording')readingCapture.stop();
+    stopReadWord();
     stopAudio();
     if (!soundOn || lines.length === 0) return;
 
@@ -475,6 +474,7 @@ function syncMathSections(index){const section=thinkingLessons[index]?.section;d
 function openGarden() {
     stopAudio();
     stage = 'garden'; bloomed = 0;
+    ui.help.setAttribute('aria-label','Chạm Thỏ để chào và xem Thỏ nhảy');ui.help.title='Chạm Thỏ để chào và xem Thỏ nhảy';
     showScreen('Trang trại của con', 'Chạm cây để cùng Thỏ chơi nhé!');
     ui.primary.hidden = true;
     ui.choices.hidden = false;
@@ -574,8 +574,9 @@ function openQuestion(turnPage = false) {
     ui.step.dataset.mode=practice?'practice':'';
     ui.repeat.hidden = false;
     ui.help.disabled = false;
+    ui.help.setAttribute('aria-label','Chạm vào Thỏ để được giúp');ui.help.title='Chạm vào Thỏ để được giúp';
     ui.choices.hidden = false;
-    for (const [index, option] of turn.options.entries()) {
+    for (const [index, option] of (question.type==='read-word'?[]:turn.options).entries()) {
         const button = makeOption(option, index);
         ui.choices.append(button);
     }
@@ -632,6 +633,7 @@ function syncConfirmation(){if(stage!=='question'||!turn||turn.finished)return;u
 
 function refreshQuestion() {
     const { question, options, selected, guided } = turn;
+    if(question.type==='read-word'){renderReadWordQuestion();return;}
     if(question.skill==='sudoku')ensureSudokuTurn();
     ui.help.classList.toggle('needs-help', guided || turn.misses > 0);
     for (const [index, button] of [...ui.choices.children].entries()) {
@@ -759,7 +761,7 @@ function chooseIndependentQuestion(entry,current){
 }
 
 function choose(option) {
-    if (stage!=='question'||!turn||turn.finished||!turn.options.includes(option)) return;
+    if (stage!=='question'||!turn||turn.finished||turn.question.type==='read-word'||!turn.options.includes(option)) return;
     if(turn.question.skill==='sudoku'){chooseSudoku(option);return;}
     if (turn.question.type === 'memory') {
         const index = turn.options.indexOf(option);
@@ -808,7 +810,7 @@ function checkAnswer(option) {
     }
 
     const rewardOption = Array.isArray(option) ? option[option.length - 1] : option;
-    const answerBounds = ui.choices.children[turn.options.indexOf(rewardOption)].getBoundingClientRect();
+    const answerBounds = (turn.question.type==='read-word'?ui.sample:ui.choices.children[turn.options.indexOf(rewardOption)]).getBoundingClientRect();
     if (turn.question.type === 'build') {
         turn.letters += option.text;
         turn.misses = 0;
@@ -944,6 +946,7 @@ function askRabbit() {
         return;
     }
     if (stage !== 'question' || turn.finished) return;
+    stopReadWord();
     trackPlay('Nhờ Thỏ giúp');
     turn.guided = true;
     turn.needsIndependentTry=true;
@@ -962,6 +965,7 @@ function replay() {
     if (stage === 'intro') playLines([lesson.intro]);
     if (stage === 'finish') playLines([lesson.complete]);
     if (stage === 'question') {
+        stopReadWord();
         if (turn.finished) playSuccess();
         else playLines([turn.question.type === 'thinking' ? turn.question.spokenPrompt : turn.question.sampleAudio ?? lesson.rhyme]);
     }
@@ -1058,7 +1062,7 @@ function toggleSound() {
         replay();
     } else {
         stopAudio();
-        childFeedbackAudio.pause();readingPlayback.pause();
+        childFeedbackAudio.pause();stopReadWord();
         farmSounds.stop();
         buttonTap.pause();
         buttonTap.currentTime = 0;
@@ -1074,7 +1078,7 @@ const voicePreview = document.getElementById('voice-preview');
 voiceRegionControl.value = voiceRegion;
 function previewVoice() {
     if (!soundOn) {
-        childFeedbackAudio.pause();readingPlayback.pause();
+        childFeedbackAudio.pause();stopReadWord();
         ui.feedback.textContent = 'Âm thanh đang tắt. Bật âm thanh để nghe thử giọng nhé.';
         return;
     }
