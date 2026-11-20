@@ -58,3 +58,5 @@ Generate-spelling.py đọc cả lesson.js và phonics-spelling.js;30kếhoạch
 Hai bước: thinkingSpeech tăng85→94câu/giọng, gồm7hướng dẫn theo câu và2gợi ý theo dạng. generate-thinking-voices.py bac|nam bổ sung file thiếu, giữ file cũ. Mỗi swap đọc rõ thứ tự hai lượt theo tên đồ vật; hướng dẫn cờ/robot đọc cả chi tiết cần giữ. Không đọc tên ID hoặc tự mô tả đáp án cuối.
 
 Chuyện số: thinkingSpeech94→103câu/giọng (7prompt/2hint). Lời đọc nêu rõ tổng, thứ tự ra/vào hoặc bớt/thêm, và điều kiện không vật nào bị mang đi ở câu bóng. Không đọc số kết quả trước khi bé trả lời. generate-thinking-voices.py bac|nam bổ sung đúng file thiếu, giữ hash cũ.
+
+Tổ chức toán theo độ dài: thinkingIntro/Complete đã đổi thành câu chung “một lượt ngắn”/“những cánh hoa”, không nói7. generate-thinking-voices.py bac|nam chỉ sinh2WAV mới/giọng; manifest vẫn103câu. Lời chung đúng cả run cũ7/5và run mới3..6, không cắt nối số trong giọng. WAV bảy câu cũ giữ trên đĩa nhưng không thuộc inventory runtime hiện hành.

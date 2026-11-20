@@ -17,19 +17,19 @@
     <link rel="preload" href="fonts/Nunito.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="style.css?v=garden-expansion-1">
     <link rel="stylesheet" href="farm.css?v=map-safe-band-1">
-    <link rel="stylesheet" href="thinking.css?v=top-view-1">
+    <link rel="stylesheet" href="thinking.css?v=math-paths-1">
     <link rel="stylesheet" href="safe-area.css?v=home-screen-1">
     <link rel="stylesheet" href="child-experience.css?v=quick-start-2">
     <script defer src="lesson.js?v=ten-rhymes-1"></script>
     <script defer src="phonics-spelling.js?v=ten-rhymes-1"></script>
     <script defer src="child-feedback.js?v=feedback-1"></script>
     <script defer src="reading-practice.js?v=practice-1"></script>
-    <script defer src="thinking.js?v=top-view-1"></script>
+    <script defer src="thinking.js?v=math-paths-1"></script>
     <script defer src="observer.js"></script>
     <script defer src="music.js?v=autoplay-1"></script>
     <script defer src="farm-sound.js?v=farm-play-1"></script>
-    <script defer src="farm.js?v=map-safe-band-1"></script>
-    <script defer src="game.js?v=ten-rhymes-1"></script>
+    <script defer src="farm.js?v=math-paths-1"></script>
+    <script defer src="game.js?v=math-paths-1"></script>
     <script defer src="app-mode.js?v=home-screen-1"></script>
     <script defer src="pointer.js?v=leaf-trail-2"></script>
 </head>
@@ -57,6 +57,7 @@
         <button type="button" data-subject="phonics" aria-pressed="true"><span class="subject-symbol" aria-hidden="true">a</span>Học vần</button>
         <button type="button" data-subject="math" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="10" r="5" fill="#ed7c79"/><rect x="18" y="5" width="10" height="10" rx="2" fill="#67b7d7"/><path d="m16 19 7 10H9Z" fill="#e4b94d"/></svg>Toán tư duy</button>
     </nav>
+    <nav id="math-sections" class="math-sections" aria-label="Các phần Toán tư duy" hidden></nav>
     <nav class="lesson-navigation" aria-label="Điều hướng bài chơi">
     <button id="lesson-home" class="lesson-home" type="button" aria-label="Về vườn, lưu lượt đang chơi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></svg>Về vườn</button>
     <button id="lesson-reset" class="lesson-home" type="button" aria-label="Chơi lại bài này từ câu đầu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg>Chơi lại bài</button>

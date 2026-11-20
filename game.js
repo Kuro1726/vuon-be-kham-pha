@@ -50,6 +50,7 @@ let bloomed = 0;
 let turn;
 let praiseCursor = 0;
 const sessionProgress = new Map();
+const sessionCompleted = new Set();
 const sessionRuns = new Map();
 let gardenSubject = 'phonics';
 try { if (localStorage.getItem('vuon-van:subject') === 'math') gardenSubject = 'math'; } catch {}
@@ -59,21 +60,16 @@ function allLessons() { return [...lessons,...thinkingLessons]; }
 let gardenPage = 0;
 try { const savedPage=Number(localStorage.getItem(gardenSubject === 'math' ? 'vuon-van:math-page' : 'vuon-van:garden-page')); if (Number.isInteger(savedPage) && savedPage >= 0) gardenPage=savedPage; } catch { /* Optional preference. */ }
 
-function roundSize(entry) { return entry.subject === 'math' ? 7 : 5; }
+function roundSize(entry) { return entry.subject === 'math' ? (entry.roundSize??7) : 5; }
 function runKey(entry) { return `vuon-van:round-v2:${entry.rhyme}`; }
 function readRun(entry) {
     let saved = sessionRuns.get(entry.rhyme);
     try { saved = JSON.parse(localStorage.getItem(runKey(entry)) ?? 'null') ?? saved; } catch { /* Optional storage. */ }
     const size=roundSize(entry);
     if (!saved || saved.version !== 2 || !Array.isArray(saved.ids) ||
-        ![size,...(entry.subject==='math'?[5]:[])].includes(saved.ids.length) || new Set(saved.ids).size !== saved.ids.length ||
+        !(entry.subject==='math'?[3,4,5,6,7]:[size]).includes(saved.ids.length) || new Set(saved.ids).size !== saved.ids.length ||
         !Number.isInteger(saved.done) || saved.done < 0 || saved.done > saved.ids.length ||
         saved.ids.some(id => !entry.questionPool.some(q => q.id === id))) return null;
-    if(entry.subject==='math' && saved.ids.length===5) {
-        if(saved.done===5 && wasCompleted(entry.rhyme))return null;
-        const extra=shuffled(entry.questionPool.filter(q=>!saved.ids.includes(q.id))).slice(0,2);
-        return writeRun(entry,[...saved.ids.map(id=>entry.questionPool.find(q=>q.id===id)),...extra],saved.done,saved.draft);
-    }
     return saved;
 }
 function writeRun(entry, questions, done, draft = null) {
@@ -131,7 +127,7 @@ function lessonProgress(entry) {
         const saved = localStorage.getItem(progressKey(entry.rhyme));
         if (saved === null) return fallback;
         const count = Number(saved);
-        return Number.isInteger(count) && count >= 0 && count <= entry.questions.length ? count : fallback;
+        return Number.isInteger(count) && count >= 0 && count <= (entry.subject==='math'?7:5) ? count : fallback;
     } catch {
         return fallback;
     }
@@ -141,30 +137,34 @@ function saveLessonProgress(entry, count) {
     const progress = Math.max(lessonProgress(entry), Math.min(entry.questions.length, count));
     sessionProgress.set(entry.rhyme, progress);
     writeRun(entry, entry.questions, count);
+    if(count===entry.questions.length)sessionCompleted.add(entry.rhyme);
     try {
         localStorage.setItem(progressKey(entry.rhyme), String(progress));
-        if (progress === entry.questions.length) localStorage.setItem(completionKey(entry.rhyme), 'yes');
+        if (count === entry.questions.length) localStorage.setItem(completionKey(entry.rhyme), 'yes');
     } catch {
         // Session progress still works when persistent storage is unavailable.
     }
 }
 
 function wasCompleted(rhyme) {
-    const entry = allLessons().find((item) => item.rhyme === rhyme);
-    if (entry && lessonProgress(entry) === entry.questions.length) return true;
-    try {
-        return localStorage.getItem(completionKey(rhyme)) === 'yes';
-    } catch {
-        return false;
-    }
+    if(sessionCompleted.has(rhyme))return true;
+    const remember=()=>{sessionCompleted.add(rhyme);return true;};
+    try { if(localStorage.getItem(completionKey(rhyme))==='yes')return remember(); } catch {}
+    const entry=allLessons().find(item=>item.rhyme===rhyme);if(!entry)return false;
+    // Old terminal counts prove a past flower, even during a replay; shorter new goals do not.
+    if(lessonProgress(entry)===(entry.subject==='math'?7:5))return remember();
+    const run=readRun(entry);
+    if(run&&run.done===run.ids.length)return remember();
+    return false;
 }
 
 function enterLesson(entry, restart = false, startImmediately = true) {
     gardenSubject = entry.subject === 'math' ? 'math' : 'phonics';
     let run = readRun(entry);
     const legacy = lessonProgress(entry);
-    if (!run && !wasCompleted(entry.rhyme) && legacy > 0 && legacy < roundSize(entry)) run = writeRun(entry, entry.questions, legacy);
-    if (!restart && run && run.done < roundSize(entry) && (run.done > 0 || run.draft)) {
+    if(wasCompleted(entry.rhyme)){try{localStorage.setItem(completionKey(entry.rhyme),'yes');}catch{}}
+    if(!run&&!wasCompleted(entry.rhyme)&&legacy>0&&legacy<(entry.subject==='math'?7:5))run=writeRun(entry,entry.legacyQuestions??entry.questions,legacy);
+    if (!restart && run && run.done < run.ids.length) {
         lesson = { ...entry, questions: run.ids.map(id => entry.questionPool.find(q => q.id === id)) };
         questionIndex = bloomed = run.done;
         openQuestion();
@@ -200,7 +200,7 @@ function playButtonTap(soft = false, volumeScale = 1) {
 
 document.addEventListener('click', (event) => {
     if (event.target.closest('#choices') && ui.choices.dataset.dragged === 'true') return;
-    const button = event.target.closest('.game button, .masthead button, .game summary, #lesson-home, #lesson-reset, #subject-switch button');
+    const button = event.target.closest('.game button, .masthead button, .game summary, #lesson-home, #lesson-reset, #subject-switch button, #math-sections button');
     if(button?.matches('.reading-record,.reading-play'))return;
     if (!button) {
         // A completed tap on empty scenery gets one sound; dragging controls and links stay native.
@@ -402,6 +402,7 @@ function showScreen(title, prompt, presentation = '') {
         { opacity: 1, transform: 'translateY(0)' },
     ], { duration: 240, easing: 'cubic-bezier(.16,1,.3,1)' });
     ui.panel.dataset.presentation = presentation;
+    document.getElementById('math-sections').hidden=stage!=='garden'||gardenSubject!=='math';
     ui.title.textContent = title;
     ui.prompt.textContent = prompt;
     ui.feedback.textContent = '';
@@ -463,6 +464,12 @@ function drawFlower() {
     ui.progress.textContent = stage === 'garden' ? '' : `${bloomed}/${lesson.questions.length} cánh hoa`;
 }
 
+function renderMathSections(){
+ const nav=document.getElementById('math-sections');nav.replaceChildren();if(gardenSubject!=='math')return;
+ for(const section of thinkingSections){const button=element('button','');button.type='button';button.dataset.section=section.id;button.setAttribute('aria-label',section.title);button.append(element('span','math-section-symbol',section.symbol),element('span','',section.label));button.addEventListener('click',()=>{const view=ui.choices,index=thinkingLessons.findIndex(e=>e.section===section.id);view.scrollTo({left:Math.max(0,farmNodeX(index)-view.clientWidth/2),behavior:reducedMotion.matches?'instant':'smooth'});});nav.append(button);}
+}
+function syncMathSections(index){const section=thinkingLessons[index]?.section;document.querySelectorAll('#math-sections button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.section===section)));}
+
 function openGarden() {
     stopAudio();
     stage = 'garden'; bloomed = 0;
@@ -471,6 +478,7 @@ function openGarden() {
     ui.choices.hidden = false;
     ui.choices.classList.add('garden-map');
     const entries = getMapLessons();
+    renderMathSections();
     document.querySelectorAll('#subject-switch button[data-subject]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.subject===gardenSubject)));
     const pages = entries.length;
     gardenPage = Math.max(0, Math.min(gardenPage, pages - 1));
@@ -479,9 +487,10 @@ function openGarden() {
     for (const [entryIndex, entry] of entries.entries()) {
         const completed = wasCompleted(entry.rhyme);
         const run = readRun(entry);
-        const hasRun = run && run.done < roundSize(entry) && (run.done > 0 || run.draft);
-        const saved = hasRun ? run.done : completed ? roundSize(entry) : lessonProgress(entry);
-        const inProgress = Boolean(hasRun) || (saved > 0 && saved < roundSize(entry));
+        const hasRun=run&&run.done<run.ids.length;
+        const goal=hasRun?run.ids.length:roundSize(entry);
+        const saved=hasRun?run.done:completed?goal:Math.min(goal,lessonProgress(entry));
+        const inProgress=Boolean(hasRun)||(saved>0&&saved<goal);
         const card = element('button', `choice lesson-choice garden-plant ${completed ? 'is-complete' : inProgress ? 'is-in-progress' : 'is-new'}`);
         card.type = 'button'; card.dataset.rhyme = entry.rhyme;
         card.style.left = `${farmNodeX(entryIndex)}px`;
@@ -492,12 +501,13 @@ function openGarden() {
         for(let i=0;i<3;i++)cropRow.append(artwork('seedling'));
         const sign = element('span', 'plant-sign', entry.mapLabel || entry.rhyme);
         if (entry.subject === 'math') {card.classList.add('thinking-node');const picture=thinkingLessonIcon(entry);picture.classList.add('thinking-node-picture');card.append(picture);}
-        const state = completed ? inProgress ? `Chơi tiếp ${saved}/${roundSize(entry)}` : 'Hoa đã nở' : inProgress ? `Chơi tiếp ${saved}/${roundSize(entry)}` : 'Mầm mới';
+        const state = completed ? inProgress ? `Chơi tiếp ${saved}/${goal}` : 'Hoa đã nở' : inProgress ? `Chơi tiếp ${saved}/${goal}` : 'Mầm mới';
         const status = element('span', 'plant-status', state);
         if (completed) status.prepend(icon('check-circle'));
         const progress = element('span', 'lesson-petals'); progress.setAttribute('aria-hidden', 'true');
-        for (let i = 0; i < roundSize(entry); i++) progress.append(element('i', i < saved ? 'earned' : ''));
+        for (let i = 0; i < goal; i++) progress.append(element('i', i < saved ? 'earned' : ''));
         card.append(cropRow, art, sign, status, progress);
+        if(entry.subject==='math'){card.dataset.section=entry.section;sign.dataset.sectionLabel=thinkingSections.find(s=>s.id===entry.section).label;card.append(element('span','math-round-size',`${goal} ${entry.rhyme==='thinking-sudoku'?'bảng':'câu'}`));}
         card.setAttribute('aria-label', `${entry.subject === 'math' ? entry.title : 'Vần '+entry.rhyme}. ${state}. ${inProgress ? 'Chơi tiếp' : completed ? 'Chơi lượt mới' : 'Bắt đầu'}`);
         card.addEventListener('click', () => { trackPlay(`${inProgress ? 'Chơi tiếp' : 'Chọn'} vần ${entry.rhyme}`); enterLesson(entry); });
         trail.append(card);
@@ -955,7 +965,7 @@ document.getElementById('reset-progress-apply').addEventListener('click',()=>{
         for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(/^vuon-van:(?:round-v\d+:|[^:]+:(?:completed|progress)$)/.test(key))keys.add(key);}
         for(const key of keys)localStorage.removeItem(key);
     }catch{storageFailed=true;}
-    sessionRuns.clear();sessionProgress.clear();
+    sessionRuns.clear();sessionProgress.clear();sessionCompleted.clear();
     gardenPositions.phonics=gardenPositions.math=gardenPage=0;
     turn=null;lesson=undefined;questionIndex=bloomed=0;
     closeProgressReset();openGarden();

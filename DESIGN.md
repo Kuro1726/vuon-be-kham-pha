@@ -231,3 +231,11 @@ Thêm thinking-top-view ở cuối bản đồ,7câu với số tầng2,3,3,4,4,
 Colors lưu dưới→trên; target vòng ngoài→trong phải cùng thứ tự. Reverse và swap hai màu trong tạo nhiễu, không đổi palette/count. Hai tầng dùng2phươngán khác nhau, các câu3–5tầng có3. Bản vẽ cũ width178−45i sẽ âm ở tầng5, nên riêng5tầng giảm35/tầng, top38. Câu level mới có zoom viewBox để năm vòng hiện rõ, model tower240×210desktop/220×195mobile; không tự hiện hình top-view đúng cạnh tháp. Giữ cơ chế chạm chấm trực tiếp và thử lại sau sai/gợi ý.
 
 Tái dùng prompt/hint/success của dạng tháp cũ nên không sinh/đổi file âm thanh. QA portable kiểm tra count/hoánvị/đáp án103câu, check-top-view28bố cục và positive geometry, thứ tự mức/reload/full7câu; map144trạng thái và reset20level. Đã rà hình5tầng ở320px, chưa thử level mới với bé thật.
+
+## Tổ chức3phần và lượt ngắn theo thao tác — 20/11/2026
+
+Theo yêu cầu mới không cố định7câu, cơ cấu hiện hành được hợp nhất ở docs/MATH_STRUCTURE.md (thay các độ dài trước đó). Nhóm Quan sát&hình:observe5,logic5,top-view5; Số&phép tính:arithmetic6,number-stories4,arithmetic-305; Suy luận:codes5,two-step4,codes-advanced4,sudoku3. Ngân hàng/ID/103câu không đổi. Quy luật không chọn tháp trong deck mới để không trùng level nhìn từ trên, vẫn khôi phục câu tháp cũ. Stories/Two-step mỗi lượt đủ4họ dạng, tính có cơ cấu cộng/trừ, tháp2/3/4/5/5, Sudoku19–21ô.
+
+Nav3nút math-sections nhảy camera tới đầu phần, không lọc vào khung mới/khóa tiến độ. Tên phần và độ dài xuất hiện trên biển. Active phần theo tâm camera; safe band có tính thanh này, màn ngang từ500px với chiều cao<=500px đặt chọn khu/chọn phần song song. Thêm tap SFX, focus và reduced motion. Ẩn nav trong bài/Học vần.
+
+ReadRun nhận math deck3..7, không còn nối deck5lên7. Run đã xong xét done với ids.length, không với roundSize mới. Giữ deck7dở kể cả done6trong Sudoku mới3. Completion bằngflag/runxong/terminalcount cũ được bảo toàn qua cache và materialize key, rawpartial4không được xem là completed vì mục tiêu mới4. Chơi lại tạo goalmới; reset xóa cache. Lời mở/kết thúc chung không nói7để đúng cảlegacy/new. Chi tiết và QA tại tài liệu cơ cấu.

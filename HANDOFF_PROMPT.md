@@ -125,3 +125,5 @@ Bổ sung ảnh mới: level Hai bước7câu(2đồ chơi/2đổi bạn/2cờ/1
 Mới nhất: Chuyện số7câu theo4dạng(dâu2lượt,xe ra/vào,bóng bị che,xu trong túi), tăng toán9nhóm/96câu,tổng19level. Không hiện sẵn kết quả/vật bị che, dùng pictograph đúng số lượng. ThinkingSpeech103câu/giọng; QA check-number-stories+validate-thinking, map/reset đã mở rộng9nhóm/19level.
 
 Mới nhất: Nhìn từ trên xuống là level thinking-top-view riêng,7câu số tầng2,3,3,4,4,5,5, tối đa5. Màu dưới→trên bằng vòng ngoài→trong. Tower5tầng sửa widthstep35 để không âm, zoom riêng cho level mới. Tổng10nhóm/103câu toán,10vần,20level. Tái dùng audio tháp cũ. QA check-top-view/validate-thinking/map/reset20level.
+
+Mới nhất: toán đã tổ chức3phần, đọc docs/MATH_STRUCTURE.md làm nguồn chính. Goal mới observe5/logic5/top-view5/arithmetic6/stories4/arithmetic-305/codes5/two-step4/codes-advanced4/sudoku3 (19–21ô). Lượt dở7/5cũ giữ nguyên, không append/cut; completion theo runlength, giữ flower/cache. Nav3nút nhảy camera trong cùng bản đồ, có nhãn số câu. Các số7trong lịch sử không còn là goalcốđịnh. QA validate-math-paths/check-math-paths thay các gatehardcode7.

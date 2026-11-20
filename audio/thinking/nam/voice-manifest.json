@@ -40,12 +40,6 @@
       "sha256": "e3707f13bfad830fb56a0097c97d768be7cd0eeedda626ab4d4fdcb5b8609ab7"
     },
     {
-      "text": "Bảy cánh hoa đã nở rồi! Con nghỉ một chút hay chơi tiếp cùng Thỏ nhé.",
-      "file": "513db876.wav",
-      "seconds": 5.254,
-      "sha256": "7daabf42e5b9908432a9e4ed1eadc4d78b928afaee184b091f151258dbebd713"
-    },
-    {
       "text": "Bảy.",
       "file": "d978f1cd.wav",
       "seconds": 0.657,
@@ -358,10 +352,10 @@
       "sha256": "3b56e24cdff798a64ca010d4c8616aa1bde4ebb6fab0360fed6f914887a2f0c9"
     },
     {
-      "text": "Cùng Thỏ chơi bảy câu và làm hoa nở nhé!",
-      "file": "f07e971a.wav",
-      "seconds": 2.856,
-      "sha256": "92910f5a549f5e3871f9a1168b146329bd91814f2b3261e8f3e063afdeedc7c6"
+      "text": "Cùng Thỏ chơi một lượt ngắn và làm hoa nở nhé!",
+      "file": "170f2537.wav",
+      "seconds": 3.225,
+      "sha256": "78ec474ecfbf6876bc55cac7d44e0b09ecb0c37852cde4b1d052f64172a0b3c2"
     },
     {
       "text": "Cùng Thỏ chơi toán nhé! Con chạm vào một luống cây để bắt đầu.",
@@ -428,6 +422,12 @@
       "file": "a6b47991.wav",
       "seconds": 0.657,
       "sha256": "0c42ae78cdfb8f65c8b96d2c86e4245ed4f498dbb3d5efb717694ed9e25859cb"
+    },
+    {
+      "text": "Những cánh hoa đã nở rồi! Con nghỉ một chút hay chơi tiếp cùng Thỏ nhé.",
+      "file": "9802c574.wav",
+      "seconds": 4.743,
+      "sha256": "b1b538bb4601f1c4293c18156dfaf6d95996f7baecd7bc754889420f1278ddb9"
     },
     {
       "text": "Năm.",

@@ -1,8 +1,8 @@
 'use strict';
 // Original tasks inspired by the skill families in the supplied worksheets.
 const thinkingHelp='Con nhìn từng chi tiết cùng Thỏ nhé.';
-const thinkingIntro='Cùng Thỏ chơi bảy câu và làm hoa nở nhé!';
-const thinkingComplete='Bảy cánh hoa đã nở rồi! Con nghỉ một chút hay chơi tiếp cùng Thỏ nhé.';
+const thinkingIntro='Cùng Thỏ chơi một lượt ngắn và làm hoa nở nhé!';
+const thinkingComplete='Những cánh hoa đã nở rồi! Con nghỉ một chút hay chơi tiếp cùng Thỏ nhé.';
 const thinkingSpeech=new Set([thinkingIntro,thinkingComplete]);
 const thinkingAsset='assets/thinking/objects.webp';
 const thinkingPalette={red:'#ed7c79',blue:'#67b7d7',yellow:'#f2ce69',green:'#8bc175',purple:'#b19ada'};
@@ -152,18 +152,39 @@ const topViewPool=[
  topViewQuestion('top-view-five-a',['green','red','blue','yellow','purple']),
  topViewQuestion('top-view-five-b',['blue','yellow','purple','green','red'])
 ];
+const thinkingSections=[
+ {id:'observe-shapes',label:'Quan sát',title:'Quan sát & hình',symbol:'◉'},
+ {id:'numbers',label:'Số & tính',title:'Số & phép tính',symbol:'123'},
+ {id:'reasoning',label:'Suy luận',title:'Suy luận từng bước',symbol:'◇'}
+];
 const thinkingLessons=[
- ['observe','Tìm bạn','Quan sát chi tiết',observePool],['logic','Xếp hình','Hình và quy luật',logicPool],['arithmetic','Cộng trừ','Cộng trừ và số còn thiếu',arithmeticPool],['codes','Mật mã','Mật mã hình',codePool],['sudoku','Sudoku','Sudoku hình 5 × 5',sudokuPool],['codes-advanced','Mật mã 2','Mật mã nâng cao',codeAdvancedPool],['arithmetic-30','Cộng trừ 2','Cộng trừ dưới 30',arithmetic30Pool],['two-step','Hai bước','Thử thách hai bước',twoStepPool],['number-stories','Chuyện số','Suy luận qua câu chuyện',numberStoryPool],['top-view','Nhìn từ trên','Nhìn từ trên xuống',topViewPool]
-].map(([id,mapLabel,title,pool])=>({rhyme:`thinking-${id}`,subject:'math',mapLabel,title,intro:thinkingIntro,complete:thinkingComplete,words:[],questionPool:pool,questions:pool.slice(0,7)}));
+ ['observe','Tìm bạn','Quan sát chi tiết',observePool,5,'observe-shapes'],
+ ['logic','Quy luật','Hình và quy luật',logicPool,5,'observe-shapes'],
+ ['top-view','Nhìn từ trên','Nhìn từ trên xuống',topViewPool,5,'observe-shapes'],
+ ['arithmetic','Cộng trừ','Cộng trừ và số còn thiếu',arithmeticPool,6,'numbers'],
+ ['number-stories','Chuyện số','Suy luận qua câu chuyện',numberStoryPool,4,'numbers'],
+ ['arithmetic-30','Dưới 30','Cộng trừ dưới 30',arithmetic30Pool,5,'numbers'],
+ ['codes','Mật mã','Mật mã hình',codePool,5,'reasoning'],
+ ['two-step','Hai bước','Thử thách hai bước',twoStepPool,4,'reasoning'],
+ ['codes-advanced','Mật mã khó','Mật mã nâng cao',codeAdvancedPool,4,'reasoning'],
+ ['sudoku','Sudoku','Sudoku hình 5 × 5',sudokuPool,3,'reasoning']
+].map(([id,mapLabel,title,pool,roundSize,section])=>({rhyme:`thinking-${id}`,subject:'math',mapLabel,title,roundSize,section,intro:thinkingIntro,complete:thinkingComplete,words:[],questionPool:pool,legacyQuestions:pool.slice(0,7),questions:pool.slice(0,roundSize)}));
 thinkingSpeech.add(thinkingHelp);
 function chooseThinkingRound(entry,previous=[]){
- if(entry.rhyme==='thinking-top-view')return shuffled(entry.questionPool).sort((a,b)=>a.model.colors.length-b.model.colors.length);
- if(entry.rhyme==='thinking-sudoku')return [...entry.questionPool].sort((a,b)=>a.model.holes.length-b.model.holes.length);
- const hard=entry.questionPool.filter(q=>q.difficulty==='challenge');let chosen;
- if(['thinking-arithmetic','thinking-arithmetic-30'].includes(entry.rhyme)){const pool=hard.length>=7?hard:entry.questionPool;chosen=[...shuffled(pool.filter(q=>q.skill==='addition')).slice(0,4),...shuffled(pool.filter(q=>q.skill==='subtraction')).slice(0,3)];}
- else if(hard.length>=5&&entry.questionPool.length-hard.length>=2)chosen=[...shuffled(hard).slice(0,5),...shuffled(entry.questionPool.filter(q=>q.difficulty!=='challenge')).slice(0,2)];
- else chosen=shuffled(entry.questionPool).slice(0,7);
- chosen=shuffled(chosen);if(chosen.every((q,i)=>q.id===previous[i]))[chosen[0],chosen[1]]=[chosen[1],chosen[0]];return chosen;
+ const size=entry.roundSize,pool=entry.questionPool,pick=items=>shuffled(items)[0];let chosen=[];
+ if(entry.rhyme==='thinking-sudoku')return [pick(pool.filter(q=>q.model.holes.length===5)),pick(pool.filter(q=>[6,7].includes(q.model.holes.length))),pick(pool.filter(q=>q.model.holes.length>=8))];
+ if(entry.rhyme==='thinking-top-view')return [pick(pool.filter(q=>q.model.colors.length===2)),pick(pool.filter(q=>q.model.colors.length===3)),pick(pool.filter(q=>q.model.colors.length===4)),...shuffled(pool.filter(q=>q.model.colors.length===5))];
+ if(entry.rhyme==='thinking-number-stories')chosen=['two-changes','parking','hidden-balls','hidden-coins'].map(f=>pick(pool.filter(q=>q.model.family===f)));
+ else if(entry.rhyme==='thinking-two-step')chosen=[pick(pool.filter(q=>q.model.kind==='swap-task'&&q.model.initial.includes('ball'))),pick(pool.filter(q=>q.model.kind==='swap-task'&&q.model.initial.includes('rabbit'))),pick(pool.filter(q=>q.model.kind==='change-task'&&q.model.initial.kind==='flag')),pick(pool.filter(q=>q.model.kind==='change-task'&&q.model.initial.kind==='robot'))];
+ else if(entry.rhyme==='thinking-logic'){
+  const available=pool.filter(q=>q.model?.kind!=='tower');
+  for(const skills of [['matrix'],['pattern'],['position','size']])chosen.push(pick(available.filter(q=>skills.includes(q.skill))));
+  chosen.push(...shuffled(available.filter(q=>!chosen.includes(q))).slice(0,size-chosen.length));
+ }
+ else if(entry.rhyme.startsWith('thinking-arithmetic')){const hard=pool.filter(q=>q.difficulty==='challenge'),available=hard.length>=size?hard:pool,adds=3;chosen=[...shuffled(available.filter(q=>q.skill==='addition')).slice(0,adds),...shuffled(available.filter(q=>q.skill==='subtraction')).slice(0,size-adds)];}
+ else if(entry.rhyme.startsWith('thinking-codes')){const adds=size===4?2:3;chosen=[...shuffled(pool.filter(q=>q.model.op==='+')).slice(0,adds),...shuffled(pool.filter(q=>q.model.op!=='+' )).slice(0,size-adds)];}
+ else {const hard=pool.filter(q=>q.difficulty==='challenge');chosen=[...shuffled(hard).slice(0,Math.min(3,size)),...shuffled(pool.filter(q=>q.difficulty!=='challenge')).slice(0,Math.max(0,size-3))];if(chosen.length<size)chosen.push(...shuffled(pool.filter(q=>!chosen.includes(q))).slice(0,size-chosen.length));}
+ chosen=shuffled(chosen);if(chosen.length>1&&chosen.every((q,i)=>q.id===previous[i]))[chosen[0],chosen[1]]=[chosen[1],chosen[0]];return chosen;
 }
 
 const thinkingWelcome='Cùng Thỏ chơi toán nhé! Con chạm vào một luống cây để bắt đầu.';

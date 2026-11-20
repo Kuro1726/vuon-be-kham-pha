@@ -15,7 +15,9 @@ function measureFarmPlayBand(view) {
     const subjects=document.getElementById('subject-switch').getBoundingClientRect();
     const helper=document.getElementById('help').getBoundingClientRect();
     const nav=document.getElementById('garden-pages').getBoundingClientRect();
-    const top=Math.max(header.bottom,subjects.bottom)+12+extent;
+    const mathSections=document.getElementById('math-sections');
+    const sectionBottom=mathSections&&!mathSections.hidden?mathSections.getBoundingClientRect().bottom:0;
+    const top=Math.max(header.bottom,subjects.bottom,sectionBottom)+12+extent;
     const hint=view.closest('.panel').querySelector('.farm-swipe-hint');
     const hintTop=hint&&!hint.hidden&&getComputedStyle(hint).display!=='none'?hint.getBoundingClientRect().top:view.clientHeight;
     const bottom=Math.min(helper.top,nav.top,hintTop,view.clientHeight)-12-extent;
@@ -93,6 +95,7 @@ function setupFarmExplore() {
         document.getElementById('garden-previous').disabled=view.scrollLeft<=2;
         document.getElementById('garden-next').disabled=view.scrollLeft>=max-2;
         document.querySelector('.garden-position').textContent='Đường khám phá';
+        if(gardenSubject==='math')syncMathSections(Math.max(0,Math.min(thinkingLessons.length-1,Math.round((view.scrollLeft+view.clientWidth/2-farmStart)/farmGap))));
         if (view.scrollLeft > 60) farmExplored = true;
         const hint = document.querySelector('.farm-swipe-hint');
         if (hint) hint.hidden = farmExplored;

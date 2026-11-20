@@ -2,7 +2,7 @@
 
 ## Hiện trạng áp dụng
 
-Game có10vần và10nhóm toán (103câu/bảng toán), tổng20level. Mỗi lượt vần5câu, toán7câu. Các mục bổ sung bên dưới ghi lại lịch sử; khi số lượng cũ khác nhau, dùng hiện trạng này và mục cập nhật mới nhất. ID/progress cũ phải giữ nguyên.
+Game có10vần và10nhóm toán (103câu/bảng toán), tổng20level. Mỗi lượt vần5câu; toán3–6câu/bảng theo level. Quy tắc chính tại docs/MATH_STRUCTURE.md; lượt đang dở giữ độ dài cũ. Các mục bổ sung bên dưới ghi lại lịch sử; khi số lượng cũ khác nhau, dùng hiện trạng này và mục cập nhật mới nhất. ID/progress cũ phải giữ nguyên.
 
 ## Tham khảo công cụ khi phù hợp với nhiệm vụ
 
@@ -45,15 +45,15 @@ Tự cân nhắc các repo trên khi đúng loại công việc. Đây là danh 
 
 Khu Toán tư duy: thinking.js/thinking.css, 10 nhóm/103 câu gồm cộng trừ nhiều bước đến 9 và mật mã ≤8. Giữ tách tiến độ với 10 vần. Đọc mục Khu Toán tư duy trong DESIGN.md; QA check-thinking-game.cjs và check-thinking-flow.cjs.
 
-Toán mỗi lượt 7 câu (Cộng trừ 4 cộng + 3 trừ); học vần 5 câu. Giữ migration lượt toán v2 cũ 5 ID và draft khi bổ sung 2 câu; QA .tools/check-math-seven.cjs.
+Toán mới có3phần và độ dài riêng: Tìm bạn5/Quy luật5/Nhìn từ trên5; Cộng trừ6/Chuyện số4/Dưới305; Mật mã5/Hai bước4/Mật mã khó4/Sudoku3. Giữ deck7/5cũ, không cắt hoặc nối thêm. QA tests/validate-math-paths.cjs và .tools/check-math-paths.cjs; đọc docs/MATH_STRUCTURE.md trước khi sửa lưu/tiến độ.
 
-Sudoku hình 5×5 là nhóm toán thứ năm: 7 bảng/lượt, hàng/cột không lặp, không có ô vùng. QA hiện tại .tools/check-thinking-reasoning.cjs cho kiểm tra cả bảng, sửa hình và draft sudokuFilled/sudokuCell/boardNeedsReview; check-sudoku.cjs cũ có giả định tự điền 11 ô cần cập nhật trước khi dùng. Tổng ngân hàng toán 103 câu/bảng.
+Sudoku hình 5×5 nằm cuối phần Suy luận: lượt mới 3 bảng, ngân hàng 7 bảng; hàng/cột không lặp, không có ô vùng. QA hiện tại .tools/check-thinking-reasoning.cjs cho kiểm tra cả bảng, sửa hình và draft sudokuFilled/sudokuCell/boardNeedsReview; check-sudoku.cjs cũ có giả định tự điền 11 ô cần cập nhật trước khi dùng. Tổng ngân hàng toán 103 câu/bảng.
 
 Reset toàn bộ là thao tác riêng được người dùng yêu cầu: trong Cài đặt → Tiến độ chơi, có xác nhận; xóa hoa/progress/deck cả 20 level, giữ âm thanh và nhật ký. Quy tắc giữ hoa khi Chơi lại bài vẫn áp dụng. QA .tools/check-reset-progress.cjs; không tự reset dữ liệu thật khi phát triển.
 
-Sudoku hiện có 5,5,6,6,7,8,9 ô trống theo thứ tự lượt mới (46 ô/lượt). Bé tự chọn ô/đổi hình, không tự chọn ô tiếp. Kiểm tra cả bảng, không chấm/bật mí từng ô. Giữ bộ đếm theo model.holes.length, nghiệm duy nhất và khả năng giải bằng single-candidate hàng/cột. Draft lưu mọi hình hợp lệ kể cả sai để sửa.
+Ngân hàng Sudoku có7bảng với5,5,6,6,7,8,9ô. Lượt mới chỉ3bảng:5ô,6–7ô,8–9ô (19–21ô/lượt). Bé tự chọn ô/đổi hình, không tự chọn ô tiếp. Kiểm tra cả bảng, không chấm/bật mí từng ô. Giữ bộ đếm theo model.holes.length, nghiệm duy nhất và khả năng giải bằng single-candidate hàng/cột. Draft lưu mọi hình hợp lệ kể cả sai để sửa.
 
-Lượt mới ưu tiên thử thách theo ảnh mẫu: Tìm bạn/Xếp hình/Mật mã ít nhất 5 câu challenge; Cộng trừ lấy 4 addition và 3 subtraction từ ngân hàng challenge. Giữ ID/câu cũ cho draft. Kiểm tra portable: node tests/validate-thinking.cjs; QA UI local .tools/check-thinking-challenge.cjs.
+Cơ cấu lượt mới theo docs/MATH_STRUCTURE.md: Tìm bạn 3 thử thách + 2 quen; Quy luật bao phủ ma trận/dãy/vị trí; Cộng trừ 3 cộng + 3 trừ. Giữ ID/câu cũ cho draft. Kiểm tra portable: node tests/validate-thinking.cjs và node tests/validate-math-paths.cjs. Các QA lịch sử có giả định 7 câu phải cập nhật trước khi dùng.
 
 Nền iPhone: safe-area.css xử lý inset; child-experience.css tải sau để đổi nền theo khu, root/body phải có ảnh nền, viewport-fit=cover và các inset cho HUD/Thỏ/điều hướng. Đọc mục Nền iPhone trong DESIGN.md; không hứa điều khiển hoàn toàn màu thanh Safari. QA .tools/check-safe-area.cjs dùng inset mô phỏng.
 
@@ -73,7 +73,7 @@ Nền iPhone: safe-area.css xử lý inset; child-experience.css tải sau để
 - Lời mở câu đi thẳng vào hướng dẫn/mẫu, bỏ lời chào dài trước thao tác. Đúng vẫn đánh vần sau kết quả; nút Chơi tiếp lớn, mũi tên và nằm trước các phần tùy chọn, không tự chuyển. Tôn trọng reduced motion, không khóa nút để bắt nghe hết.
 - QA .tools/check-quick-start.cjs kiểm tra vào trực tiếp, mẫu tĩnh,4bố cục, giữ deck/chữ ghép dở và reduced motion. Portable validate-spelling kiểm tra thứ tự kiểu. Cần người dùng thử lại với bé để biết có giảm bấm lặp/thu hút sớm hơn hay không.
 
-## Mật mã/Cộng trừ nâng cao và chống dò — 20/11/2026
+## Mốc bổ sung Mật mã/Cộng trừ và quy tắc chống dò — 20/11/2026
 
 - Hai level mới thinking-codes-advanced và thinking-arithmetic-30, mỗi level7câu, tách tiến độ. Level cộng trừ dưới30 có4cộng/3trừ; toán hiện10nhóm/103câu. Giữ các level nhỏ trước đó. Tất cả key reset phải duyệt allLessons (20level).
 - Sudoku bớt tải theo phản hồi người dùng: 5,5,6,6,7,8,9ô; lượt mới luôn dễ→khó, lượt cũ giữ ID/draft. Bé tự chọn ô, được sửa cả hình đã điền, không lời khen/tự chọn/gợi ý đúng sau từng ô. Đầy bảng mới kiểm tra hàng/cột; lỗi chỉ đánh dấu các hàng/cột có hình lặp, không chỉ ra đúng hình. Thỏ chỉ trợ giúp khi yêu cầu, không tô đáp án hình.
@@ -87,23 +87,27 @@ Nền iPhone: safe-area.css xử lý inset; child-experience.css tải sau để
 - Âm mẫu Bắc54đoạn/Nam52đoạn, spelling30kếhoạch/giọng. Không chạy lại pipeline cũ ghi đè giọng/vần. .tools/generate-five-rhyme-voices.py bổ sung15mẫu; generate-spelling.py đọc lesson.js rồi phonics-spelling.js. North ép phonemes cho im/it/ut/uc/oc,i/u vì sea-g2p mặc định ra tiếng Anh; các vần đóng đọc theo ít/út/úc/óc, tương tự át trước đây.
 - Portable validate-spelling kiểm tra10vần/10.000deck, chữ đúng vần, tranh/30spellplans/hash và âm vị Việt. QA check-new-rhymes chơi trọn5vần mới, last-map click và giữ run cũ; child-flow90câu, map-clearance10vần và reset19level. Không báo đã nghe giọng hoặc quan sát bé nếu chỉ kiểm tra file/phonemes/UI.
 
-## Hai bước theo ảnh mới — 20/11/2026
+## Ngân hàng Hai bước theo ảnh — 20/11/2026
 
 - Level thinking-two-step (Hai bước) có7câu:2đổi đồ chơi,2đổi bạn ngồi,2lá cờ,1robot. Tổng8nhóm toán/89câu và18level với10vần. Không đổi ID/pool cũ.
 - Swap-task đổi theo danh tính đồ vật/bạn, không theo vị trí cố định sau bước đầu. Model chỉ có hàng ban đầu và2cặp cần đổi, không hiện trạng thái trung gian/đáp án. Phương án nhiễu là chỉ làm bước đầu hoặc đảo thứ tự hai bước.
 - Change-task áp đúng2thay đổi và giữ chi tiết khác: cờ giữ số sao, robot giữ màu áo. Nhãn lựa chọn mô tả hình trung tính, không chứa đúng/sai. Ảnh cờ mẫu khoanhC nhưng yêu cầu thêm nơ/giữ1sao cho đáp ánA; không lấy vòng khoanh làm ground truth.
 - Tranh dùng SVG local, hàng đáp án swap full-width thấp, không để aspect-ratio:1 làm thẻ cao. QA check-two-step.cjs kiểm tra7câu/16bố cục/lượt hoàn thành/tự thử lại, portable validate-thinking kiểm chứng phép đổi và giữ thuộc tính. Thinking speech94câu/giọng; generate-thinking-voices.py chỉ bổ sung WAV thiếu.
 
-## Chuyện số — 20/11/2026
+## Ngân hàng Chuyện số — 20/11/2026
 
 - Level thinking-number-stories có7câu theo4dạng ảnh:2dâu bớt/thêm,2bãi xe ra/vào,1bóng bị che,2xu trong túi. Tổng9nhóm/96câu toán,10vần và19level. Không đổi ID cũ.
 - Number-story chỉ hiện trạng thái đầu +hai thao tác, hoặc tổng số +phần thấy được. Không vẽ kết quả sau thao tác/số vật nằm sau tấm chắn hay trong túi. Hidden=total-visible, tình huống2lượt=total-removed+added. Phương án nhiễu là phần thấy được/tổng/bỏ quên một lượt; kiểm tra count SVG khớp metadata.
 - story-count dùng ảnh đồ vật thay số đơn thuần, thẻ đáp án full-width thấp. Map icon3quả phải dùng grid nhỏ để không tràn biển level. WAV mới103thinkingSpeech/giọng; nguồn sinh local pipeline có sẵn.
 - QA check-number-stories.cjs kiểm tra7câu/16bố cục/count thật/không lộ vật bị che/tự thử lại/full-round persist. Portable validate-thinking kiểm chứng số96câu. Reset duyệt19level, map9nhóm toán.
 
-## Nhìn từ trên xuống — 20/11/2026
+## Ngân hàng Nhìn từ trên xuống — 20/11/2026
 
 - Level thinking-top-view có7câu tăng số tầng2,3,3,4,4,5,5. Lượt mới sort theo số tầng; lượt lưu giữ nguyên IDs/draft, không sort lại giữa lượt. Các câu tháp trong Xếp hình cũ vẫn giữ.
 - Model.colors theo dưới→trên, đáp án rings.colors theo ngoài→trong cùng thứ tự. Nhiễu đảo toàn bộ hoặc đổi hai vòng trong cùng; cùng số tầng/màu để không đoán bằng đếm màu. Hai tầng chỉ có2hoán vị khác nhau; từ3tầng có3lựa chọn.
 - Tower SVG5tầng dùng bước giảm width35 (thay45), giữ tầng nhỏ nhất38 và mọi width dương. Zoom viewBox cho câu level mới để năm vòng đọc được trên điện thoại; không đổi hình2–4tầng cũ. Giọng hướng dẫn/hint/success tái dùng đúng nội dung Bắc/Nam có sẵn, không cần WAV mới.
 - QA check-top-view7câu/28bố cục, count tầng/vòng, width dương, thứ tự dễ→khó, thử lại/reload/full-round; validate-thinking103câu. Map/reset đã mở rộng10nhóm/20level.
+
+## Phân phần và độ dài lượt — 20/11/2026
+
+Cơ cấu mới, migration và QA được hợp nhất tại docs/MATH_STRUCTURE.md. Không áp lại yêu cầu7câu từ các mốc lịch sử. thinkingSections+thinkingLessons quản lý thứ tự/phần/roundSize; pool IDs giữ nguyên. Nav math-sections chỉ nhảy camera, vẫn một đường vườn; safe band đo cả nav. Luôn phân biệt cấu hình lượt mới với ids.length của lượt đang chơi. Không xóa hoa khi đổi độ dài; cache sessionCompleted phải được xóa trong Reset tất cả.
