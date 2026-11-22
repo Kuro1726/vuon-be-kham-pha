@@ -55,8 +55,8 @@ const sessionRuns = new Map();
 let gardenSubject = 'phonics';
 try { if (localStorage.getItem('vuon-van:subject') === 'math') gardenSubject = 'math'; } catch {}
 const gardenPositions = {phonics:0,math:0};
-function getMapLessons() { return gardenSubject === 'math' ? thinkingLessons : lessons; }
-function allLessons() { return [...lessons,...thinkingLessons]; }
+function getMapLessons() { return gardenSubject === 'math' ? thinkingLessons : [...lessons,...wordLessons]; }
+function allLessons() { return [...lessons,...wordLessons,...thinkingLessons]; }
 let gardenPage = 0;
 try { const savedPage=Number(localStorage.getItem(gardenSubject === 'math' ? 'vuon-van:math-page' : 'vuon-van:garden-page')); if (Number.isInteger(savedPage) && savedPage >= 0) gardenPage=savedPage; } catch { /* Optional preference. */ }
 
@@ -170,7 +170,7 @@ function enterLesson(entry, restart = false, startImmediately = true) {
         questionIndex = bloomed = run.done;
         openQuestion();
     } else {
-        const questions = entry.subject === 'math' ? chooseThinkingRound(entry, run?.ids ?? []) : chooseRound(entry, run?.ids ?? []);
+        const questions = entry.subject === 'math' ? chooseThinkingRound(entry, run?.ids ?? []) : entry.subject==='words'?chooseWordRound(entry,run?.ids??[]):chooseRound(entry, run?.ids ?? []);
         lesson = { ...entry, questions };
         writeRun(entry, questions, 0);
         if(startImmediately){questionIndex=bloomed=0;openQuestion();}
@@ -291,7 +291,7 @@ function artwork(name, className = '') {
     if (className) svg.classList.add(className);
     svg.setAttribute('aria-hidden', 'true');
     const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-    use.setAttribute('href', `assets/garden-art.svg?v=ten-rhymes-1#${name}`);
+    use.setAttribute('href', `assets/garden-art.svg?v=worksheet-activities-1#${name}`);
     svg.append(use);
     return svg;
 }
@@ -451,7 +451,7 @@ function drawFlower() {
     const size=stage==='garden'?5:lesson.questions.length;
     if(petals.length!==size){const bed=ui.flower.querySelector('.petals');bed.replaceChildren(...Array.from({length:size},()=>element('i','')));petals=[...bed.children];}
     petals.forEach((petal, index) => petal.classList.toggle('bloom', index < bloomed));
-    flowerCenter.textContent = stage === 'garden' ? '' : lesson.subject === 'math' ? '★' : lesson.rhyme;
+    flowerCenter.textContent = stage === 'garden' ? '' : lesson.subject === 'math' ? '★' : lesson.subject==='words'?'abc':lesson.rhyme;
     ui.trail.replaceChildren();
     if (stage !== 'garden') for (let index = 0; index < lesson.questions.length; index++) {
         const item = element('li', index < bloomed ? 'complete' : '', String(index + 1));
@@ -510,7 +510,7 @@ function openGarden() {
         for (let i = 0; i < goal; i++) progress.append(element('i', i < saved ? 'earned' : ''));
         card.append(cropRow, art, sign, status, progress);
         if(entry.subject==='math'){card.dataset.section=entry.section;sign.dataset.sectionLabel=thinkingSections.find(s=>s.id===entry.section).label;card.append(element('span','math-round-size',`${goal} ${entry.rhyme==='thinking-sudoku'?'bảng':'câu'}`));}
-        card.setAttribute('aria-label', `${entry.subject === 'math' ? entry.title : 'Vần '+entry.rhyme}. ${state}. ${inProgress ? 'Chơi tiếp' : completed ? 'Chơi lượt mới' : 'Bắt đầu'}`);
+        card.setAttribute('aria-label', `${entry.subject === 'math'||entry.subject==='words' ? entry.title : 'Vần '+entry.rhyme}. ${state}. ${inProgress ? 'Chơi tiếp' : completed ? 'Chơi lượt mới' : 'Bắt đầu'}`);
         card.addEventListener('click', () => { trackPlay(`${inProgress ? 'Chơi tiếp' : 'Chọn'} vần ${entry.rhyme}`); enterLesson(entry); });
         trail.append(card);
     }
@@ -535,14 +535,14 @@ function openIntro() {
     stage = 'intro';
     questionIndex = 0;
     bloomed = 0;
-    showScreen(lesson.subject === 'math' ? lesson.title : `Cùng Thỏ học vần ${lesson.rhyme}!`, lesson.intro, 'intro');
+    showScreen(lesson.subject === 'math'||lesson.subject==='words' ? lesson.title : `Cùng Thỏ học vần ${lesson.rhyme}!`, lesson.intro, 'intro');
     ui.sample.hidden = false;
     if (lesson.subject === 'math') ui.sample.append(thinkingLessonIcon(lesson));
     else {const introModel=rhymeModel();introModel.textContent=lesson.rhyme;ui.sample.append(introModel);}
     ui.repeat.hidden = false;
     ui.primary.textContent = 'Chơi câu đầu →';
     drawFlower();
-    playLines([entryCue, ...introduceRabbit(), ...(lesson.subject === 'math' ? [] : [lesson.rhyme]), lesson.intro], samplePause);
+    playLines([entryCue, ...introduceRabbit(), ...(lesson.subject === 'math'||lesson.subject==='words' ? [] : [lesson.rhyme]), lesson.intro], samplePause);
 }
 
 function openQuestion(turnPage = false) {
@@ -665,6 +665,7 @@ function refreshQuestion() {
 }
 
 function renderSample() {
+    if(turn.question.type==='word-complete'){renderWordJoinSample();return;}
     if (turn.question.type === 'thinking') {renderThinkingSample();return;}
     const { question, finished, letters, misses, guided } = turn;
     ui.sample.replaceChildren();
@@ -729,7 +730,7 @@ function renderSample() {
 }
 
 function trackPlay(action) {
-    const context = stage === 'question' ? `${lesson.subject === 'math' ? lesson.title : 'Vần '+lesson.rhyme}, câu ${questionIndex + 1} · ` : '';
+    const context = stage === 'question' ? `${lesson.subject === 'math'||lesson.subject==='words' ? lesson.title : 'Vần '+lesson.rhyme}, câu ${questionIndex + 1} · ` : '';
     recordObservation(`${context}${action}`);
 }
 
@@ -853,7 +854,7 @@ function checkAnswer(option) {
 
 function playSuccess(withCue = false) {
     const lines=[...(withCue?['cue:applause',turn.praise]:[]),turn.question.success];
-    if(lesson.subject!=='math')lines.push(...spellingLines());
+    if(lesson.subject==='words')lines.push(turn.question.sampleAudio);else if(lesson.subject!=='math')lines.push(...spellingLines());
     playLines(lines, samplePause);
 }
 
@@ -866,7 +867,7 @@ function openFinish() {
     }
     showScreen('Con đã làm hoa nở!', lesson.complete, 'finish');
     const nextLesson = getMapLessons().find((entry) => entry.rhyme !== lesson.rhyme && !wasCompleted(entry.rhyme));
-    ui.primary.textContent = nextLesson ? `${nextLesson.subject === 'math' ? nextLesson.mapLabel : 'Học vần '+nextLesson.rhyme} →` : 'Chơi lại ↻';
+    ui.primary.textContent = nextLesson ? `${nextLesson.subject === 'math'||nextLesson.subject==='words' ? nextLesson.mapLabel : 'Học vần '+nextLesson.rhyme} →` : 'Chơi lại ↻';
     if (nextLesson) {
         ui.primary.dataset.nextLesson = nextLesson.rhyme;
         ui.secondary.textContent = 'Chơi lại';
@@ -883,6 +884,7 @@ function openFinish() {
 
 // A small, explorable reminder of real lesson content, with no new rewards to chase.
 function renderKeepsakes() {
+    if(lesson.subject==='words'){renderWordKeepsakes();return;}
     if (lesson.subject === 'math') {renderThinkingKeepsakes();return;}
     ui.keepsakes.hidden = false;
     ui.keepsakes.append(element('p', 'keepsake-caption', 'Hoa của con biết nói! Chạm hoa để nghe lại nhé.'));

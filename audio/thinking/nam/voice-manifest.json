@@ -88,10 +88,22 @@
       "sha256": "af92daba3d0595dbd9865d835808c1cda368cfef765b67f9ca61f21d44bd31d0"
     },
     {
+      "text": "Con chọn hai mảnh ghép kín hình mẫu nhé. Con có thể xoay các mảnh.",
+      "file": "193b040.wav",
+      "seconds": 4.402,
+      "sha256": "9bfd43645afd82a2ee888e67d996e5e1c902239bb8859d55d0aeeccf53835999"
+    },
+    {
       "text": "Con chọn hình tròn lớn nhất nhé.",
       "file": "8975196c.wav",
       "seconds": 2.002,
       "sha256": "a25ccbcd8fe202f812483ff73d1bd630ec7f70464be99dcc94c1045feef44497"
+    },
+    {
+      "text": "Con chọn số chấm còn thiếu để hai bên có số chấm bằng nhau nhé.",
+      "file": "21fb327c.wav",
+      "seconds": 4.415,
+      "sha256": "540a5e7948c5a489ca20b78e2701d7227b551536f43bf4859140f136c193ba1f"
     },
     {
       "text": "Con làm lần lượt hai thay đổi và giữ nguyên các chi tiết còn lại nhé.",
@@ -100,10 +112,22 @@
       "sha256": "549eda274d5b35aa382379469284ed24f36685056281e08ce5a6402faa88fced"
     },
     {
+      "text": "Con nghe lại tên tranh rồi nhìn chữ còn thiếu nhé.",
+      "file": "ed59a741.wav",
+      "seconds": 3.04,
+      "sha256": "01f244940e84aecd145cb4f82e132485e03868c3979cd20be1e49299afe0410c"
+    },
+    {
       "text": "Con nhìn chỗ bị cắn ở mép bánh nhé.",
       "file": "8e54851b.wav",
       "seconds": 2.53,
       "sha256": "86f0fb75ee110991ba3ffd8e8f43eb756d19ba933dc293353edfa86aec8d06af"
+    },
+    {
+      "text": "Con nhìn các góc và chỗ lõm. Hai mảnh phải vừa khít, không chồng lên nhau nhé.",
+      "file": "76a33f9.wav",
+      "seconds": 5.594,
+      "sha256": "23df6fbd6015b40609ce4df3a52b212b4f69d92bed0f947727a32ccffe84bf8c"
     },
     {
       "text": "Con nhìn cả hàng và cột của ô con chọn. Hình nào còn thiếu nhỉ?",
@@ -178,6 +202,12 @@
       "sha256": "8e818948f4643eaaf78f317c4f2b69f3696b6a421dfe2137231613b09bf70508"
     },
     {
+      "text": "Con nhìn tranh, nghe tên rồi chọn từ điền vào chỗ trống nhé.",
+      "file": "a7d25978.wav",
+      "seconds": 4.062,
+      "sha256": "013f4504c8affb07d4acfebf5165dede80fb464c149a25ca4b33bc93beebe537"
+    },
+    {
       "text": "Con nhìn tổng số rồi bớt số đã thấy. Phần còn lại ở chỗ bị che nhé.",
       "file": "779e555f.wav",
       "seconds": 5.094,
@@ -200,6 +230,12 @@
       "file": "83cf44a4.wav",
       "seconds": 2.871,
       "sha256": "5efaeb783bcf01853acdb904bc31fa3b0b712b5f05dbb999f6c66e9185fce00e"
+    },
+    {
+      "text": "Con so màu, chiếc nơ và các chấm trên từng hình nhé.",
+      "file": "7c6de2ad.wav",
+      "seconds": 3.721,
+      "sha256": "c5313f6f07b1366cf337636d35b7dd7ae5ba1355626e970fba504e84ce641464"
     },
     {
       "text": "Con so từng hình với ba yêu cầu. Chọn hình chỉ khác một chi tiết nhé.",
@@ -268,6 +304,18 @@
       "sha256": "c3060cb2c02b9ce6316203ffb735e576daab42ed0712c48e02683557dff8a610"
     },
     {
+      "text": "Con tìm hình phản chiếu qua vạch dọc như nhìn vào gương nhé.",
+      "file": "e4e543b3.wav",
+      "seconds": 3.535,
+      "sha256": "c8734e2657ab3aecccbd282322cb1362a796fe252928ee39184d217deeb6fa7d"
+    },
+    {
+      "text": "Con tìm một hình khác với các hình còn lại nhé.",
+      "file": "a361d16a.wav",
+      "seconds": 3.04,
+      "sha256": "a0706156bfaaae62cdc5254ceb8b867c0bb7e36c0b0545c915539acb6211042e"
+    },
+    {
       "text": "Con tìm số hình còn thiếu để phép tính đúng nhé.",
       "file": "6188d173.wav",
       "seconds": 2.855,
@@ -292,6 +340,12 @@
       "sha256": "74a2235df7a88cd8e7b0ffa290fb06d87a37a665345d73d126899ea0c8be078f"
     },
     {
+      "text": "Con đếm cả bên trái, rồi đếm tiếp từ số chấm đã có ở bên phải.",
+      "file": "ae5edfa.wav",
+      "seconds": 4.743,
+      "sha256": "acc89b30369bd9d2ee158a1e090b2c610fd5d0a722018d927f58f3ffdcba8545"
+    },
+    {
       "text": "Con đếm hai nhóm rồi gộp lại. Tất cả có mấy hình nhỉ?",
       "file": "22d8abd6.wav",
       "seconds": 3.733,
@@ -302,6 +356,18 @@
       "file": "e15f0ea6.wav",
       "seconds": 2.373,
       "sha256": "ed1c31eefcc81dc8ca75c030e0d335c2ecf54a58c29b067fabcb53e359a913a6"
+    },
+    {
+      "text": "Con đếm theo từng cột. Dưới khối phía trên còn có khối đỡ ở dưới nhé.",
+      "file": "13c99b7b.wav",
+      "seconds": 5.083,
+      "sha256": "a0d5b8c2b61d3e41a97b24b0dca8dcf3b8bc3d3935c0a427bf5d354694941e68"
+    },
+    {
+      "text": "Con đếm tất cả khối lập phương, kể cả khối bị che nhé. Mỗi cột đều xếp kín từ mặt đất lên.",
+      "file": "f238c79a.wav",
+      "seconds": 6.956,
+      "sha256": "f925b108a8dbcf6e921d2258ad498d734b9401803d47567bf107b6d4370b9330"
     },
     {
       "text": "Con đổi lượt một trước, rồi tìm đúng hai bạn của lượt hai nhé.",
@@ -532,6 +598,54 @@
       "sha256": "5e26d16e95aef4754391d6a41d06b7c121604b285982abd8a01aaffb2b431017"
     },
     {
+      "text": "bông sen",
+      "file": "a2f3a56e.wav",
+      "seconds": 0.847,
+      "sha256": "d6e91cdfceeee453f7b770a141b1470658769c8791d957451749d830d972fec2"
+    },
+    {
+      "text": "con sóc",
+      "file": "e101f644.wav",
+      "seconds": 0.813,
+      "sha256": "334f7ec4de2222740d7d6cfd4c70a5d157c3f984de04771a6906fcb4b78615bc"
+    },
+    {
+      "text": "cái bát",
+      "file": "68bf3e83.wav",
+      "seconds": 0.657,
+      "sha256": "962dbc0d7f7b3cb991de788b2380571f26901eb9dfa118e4252d122efa659b2c"
+    },
+    {
+      "text": "cái quạt",
+      "file": "a430bff7.wav",
+      "seconds": 0.658,
+      "sha256": "edb85dd273520b7ade4ca76e58e50f67dc8fdc025ce203921bd87d4b0dc2a78b"
+    },
+    {
+      "text": "hồ cá",
+      "file": "4d81650c.wav",
+      "seconds": 0.845,
+      "sha256": "282a42cddf1719ed355e2f0672530b76c21a9fea261525c7ed7edaae9e014417"
+    },
+    {
+      "text": "kệ gỗ",
+      "file": "c1476833.wav",
+      "seconds": 0.841,
+      "sha256": "2226d12909ca109cec86e328b0dff4f6a5138318c9b1d5ae908fc8ee69da64ec"
+    },
+    {
+      "text": "lá cờ",
+      "file": "cfbdf892.wav",
+      "seconds": 0.829,
+      "sha256": "4e258f125a09446907189146cd893681e0ad7ccce73a5b32261c4b8591d1e4a3"
+    },
+    {
+      "text": "Ô nào gần gương thì ảnh của nó cũng gần gương, ở phía bên kia.",
+      "file": "3a4afcbe.wav",
+      "seconds": 3.893,
+      "sha256": "935b9e62ed9b98f7788f564cde90227ea014bc510095d55b047079a47590de35"
+    },
+    {
       "text": "Đúng rồi! Bình tưới giúp cây uống nước.",
       "file": "4f099ca8.wav",
       "seconds": 2.87,
@@ -580,6 +694,12 @@
       "sha256": "e490c81d15b4947f6e2cd6307f59fb0273d4692612cac22f50daa9ea9ed5da1a"
     },
     {
+      "text": "Đúng rồi! Con đã ghép được tên bức tranh.",
+      "file": "53923bfb.wav",
+      "seconds": 3.211,
+      "sha256": "bd4339218af5a04aa956a20a24d755cdfee1bb1fa2e46641c5fef86377ec4886"
+    },
+    {
       "text": "Đúng rồi! Con đã giải được mật mã hình.",
       "file": "85602222.wav",
       "seconds": 3.211,
@@ -610,6 +730,12 @@
       "sha256": "2f018cd4c6bcdd6605f8e322b72e26610df0ce10177ba6c8c799ba9192304554"
     },
     {
+      "text": "Đúng rồi! Con đã đếm cả những khối bị che.",
+      "file": "f67ee8ae.wav",
+      "seconds": 3.228,
+      "sha256": "6480bb3a7b583b8d52dacdbd045b5b38fbd393b18ce6a11fb60cdf762c0705fa"
+    },
+    {
       "text": "Đúng rồi! Hai chiếc bánh có vết cắn giống nhau.",
       "file": "610f197b.wav",
       "seconds": 3.381,
@@ -620,6 +746,12 @@
       "file": "9bd7dcdd.wav",
       "seconds": 3.055,
       "sha256": "f5e1f3d3bc90fa50bfe1154d57d590c35ec61e546ae802544e8e9b44d86ef96d"
+    },
+    {
+      "text": "Đúng rồi! Hai mảnh ghép vừa kín hình mẫu.",
+      "file": "78d2e292.wav",
+      "seconds": 3.211,
+      "sha256": "9a42db024634699f2ddbcf74e0f2de7eb160efe5615ffe2f090a34c43a47bd28"
     },
     {
       "text": "Đúng rồi! Hình vuông đến sau hình tròn.",
@@ -668,6 +800,12 @@
       "file": "29b82b85.wav",
       "seconds": 4.247,
       "sha256": "ea646ca44068c34fed16aee98b73c10508243a1578300a7a7fca189895560740"
+    },
+    {
+      "text": "đu đủ",
+      "file": "2245e3a5.wav",
+      "seconds": 0.813,
+      "sha256": "b9cddf720c97a800e50aa40021116e170bede2b83aad0b2f0a26d54949533bc7"
     }
   ]
 }

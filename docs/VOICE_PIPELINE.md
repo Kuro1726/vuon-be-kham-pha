@@ -62,3 +62,11 @@ Chuyện số: thinkingSpeech94→103câu/giọng (7prompt/2hint). Lời đọc 
 Tổ chức toán theo độ dài: thinkingIntro/Complete đã đổi thành câu chung “một lượt ngắn”/“những cánh hoa”, không nói7. generate-thinking-voices.py bac|nam chỉ sinh2WAV mới/giọng; manifest vẫn103câu. Lời chung đúng cả run cũ7/5và run mới3..6, không cắt nối số trong giọng. WAV bảy câu cũ giữ trên đĩa nhưng không thuộc inventory runtime hiện hành.
 
 Sửa một điểm: thinkingSpeech hiện111câu mỗi vùng; bổ sung8WAV Bắc/Nam, không ghi đè clip cũ. Khi repo đổi sang VuonBeKhamPha cần cập nhật editable vieneu finder trong venv local. Sinh VoxCPM2 dùng OMP/MKL/OPENBLAS_NUM_THREADS=4, giữ32bước và tham chiếu giọng Nam cũ.
+
+
+## Vần ai — 22/11/2026
+.tools/generate-eleventh-rhyme-voices.py bac|nam chỉ thêm3mẫu ai/tai/chai; Bắc ép ai=ˈaːj., tai=t̪ˈaːj., chai=tʃˈaːj. theo phonemizer. Sau đó generate-spelling.py bac|nam tạo33kế hoạch, tái dùng token đã có. Đối chiếu mọi hash WAV cũ với HEAD sau chạy: giữ nguyên. Mẫu Bắc57/Nam55; mỗi miền3clip đánh vần mới. Kiểm tra metadata/hash và luồng trình duyệt không thay thế nghe xác nhận chất lượng giọng.
+
+
+## Ba dạng theo ảnh — 22/11/2026
+thinkingSpeech tăng111→128đoạn/miền, thêm hướng dẫn/hint/success ghép mảnh, đếm khối và ghép từ, cùng8tên tranh. generate-thinking-voices.py bac|nam chỉ sinh WAV thiếu; mẫu giọng giữ Trúc Ly/Thỏ Nam. Tên tranh mới được đưa vào inventory chung để audioFile() tìm đúng file, không fallback sang browser TTS. Giữ hash các111đoạn cũ. Metadata/hash không chứng minh chất lượng giọng qua nghe.

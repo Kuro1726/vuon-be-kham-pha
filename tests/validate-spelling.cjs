@@ -1,9 +1,12 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const context=vm.runInNewContext(read('lesson.js')+'\n'+read('phonics-spelling.js')+';({lessons,chooseRound,spellingPlans,learningSpeech})');
-assert.equal(context.lessons.length,10);
-assert.equal(context.lessons.map(l=>l.rhyme).join(','),'an,am,en,at,on,im,it,ut,uc,oc');
-assert.equal(Object.keys(context.spellingPlans).length,30);
+assert.equal(context.lessons.length,11);
+assert.equal(context.lessons.map(l=>l.rhyme).join(','),'an,am,en,at,on,im,it,ut,uc,oc,ai');
+assert.equal(Object.keys(context.spellingPlans).length,33);
+assert.equal(context.lessons[10].words.map(w=>w.text).join(','),'tai,chai');
+assert.equal(context.spellingPlans.tai.join(' '),'a i ai tờ ai tai');
+assert.equal(context.spellingPlans.chai.join(' '),'a i ai chờ ai chai');
 assert.equal(context.spellingPlans.am.join(' '),'a mờ am');
 assert.equal(context.spellingPlans['đèn'].join(' '),'e nờ en đờ en đen huyền đèn');
 const art=read('assets/garden-art.svg'),stripTone=t=>t.normalize('NFD').replace(/[\u0300\u0301\u0303\u0309\u0323]/g,'').normalize('NFC');
@@ -17,4 +20,4 @@ for(const region of ['bac','nam'])for(const folder of ['spelling','learning']){
  for(const text of targets){const clip=manifest.clips.find(c=>c.text===text);assert(clip,text);const raw=fs.readFileSync(path.join(root,'audio',folder,region,clip.file));assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),clip.sha256);assert(clip.seconds>.1&&clip.seconds<35,text);if(folder==='spelling')assert.equal(clip.tokens.join(' '),context.spellingPlans[clip.word].join(' '));}
 }
 for(const clip of JSON.parse(read('audio/feedback-manifest.json'))){const raw=fs.readFileSync(path.join(root,'audio',clip.file));assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),clip.sha256);}
-console.log('PASS 10000 one-tap decks, 30 spelling plans in both voices, learning prompts and feedback hashes');
+console.log('PASS 11000 one-tap decks, 33 spelling plans in both voices, learning prompts and feedback hashes');

@@ -1,6 +1,6 @@
 # Cơ cấu Toán tư duy hiện hành
 
-Áp dụng cho lượt mới. Ngân hàng có110câu/bảng và21level cả10vần; không xóa ID hoặc tiến độ cũ. Số câu là quyết định thiết kế theo độ dài thao tác, chưa phải kết luận từ thử nghiệm với trẻ.
+Áp dụng cho lượt mới. Ngân hàng toán có145câu/bảng và28level gồm11vần,16nhóm toán và1bài ghép từ; không xóa ID hoặc tiến độ cũ. Số câu là quyết định thiết kế theo độ dài thao tác, chưa phải kết luận từ thử nghiệm với trẻ.
 
 | Phần | Level theo thứ tự | Mỗi lượt mới | Cơ cấu |
 | --- | --- | --- | --- |
@@ -8,8 +8,10 @@
 | Quan sát & hình | Sửa một điểm | 4 câu | 2 mũ +2 túi; chọn hình cần sửa đúng1thuộc tính |
 | Quan sát & hình | Quy luật | 5 câu | Có ma trận, dãy lặp, vị trí/kích thước; không lấy tháp vào lượt mới |
 | Quan sát & hình | Nhìn từ trên | 5 câu | 2,3,4,5,5tầng |
+| Quan sát & hình | Ghép mảnh | 4 câu | 7 câu trong ngân hàng, từ 6 đến 9 ô; chỉ xoay, không lật |
 | Số & phép tính | Cộng trừ | 6 câu | 3 cộng/điền số +3 trừ |
 | Số & phép tính | Chuyện số | 4 câu | Một câu mỗi dạng: dâu,xe,bóng bị che,xu |
+| Số & phép tính | Đếm khối | 4 câu | 7 hình, từ 4 đến 18 khối, cột kín; dễ đến khó |
 | Số & phép tính | Dưới 30 | 5 câu | 3 cộng +2 trừ |
 | Suy luận từng bước | Mật mã | 5 câu | 3 cộng +2 trừ |
 | Suy luận từng bước | Hai bước | 4 câu | Một câu mỗi dạng: đồ chơi,bạn,cờ,robot |
@@ -43,3 +45,8 @@ Không tính giờ/phạt/khóa bài hoặc tự chuyển câu. Giữ independen
 - .tools/check-math-paths.cjs: bảo toàn deck7/5cũ/Sudoku sai đang dở/hoa cũ thiếu flag; hoàn thành cả10độ dài mới; reload; nút nhóm5viewport/ẩn trong bài.
 - check-map-clearance144trạng thái và check-safe-area60trạng thái đã tính thanh phần mới; reset đủ21level và cache hoa. child-flow90câu/ghi âm giả vẫn qua.
 - Các script round cũ check-math-seven/check-sudoku/check-top-view/check-number-stories/check-two-step có giả định7câu. Chỉ dùng sau khi đổi sang entry.roundSize hoặc chủ ý seed deck legacy7; không lấy chúng làm gate cho cấu trúc mới khi chưa cập nhật.
+
+
+22/11: 13nhóm toán/124câu, mỗi lượt Ghép mảnh/Đếm khối4câu; bài Ghép từ ở Học vần dùng wordLessons riêng, không đưa vào thinkingLessons. Inventory audio chung128câu/miền. Các lượt cũ vẫn giữ7/5câu và deck đã lưu. Kiểm tra mới validate-worksheet-activities dùng exact cover độc lập, check-worksheet-activities chơi22câu mới, sai→luyện độc lập/reload/hoàn thành và15bố cục.
+
+Ba màn mới: Hình khác (5 câu, Quan sát), Hình gương (4 câu, Quan sát), Cân bằng (4 câu, Số & tính). Mỗi màn có 7 câu trong ngân hàng.

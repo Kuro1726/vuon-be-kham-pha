@@ -4,7 +4,7 @@ Web tĩnh HTML/CSS/JavaScript cho bé khoảng 4 tuổi chưa biết đọc. Gi�
 
 ## Bài học và một lượt chơi
 
-- 10 vần: an, am, en, at, on, im, it, ut, uc, oc. Tiếng mẫu cũ: bàn/đàn; cam/thảm; đèn/sen; bát/quạt; nón/lon. Mới: chim/tim; vịt/mít; bút/nút; cúc/trúc; cóc/sóc. Dấu thanh không đổi vần; dấu mũ/dấu trăng có thể đổi nguyên âm nên không bỏ chúng khi rà từ.
+- 11 vần: an, am, en, at, on, im, it, ut, uc, oc, ai. Tiếng mẫu cũ: bàn/đàn; cam/thảm; đèn/sen; bát/quạt; nón/lon. Mới: chim/tim; vịt/mít; bút/nút; cúc/trúc; cóc/sóc; tai/chai. Dấu thanh không đổi vần; dấu mũ/dấu trăng có thể đổi nguyên âm nên không bỏ chúng khi rà từ.
 - Ngân hàng mỗi vần có9 câu đang dùng/8kiểu: thẻ giống mẫu, nghe tên chọn tranh (hai tiếng), ghép chữ, điền chữ thiếu, lật thẻ, đưa tiếng về nhà, tưới hoa, chọn đôi. Giữ10 ID để migration, câu nghe hai loa đã nghỉ dùng.
 - Chọn 5 kiểu khác nhau theo nhóm: khởi động dễ; nghe; nhận diện/nhà/hoa; ghép/điền; thử thách nhẹ hoặc câu dễ. Tối đa một câu lật thẻ/chọn đôi. Không xáo lại khi chơi dở. Lượt mới tránh trùng nguyên bộ trước đó.
 - Mỗi màn một nhiệm vụ, mẫu luôn ở trước mắt; nghe lại qua nút Nghe mẫu, thẻ tham khảo trong câu chưa xong không là nút, chạm thay kéo-thả. Ghép có tối đa 3 chữ chọn; điền chữ chỉ 2. Lật 4 thẻ không có đồng hồ hoặc tự úp nhanh; Thỏ có thể mở các thẻ đúng. Chọn đôi có hai ô giỏ minh họa và giữ lựa chọn đầu khi nghe tranh tiếp theo.
@@ -313,3 +313,14 @@ Sau phản hồi người dùng, dạng memory giữ ID cũ nhưng đổi thành
 ## Micro sẵn sàng — 21/11/2026
 
 Không báo sẵn sàng chỉ từ onstart của dịch vụ. Chờ audiostart (hoặc soundstart/speechstart/interim nếu hãng thiếu sự kiện) mới đổi nút xanh và bắt đầu cửa sổ15giây; chờ mở mic tối đa20giây. Có trạng thái đã nhận tiếng nói/đợi kết quả, interim không chấm. Không đặt ngưỡng âm lượng hoặc confidence, không tự bật lại mic; lỗi/im lặng không tính sai. Không tăng gain giả hay mở thêm getUserMedia vì recognizer quản lý nguồn mic. Vẫn cần thử iPhone thật; QA dùng recognizer giả. Không sửa nhạc nền.
+
+
+## Vần ai — 22/11/2026
+Bài11 thêm cuối bản đồ, tranh tai/chai, lượt5câu gồm câu đọc từ. Hai từ có mẫu Bắc/Nam và đánh vần sau đúng theo từ thực tế; không đánh vần mặc định cho câu chỉ có vần. Giữ ID/tiến độ/deck của10vần cũ; không thay ngân hàng toán. 33kế hoạch đánh vần mỗi miền; mẫu Bắc57/Nam55.
+
+
+## Ba dạng theo ảnh — 22/11/2026
+- Ghép mảnh: nằm trong Quan sát, chọn một bộ gồm2mảnh để ghép kín hình lưới. Có thể xoay, không lật. 7câu trong ngân hàng,4câu mỗi lượt, tăng dần từ6đến9ô. Tất cả phương án của cùng câu có cùng diện tích. Sau đúng mới hiện cách ghép hai màu.
+- Đếm khối: nằm trong Số&tính,7câu/4câu mỗi lượt từ4đến18khối, tối đa4tầng. Vẽ SVG chiếu trục đo từ ma trận cột kín, nói rõ không có khoảng rỗng. Cột cao ở sau, thấp dần về phía nhìn để bé suy được phần đỡ bị che; sau đúng mới hiện chiều cao các cột và phép cộng tổng.
+- Ghép từ theo tranh: bài riêng ở cuối Học vần,8câu/5câu mỗi lượt. Tranh+tiếng đầu+ô trống; nghe tên tranh qua Nghe mẫu, chạm từ hoàn thành để chấm ngay. Giữ chọn đúng chưa thưởng ngay sau sai/nhờ Thỏ. Không tăng số vần từ11lên12.
+- Giữ bộ SVG và Nunito hiện có, vùng chạm>=44px, ba hàng phương án ghép mảnh gọn trên điện thoại; không cần kéo thả. Bản đồ và reset gồm25level.

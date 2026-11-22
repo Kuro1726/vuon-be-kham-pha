@@ -6,9 +6,9 @@ const crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
 const data=vm.runInNewContext(read('lesson.js')+'\n'+read('thinking.js')+';({lessons,thinkingLessons,thinkingSpeech})');
-assert.equal(data.lessons.length,10);
-assert.equal(data.thinkingLessons.length,11);
-assert.equal(data.thinkingLessons.reduce((n,l)=>n+l.questionPool.length,0),110);
+assert.equal(data.lessons.length,11);
+assert.equal(data.thinkingLessons.length,16);
+assert.equal(data.thinkingLessons.reduce((n,l)=>n+l.questionPool.length,0),145);
 const sudoku=data.thinkingLessons.find(l=>l.rhyme==='thinking-sudoku');
 assert.equal(sudoku.questionPool.map(q=>q.model.holes.length).join(','),'5,5,6,6,7,8,9');
 for(const name of ['thinking-arithmetic-30','thinking-codes-advanced']){
@@ -22,6 +22,22 @@ for(const lesson of data.thinkingLessons)for(const q of lesson.questionPool){
  assert.equal(new Set(q.options.map(o=>o.text)).size,q.options.length,q.id);
  assert.equal(q.options.filter(o=>o.text===q.answer).length,1,q.id);
  const m=q.model;
+ if(q.skill==='odd-detail'){
+  const signatures=q.options.map(option=>JSON.stringify(option.visual));
+  const unique=q.options.filter((option,index)=>signatures.filter(value=>value===signatures[index]).length===1);
+  assert.equal(unique.length,1,q.id);
+  assert.equal(unique[0].text,q.answer,q.id);
+  const common=q.options.find(option=>option!==unique[0]).visual;
+  assert.equal(['color','bow','dots'].filter(key=>common[key]!==unique[0].visual[key]).length,1,q.id);
+ }
+ if(q.skill==='reflection'){
+  const reflected=m.rows.map(row=>[...row].reverse().join('')).join('/');
+  assert.equal(new Set(q.options.map(option=>option.visual.rows.join('/'))).size,3,q.id);
+  assert.equal(q.options.find(option=>option.text===q.answer).visual.rows.join('/'),reflected,q.id);
+ }
+ if(q.skill==='equal-groups'){
+  assert.equal(m.groups.reduce((sum,value)=>sum+value,0),m.rightPart+Number(q.answer),q.id);
+ }
  if(m?.kind==='one-detail'){const differences=q.options.map(o=>['color','bow','dots'].filter(k=>o.visual[k]!==m.target[k]).length);assert.equal([...differences].sort().join(','),'1,2,3',q.id);assert.equal(differences[q.options.findIndex(o=>o.text===q.answer)],1,q.id);assert(q.options.every(o=>o.visual.object===m.object));}
  if(q.skill==='top-view'){assert(m.colors.length>=2&&m.colors.length<=5);assert.equal(new Set(m.colors).size,m.colors.length);assert.equal(q.options.find(o=>o.text===q.answer).visual.colors.join(','),m.colors.join(','));assert.equal(new Set(q.options.map(o=>o.visual.colors.join(','))).size,q.options.length);for(const o of q.options)assert.equal([...o.visual.colors].sort().join(','),[...m.colors].sort().join(','));}
  if(m?.kind==='chain'){
@@ -82,4 +98,4 @@ for(const region of ['bac','nam']){
   assert(clip.seconds>0&&clip.seconds<25);
  }
 }
-console.log('PASS 110 questions, arithmetic, 7 uniquely solvable Sudoku boards and both voice manifests');
+console.log('PASS 145 questions, arithmetic, 7 uniquely solvable Sudoku boards and both voice manifests');

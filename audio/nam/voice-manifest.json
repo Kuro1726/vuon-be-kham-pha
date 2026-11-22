@@ -476,6 +476,33 @@
       "sha256": "c49ad586f18deda2ece73e2053517d8663b0216c82bba1bd0e4a1e1ece21b31c",
       "synthetic": true,
       "spoken_text": "sóc."
+    },
+    {
+      "text": "ai",
+      "kind": "sample",
+      "file": "4424f79f.wav",
+      "seconds": 0.657,
+      "sha256": "d8e8af466d352e96038d101b18c2fd36ff2a688f2028d684ad8f19f97ada0034",
+      "synthetic": true,
+      "spoken_text": "ai."
+    },
+    {
+      "text": "tai",
+      "kind": "sample",
+      "file": "a3f73f9d.wav",
+      "seconds": 0.657,
+      "sha256": "bcb996ee51d734053d49abe4bc83dbca08bf61b1d18c7d87997c5312ae8e0017",
+      "synthetic": true,
+      "spoken_text": "tai."
+    },
+    {
+      "text": "chai",
+      "kind": "sample",
+      "file": "ad4c0afc.wav",
+      "seconds": 0.657,
+      "sha256": "1d12d6519246ce4bca6057f6111ba97c5c8ba4df090d5f281c1e427e87979b78",
+      "synthetic": true,
+      "spoken_text": "chai."
     }
   ],
   "review": "Utterance text checked by local ASR; isolated rhyme/word pronunciation requires listening. Northern preset Trúc Ly selected by user; English G2P ambiguity overridden for rhyme samples."

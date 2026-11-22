@@ -171,6 +171,115 @@ const oneDetailPool=[
  oneDetailQuestion('detail-bag-red','bag',{color:'red',bow:false,dots:true},'dots'),
  oneDetailQuestion('detail-bag-green','bag',{color:'green',bow:true,dots:true},'color')
 ];
+
+// Worksheet-inspired activities. Only rotations, never reflections, are allowed.
+function normalizePiece(cells){const minX=Math.min(...cells.map(c=>c[0])),minY=Math.min(...cells.map(c=>c[1]));return cells.map(([x,y])=>[x-minX,y-minY]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]);}
+function pieceKey(cells){return normalizePiece(cells).map(c=>c.join(',')).join(';');}
+function pieceRotations(cells){const result=[],seen=new Set();let current=cells;for(let i=0;i<4;i++){const key=pieceKey(current);if(!seen.has(key)){seen.add(key);result.push(normalizePiece(current));}current=current.map(([x,y])=>[-y,x]);}return result;}
+function fitPieces(target,pieces){
+ const cells=normalizePiece(target),keys=new Set(cells.map(c=>c.join(','))),second=new Set(pieceRotations(pieces[1]).map(pieceKey));
+ if(pieces[0].length+pieces[1].length!==cells.length)return null;
+ for(const orientation of pieceRotations(pieces[0]))for(const [tx,ty] of cells)for(const [ax,ay]of orientation){
+  const placed=orientation.map(([x,y])=>[x+tx-ax,y+ty-ay]);if(!placed.every(c=>keys.has(c.join(','))))continue;
+  const used=new Set(placed.map(c=>c.join(','))),remaining=cells.filter(c=>!used.has(c.join(',')));
+  if(second.has(pieceKey(remaining)))return [placed,remaining];
+ }
+ return null;
+}
+const worksheetPieces=[
+ [[0,0],[1,0]],
+ [[0,0],[1,0],[2,0]],[[0,0],[0,1],[1,1]],
+ [[0,0],[1,0],[2,0],[3,0]],[[0,0],[1,0],[0,1],[1,1]],[[0,0],[0,1],[0,2],[1,2]],[[0,0],[1,0],[2,0],[1,1]],[[1,0],[2,0],[0,1],[1,1]],[[0,0],[1,0],[1,1],[2,1]],
+ [[0,0],[0,1],[0,2],[1,2],[2,2]],[[0,0],[1,0],[0,1],[1,1],[0,2]],[[0,0],[2,0],[0,1],[1,1],[2,1]],[[0,0],[0,1],[1,1],[1,2],[2,2]],[[0,0],[1,0],[2,0],[1,1],[1,2]]
+];
+const pieceTargets=[
+ {rows:['###','###'],sizes:[2,4]},
+ {rows:['#..','##.','###'],sizes:[2,4]},
+ {rows:['###','###','.#.'],sizes:[3,4]},
+ {rows:['##.','###','##.'],sizes:[3,4]},
+ {rows:['#.#','###','###'],sizes:[4,4]},
+ {rows:['###','###','##.'],sizes:[4,4]},
+ {rows:['###','###','##.','#..'],sizes:[4,5]}
+];
+const pieceFitPool=pieceTargets.map((spec,index)=>{
+ const target=spec.rows.flatMap((row,y)=>[...row].flatMap((cell,x)=>cell==='#'?[[x,y]]:[])),pairs=[];
+ const seen=new Set();for(const first of worksheetPieces.filter(p=>p.length===spec.sizes[0]))for(const second of worksheetPieces.filter(p=>p.length===spec.sizes[1])){
+  const key=[first,second].map(p=>pieceRotations(p).map(pieceKey).sort()[0]).sort().join('|');if(seen.has(key))continue;seen.add(key);pairs.push([first,second]);
+ }
+ const correct=pairs.find(p=>fitPieces(target,p)),wrong=pairs.filter(p=>!fitPieces(target,p)).slice(0,2);
+ if(!correct||wrong.length<2)throw Error('Invalid piece-fit bank '+index);
+ const options=[correct,...wrong].map((pieces,i)=>sceneOption('Bộ mảnh '+(i+1),{kind:'piece-pair',pieces}));
+ return tq('piece-fit-'+index,'spatial-fit','Hai mảnh ghép nào?',
+ 'Con chọn hai mảnh ghép kín hình mẫu nhé. Con có thể xoay các mảnh.',
+ {kind:'piece-target',cells:target,difficulty:index},options,options[0].text,
+ 'Con nhìn các góc và chỗ lõm. Hai mảnh phải vừa khít, không chồng lên nhau nhé.',
+ 'Đúng rồi! Hai mảnh ghép vừa kín hình mẫu.');
+});
+const cubeHeights=[[[1,1],[1,1]],[[2,2],[1,1]],[[2,2,2],[1,1,1]],[[3,3,2],[2,2,1]],[[3,3,3],[2,2,2]],[[3,3,3],[2,2,2],[1,1,1]],[[4,3,2],[3,2,1]]];
+const cubeCountPool=cubeHeights.map((heights,index)=>{const total=heights.flat().reduce((a,b)=>a+b,0);return tq('cube-count-'+index,'cube-count','Có bao nhiêu khối?',
+ 'Con đếm tất cả khối lập phương, kể cả khối bị che nhé. Mỗi cột đều xếp kín từ mặt đất lên.',
+ {kind:'cube-stack',heights,difficulty:index},[total,total-1,total+1].map(numeric),String(total),
+ 'Con đếm theo từng cột. Dưới khối phía trên còn có khối đỡ ở dưới nhé.',
+ 'Đúng rồi! Con đã đếm cả những khối bị che.');});
+const wordJoinPrompt='Con nhìn tranh, nghe tên rồi chọn từ điền vào chỗ trống nhé.';
+const wordJoinSuccess='Đúng rồi! Con đã ghép được tên bức tranh.';
+const wordJoinHint='Con nghe lại tên tranh rồi nhìn chữ còn thiếu nhé.';
+[wordJoinPrompt,wordJoinSuccess,wordJoinHint].forEach(text=>thinkingSpeech.add(text));
+const wordJoinPool=[
+ ['papaya','đu','đủ',['đủ','gỗ','cá','cờ']],['cabinet','kệ','gỗ',['cờ','cá','gỗ','đủ']],
+ ['fishpond','hồ','cá',['gỗ','đủ','cá','cờ']],['word-flag','lá','cờ',['cá','gỗ','đủ','cờ']],
+ ['bowl','cái','bát',['bát','mèo','sen','sóc']],['fan','cái','quạt',['cá','quạt','sen','đủ']],
+ ['lotus','bông','sen',['gỗ','cờ','sen','mèo']],['squirrel','con','sóc',['quạt','bát','đủ','sóc']]
+].map(([picture,prefix,answer,choices],index)=>{const full=prefix+' '+answer;thinkingSpeech.add(full);return {id:'words:complete-'+index,type:'word-complete',skill:'word-complete',title:'Ghép từ theo tranh',prompt:wordJoinPrompt,spokenPrompt:wordJoinPrompt,sampleAudio:full,answerSpeech:full,answer,success:wordJoinSuccess,hint:wordJoinHint,model:{kind:'word-clue',picture,prefix,full},options:choices.map(text=>({text}))};});
+const wordLessons=[{rhyme:'words-picture-join',subject:'words',mapLabel:'Ghép từ',title:'Ghép từ theo tranh',intro:thinkingIntro,complete:thinkingComplete,words:[],questionPool:wordJoinPool,questions:wordJoinPool.slice(0,5)}];
+function chooseWordRound(entry,previous=[]){const result=shuffled(entry.questionPool).slice(0,5);if(result.every((q,i)=>q.id===previous[i]))result[4]=entry.questionPool.find(q=>!result.includes(q));return result;}
+
+
+const spotDifferencePool = Array.from({length: 7}, (_, index) => {
+    const checks = [
+        ['hat','red',true,false,'bow',false], ['bag','blue',false,true,'dots',false],
+        ['hat','green',true,true,'color','blue'], ['bag','red',true,false,'dots',true],
+        ['hat','blue',false,true,'bow',true], ['bag','green',true,true,'color','red'],
+        ['hat','red',false,false,'dots',true]
+    ];
+    const [object,color,bow,dots,key,value] = checks[index];
+    const common = {kind:'accessory',object,color,bow,dots};
+    const different = {...common,[key]:value};
+    const describe = item => (object==='hat'?'Mũ':'Túi')+' '+({red:'đỏ',blue:'xanh dương',green:'xanh lá'}[item.color])+', '+(item.bow?'có nơ':'không nơ')+', '+(item.dots?'có chấm':'không chấm');
+    const options = Array.from({length:index<2?3:4}, (_, slot) => {
+        const visual=slot===0?different:common;
+        return sceneOption((slot+1)+'. '+describe(visual),visual);
+    });
+    return tq('odd-detail-'+index,'odd-detail','Hình nào khác?',
+        'Con tìm một hình khác với các hình còn lại nhé.',null,options,options[0].text,
+        'Con so màu, chiếc nơ và các chấm trên từng hình nhé.',challengeSuccess);
+});
+
+const mirrorPool = [
+    ['#..','##.','...'], ['.#.','.#.','##.'], ['##.','#..','.##'],
+    ['#.#','##.','..#'], ['##.','..#','#..'], ['.##','#..','##.'], ['#..','###','.#.']
+].map((rows,index) => {
+    const reflected = rows.map(row=>[...row].reverse().join(''));
+    const alternatives = [reflected, rows, [...reflected].reverse()];
+    const options = alternatives.map((pattern,slot)=>sceneOption(
+        (slot+1)+'. '+pattern.map(row=>[...row].map(cell=>cell==='#'?'tô':'trống').join(' ')).join(', '),
+        {kind:'reflection-grid',rows:pattern}));
+    return tq('mirror-'+index,'reflection','Hình trong gương',
+        'Con tìm hình phản chiếu qua vạch dọc như nhìn vào gương nhé.',
+        {kind:'reflection-grid',rows,mirror:true},options,options[0].text,
+        'Ô nào gần gương thì ảnh của nó cũng gần gương, ở phía bên kia.',challengeSuccess);
+});
+
+const balancePool = [[4,1,1],[5,1,2],[6,2,1],[7,2,2],[8,3,2],[9,4,1],[9,2,3]]
+    .map(([total,leftPart,rightPart],index) => {
+        const missing=total-rightPart;
+        return tq('balance-'+index,'equal-groups','Hai bên bằng nhau',
+            'Con chọn số chấm còn thiếu để hai bên có số chấm bằng nhau nhé.',
+            {kind:'equal-groups',groups:index<2?[total]:[leftPart,total-leftPart],rightPart},
+            [missing,missing-1,missing+1].map(numeric),String(missing),
+            'Con đếm cả bên trái, rồi đếm tiếp từ số chấm đã có ở bên phải.',challengeSuccess);
+    });
+
 const thinkingSections=[
  {id:'observe-shapes',label:'Quan sát',title:'Quan sát & hình',symbol:'◉'},
  {id:'numbers',label:'Số & tính',title:'Số & phép tính',symbol:'123'},
@@ -181,9 +290,14 @@ const thinkingLessons=[
  ['one-detail','Sửa một điểm','Sửa đúng một chi tiết',oneDetailPool,4,'observe-shapes'],
  ['logic','Quy luật','Hình và quy luật',logicPool,5,'observe-shapes'],
  ['top-view','Nhìn từ trên','Nhìn từ trên xuống',topViewPool,5,'observe-shapes'],
+ ['piece-fit','Ghép mảnh','Ghép kín hình mẫu',pieceFitPool,4,'observe-shapes'],
+ ['odd-detail','Hình khác','Tìm hình khác biệt',spotDifferencePool,5,'observe-shapes'],
+ ['mirror','Hình gương','Hình phản chiếu',mirrorPool,4,'observe-shapes'],
  ['arithmetic','Cộng trừ','Cộng trừ và số còn thiếu',arithmeticPool,6,'numbers'],
  ['number-stories','Chuyện số','Suy luận qua câu chuyện',numberStoryPool,4,'numbers'],
+ ['cube-count','Đếm khối','Đếm khối lập phương',cubeCountPool,4,'numbers'],
  ['arithmetic-30','Dưới 30','Cộng trừ dưới 30',arithmetic30Pool,5,'numbers'],
+ ['balance','Cân bằng','Hai bên bằng nhau',balancePool,4,'numbers'],
  ['codes','Mật mã','Mật mã hình',codePool,5,'reasoning'],
  ['two-step','Hai bước','Thử thách hai bước',twoStepPool,4,'reasoning'],
  ['codes-advanced','Mật mã khó','Mật mã nâng cao',codeAdvancedPool,4,'reasoning'],
@@ -192,6 +306,9 @@ const thinkingLessons=[
 thinkingSpeech.add(thinkingHelp);
 function chooseThinkingRound(entry,previous=[]){
  const size=entry.roundSize,pool=entry.questionPool,pick=items=>shuffled(items)[0];let chosen=[];
+ if(['thinking-piece-fit','thinking-cube-count'].includes(entry.rhyme))return [pick(pool.slice(0,2)),pick(pool.slice(2,4)),pick(pool.slice(4,6)),pool[6]];
+ if(entry.rhyme==='thinking-odd-detail')return [...shuffled(pool.slice(0,2)),...shuffled(pool.slice(2)).slice(0,3)];
+ if(['thinking-mirror','thinking-balance'].includes(entry.rhyme))return [pick(pool.slice(0,2)),pick(pool.slice(2,4)),pick(pool.slice(4,6)),pool[6]];
  if(entry.rhyme==='thinking-one-detail')return shuffled(['hat','bag'].flatMap(object=>shuffled(pool.filter(q=>q.model.object===object)).slice(0,2)));
  if(entry.rhyme==='thinking-sudoku')return [pick(pool.filter(q=>q.model.holes.length===5)),pick(pool.filter(q=>[6,7].includes(q.model.holes.length))),pick(pool.filter(q=>q.model.holes.length>=8))];
  if(entry.rhyme==='thinking-top-view')return [pick(pool.filter(q=>q.model.colors.length===2)),pick(pool.filter(q=>q.model.colors.length===3)),pick(pool.filter(q=>q.model.colors.length===4)),...shuffled(pool.filter(q=>q.model.colors.length===5))];
@@ -229,6 +346,8 @@ function thinkingDiagram(v){const svg=thinkingSvg('svg',{viewBox:v.zoom?(v.kind=
  return svg;}
 function thinkingCountGroup(n,key,removed=0){const group=element('span','thinking-token-row');turn.counted??=new Map();for(let i=0;i<n;i++){const crossed=i>=n-removed,id=`${key}-${i}`,button=element('button',`thinking-count-token${crossed?' removed':''}`);button.type='button';button.disabled=crossed;button.setAttribute('aria-label',crossed?'Hình đã bớt đi':'Chạm hình để đếm');const art=thinkingSvg('svg',{viewBox:'0 0 50 50','aria-hidden':'true'});art.append(thinkingShape({shape:'circle',color:crossed?'red':'blue'},25,25,19));if(crossed)art.append(thinkingSvg('path',{d:'M8 8 42 42M42 8 8 42',stroke:'#a44f42','stroke-width':4,'stroke-linecap':'round'}));button.append(art);const badge=element('span','count-badge');if(turn.counted.has(id)){badge.textContent=turn.counted.get(id);button.classList.add('counted');}button.append(badge);button.addEventListener('click',()=>{if(!turn.counted.has(id))turn.counted.set(id,turn.counted.size+1);const value=turn.counted.get(id);badge.textContent=value;button.classList.add('counted');saveTurnDraft();trackPlay(`Đếm hình ${value}`);playLines([thinkingCountLines[value-1]],0,button);});group.append(button);}return group;}
 function thinkingVisual(v,interactive=false){const box=element('span','thinking-visual');box.setAttribute('aria-hidden','true');if(!v)return box;
+ if(v.kind==='reflection-grid'||v.kind==='equal-groups'){box.append(extraThinkingDiagram(v));return box;}
+ if(['piece-target','piece-pair','cube-stack'].includes(v.kind))return worksheetVisual(v);
  if(['one-detail','accessory'].includes(v.kind))return oneDetailVisual(v);
  if(['number-story','story-count'].includes(v.kind))return numberStoryVisual(v);
  if(['order-row','swap-task','change-task','flag','robot'].includes(v.kind))return twoStepVisual(v);
@@ -239,9 +358,9 @@ function thinkingVisual(v,interactive=false){const box=element('span','thinking-
  if(v.kind==='chain'||v.kind==='equation'){box.classList.add('thinking-equation');const equation=element('span','thinking-equation-line');v.values.forEach((n,i)=>{if(i)equation.append(element('span','thinking-op',v.ops[i-1]));equation.append(n===null?element('span','thinking-question-mark','?'):thinkingVisual({kind:'number',n,large:true}));});if(v.kind==='chain')equation.append(element('span','thinking-op','='),element('span','thinking-question-mark','?'));box.append(equation);if(v.kind==='chain'&&interactive&&!v.grouped){box.removeAttribute('aria-hidden');const addition=v.ops[0]==='+';box.append(thinkingCountGroup(addition?v.total:v.values[0],'all',addition?0:v.values.slice(1).reduce((a,b)=>a+b,0)));}return box;}
  if(v.kind==='code'){box.classList.add('thinking-code');const legend=element('span','thinking-code-key');const shapes=['circle','square','triangle'];const codeShape=i=>{const art=thinkingVisual(shape(shapes[i],['red','blue','green'][i]));art.firstChild.setAttribute('viewBox','58 28 124 124');return art;};const codeDots=n=>{const art=thinkingVisual(tokens(n,'circle','purple'));art.firstChild.setAttribute('viewBox','40 20 160 160');return art;};v.values.forEach((n,i)=>{const item=element('span','thinking-key-item');item.append(codeShape(i),element('span','thinking-equals','='),codeDots(n));legend.append(item);});const expression=element('span','thinking-code-expression');v.terms.forEach((index,i)=>{if(i)expression.append(element('span','thinking-op',v.op==='+'?'+':'−'));expression.append(codeShape(index));});expression.append(element('span','thinking-op','='),element('span','thinking-question-mark','?'));box.append(legend,expression);}
  return box;}
-function renderThinkingSample(){const {question,finished}=turn;if(question.skill==='sudoku'){ui.sample.replaceChildren();const filled=finished?question.model.holes.length:question.model.holes.filter(i=>turn.sudokuFilled?.[i]!==undefined).length;const status=element('p','sudoku-fill-progress',`Đã điền ${filled}/${question.model.holes.length} ô`);status.setAttribute('role','status');ui.sample.append(status,element('p','sudoku-select-note',finished?'':turn.sudokuCell===null?'Con chọn một ô để điền hoặc sửa nhé.':'Con chọn hình cho ô đang viền xanh nhé.'),renderSudokuGrid(question.model,finished));ui.sample.hidden=false;ui['answer-reveal'].replaceChildren();ui['answer-reveal'].hidden=true;return;}ui.sample.replaceChildren();ui.sample.hidden=finished||!question.model;if(!ui.sample.hidden)ui.sample.append(thinkingVisual(question.model,true));const reveal=ui['answer-reveal'];reveal.replaceChildren();reveal.hidden=!finished;if(finished){const correct=question.options.find(o=>o.text===question.answer);reveal.append(question.skill==='one-detail'?oneDetailResult(question):thinkingVisual(correct.visual));}}
+function renderThinkingSample(){const {question,finished}=turn;if(question.skill==='sudoku'){ui.sample.replaceChildren();const filled=finished?question.model.holes.length:question.model.holes.filter(i=>turn.sudokuFilled?.[i]!==undefined).length;const status=element('p','sudoku-fill-progress',`Đã điền ${filled}/${question.model.holes.length} ô`);status.setAttribute('role','status');ui.sample.append(status,element('p','sudoku-select-note',finished?'':turn.sudokuCell===null?'Con chọn một ô để điền hoặc sửa nhé.':'Con chọn hình cho ô đang viền xanh nhé.'),renderSudokuGrid(question.model,finished));ui.sample.hidden=false;ui['answer-reveal'].replaceChildren();ui['answer-reveal'].hidden=true;return;}ui.sample.replaceChildren();ui.sample.hidden=finished||!question.model;if(!ui.sample.hidden)ui.sample.append(thinkingVisual(question.model,true));const reveal=ui['answer-reveal'];reveal.replaceChildren();reveal.hidden=!finished;if(finished){const correct=question.options.find(o=>o.text===question.answer);reveal.append(question.skill==='spatial-fit'?pieceFitResult(question):question.skill==='cube-count'?cubeStackVisual(question.model,true):question.skill==='one-detail'?oneDetailResult(question):thinkingVisual(correct.visual));}}
 function renderThinkingKeepsakes(){ui.keepsakes.hidden=false;ui.keepsakes.append(element('p','keepsake-caption','Những điều con vừa khám phá'));const bed=element('div','keepsake-bed');for(const q of lesson.questions.slice(0,3)){const button=element('button','keepsake thinking-keepsake');button.type='button';button.setAttribute('aria-label',q.success);button.append(thinkingVisual(q.options.find(o=>o.text===q.answer).visual));button.addEventListener('click',()=>playLines([q.success],0,button));bed.append(button);}ui.keepsakes.append(bed);}
-function thinkingLessonIcon(entry){if(entry.rhyme==='thinking-one-detail')return oneDetailVisual({kind:'accessory',object:'hat',color:'red',bow:true,dots:false});if(entry.rhyme==='thinking-observe'){const box=element('span','thinking-visual'),art=thinkingSvg('svg',{viewBox:'0 0 160 160','aria-hidden':'true'});art.append(thinkingSvg('circle',{cx:65,cy:60,r:40,fill:'#e1f2c8',stroke:'#638847','stroke-width':12}),thinkingSvg('path',{d:'M95 92 136 136',stroke:'#986b42','stroke-width':22,'stroke-linecap':'round'}));box.append(art);return box;}if(entry.rhyme==='thinking-logic')return thinkingVisual(rings(['green','red','blue']));if(entry.rhyme==='thinking-sudoku')return sudokuIcon();if(entry.rhyme==='thinking-top-view')return thinkingVisual(rings(['green','red','blue','yellow','purple']));if(entry.rhyme==='thinking-number-stories')return numberStoryVisual({kind:'story-count',item:'strawberry',count:3});if(entry.rhyme.startsWith('thinking-arithmetic'))return thinkingVisual({kind:'number',n:entry.rhyme.endsWith('-30')?20:3});return thinkingVisual(shape('star','yellow'));}
+function thinkingLessonIcon(entry){if(entry.rhyme==='thinking-mirror')return thinkingVisual(mirrorPool[0].model);if(entry.rhyme==='thinking-balance')return thinkingVisual(balancePool[0].model);if(entry.rhyme==='thinking-odd-detail')return thinkingVisual(spotDifferencePool[0].options[0].visual);if(entry.rhyme==='thinking-piece-fit'){const icon=element('span','thinking-visual');icon.append(pieceFitResult(pieceFitPool[0]).querySelector('svg'));return icon;}if(entry.rhyme==='thinking-cube-count'){const icon=element('span','thinking-visual');icon.append(cubeStackVisual({heights:[[2,2],[1,1]]}).querySelector('svg'));return icon;}if(entry.rhyme==='thinking-one-detail')return oneDetailVisual({kind:'accessory',object:'hat',color:'red',bow:true,dots:false});if(entry.rhyme==='thinking-observe'){const box=element('span','thinking-visual'),art=thinkingSvg('svg',{viewBox:'0 0 160 160','aria-hidden':'true'});art.append(thinkingSvg('circle',{cx:65,cy:60,r:40,fill:'#e1f2c8',stroke:'#638847','stroke-width':12}),thinkingSvg('path',{d:'M95 92 136 136',stroke:'#986b42','stroke-width':22,'stroke-linecap':'round'}));box.append(art);return box;}if(entry.rhyme==='thinking-logic')return thinkingVisual(rings(['green','red','blue']));if(entry.rhyme==='thinking-sudoku')return sudokuIcon();if(entry.rhyme==='thinking-top-view')return thinkingVisual(rings(['green','red','blue','yellow','purple']));if(entry.rhyme==='thinking-number-stories')return numberStoryVisual({kind:'story-count',item:'strawberry',count:3});if(entry.rhyme.startsWith('thinking-arithmetic'))return thinkingVisual({kind:'number',n:entry.rhyme.endsWith('-30')?20:3});return thinkingVisual(shape('star','yellow'));}
 
 function sudokuIcon(){const box=element('span','thinking-visual'),svg=thinkingSvg('svg',{viewBox:'0 0 130 130','aria-hidden':'true'});for(let i=0;i<25;i++){svg.append(thinkingSvg('rect',{x:3+(i%5)*25,y:3+Math.floor(i/5)*25,width:23,height:23,rx:4,fill:i%3?'#fff5db':'#8bc175',stroke:'#8a7653','stroke-width':1.5}));}box.append(svg);return box;}
 function ensureSudokuTurn(){const m=turn.question.model;turn.sudokuFilled??={};if(!m.holes.includes(turn.sudokuCell))turn.sudokuCell=null;}
@@ -330,4 +449,64 @@ function oneDetailResult(question){
  const row=element('span','one-detail-repair-row'),before=element('span','one-detail-repair-item'),after=element('span','one-detail-repair-item');
  before.append(thinkingVisual(chosen),element('span','','Con chọn'));after.append(thinkingVisual({kind:'accessory',object,...target}),element('span','','Đủ yêu cầu'));
  const arrow=element('span','one-detail-repair-arrow','→');arrow.setAttribute('aria-hidden','true');row.append(before,arrow,after);box.append(row);return box;
+}
+function polyominoSvg(cells,fill='#8dbfdb',placements=null){
+ const normalized=normalizePiece(cells),cols=Math.max(...normalized.map(c=>c[0]))+1,rows=Math.max(...normalized.map(c=>c[1]))+1;
+ const svg=thinkingSvg('svg',{viewBox:`-2 -2 ${cols*30+4} ${rows*30+4}`,'aria-hidden':'true'});
+ normalized.forEach(([x,y])=>{let color=fill;if(placements)color=placements[0].some(c=>c[0]===x&&c[1]===y)?'#e9c45e':'#75b9d3';svg.append(thinkingSvg('rect',{x:x*30,y:y*30,width:30,height:30,fill:color,stroke:'#7c755b','stroke-width':1.4}));});return svg;
+}
+function worksheetVisual(v){
+ if(v.kind==='cube-stack')return cubeStackVisual(v);
+ const box=element('span','thinking-visual worksheet-visual');
+ if(v.kind==='piece-target'){box.classList.add('piece-target');box.append(element('span','worksheet-caption','Hình cần ghép'),polyominoSvg(v.cells,'#f5f0df'),element('span','worksheet-note','Có thể xoay các mảnh'));}
+ else{box.classList.add('piece-pair');v.pieces.forEach((piece,i)=>{if(i)box.append(element('span','piece-plus','+'));const slot=element('span','piece-slot');const art=polyominoSvg(piece,i?'#e9c45e':'#75b9d3'),cells=normalizePiece(piece),cols=Math.max(...cells.map(c=>c[0]))+1,rows=Math.max(...cells.map(c=>c[1]))+1;art.setAttribute('viewBox',`${-(4-cols)*15-2} ${-(3-rows)*15-2} 124 94`);slot.append(art);box.append(slot);});}
+ return box;
+}
+function pieceFitResult(question){const visual=question.options.find(o=>o.text===question.answer).visual,placement=fitPieces(question.model.cells,visual.pieces),box=element('span','thinking-visual worksheet-visual piece-target');box.append(element('span','worksheet-caption','Hai mảnh vừa khít'),polyominoSvg(question.model.cells,'',placement));return box;}
+function cubeStackVisual(model,reveal=false){
+ const box=element('span','thinking-visual cube-stack'),svg=thinkingSvg('svg',{'aria-hidden':'true'}),h=model.heights;
+ const project=(x,y,z)=>[(x-y)*26,(x+y)*14-z*29],polygons=[],columns=[];
+ h.forEach((row,y)=>row.forEach((height,x)=>{if(height>0)columns.push({x,y,height});}));columns.sort((a,b)=>a.x+a.y-b.x-b.y||a.x-b.x);
+ let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+ const face=(points,fill)=>{const coords=points.map(([x,y,z])=>project(x,y,z));coords.forEach(([x,y])=>{minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y)});polygons.push(thinkingSvg('polygon',{points:coords.map(p=>p.join(',')).join(' '),fill,stroke:'#5b7d8c','stroke-width':1.2,'stroke-linejoin':'round'}));};
+ for(const {x,y,height}of columns)for(let z=0;z<height;z++){
+  if((h[y]?.[x+1]||0)<=z)face([[x+1,y,z],[x+1,y+1,z],[x+1,y+1,z+1],[x+1,y,z+1]],'#7eacc3');
+  if((h[y+1]?.[x]||0)<=z)face([[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]],'#a0c7da');
+  if(z===height-1)face([[x,y,z+1],[x+1,y,z+1],[x+1,y+1,z+1],[x,y+1,z+1]],'#d9eced');
+ }
+ svg.setAttribute('viewBox',`${minX-6} ${minY-7} ${maxX-minX+12} ${maxY-minY+14}`);svg.append(...polygons);
+ if(reveal)for(const {x,y,height}of columns){const [cx,cy]=project(x+.5,y+.5,height);svg.append(thinkingSvg('text',{x:cx,y:cy+4,'text-anchor':'middle','font-size':12,'font-weight':900,fill:'#385565'},height));}
+ box.append(svg);
+ if(reveal)box.append(element('span','worksheet-caption',columns.map(c=>c.height).join(' + ')+' = '+columns.reduce((n,c)=>n+c.height,0)));
+ else box.append(element('span','worksheet-note','Các cột xếp kín từ mặt đất lên'));
+ return box;
+}
+function renderWordJoinSample(){
+ const q=turn.question;ui.sample.replaceChildren();ui['answer-reveal'].replaceChildren();ui['answer-reveal'].hidden=true;ui.sample.hidden=false;
+ const box=element('span','word-join-model');box.append(artwork(q.model.picture));
+ const phrase=element('span','word-join-phrase');phrase.append(element('span','',q.model.prefix),element('span',turn.finished?'word-filled':'word-gap',turn.finished?q.answer:'…'));box.append(phrase);ui.sample.append(box);
+}
+function renderWordKeepsakes(){ui.keepsakes.hidden=false;ui.keepsakes.append(element('p','keepsake-caption','Chạm tranh để nghe lại tên nhé.'));const bed=element('div','keepsake-bed');for(const q of lesson.questions.slice(0,3)){const button=element('button','keepsake');button.type='button';button.setAttribute('aria-label',q.model.full);button.append(artwork(q.model.picture),element('span','keepsake-word',q.model.full));button.addEventListener('click',()=>playLines([q.model.full],0,button));bed.append(button);}ui.keepsakes.append(bed);}
+
+function extraThinkingDiagram(model){
+    if(model.kind==='reflection-grid'){
+        const svg=thinkingSvg('svg',{viewBox:model.mirror?'0 0 210 110':'0 0 110 110','aria-hidden':'true'});
+        for(const [y,row] of model.rows.entries())for(const [x,cell] of [...row].entries()){
+            const attrs={y:10+y*30,width:28,height:28,rx:4,stroke:'#779283'};
+            svg.append(thinkingSvg('rect',{...attrs,x:10+x*30,fill:cell==='#'?'#69aec8':'#fff8e6'}));
+            if(model.mirror)svg.append(thinkingSvg('rect',{...attrs,x:112+x*30,fill:'#fff8e6','stroke-dasharray':'3 3'}));
+        }
+        if(model.mirror)svg.append(thinkingSvg('line',{x1:105,x2:105,y1:3,y2:105,stroke:'#507955','stroke-width':3}));
+        return svg;
+    }
+    const svg=thinkingSvg('svg',{viewBox:'0 0 240 100','aria-hidden':'true'});
+    const dots=(count,start,color)=>{
+        for(let i=0;i<count;i++)svg.append(thinkingSvg('circle',{cx:start+(i%3)*13,cy:34+Math.floor(i/3)*15,r:5,fill:color,stroke:'#566455'}));
+    };
+    svg.append(thinkingSvg('rect',{x:4,y:14,width:100,height:71,rx:10,fill:'#eef4dc',stroke:'#9ab080'}),
+        thinkingSvg('rect',{x:136,y:14,width:100,height:71,rx:10,fill:'#eef4dc',stroke:'#9ab080'}));
+    model.groups.forEach((n,i)=>dots(n,model.groups.length===1?40:15+i*48,i?'#edbc63':'#72b7d1'));
+    dots(model.rightPart,147,'#72b7d1');
+    for(const [x,label] of [[120,'='],[189,'+'],[219,'?']])svg.append(thinkingSvg('text',{x,y:55,'text-anchor':'middle','font-size':20,'font-weight':900,fill:'#65472f'},label));
+    return svg;
 }

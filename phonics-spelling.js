@@ -1,5 +1,6 @@
 // Only played after a correct answer, never as a pre-answer clue.
 const spellingPlans={
+ ai:['a','i','ai'],tai:['a','i','ai','tờ','ai','tai'],chai:['a','i','ai','chờ','ai','chai'],
  an:['a','nờ','an'], am:['a','mờ','am'], en:['e','nờ','en'], at:['a','tờ','at'], on:['o','nờ','on'],
  'bàn':['a','nờ','an','bờ','an','ban','huyền','bàn'],
  'đàn':['a','nờ','an','đờ','an','đan','huyền','đàn'],

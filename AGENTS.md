@@ -2,7 +2,7 @@
 
 ## Hiện trạng áp dụng
 
-Game có10vần và11nhóm toán (110câu/bảng toán), tổng21level. Mỗi lượt vần5câu; toán3–6câu/bảng theo level. Quy tắc chính tại docs/MATH_STRUCTURE.md; lượt đang dở giữ độ dài cũ. Các mục bổ sung bên dưới ghi lại lịch sử; khi số lượng cũ khác nhau, dùng hiện trạng này và mục cập nhật mới nhất. ID/progress cũ phải giữ nguyên.
+Game có11vần,1bài ghép từ theo tranh và16nhóm toán (145câu/bảng toán), tổng28level. Mỗi lượt vần5câu; toán3–6câu/bảng theo level. Quy tắc chính tại docs/MATH_STRUCTURE.md; lượt đang dở giữ độ dài cũ. Các mục bổ sung bên dưới ghi lại lịch sử; khi số lượng cũ khác nhau, dùng hiện trạng này và mục cập nhật mới nhất. ID/progress cũ phải giữ nguyên.
 
 ## Tham khảo công cụ khi phù hợp với nhiệm vụ
 
@@ -168,3 +168,19 @@ Sau phản hồi người dùng, dạng memory giữ ID cũ nhưng đổi thành
 ## Micro sẵn sàng — 21/11/2026
 
 Không báo sẵn sàng chỉ từ onstart của dịch vụ. Chờ audiostart (hoặc soundstart/speechstart/interim nếu hãng thiếu sự kiện) mới đổi nút xanh và bắt đầu cửa sổ15giây; chờ mở mic tối đa20giây. Có trạng thái đã nhận tiếng nói/đợi kết quả, interim không chấm. Không đặt ngưỡng âm lượng hoặc confidence, không tự bật lại mic; lỗi/im lặng không tính sai. Không tăng gain giả hay mở thêm getUserMedia vì recognizer quản lý nguồn mic. Vẫn cần thử iPhone thật; QA dùng recognizer giả. Không sửa nhạc nền.
+
+
+## Vần thứ 11 — 22/11/2026
+
+Hiện hành: an/am/en/at/on/im/it/ut/uc/oc/ai, tổng11vần và22level. Vần ai có tai/chai, tranh ear/bottle; thêm cuối danh sách, không đổi ID/deck/progress cũ. Mỗi vần vẫn12ID (1retired,11active), lượt5câu và câu cuối read-word. Mẫu Bắc57/Nam55đoạn; spelling33kế hoạch/miền. ai dùng phoneme Bắc ˈaːj.; đánh vần tai=a i ai tờ ai tai, chai=a i ai chờ ai chai. Các số lượng10vần/21level/30spellplans phía dưới là lịch sử.
+
+Kiểm tra: validate-spelling11000deck, validate-thinking110câu toán, validate-app-shell; check-word-specific-spelling99câu; check-visible-pairs11vần; check-reading-question22từ dùng recognizer giả. .tools/check-eleventh-rhyme.cjs kiểm tra chạm level11, hết lượt/fallback đọc, reload, giữ tiến độ cũ và2layout. Hash tất cả mẫu/đánh vần cũ giữ nguyên; chưa nghe xác nhận giọng mới hoặc thử iPhone thật.
+
+
+## Ba dạng theo ảnh — 22/11/2026
+
+Thêm thinking-piece-fit (Ghép mảnh, Quan sát,7câu/4câu mỗi lượt), thinking-cube-count (Đếm khối, Số&tính,7câu/4câu mỗi lượt) và words-picture-join (Ghép từ, cuối bản đồ Học vần,8câu/5câu mỗi lượt). Không tính bài ghép từ thành vần thứ12. Giữ IDs/deck/hoa cũ; allLessons/reset bao gồm wordLessons. Tổng25level,124câu toán và8câu ghép từ riêng.
+
+Ghép mảnh: chỉ xoay, không lật; mỗi phương án cùng tổng diện tích; fitPieces kiểm tra vừa kín/không chồng; không hiện cách ghép trước đúng. Tests dùng thuật toán bitmask exact cover độc lập. Đếm khối: ma trận chiều cao, cột kín từ mặt đất, không có cột thấp bị giấu hoàn toàn phía sau cột cao; không hiện số cột hoặc tổng trước đúng. Ghép từ: đu đủ/kệ gỗ/hồ cá/lá cờ/cái bát/cái quạt/bông sen/con sóc; nghe tên tranh, chạm từ chấm ngay; không kéo nối hay nút xác nhận. Sai/nhờ Thỏ vẫn phải luyện độc lập.
+
+Giọng chung thinkingSpeech128đoạn/miền, gồm17đoạn mới cho3dạng và tên tranh. Giữ Trúc Ly/Thỏ Nam, không đổi audio cũ. QA mới: tests/validate-worksheet-activities.cjs, tests/check-worksheet-activities.cjs; math-paths13.000deck, map-labels104vị trí. Thuật toán/QA mô phỏng không thay thế quan sát trẻ hoặc kiểm tra iPhone thật.

@@ -277,3 +277,29 @@ body:has(.game[data-stage]:not([data-stage="garden"])) .lesson-navigation {displ
 }
 
 @media(max-height:360px){.farm-world .garden-map .thinking-node .farm-level-number{top:0;}}
+/* Worksheet families: large diagrams and one-tap choices on narrow screens. */
+.worksheet-visual{width:100%;height:auto;min-width:0;}
+.piece-target{flex-direction:column;gap:8px;max-width:280px;}
+.piece-target>svg{width:170px;height:130px;max-width:100%;}
+.worksheet-caption{font-size:.95rem;font-weight:900;color:#4e7041;line-height:1.4;text-align:center;}
+.worksheet-note{font-size:.8rem;font-weight:750;line-height:1.4;color:#75674f;text-align:center;}
+.piece-pair{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);gap:10px;align-items:center;max-width:270px;}
+.piece-slot{display:flex;justify-content:center;min-width:0;height:88px;}
+.piece-slot>svg{max-width:100%;width:auto;height:100%;}
+.piece-plus{font-size:1.4rem;font-weight:900;color:#7b6248;}
+.farm-world .game[data-skill="spatial-fit"] .choices{display:grid;grid-template-columns:1fr;gap:8px;max-width:410px;}
+.farm-world .game[data-skill="spatial-fit"] .thinking-choice{width:100%;height:auto;min-height:88px;padding:7px 14px;aspect-ratio:auto;}
+.farm-world .game[data-skill="spatial-fit"] .thinking-choice>.piece-pair{width:100%;height:88px;aspect-ratio:auto;max-width:270px;}
+.cube-stack{flex-direction:column;gap:10px;width:100%;max-width:330px;height:auto;}
+.cube-stack>svg{display:block;width:100%;height:230px;}
+.word-join-model{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;}
+.word-join-model>svg{width:170px;height:145px;}
+.word-join-phrase{display:flex;gap:12px;align-items:center;justify-content:center;font-size:2rem;font-weight:900;line-height:1.4;}
+.word-gap{display:inline-block;min-width:80px;border-bottom:3px dashed #aa9973;color:#938467;}
+.word-filled{color:#487b36;}
+.farm-world .game[data-type="word-complete"] .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:420px;width:100%;}
+.farm-world .game[data-type="word-complete"] .choice{width:100%;min-width:44px;min-height:68px;height:auto;aspect-ratio:auto;font-size:1.9rem;padding:8px;}
+@media(min-width:800px){.farm-world .game[data-skill="spatial-fit"] .choices{max-width:700px;grid-template-columns:repeat(3,minmax(0,1fr));}.farm-world .game[data-skill="spatial-fit"] .thinking-choice{min-height:125px;padding:14px 8px;}.piece-pair{gap:4px;}}
+@media(max-height:500px){.piece-target>svg{height:110px;}.cube-stack>svg{height:170px;}.word-join-model>svg{height:100px;}.piece-slot{height:54px;}.farm-world .game[data-skill="spatial-fit"] .thinking-choice{min-height:66px;}}
+
+.farm-world .game[data-skill="reflection"] #sample .thinking-visual,.farm-world .game[data-skill="equal-groups"] #sample .thinking-visual{width:min(100%,430px);height:170px;}

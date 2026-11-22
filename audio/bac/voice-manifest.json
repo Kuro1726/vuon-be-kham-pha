@@ -500,6 +500,33 @@
       "sha256": "077723ccd10ab17b6ef421480ba4428e3608be84d35d25643ed0d842b2a8ed6e",
       "synthetic": true,
       "phonemes": "sˈɔɜk."
+    },
+    {
+      "text": "ai",
+      "kind": "sample",
+      "file": "4424f79f.wav",
+      "seconds": 0.607,
+      "sha256": "0ab8d81da2e9ed815b192f23c7529c727cf3311d0886854ef3cde0a309d2242f",
+      "synthetic": true,
+      "phonemes": "ˈaːj."
+    },
+    {
+      "text": "tai",
+      "kind": "sample",
+      "file": "a3f73f9d.wav",
+      "seconds": 0.702,
+      "sha256": "fc27b23ac9010d459c0b458ad11733cbaf4c4120f5fd32bfaff0d770547b4499",
+      "synthetic": true,
+      "phonemes": "t̪ˈaːj."
+    },
+    {
+      "text": "chai",
+      "kind": "sample",
+      "file": "ad4c0afc.wav",
+      "seconds": 0.704,
+      "sha256": "e4481b26bff7f2a909748a0d0d8e7559a047b65c7a2de1eb7d0a907121463acf",
+      "synthetic": true,
+      "phonemes": "tʃˈaːj."
     }
   ],
   "speed": 0.9,

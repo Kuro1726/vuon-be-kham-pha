@@ -57,7 +57,8 @@ const itLesson = makeLesson('it','im',[{text:'vịt',picture:'duck'},{text:'mít
 const utLesson = makeLesson('ut','uc',[{text:'bút',picture:'pen'},{text:'nút',picture:'button'}],{text:'cua',picture:'crab'});
 const ucLesson = makeLesson('uc','ut',[{text:'cúc',picture:'daisy'},{text:'trúc',picture:'bamboo'}],{text:'nón',picture:'hat'});
 const ocLesson = makeLesson('oc','on',[{text:'cóc',picture:'toad'},{text:'sóc',picture:'squirrel'}],{text:'đàn',picture:'guitar'});
-const lessons = [anLesson,amLesson,enLesson,atLesson,onLesson,imLesson,itLesson,utLesson,ucLesson,ocLesson];
+const aiLesson = makeLesson('ai','an',[{text:'tai',picture:'ear'},{text:'chai',picture:'bottle'}],{text:'mèo',picture:'cat'});
+const lessons = [anLesson,amLesson,enLesson,atLesson,onLesson,imLesson,itLesson,utLesson,ucLesson,ocLesson,aiLesson];
 
 function chooseRound(entry, previous = []) {
     const choose = (items) => items[Math.floor(Math.random()*items.length)];

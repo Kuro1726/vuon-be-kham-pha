@@ -6,6 +6,48 @@
   "synthetic": true,
   "clips": [
     {
+      "text": "spell:ai",
+      "word": "ai",
+      "tokens": [
+        "a",
+        "i",
+        "ai"
+      ],
+      "file": "9818c683.wav",
+      "seconds": 2.099,
+      "sha256": "d506b5a62c3b321a9803c94adaaaf3a333ef3ef340f30eef39c84dc3ab756204"
+    },
+    {
+      "text": "spell:tai",
+      "word": "tai",
+      "tokens": [
+        "a",
+        "i",
+        "ai",
+        "tờ",
+        "ai",
+        "tai"
+      ],
+      "file": "675d5561.wav",
+      "seconds": 4.107,
+      "sha256": "305a5f5c6700a8284453270795219d7810b4bff8d3c867d1d3258a825558f16a"
+    },
+    {
+      "text": "spell:chai",
+      "word": "chai",
+      "tokens": [
+        "a",
+        "i",
+        "ai",
+        "chờ",
+        "ai",
+        "chai"
+      ],
+      "file": "157ef310.wav",
+      "seconds": 4.204,
+      "sha256": "fc626fc9ee174dcfbd67d38016c7e4181c587ada84f8be9a10d14a52a3451ca2"
+    },
+    {
       "text": "spell:an",
       "word": "an",
       "tokens": [
