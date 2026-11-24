@@ -60,14 +60,14 @@ function allLessons() { return [...lessons,...wordLessons,...thinkingLessons]; }
 let gardenPage = 0;
 try { const savedPage=Number(localStorage.getItem(gardenSubject === 'math' ? 'vuon-van:math-page' : 'vuon-van:garden-page')); if (Number.isInteger(savedPage) && savedPage >= 0) gardenPage=savedPage; } catch { /* Optional preference. */ }
 
-function roundSize(entry) { return entry.subject === 'math' ? (entry.roundSize??7) : 5; }
+function roundSize(entry) { return entry.subject === 'math' ? (entry.roundSize??7) : entry.subject === 'words' ? 5 : 7; }
 function runKey(entry) { return `vuon-van:round-v2:${entry.rhyme}`; }
 function readRun(entry) {
     let saved = sessionRuns.get(entry.rhyme);
     try { saved = JSON.parse(localStorage.getItem(runKey(entry)) ?? 'null') ?? saved; } catch { /* Optional storage. */ }
     const size=roundSize(entry);
     if (!saved || saved.version !== 2 || !Array.isArray(saved.ids) ||
-        !(entry.subject==='math'?[3,4,5,6,7]:[size]).includes(saved.ids.length) || new Set(saved.ids).size !== saved.ids.length ||
+        !(entry.subject==='math'?[3,4,5,6,7]:entry.subject==='words'?[5]:[5,7]).includes(saved.ids.length) || new Set(saved.ids).size !== saved.ids.length ||
         !Number.isInteger(saved.done) || saved.done < 0 || saved.done > saved.ids.length ||
         saved.ids.some(id => !entry.questionPool.some(q => q.id === id))) return null;
     return saved;
@@ -128,7 +128,7 @@ function lessonProgress(entry) {
         const saved = localStorage.getItem(progressKey(entry.rhyme));
         if (saved === null) return fallback;
         const count = Number(saved);
-        return Number.isInteger(count) && count >= 0 && count <= (entry.subject==='math'?7:5) ? count : fallback;
+        return Number.isInteger(count) && count >= 0 && count <= (entry.subject==='math'||entry.subject!=='words'?7:5) ? count : fallback;
     } catch {
         return fallback;
     }
@@ -153,8 +153,11 @@ function wasCompleted(rhyme) {
     try { if(localStorage.getItem(completionKey(rhyme))==='yes')return remember(); } catch {}
     const entry=allLessons().find(item=>item.rhyme===rhyme);if(!entry)return false;
     // Old terminal counts prove a past flower, even during a replay; shorter new goals do not.
-    if(lessonProgress(entry)===(entry.subject==='math'?7:5))return remember();
-    const run=readRun(entry);
+    const savedRun=readRun(entry);
+    // Phonics decks grew from 5 to 7: a raw count of 5 only proves an old flower when no longer deck is saved.
+    if(lessonProgress(entry)===(entry.subject==='math'?7:5)&&(entry.subject!=='phonics'&&entry.subject!=='rhyme'&&entry.subject!==undefined||!savedRun||savedRun.ids.length===5))return remember();
+    if(entry.subject!=='math'&&entry.subject!=='words'&&lessonProgress(entry)===7)return remember();
+    const run=savedRun;
     if(run&&run.done===run.ids.length)return remember();
     return false;
 }
@@ -291,7 +294,7 @@ function artwork(name, className = '') {
     if (className) svg.classList.add(className);
     svg.setAttribute('aria-hidden', 'true');
     const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-    use.setAttribute('href', `assets/garden-art.svg?v=worksheet-activities-1#${name}`);
+    use.setAttribute('href', `assets/garden-art.svg?v=four-rhymes-1#${name}`);
     svg.append(use);
     return svg;
 }

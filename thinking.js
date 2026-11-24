@@ -39,7 +39,7 @@ const logicPool=[
 ];
 function calc(id,left,op,right){const answer=op==='+'?left+right:left-right;return tq(id,op==='+'?'addition':'subtraction',op==='+'?'Gộp lại được mấy?':'Còn lại bao nhiêu?',op==='+'?'Con đếm hai nhóm rồi gộp lại. Tất cả có mấy hình nhỉ?':'Có vài hình bị gạch đi rồi. Con đếm xem còn lại mấy hình nhé.',{kind:op==='+'?'addition':'subtract',left,right},[answer,answer===1?2:answer-1,answer===1?3:answer+1].map(numeric),String(answer),op==='+'?'Con chạm vào từng hình để đếm, rồi đếm cả hai nhóm nhé.':'Con chỉ đếm những hình không bị gạch nhé.',op==='+'?'Đúng rồi! Con đã gộp hai nhóm lại.':'Đúng rồi! Con đã tìm được số hình còn lại.');}
 const arithmeticPool=[calc('add-2-1',2,'+',1),calc('add-3-1',3,'+',1),calc('add-2-2',2,'+',2),calc('add-3-2',3,'+',2),calc('sub-3-1',3,'-',1),calc('sub-4-1',4,'-',1),calc('sub-5-2',5,'-',2),calc('sub-3-2',3,'-',2)];
-function code(id,values,terms,op='+'){const total=terms.slice(1).reduce((a,i)=>op==='+'?a+values[i]:a-values[i],values[terms[0]]);return tq(id,'symbols',op==='+'?'Mật mã cộng hình':'Mật mã bớt hình',op==='+'?'Mỗi hình có số chấm riêng. Con cộng các hình ở dưới nhé.':'Mỗi hình có số chấm riêng. Con bớt theo các hình ở dưới nhé.',{kind:'code',values,terms,op},[total,Math.max(0,total-1),total+1].filter((n,i,a)=>a.indexOf(n)===i).map(numeric),String(total),'Con đếm chấm dưới từng hình, rồi tính theo dấu nhé.','Đúng rồi! Con đã giải được mật mã hình.');}
+function code(id,values,terms,op='+'){const ops=Array.isArray(op)?op:null,mainOp=ops?'-':op,total=terms.slice(1).reduce((a,idx,step)=>{const sym=ops?ops[step]:mainOp;return sym==='+'?a+values[idx]:a-values[idx];},values[terms[0]]);const prompt=mainOp==='+'?'Mỗi hình có số chấm riêng. Con cộng các hình ở dưới nhé.':'Mỗi hình có số chấm riêng. Con bớt theo các hình ở dưới nhé.';return tq(id,'symbols',mainOp==='+'?'Mật mã cộng hình':'Mật mã bớt hình',prompt,{kind:'code',values,terms,op:mainOp,...(ops?{ops}:{})},[total,Math.max(0,total-1),total+1].filter((n,i,a)=>a.indexOf(n)===i).map(numeric),String(total),'Con đếm chấm dưới từng hình, rồi tính theo dấu nhé.','Đúng rồi! Con đã giải được mật mã hình.');}
 const codePool=[code('code-1-2',[1,2],[0,1]),code('code-2-1',[2,1],[0,1]),code('code-2-3',[2,3],[0,1]),code('code-3-1',[3,1],[0,1],'-'),code('code-4-2',[4,2],[0,1],'-'),code('code-three-1',[1,2],[0,0,1]),code('code-three-2',[2,1],[0,1,0]),code('code-three-3',[3,2],[0,1,0])];
 // Challenge rounds retain old questions for saved decks and add worksheet-style reasoning.
 const challengePrompt='Con nhìn kỹ các hình rồi chọn đáp án còn thiếu nhé.';
@@ -69,7 +69,7 @@ logicPool.push(
  challenge(tq('position-three','position','Ba hình đứng thế nào?',challengePrompt,arrangement([placed('star','yellow',40,90),placed('circle','red',120,90),placed('triangle','green',200,90)]),[sceneOption('sao tròn tam giác',arrangement([placed('star','yellow',40,90),placed('circle','red',120,90),placed('triangle','green',200,90)])),sceneOption('tròn sao tam giác',arrangement([placed('circle','red',40,90),placed('star','yellow',120,90),placed('triangle','green',200,90)])),sceneOption('sao tam giác tròn',arrangement([placed('star','yellow',40,90),placed('triangle','green',120,90),placed('circle','red',200,90)]))],'sao tròn tam giác','Con nhìn vị trí của từng hình nhé.',challengeSuccess))
 );
 function chainQuestion(id,values,ops){const total=values.slice(1).reduce((n,v,i)=>ops[i]==='+'?n+v:n-v,values[0]);return challenge(tq(id,ops[0]==='+'?'addition':'subtraction','Tính từng bước','Con tính lần lượt từ trái sang phải nhé.',{kind:'chain',values,ops,total},[total,total-1,total+1].map(numeric),String(total),'Con đếm chấm dưới từng hình, rồi tính theo dấu nhé.',challengeSuccess));}
-function missingQuestion(id,values,ops,answer){return challenge(tq(id,'addition','Điền số còn thiếu','Con tìm số hình còn thiếu để phép tính đúng nhé.',{kind:'equation',values,ops},[answer,answer-1,answer+1].map(numeric),String(answer),'Con đếm chấm dưới từng hình, rồi tính theo dấu nhé.',challengeSuccess));}
+function missingQuestion(id,values,ops,answer){const sub=ops[0]==='−'||ops[0]==='-';return challenge(tq(id,sub?'subtraction':'addition','Điền số còn thiếu','Con tìm số hình còn thiếu để phép tính đúng nhé.',{kind:'equation',values,ops},[answer,Math.max(1,answer-1),answer+1].filter((n,i,a)=>a.indexOf(n)===i).map(numeric),String(answer),'Con đếm chấm dưới từng hình, rồi tính theo dấu nhé.',challengeSuccess));}
 arithmeticPool.push(
  chainQuestion('chain-add-321',[3,2,1],['+','+']),chainQuestion('chain-add-432',[4,3,2],['+','+']),
  missingQuestion('missing-add-4',[4,null,8],['+','='],4),missingQuestion('missing-add-3',[null,3,7],['+','='],4),
@@ -111,6 +111,27 @@ const codeAdvancedPool=[
  code('advanced-code-5',[9,3,2],[0,1,2],'-'),code('advanced-code-6',[8,2,3],[0,1,1],'-'),
  code('advanced-code-7',[7,4,2],[0,1,2],'-')
 ];
+const arithmetic100Pool=[
+ chainQuestion('100-add-24-15',[24,15],['+']),chainQuestion('100-add-37-26',[37,26],['+']),
+ chainQuestion('100-add-48-35',[48,35],['+']),chainQuestion('100-add-25-15-18',[25,15,18],['+','+']),
+ chainQuestion('100-sub-56-23',[56,23],['−']),chainQuestion('100-sub-64-18',[64,18],['−']),
+ chainQuestion('100-sub-80-25-15',[80,25,15],['−','−'])
+].map(q=>({...q,model:{...q.model,grouped:true}}));
+const missingNumbersPool=[
+ missingQuestion('missing-14-29',[14,null,29],['+','='],15),
+ missingQuestion('missing-18-35',[null,18,35],['+','='],17),
+ missingQuestion('missing-24-50',[24,null,50],['+','='],26),
+ missingQuestion('missing-19-45',[null,19,45],['+','='],26),
+ missingQuestion('missing-32-17',[32,null,17],['−','='],15),
+ missingQuestion('missing-45-19',[45,null,19],['−','='],26),
+ missingQuestion('missing-13-22',[null,13,22],['−','='],35)
+];
+const code20Pool=[
+ code('code20-add-1',[8,12,7],[0,1,2],'+'),code('code20-add-2',[14,9,11],[0,1,2],'+'),
+ code('code20-add-3',[13,6,15],[0,0,2],'+'),code('code20-add-4',[16,14,8],[1,0,2],'+'),
+ code('code20-mix-1',[15,12,8],[0,1,2],['+','-']),code('code20-mix-2',[18,9,14],[0,1,2],['-','+']),
+ code('code20-sub-1',[28,9,7],[0,1,2],'-')
+].map(challenge);
 // Two-step transformations: apply changes to object identities, not fixed positions.
 const twoStepNames={ball:'bóng',car:'ô tô',teddy:'gấu bông',rabbit:'thỏ',bear:'gấu',fox:'cáo'};
 function applySwaps(initial,swaps){const result=[...initial];for(const [a,b] of swaps){const x=result.indexOf(a),y=result.indexOf(b);[result[x],result[y]]=[result[y],result[x]];}return result;}
@@ -270,7 +291,7 @@ const mirrorPool = [
         'Ô nào gần gương thì ảnh của nó cũng gần gương, ở phía bên kia.',challengeSuccess);
 });
 
-const balancePool = [[4,1,1],[5,1,2],[6,2,1],[7,2,2],[8,3,2],[9,4,1],[9,2,3]]
+const balancePool = [[4,1,1],[5,1,2],[6,2,1],[7,2,2],[8,3,2],[9,4,1],[9,2,3],[11,5,4],[12,5,4]]
     .map(([total,leftPart,rightPart],index) => {
         const missing=total-rightPart;
         return tq('balance-'+index,'equal-groups','Hai bên bằng nhau',
@@ -279,6 +300,80 @@ const balancePool = [[4,1,1],[5,1,2],[6,2,1],[7,2,2],[8,3,2],[9,4,1],[9,2,3]]
             [missing,missing-1,missing+1].map(numeric),String(missing),
             'Con đếm cả bên trái, rồi đếm tiếp từ số chấm đã có ở bên phải.',challengeSuccess);
     });
+logicPool.push(
+ matrixChallenge('matrix-3step','Ô nào còn thiếu?',[tokens(1,'triangle','green'),tokens(3,'triangle','green'),tokens(2,'star','yellow'),null],[sceneOption('bốn sao',tokens(4,'star','yellow')),sceneOption('ba sao',tokens(3,'star','yellow')),sceneOption('hai sao',tokens(2,'star','yellow'))],'bốn sao'),
+ challenge(tq('pattern-abbc','pattern','Quy luật bốn hình',challengePrompt,{kind:'sequence',items:[circle,square,square,triangle,circle,square,square,null]},[sceneOption('tam giác',triangle),sceneOption('vuông',square),sceneOption('tròn',circle)],'tam giác','Con nhìn nhóm hình lặp lại nhé.',challengeSuccess))
+);
+numberStoryPool.push(
+ numberStory('strawberries-hard-1','two-changes','Dâu trên đĩa lớn','strawberry',12,4,5,0,'Có tất cả mười hai quả dâu. Bé ăn bốn quả, rồi mẹ thêm năm quả. Cuối cùng có mấy quả dâu?'),
+ numberStory('parking-hard-1','parking','Bãi xe buổi chiều','car',14,6,3,0,'Bãi có mười bốn xe. Sáu xe ra khỏi bãi, rồi ba xe mới vào. Cuối cùng bãi có mấy xe?')
+);
+twoStepPool.push(
+ swapTask('swap-toys-c',['ball','car','teddy'],[['ball','teddy'],['car','teddy']],'Ban đầu là bóng, ô tô, gấu bông. Đổi bóng với gấu bông, rồi đổi ô tô với gấu bông. Con chọn hàng cuối cùng nhé.'),
+ changeTask('robot-change-b','Robot đổi ba chi tiết',{kind:'robot',hat:'round',shirt:'red',bow:false},[{property:'hat',value:'square'},{property:'shirt',value:'green'},{property:'bow',value:true}],[{kind:'robot',hat:'square',shirt:'red',bow:true},{kind:'robot',hat:'round',shirt:'green',bow:true}],'Robot đổi mũ tròn sang mũ vuông, áo đỏ sang áo xanh lá và đeo thêm nơ. Con chọn robot sau khi thay nhé.')
+);
+
+const compareOpsPrompt='Con tính hai bên rồi chọn dấu lớn hơn, bé hơn hay bằng nhé.';
+const compareOpsHint='Con tính kết quả bên trái trước, rồi tính bên phải và so sánh nhé.';
+function evalExpr(expr){return expr.values.slice(1).reduce((n,v,i)=>expr.ops[i]==='+'?n+v:n-v,expr.values[0]);}
+const compareOpsPool=[
+ [[5,3],['+'],[9,2],['−']],
+ [[4,6],['+'],[15,5],['−']],
+ [[12,4],['−'],[5,5],['+']],
+ [[14,7],['+'],[25,6],['−']],
+ [[18,9],['+'],[30,3],['−']],
+ [[26,8],['−'],[12,9],['+']],
+ [[15,8,4],['+','+'],[32,7],['−']]
+].map(([lv,lo,rv,ro],index)=>{
+ const left={values:lv,ops:lo},right={values:rv,ops:ro},a=evalExpr(left),b=evalExpr(right);
+ const sign=a>b?'>':a<b?'<':'=';
+ return challenge(tq('compare-ops-'+index,'compare-ops','So sánh hai phép tính',compareOpsPrompt,{kind:'compare-ops',left,right},['<','=','>'].map(s=>sceneOption(s,{kind:'compare-sign',sign:s})),sign,compareOpsHint,challengeSuccess));
+});
+
+const patchPalette={r:'#ed7c79',b:'#67b7d7',y:'#f2ce69',g:'#8bc175',p:'#b19ada',t:'#59b9a8'};
+const patchNames={r:'đỏ',b:'xanh dương',y:'vàng',g:'xanh lá',p:'tím',t:'ngọc'};
+const patternPatchPrompt='Con nhìn quy luật màu của bảng rồi chọn mảnh ghép còn thiếu nhé.';
+const patternPatchHint='Con nhìn từng hàng và từng cột xung quanh ô hỏi chấm để tìm màu đúng nhé.';
+const patternPatchPool=[
+ {cols:7,rows:5,hole:{r:1,c:3,w:3,h:2},fn:(r,c)=>['b','p','r'][(r+c)%3]},
+ {cols:7,rows:5,hole:{r:2,c:3,w:3,h:2},fn:(r,c)=>['y','g','t'][(r+c)%3]},
+ {cols:7,rows:5,hole:{r:1,c:2,w:3,h:2},fn:(r,c)=>['r','y','p'][(r*2+c)%3]},
+ {cols:7,rows:5,hole:{r:2,c:2,w:3,h:2},fn:(r,c)=>['g','b','y','r'][(r+c)%4]},
+ {cols:7,rows:5,hole:{r:1,c:3,w:3,h:2},fn:(r,c)=>['p','t','y'][(c+r*2)%3]},
+ {cols:7,rows:5,hole:{r:2,c:3,w:3,h:2},fn:(r,c)=>['r','b','g','y'][(r*2+c)%4]},
+ {cols:7,rows:5,hole:{r:1,c:2,w:3,h:2},fn:(r,c)=>['t','p','r','b'][(r+c*3)%4]}
+].map((spec,index)=>{
+ const grid=Array.from({length:spec.rows},(_,r)=>Array.from({length:spec.cols},(_,c)=>spec.fn(r,c)));
+ const {r:hr,c:hc,w:hw,h:hh}=spec.hole;
+ const target=grid.slice(hr,hr+hh).map(row=>row.slice(hc,hc+hw));
+ const d1=target.map(row=>[row[1],row[2],row[0]]);
+ const d2=[...target].reverse();
+ const finalD2=JSON.stringify(d2)===JSON.stringify(target)||JSON.stringify(d2)===JSON.stringify(d1)?target.map(row=>[row[2],row[1],row[0]]):d2;
+ const label=rows=>rows.map(row=>row.map(c=>patchNames[c]).join(' ')).join(' / ');
+ const options=[target,d1,finalD2].map(rows=>sceneOption(label(rows),{kind:'patch-grid',rows}));
+ return challenge(tq('pattern-patch-'+index,'pattern-patch','Mảnh ghép hoa văn',patternPatchPrompt,{kind:'pattern-patch',rows:grid,hole:spec.hole},options,options[0].text,patternPatchHint,challengeSuccess));
+});
+
+const waterReflectionPrompt='Con tìm bóng phản chiếu đúng của hình mẫu ở dưới mặt nước nhé.';
+const waterReflectionHint='Bóng dưới nước bị lật ngược từ trên xuống dưới, nhưng bên trái và bên phải vẫn giữ nguyên nhé.';
+const waterObjectLabels={house:'Ngôi nhà',sailboat:'Thuyền buồm',bus:'Xe buýt',tulip:'Bông hoa',fox:'Chú cáo',bird:'Chú chim',flag:'Lá cờ'};
+const waterReflectionPool=['house','sailboat','bus','tulip','fox','bird','flag'].map((object,index)=>{
+ const variants=[[false,true,'Bóng lật dọc'],[true,true,'Bóng lật ngược cả hai chiều'],[false,false,'Hình đứng thẳng']];
+ const options=variants.map(([flipX,flipY,desc])=>sceneOption(`${waterObjectLabels[object]} - ${desc}`,{kind:'water-object',object,flipX,flipY}));
+ return challenge(tq('water-reflection-'+index,'water-reflection','Phản chiếu bóng dưới nước',waterReflectionPrompt,{kind:'water-reflection',object},options,options[0].text,waterReflectionHint,challengeSuccess));
+});
+
+const numberSeqPrompt='Con tìm quy luật tăng hoặc giảm của dãy số rồi chọn số còn thiếu nhé.';
+const numberSeqHint='Con xem hai số đứng cạnh nhau hơn kém nhau mấy đơn vị nhé.';
+const numberSequencePool=[
+ [[2,4,6,8,null],10],
+ [[5,10,15,20,null],25],
+ [[20,18,16,null,12],14],
+ [[3,6,9,12,null],15],
+ [[30,25,20,15,null],10],
+ [[1,2,4,7,null],11],
+ [[40,34,28,22,null],16]
+].map(([items,answer],index)=>challenge(tq('number-seq-'+index,'number-sequence','Dãy số quy luật',numberSeqPrompt,{kind:'number-sequence',items},[answer,answer-2,answer+2].map(numeric),String(answer),numberSeqHint,challengeSuccess)));
 
 const thinkingSections=[
  {id:'observe-shapes',label:'Quan sát',title:'Quan sát & hình',symbol:'◉'},
@@ -293,14 +388,21 @@ const thinkingLessons=[
  ['piece-fit','Ghép mảnh','Ghép kín hình mẫu',pieceFitPool,4,'observe-shapes'],
  ['odd-detail','Hình khác','Tìm hình khác biệt',spotDifferencePool,5,'observe-shapes'],
  ['mirror','Hình gương','Hình phản chiếu',mirrorPool,4,'observe-shapes'],
+ ['pattern-patch','Hoa văn','Mảnh ghép hoa văn',patternPatchPool,4,'observe-shapes'],
+ ['water-reflection','Bóng nước','Phản chiếu bóng dưới nước',waterReflectionPool,4,'observe-shapes'],
  ['arithmetic','Cộng trừ','Cộng trừ và số còn thiếu',arithmeticPool,6,'numbers'],
  ['number-stories','Chuyện số','Suy luận qua câu chuyện',numberStoryPool,4,'numbers'],
  ['cube-count','Đếm khối','Đếm khối lập phương',cubeCountPool,4,'numbers'],
  ['arithmetic-30','Dưới 30','Cộng trừ dưới 30',arithmetic30Pool,5,'numbers'],
  ['balance','Cân bằng','Hai bên bằng nhau',balancePool,4,'numbers'],
+ ['arithmetic-100','Dưới 100','Cộng trừ dưới 100',arithmetic100Pool,5,'numbers'],
+ ['missing-numbers','Tìm số ẩn','Tìm số còn thiếu',missingNumbersPool,5,'numbers'],
+ ['compare-ops','So sánh','So sánh hai phép tính',compareOpsPool,5,'numbers'],
  ['codes','Mật mã','Mật mã hình',codePool,5,'reasoning'],
  ['two-step','Hai bước','Thử thách hai bước',twoStepPool,4,'reasoning'],
  ['codes-advanced','Mật mã khó','Mật mã nâng cao',codeAdvancedPool,4,'reasoning'],
+ ['codes-20','Mật mã lớn','Mật mã phép tính lớn',code20Pool,4,'reasoning'],
+ ['number-sequence','Dãy số','Dãy số quy luật',numberSequencePool,5,'reasoning'],
  ['sudoku','Sudoku','Sudoku hình 5 × 5',sudokuPool,3,'reasoning']
 ].map(([id,mapLabel,title,pool,roundSize,section])=>({rhyme:`thinking-${id}`,subject:'math',mapLabel,title,roundSize,section,intro:thinkingIntro,complete:thinkingComplete,words:[],questionPool:pool,legacyQuestions:pool.slice(0,7),questions:pool.slice(0,roundSize)}));
 thinkingSpeech.add(thinkingHelp);
@@ -308,7 +410,9 @@ function chooseThinkingRound(entry,previous=[]){
  const size=entry.roundSize,pool=entry.questionPool,pick=items=>shuffled(items)[0];let chosen=[];
  if(['thinking-piece-fit','thinking-cube-count'].includes(entry.rhyme))return [pick(pool.slice(0,2)),pick(pool.slice(2,4)),pick(pool.slice(4,6)),pool[6]];
  if(entry.rhyme==='thinking-odd-detail')return [...shuffled(pool.slice(0,2)),...shuffled(pool.slice(2)).slice(0,3)];
- if(['thinking-mirror','thinking-balance'].includes(entry.rhyme))return [pick(pool.slice(0,2)),pick(pool.slice(2,4)),pick(pool.slice(4,6)),pool[6]];
+ if(entry.rhyme==='thinking-mirror')return [pick(pool.slice(0,2)),pick(pool.slice(2,4)),pick(pool.slice(4,6)),pool[6]];
+ if(entry.rhyme==='thinking-balance')return [pick(pool.slice(0,2)),pick(pool.slice(2,4)),pick(pool.slice(4,7)),pick(pool.slice(7))];
+ if(entry.rhyme==='thinking-compare-ops'){for(const s of ['<','=','>'])chosen.push(pick(pool.filter(q=>q.answer===s)));chosen.push(...shuffled(pool.filter(q=>!chosen.includes(q))).slice(0,size-chosen.length));}
  if(entry.rhyme==='thinking-one-detail')return shuffled(['hat','bag'].flatMap(object=>shuffled(pool.filter(q=>q.model.object===object)).slice(0,2)));
  if(entry.rhyme==='thinking-sudoku')return [pick(pool.filter(q=>q.model.holes.length===5)),pick(pool.filter(q=>[6,7].includes(q.model.holes.length))),pick(pool.filter(q=>q.model.holes.length>=8))];
  if(entry.rhyme==='thinking-top-view')return [pick(pool.filter(q=>q.model.colors.length===2)),pick(pool.filter(q=>q.model.colors.length===3)),pick(pool.filter(q=>q.model.colors.length===4)),...shuffled(pool.filter(q=>q.model.colors.length===5))];
@@ -319,7 +423,7 @@ function chooseThinkingRound(entry,previous=[]){
   for(const skills of [['matrix'],['pattern'],['position','size']])chosen.push(pick(available.filter(q=>skills.includes(q.skill))));
   chosen.push(...shuffled(available.filter(q=>!chosen.includes(q))).slice(0,size-chosen.length));
  }
- else if(entry.rhyme.startsWith('thinking-arithmetic')){const hard=pool.filter(q=>q.difficulty==='challenge'),available=hard.length>=size?hard:pool,adds=3;chosen=[...shuffled(available.filter(q=>q.skill==='addition')).slice(0,adds),...shuffled(available.filter(q=>q.skill==='subtraction')).slice(0,size-adds)];}
+ else if(entry.rhyme.startsWith('thinking-arithmetic')||entry.rhyme==='thinking-missing-numbers'){const hard=pool.filter(q=>q.difficulty==='challenge'),available=hard.length>=size?hard:pool,adds=3;chosen=[...shuffled(available.filter(q=>q.skill==='addition')).slice(0,adds),...shuffled(available.filter(q=>q.skill==='subtraction')).slice(0,size-adds)];}
  else if(entry.rhyme.startsWith('thinking-codes')){const adds=size===4?2:3;chosen=[...shuffled(pool.filter(q=>q.model.op==='+')).slice(0,adds),...shuffled(pool.filter(q=>q.model.op!=='+' )).slice(0,size-adds)];}
  else {const hard=pool.filter(q=>q.difficulty==='challenge');chosen=[...shuffled(hard).slice(0,Math.min(3,size)),...shuffled(pool.filter(q=>q.difficulty!=='challenge')).slice(0,Math.max(0,size-3))];if(chosen.length<size)chosen.push(...shuffled(pool.filter(q=>!chosen.includes(q))).slice(0,size-chosen.length));}
  chosen=shuffled(chosen);if(chosen.length>1&&chosen.every((q,i)=>q.id===previous[i]))[chosen[0],chosen[1]]=[chosen[1],chosen[0]];return chosen;
@@ -338,7 +442,7 @@ function thinkingDiagram(v){const svg=thinkingSvg('svg',{viewBox:v.zoom?(v.kind=
  if(v.kind==='ticket'){const fill=thinkingPalette[v.color];svg.append(v.cut?thinkingSvg('path',{d:'M45 20H165L195 50V160H45Z',fill,stroke:'#66705b','stroke-width':3}):thinkingSvg('rect',{x:45,y:20,width:150,height:140,rx:6,fill,stroke:'#66705b','stroke-width':3}));for(let i=0;i<v.dots;i++)svg.append(thinkingSvg('circle',{cx:120,cy:90+(i-(v.dots-1)/2)*40,r:12,fill:'#fffaf0'}));}
  if(v.kind==='arrangement')v.items.forEach(item=>svg.append(thinkingShape(item,item.x,item.y,25)));
  if(v.kind==='arrow')svg.append(thinkingSvg('path',{d:'M120 23 174 83H140V157H100V83H66Z',fill:thinkingPalette.blue,stroke:'#66705b','stroke-width':2,transform:`rotate(${v.angle} 120 90)`}));
- if(v.kind==='number'&&v.n>9){svg.append(thinkingSvg('text',{x:120,y:68,'text-anchor':'middle','font-size':v.large?80:60,'font-weight':900,fill:'#65472f'},v.n));const tens=Math.floor(v.n/10),ones=v.n%10;for(let t=0;t<tens;t++){const x=40+t*46;svg.append(thinkingSvg('rect',{x:x-15,y:89,width:30,height:76,rx:6,fill:'#e2efd5',stroke:'#7b9b5d'}));for(let d=0;d<10;d++)svg.append(thinkingShape({shape:'circle',color:'green'},x-6+(d%2)*12,97+Math.floor(d/2)*14,4));}for(let d=0;d<ones;d++)svg.append(thinkingShape({shape:'circle',color:'blue'},150+(d%3)*19,99+Math.floor(d/3)*24,6));return svg;}
+ if(v.kind==='number'&&v.n>9){svg.append(thinkingSvg('text',{x:120,y:68,'text-anchor':'middle','font-size':v.large?80:60,'font-weight':900,fill:'#65472f'},v.n));const tens=Math.floor(v.n/10),ones=v.n%10,compact=tens>2;for(let t=0;t<tens;t++){const x=compact?18+t*17:40+t*46,w=compact?13:30;svg.append(thinkingSvg('rect',{x:x-w/2,y:89,width:w,height:76,rx:compact?4:6,fill:'#e2efd5',stroke:'#7b9b5d'}));for(let d=0;d<10;d++)svg.append(thinkingShape({shape:'circle',color:'green'},x-(compact?3:6)+(d%2)*(compact?6:12),97+Math.floor(d/2)*14,compact?2.5:4));}for(let d=0;d<ones;d++)svg.append(thinkingShape({shape:'circle',color:'blue'},(compact?180:150)+(d%3)*(compact?16:19),99+Math.floor(d/3)*24,compact?5:6));return svg;}
  if(v.kind==='tokens'||v.kind==='number'){if(v.kind==='number')svg.append(thinkingSvg('text',{x:120,y:v.large?80:63,'text-anchor':'middle','font-size':v.large?96:50,'font-weight':900,fill:'#65472f'},v.n));for(let i=0;i<v.n;i++){const cols=Math.min(v.n,3),x=120+(i%cols-(cols-1)/2)*(v.kind==='number'?25:48),y=(v.kind==='number'?102:58)+Math.floor(i/cols)*(v.kind==='number'?23:48);svg.append(thinkingShape({shape:v.shape||'circle',color:v.color||'blue'},x,y,v.kind==='number'?8:17));}}
  if(v.kind==='tower'){v.colors.forEach((color,i)=>{const width=178-i*(v.colors.length>4?35:45);svg.append(thinkingSvg('rect',{x:120-width/2,y:139-i*25,width,height:25,rx:9,fill:thinkingPalette[color],stroke:'#71805a','stroke-width':2}));svg.append(thinkingSvg('ellipse',{cx:120,cy:139-i*25,rx:width/2,ry:13,fill:thinkingPalette[color],stroke:'#71805a','stroke-width':2}));});}
  if(v.kind==='rings')v.colors.forEach((color,i)=>svg.append(thinkingSvg('circle',{cx:120,cy:90,r:75-i*(65/v.colors.length),fill:thinkingPalette[color],stroke:'#fff5db','stroke-width':3})));
@@ -347,6 +451,10 @@ function thinkingDiagram(v){const svg=thinkingSvg('svg',{viewBox:v.zoom?(v.kind=
 function thinkingCountGroup(n,key,removed=0){const group=element('span','thinking-token-row');turn.counted??=new Map();for(let i=0;i<n;i++){const crossed=i>=n-removed,id=`${key}-${i}`,button=element('button',`thinking-count-token${crossed?' removed':''}`);button.type='button';button.disabled=crossed;button.setAttribute('aria-label',crossed?'Hình đã bớt đi':'Chạm hình để đếm');const art=thinkingSvg('svg',{viewBox:'0 0 50 50','aria-hidden':'true'});art.append(thinkingShape({shape:'circle',color:crossed?'red':'blue'},25,25,19));if(crossed)art.append(thinkingSvg('path',{d:'M8 8 42 42M42 8 8 42',stroke:'#a44f42','stroke-width':4,'stroke-linecap':'round'}));button.append(art);const badge=element('span','count-badge');if(turn.counted.has(id)){badge.textContent=turn.counted.get(id);button.classList.add('counted');}button.append(badge);button.addEventListener('click',()=>{if(!turn.counted.has(id))turn.counted.set(id,turn.counted.size+1);const value=turn.counted.get(id);badge.textContent=value;button.classList.add('counted');saveTurnDraft();trackPlay(`Đếm hình ${value}`);playLines([thinkingCountLines[value-1]],0,button);});group.append(button);}return group;}
 function thinkingVisual(v,interactive=false){const box=element('span','thinking-visual');box.setAttribute('aria-hidden','true');if(!v)return box;
  if(v.kind==='reflection-grid'||v.kind==='equal-groups'){box.append(extraThinkingDiagram(v));return box;}
+ if(['compare-ops','compare-sign'].includes(v.kind))return compareOpsVisual(v);
+ if(['pattern-patch','patch-grid'].includes(v.kind))return patternPatchVisual(v);
+ if(['water-reflection','water-object'].includes(v.kind))return waterReflectionVisual(v);
+ if(v.kind==='number-sequence')return numberSequenceVisual(v);
  if(['piece-target','piece-pair','cube-stack'].includes(v.kind))return worksheetVisual(v);
  if(['one-detail','accessory'].includes(v.kind))return oneDetailVisual(v);
  if(['number-story','story-count'].includes(v.kind))return numberStoryVisual(v);
@@ -356,11 +464,17 @@ function thinkingVisual(v,interactive=false){const box=element('span','thinking-
  if(v.kind==='matrix'||v.kind==='sequence'){box.classList.add(v.kind==='matrix'?'thinking-matrix':'thinking-sequence');if(v.kind==='sequence'&&v.items.length>4)box.classList.add('thinking-sequence-long');for(const cell of v.cells||v.items){const slot=element('span','thinking-cell');if(cell)slot.append(thinkingVisual(cell));else slot.append(element('span','thinking-question-mark','?'));box.append(slot);}return box;}
  if(v.kind==='addition'||v.kind==='subtract'){box.classList.add('thinking-operation');if(interactive){box.removeAttribute('aria-hidden');if(v.kind==='addition')box.append(thinkingCountGroup(v.left,'left'),element('span','thinking-op','+'),thinkingCountGroup(v.right,'right'));else box.append(thinkingCountGroup(v.left,'all',v.right));}else{box.append(thinkingVisual(tokens(v.left)),element('span','thinking-op',v.kind==='addition'?'+':'−'),thinkingVisual(tokens(v.right,'circle','red')));}return box;}
  if(v.kind==='chain'||v.kind==='equation'){box.classList.add('thinking-equation');const equation=element('span','thinking-equation-line');v.values.forEach((n,i)=>{if(i)equation.append(element('span','thinking-op',v.ops[i-1]));equation.append(n===null?element('span','thinking-question-mark','?'):thinkingVisual({kind:'number',n,large:true}));});if(v.kind==='chain')equation.append(element('span','thinking-op','='),element('span','thinking-question-mark','?'));box.append(equation);if(v.kind==='chain'&&interactive&&!v.grouped){box.removeAttribute('aria-hidden');const addition=v.ops[0]==='+';box.append(thinkingCountGroup(addition?v.total:v.values[0],'all',addition?0:v.values.slice(1).reduce((a,b)=>a+b,0)));}return box;}
- if(v.kind==='code'){box.classList.add('thinking-code');const legend=element('span','thinking-code-key');const shapes=['circle','square','triangle'];const codeShape=i=>{const art=thinkingVisual(shape(shapes[i],['red','blue','green'][i]));art.firstChild.setAttribute('viewBox','58 28 124 124');return art;};const codeDots=n=>{const art=thinkingVisual(tokens(n,'circle','purple'));art.firstChild.setAttribute('viewBox','40 20 160 160');return art;};v.values.forEach((n,i)=>{const item=element('span','thinking-key-item');item.append(codeShape(i),element('span','thinking-equals','='),codeDots(n));legend.append(item);});const expression=element('span','thinking-code-expression');v.terms.forEach((index,i)=>{if(i)expression.append(element('span','thinking-op',v.op==='+'?'+':'−'));expression.append(codeShape(index));});expression.append(element('span','thinking-op','='),element('span','thinking-question-mark','?'));box.append(legend,expression);}
+ if(v.kind==='code'){box.classList.add('thinking-code');const legend=element('span','thinking-code-key');const shapes=['circle','square','triangle'];const codeShape=i=>{const art=thinkingVisual(shape(shapes[i],['red','blue','green'][i]));art.firstChild.setAttribute('viewBox','58 28 124 124');return art;};const codeDots=n=>{if(n>9)return thinkingVisual({kind:'number',n,large:true});const art=thinkingVisual(tokens(n,'circle','purple'));art.firstChild.setAttribute('viewBox','40 20 160 160');return art;};v.values.forEach((n,i)=>{const item=element('span','thinking-key-item');item.append(codeShape(i),element('span','thinking-equals','='),codeDots(n));legend.append(item);});const expression=element('span','thinking-code-expression');v.terms.forEach((index,i)=>{if(i){const sym=v.ops?v.ops[i-1]:v.op;expression.append(element('span','thinking-op',sym==='+'?'+':'−'));}expression.append(codeShape(index));});expression.append(element('span','thinking-op','='),element('span','thinking-question-mark','?'));box.append(legend,expression);}
  return box;}
 function renderThinkingSample(){const {question,finished}=turn;if(question.skill==='sudoku'){ui.sample.replaceChildren();const filled=finished?question.model.holes.length:question.model.holes.filter(i=>turn.sudokuFilled?.[i]!==undefined).length;const status=element('p','sudoku-fill-progress',`Đã điền ${filled}/${question.model.holes.length} ô`);status.setAttribute('role','status');ui.sample.append(status,element('p','sudoku-select-note',finished?'':turn.sudokuCell===null?'Con chọn một ô để điền hoặc sửa nhé.':'Con chọn hình cho ô đang viền xanh nhé.'),renderSudokuGrid(question.model,finished));ui.sample.hidden=false;ui['answer-reveal'].replaceChildren();ui['answer-reveal'].hidden=true;return;}ui.sample.replaceChildren();ui.sample.hidden=finished||!question.model;if(!ui.sample.hidden)ui.sample.append(thinkingVisual(question.model,true));const reveal=ui['answer-reveal'];reveal.replaceChildren();reveal.hidden=!finished;if(finished){const correct=question.options.find(o=>o.text===question.answer);reveal.append(question.skill==='spatial-fit'?pieceFitResult(question):question.skill==='cube-count'?cubeStackVisual(question.model,true):question.skill==='one-detail'?oneDetailResult(question):thinkingVisual(correct.visual));}}
 function renderThinkingKeepsakes(){ui.keepsakes.hidden=false;ui.keepsakes.append(element('p','keepsake-caption','Những điều con vừa khám phá'));const bed=element('div','keepsake-bed');for(const q of lesson.questions.slice(0,3)){const button=element('button','keepsake thinking-keepsake');button.type='button';button.setAttribute('aria-label',q.success);button.append(thinkingVisual(q.options.find(o=>o.text===q.answer).visual));button.addEventListener('click',()=>playLines([q.success],0,button));bed.append(button);}ui.keepsakes.append(bed);}
-function thinkingLessonIcon(entry){if(entry.rhyme==='thinking-mirror')return thinkingVisual(mirrorPool[0].model);if(entry.rhyme==='thinking-balance')return thinkingVisual(balancePool[0].model);if(entry.rhyme==='thinking-odd-detail')return thinkingVisual(spotDifferencePool[0].options[0].visual);if(entry.rhyme==='thinking-piece-fit'){const icon=element('span','thinking-visual');icon.append(pieceFitResult(pieceFitPool[0]).querySelector('svg'));return icon;}if(entry.rhyme==='thinking-cube-count'){const icon=element('span','thinking-visual');icon.append(cubeStackVisual({heights:[[2,2],[1,1]]}).querySelector('svg'));return icon;}if(entry.rhyme==='thinking-one-detail')return oneDetailVisual({kind:'accessory',object:'hat',color:'red',bow:true,dots:false});if(entry.rhyme==='thinking-observe'){const box=element('span','thinking-visual'),art=thinkingSvg('svg',{viewBox:'0 0 160 160','aria-hidden':'true'});art.append(thinkingSvg('circle',{cx:65,cy:60,r:40,fill:'#e1f2c8',stroke:'#638847','stroke-width':12}),thinkingSvg('path',{d:'M95 92 136 136',stroke:'#986b42','stroke-width':22,'stroke-linecap':'round'}));box.append(art);return box;}if(entry.rhyme==='thinking-logic')return thinkingVisual(rings(['green','red','blue']));if(entry.rhyme==='thinking-sudoku')return sudokuIcon();if(entry.rhyme==='thinking-top-view')return thinkingVisual(rings(['green','red','blue','yellow','purple']));if(entry.rhyme==='thinking-number-stories')return numberStoryVisual({kind:'story-count',item:'strawberry',count:3});if(entry.rhyme.startsWith('thinking-arithmetic'))return thinkingVisual({kind:'number',n:entry.rhyme.endsWith('-30')?20:3});return thinkingVisual(shape('star','yellow'));}
+function thinkingLessonIcon(entry){if(entry.rhyme==='thinking-mirror')return thinkingVisual(mirrorPool[0].model);if(entry.rhyme==='thinking-balance')return thinkingVisual(balancePool[0].model);if(entry.rhyme==='thinking-odd-detail')return thinkingVisual(spotDifferencePool[0].options[0].visual);if(entry.rhyme==='thinking-piece-fit'){const icon=element('span','thinking-visual');icon.append(pieceFitResult(pieceFitPool[0]).querySelector('svg'));return icon;}if(entry.rhyme==='thinking-cube-count'){const icon=element('span','thinking-visual');icon.append(cubeStackVisual({heights:[[2,2],[1,1]]}).querySelector('svg'));return icon;}if(entry.rhyme==='thinking-one-detail')return oneDetailVisual({kind:'accessory',object:'hat',color:'red',bow:true,dots:false});if(entry.rhyme==='thinking-observe'){const box=element('span','thinking-visual'),art=thinkingSvg('svg',{viewBox:'0 0 160 160','aria-hidden':'true'});art.append(thinkingSvg('circle',{cx:65,cy:60,r:40,fill:'#e1f2c8',stroke:'#638847','stroke-width':12}),thinkingSvg('path',{d:'M95 92 136 136',stroke:'#986b42','stroke-width':22,'stroke-linecap':'round'}));box.append(art);return box;}if(entry.rhyme==='thinking-logic')return thinkingVisual(rings(['green','red','blue']));if(entry.rhyme==='thinking-sudoku')return sudokuIcon();if(entry.rhyme==='thinking-top-view')return thinkingVisual(rings(['green','red','blue','yellow','purple']));if(entry.rhyme==='thinking-number-stories')return numberStoryVisual({kind:'story-count',item:'strawberry',count:3});if(entry.rhyme==='thinking-missing-numbers'){const box=element('span','thinking-visual'),art=thinkingSvg('svg',{viewBox:'0 0 160 160','aria-hidden':'true'});art.append(thinkingSvg('rect',{x:25,y:25,width:110,height:110,rx:22,fill:'#e2efd5',stroke:'#638847','stroke-width':10}),thinkingSvg('text',{x:80,y:107,'text-anchor':'middle','font-size':80,'font-weight':900,fill:'#65472f'},'?'));box.append(art);return box;}
+if(entry.rhyme==='thinking-codes-20')return thinkingVisual(shape('diamond','purple'));
+if(entry.rhyme==='thinking-pattern-patch')return patternPatchVisual({kind:'patch-grid',rows:[['b','p','r'],['y','g','t']]});
+if(entry.rhyme==='thinking-water-reflection')return waterReflectionVisual({kind:'water-reflection',object:'sailboat'});
+if(entry.rhyme==='thinking-compare-ops')return compareOpsVisual({kind:'compare-sign',sign:'≷'});
+if(entry.rhyme==='thinking-number-sequence')return thinkingVisual({kind:'number',n:24});
+if(entry.rhyme.startsWith('thinking-arithmetic'))return thinkingVisual({kind:'number',n:entry.rhyme.endsWith('-100')?50:entry.rhyme.endsWith('-30')?20:3});return thinkingVisual(shape('star','yellow'));}
 
 function sudokuIcon(){const box=element('span','thinking-visual'),svg=thinkingSvg('svg',{viewBox:'0 0 130 130','aria-hidden':'true'});for(let i=0;i<25;i++){svg.append(thinkingSvg('rect',{x:3+(i%5)*25,y:3+Math.floor(i/5)*25,width:23,height:23,rx:4,fill:i%3?'#fff5db':'#8bc175',stroke:'#8a7653','stroke-width':1.5}));}box.append(svg);return box;}
 function ensureSudokuTurn(){const m=turn.question.model;turn.sudokuFilled??={};if(!m.holes.includes(turn.sudokuCell))turn.sudokuCell=null;}
@@ -501,7 +615,8 @@ function extraThinkingDiagram(model){
     }
     const svg=thinkingSvg('svg',{viewBox:'0 0 240 100','aria-hidden':'true'});
     const dots=(count,start,color)=>{
-        for(let i=0;i<count;i++)svg.append(thinkingSvg('circle',{cx:start+(i%3)*13,cy:34+Math.floor(i/3)*15,r:5,fill:color,stroke:'#566455'}));
+        const cols=count>9?4:3,stepX=count>9?11:13,r=count>9?4.2:5;
+        for(let i=0;i<count;i++)svg.append(thinkingSvg('circle',{cx:start+(i%cols)*stepX,cy:32+Math.floor(i/cols)*14,r,fill:color,stroke:'#566455'}));
     };
     svg.append(thinkingSvg('rect',{x:4,y:14,width:100,height:71,rx:10,fill:'#eef4dc',stroke:'#9ab080'}),
         thinkingSvg('rect',{x:136,y:14,width:100,height:71,rx:10,fill:'#eef4dc',stroke:'#9ab080'}));
@@ -509,4 +624,123 @@ function extraThinkingDiagram(model){
     dots(model.rightPart,147,'#72b7d1');
     for(const [x,label] of [[120,'='],[189,'+'],[219,'?']])svg.append(thinkingSvg('text',{x,y:55,'text-anchor':'middle','font-size':20,'font-weight':900,fill:'#65472f'},label));
     return svg;
+}
+
+function compareOpsVisual(v){
+ const box=element('span','thinking-visual compare-ops-visual');
+ if(v.kind==='compare-sign'){box.classList.add('compare-sign-box');box.append(element('span','compare-sign-text',v.sign));return box;}
+ const side=expr=>{
+  const wrap=element('span','compare-side');
+  expr.values.forEach((n,i)=>{if(i)wrap.append(element('span','thinking-op',expr.ops[i-1]));wrap.append(element('span','compare-num',String(n)));});
+  return wrap;
+ };
+ box.append(side(v.left),element('span','compare-hole','?'),side(v.right));
+ return box;
+}
+
+function patternPatchVisual(v){
+ const box=element('span','thinking-visual pattern-patch-visual');
+ const rows=v.rows,cols=rows[0].length,cell=28,pad=4,w=cols*cell+pad*2,h=rows.length*cell+pad*2;
+ const svg=thinkingSvg('svg',{viewBox:`0 0 ${w} ${h}`,'aria-hidden':'true'});
+ for(let r=0;r<rows.length;r++)for(let c=0;c<cols;c++){
+  const inHole=v.hole&&r>=v.hole.r&&r<v.hole.r+v.hole.h&&c>=v.hole.c&&c<v.hole.c+v.hole.w;
+  svg.append(thinkingSvg('rect',{x:pad+c*cell,y:pad+r*cell,width:cell,height:cell,fill:inHole?'#fffaf0':'#f7f4e8',stroke:'#9aa38e','stroke-width':1}));
+  if(!inHole)svg.append(thinkingSvg('circle',{cx:pad+c*cell+cell/2,cy:pad+r*cell+cell/2,r:9.5,fill:patchPalette[rows[r][c]],stroke:'#655a4a','stroke-width':1.2}));
+ }
+ if(v.hole){
+  const {r:hr,c:hc,w:hw,h:hh}=v.hole;
+  svg.append(thinkingSvg('rect',{x:pad+hc*cell,y:pad+hr*cell,width:hw*cell,height:hh*cell,fill:'#fffdf5',stroke:'#5d6e4c','stroke-width':2.2}));
+  svg.append(thinkingSvg('text',{x:pad+(hc+hw/2)*cell,y:pad+(hr+hh/2)*cell+10,'text-anchor':'middle','font-size':28,'font-weight':900,fill:'#9d5248'},'?'));
+ }
+ box.append(svg);
+ return box;
+}
+
+function waterObjectGroup(object){
+ const g=thinkingSvg('g',{});
+ if(object==='house'){
+  g.append(
+   thinkingSvg('rect',{x:42,y:28,width:14,height:26,rx:2,fill:'#d68964',stroke:'#7c533c','stroke-width':2.5}),
+   thinkingSvg('rect',{x:34,y:58,width:92,height:64,rx:4,fill:'#f5dcb2',stroke:'#8c694a','stroke-width':2.5}),
+   thinkingSvg('polygon',{points:'24,62 80,22 136,62',fill:'#e27a5b',stroke:'#7c533c','stroke-width':2.5,'stroke-linejoin':'round'}),
+   thinkingSvg('rect',{x:86,y:78,width:24,height:44,rx:3,fill:'#7db79f',stroke:'#4c7a67','stroke-width':2.5}),
+   thinkingSvg('rect',{x:46,y:76,width:24,height:22,rx:3,fill:'#9cd8ed',stroke:'#4c7a67','stroke-width':2.5})
+  );
+ }else if(object==='sailboat'){
+  g.append(
+   thinkingSvg('path',{d:'M78 18v72',stroke:'#8c694a','stroke-width':5,'stroke-linecap':'round'}),
+   thinkingSvg('polygon',{points:'76,24 34,84 76,84',fill:'#ed7c79',stroke:'#7c533c','stroke-width':2.2,'stroke-linejoin':'round'}),
+   thinkingSvg('polygon',{points:'80,32 126,84 80,84',fill:'#64b8a6',stroke:'#447b6e','stroke-width':2.2,'stroke-linejoin':'round'}),
+   thinkingSvg('path',{d:'M24 90h112l-18 28H42Z',fill:'#e6b36a',stroke:'#7c533c','stroke-width':2.5,'stroke-linejoin':'round'})
+  );
+ }else if(object==='bus'){
+  g.append(
+   thinkingSvg('path',{d:'M24 44h86l18 22v36H24Z',fill:'#f2ce69',stroke:'#7c6538','stroke-width':2.5,'stroke-linejoin':'round'}),
+   thinkingSvg('rect',{x:34,y:54,width:20,height:18,rx:3,fill:'#9cd8ed',stroke:'#557a91','stroke-width':2}),
+   thinkingSvg('rect',{x:60,y:54,width:20,height:18,rx:3,fill:'#9cd8ed',stroke:'#557a91','stroke-width':2}),
+   thinkingSvg('polygon',{points:'86,54 106,54 118,72 86,72',fill:'#9cd8ed',stroke:'#557a91','stroke-width':2}),
+   thinkingSvg('circle',{cx:48,cy:106,r:13,fill:'#52595e',stroke:'#2f3538','stroke-width':2.5}),
+   thinkingSvg('circle',{cx:106,cy:106,r:13,fill:'#52595e',stroke:'#2f3538','stroke-width':2.5})
+  );
+ }else if(object==='tulip'){
+  g.append(
+   thinkingSvg('path',{d:'M80 48v42',stroke:'#699f54','stroke-width':6,'stroke-linecap':'round'}),
+   thinkingSvg('path',{d:'M80 78q28-18 34 2-18 14-34-2Z',fill:'#8bc175',stroke:'#537c42','stroke-width':2}),
+   thinkingSvg('path',{d:'M56 88h48l-8 32H64Z',fill:'#d68055',stroke:'#7c4b32','stroke-width':2.5,'stroke-linejoin':'round'}),
+   thinkingSvg('path',{d:'M62 24c0 18 8 30 18 30s18-12 18-30l-9 9-9-11-9 11Z',fill:'#ed7c79',stroke:'#8c4b49','stroke-width':2.5,'stroke-linejoin':'round'})
+  );
+ }else if(object==='fox'){
+  g.append(
+   thinkingSvg('path',{d:'M54 106q-34-4-24-38 4 20 22 14',fill:'#e8965a',stroke:'#8c5530','stroke-width':2.5}),
+   thinkingSvg('path',{d:'M58 64l-8 44h48l-8-44Z',fill:'#e8965a',stroke:'#8c5530','stroke-width':2.5,'stroke-linejoin':'round'}),
+   thinkingSvg('polygon',{points:'56,28 62,10 74,26',fill:'#e8965a',stroke:'#8c5530','stroke-width':2.2}),
+   thinkingSvg('polygon',{points:'94,28 100,10 108,28',fill:'#e8965a',stroke:'#8c5530','stroke-width':2.2}),
+   thinkingSvg('ellipse',{cx:84,cy:42,rx:26,ry:20,fill:'#f2a66b',stroke:'#8c5530','stroke-width':2.5}),
+   thinkingSvg('circle',{cx:95,cy:38,r:3,fill:'#4a382b'}),
+   thinkingSvg('circle',{cx:110,cy:44,r:4,fill:'#4a382b'})
+  );
+ }else if(object==='bird'){
+  g.append(
+   thinkingSvg('polygon',{points:'44,68 20,56 30,82',fill:'#67b7d7',stroke:'#44758a','stroke-width':2.5}),
+   thinkingSvg('ellipse',{cx:74,cy:72,rx:30,ry:22,fill:'#67b7d7',stroke:'#44758a','stroke-width':2.5}),
+   thinkingSvg('circle',{cx:98,cy:48,r:17,fill:'#8cd0eb',stroke:'#44758a','stroke-width':2.5}),
+   thinkingSvg('polygon',{points:'113,46 132,52 113,57',fill:'#f2ce69',stroke:'#9a7c38','stroke-width':2}),
+   thinkingSvg('circle',{cx:103,cy:45,r:3,fill:'#3b4954'}),
+   thinkingSvg('path',{d:'M66 94l-4 18M84 94l4 18',stroke:'#9a7c38','stroke-width':3.5,'stroke-linecap':'round'})
+  );
+ }else{
+  g.append(
+   thinkingSvg('path',{d:'M42 20v98',stroke:'#8c694a','stroke-width':6,'stroke-linecap':'round'}),
+   thinkingSvg('circle',{cx:42,cy:18,r:6,fill:'#f2ce69',stroke:'#8c694a','stroke-width':2}),
+   thinkingSvg('path',{d:'M46 24q32-8 76 4v50q-36-10-76 0Z',fill:'#ed7c79',stroke:'#8c4b49','stroke-width':2.5}),
+   thinkingSvg('circle',{cx:76,cy:48,r:11,fill:'#f2ce69'})
+  );
+ }
+ return g;
+}
+
+function waterReflectionVisual(v){
+ const box=element('span','thinking-visual water-reflection-visual');
+ const svg=thinkingSvg('svg',{viewBox:'0 0 160 135','aria-hidden':'true'});
+ const g=waterObjectGroup(v.object);
+ if(v.kind==='water-reflection'){
+  svg.append(g);
+  svg.append(thinkingSvg('path',{d:'M10 124q20-5 40 0t40 0 40 0 20 0',fill:'none',stroke:'#4e9ec4','stroke-width':4,'stroke-linecap':'round'}));
+ }else{
+  svg.append(thinkingSvg('path',{d:'M10 10q20-4 40 0t40 0 40 0 20 0',fill:'none',stroke:'#72b7d4','stroke-width':3,'stroke-linecap':'round','stroke-dasharray':'5 4'}));
+  const sx=v.flipX?-1:1,sy=v.flipY?-1:1;
+  g.setAttribute('transform',`translate(${v.flipX?160:0},${v.flipY?138:10}) scale(${sx},${sy})`);
+  svg.append(g);
+ }
+ box.append(svg);
+ return box;
+}
+
+function numberSequenceVisual(v){
+ const box=element('span','thinking-visual number-sequence-visual');
+ v.items.forEach((n,i)=>{
+  if(i)box.append(element('span','seq-arrow','→'));
+  box.append(element('span',`seq-node${n===null?' seq-missing':''}`,n===null?'?':String(n)));
+ });
+ return box;
 }

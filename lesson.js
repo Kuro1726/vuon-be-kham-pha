@@ -58,24 +58,30 @@ const utLesson = makeLesson('ut','uc',[{text:'bút',picture:'pen'},{text:'nút',
 const ucLesson = makeLesson('uc','ut',[{text:'cúc',picture:'daisy'},{text:'trúc',picture:'bamboo'}],{text:'nón',picture:'hat'});
 const ocLesson = makeLesson('oc','on',[{text:'cóc',picture:'toad'},{text:'sóc',picture:'squirrel'}],{text:'đàn',picture:'guitar'});
 const aiLesson = makeLesson('ai','an',[{text:'tai',picture:'ear'},{text:'chai',picture:'bottle'}],{text:'mèo',picture:'cat'});
-const lessons = [anLesson,amLesson,enLesson,atLesson,onLesson,imLesson,itLesson,utLesson,ucLesson,ocLesson,aiLesson];
+const aoLesson = makeLesson('ao','ai',[{text:'táo',picture:'apple'},{text:'cáo',picture:'seat-fox'}],{text:'mèo',picture:'cat'});
+const oiLesson = makeLesson('oi','on',[{text:'voi',picture:'elephant'},{text:'còi',picture:'whistle'}],{text:'cua',picture:'crab'});
+const uaLesson = makeLesson('ua','ut',[{text:'cua',picture:'crab'},{text:'rùa',picture:'turtle'}],{text:'vịt',picture:'duck'});
+const emLesson = makeLesson('em','en',[{text:'kem',picture:'icecream'},{text:'tem',picture:'stamp'}],{text:'bút',picture:'pen'});
+const lessons = [anLesson,amLesson,enLesson,atLesson,onLesson,imLesson,itLesson,utLesson,ucLesson,ocLesson,aiLesson,aoLesson,oiLesson,uaLesson,emLesson];
 
 function chooseRound(entry, previous = []) {
     const choose = (items) => items[Math.floor(Math.random()*items.length)];
     const pool=entry.questionPool.filter(q=>!q.retired);
     const picks=[];
     const add=(types)=>{const options=pool.filter(q=>types.includes(q.type)&&!picks.includes(q)&&!picks.some(p=>p.type===q.type));if(options.length)picks.push(choose(options));};
-    // Two quick, distinct actions teach the controls before multi-step tasks.
+    // Seven short, varied actions: controls first, then two different picture words, then reading.
     add(['match']);
     add(['word-picture']);
     add(['sort','water']);
-    add(['missing','build','memory','pair']);
+    add(['missing','build']);
+    add(['memory','pair']);
+    const secondPicture=pool.filter(q=>q.type==='word-picture'&&!picks.includes(q));
+    if(secondPicture.length)picks.push(choose(secondPicture));
     const reading=pool.filter(q=>q.type==='read-word');
-    const newWord=reading.filter(q=>!picks.some(p=>p.answerSpeech===q.answer));
-    picks.push(choose(newWord.length?newWord:reading));
-    if(previous.length===5&&picks.every((q,i)=>q.id===previous[i])) {
-        const alternative=pool.find(q=>!picks.includes(q)&&q.type==='read-word');
-        if(alternative)picks[4]=alternative;
+    picks.push(choose(reading));
+    if(previous.length===picks.length&&picks.every((q,i)=>q.id===previous[i])) {
+        const alternative=reading.find(q=>!picks.includes(q));
+        if(alternative)picks[picks.length-1]=alternative;
     }
     return picks;
 }

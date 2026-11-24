@@ -527,6 +527,105 @@
       "sha256": "e4481b26bff7f2a909748a0d0d8e7559a047b65c7a2de1eb7d0a907121463acf",
       "synthetic": true,
       "phonemes": "tʃˈaːj."
+    },
+    {
+      "text": "ao",
+      "kind": "sample",
+      "file": "4224f479.wav",
+      "seconds": 0.803,
+      "sha256": "19b7ac81e4cbace88da61567408b9e5bdcb9e8d17a8c9f5fdb786506040661b2",
+      "synthetic": true,
+      "phonemes": "ˈaːw."
+    },
+    {
+      "text": "táo",
+      "kind": "sample",
+      "file": "9cba01ab.wav",
+      "seconds": 0.515,
+      "sha256": "1605ca9df1fbfbc5c094661a4e8b90e1dcd6f6b16bbba6815f617ef536d94841",
+      "synthetic": true,
+      "phonemes": "t̪ˈaːɜw."
+    },
+    {
+      "text": "cáo",
+      "kind": "sample",
+      "file": "f0b16c52.wav",
+      "seconds": 0.612,
+      "sha256": "cca8a31fba77e7da358996ebda9ded2f3c65b930fa10f12bae4b074fb1fb0243",
+      "synthetic": true,
+      "phonemes": "kˈaːɜw."
+    },
+    {
+      "text": "oi",
+      "kind": "sample",
+      "file": "68343ad5.wav",
+      "seconds": 0.704,
+      "sha256": "13017fd7af01eea6107d073166495db1d4f7430adbbb4c7be17758e45f0f775b",
+      "synthetic": true,
+      "phonemes": "ˈɔj."
+    },
+    {
+      "text": "voi",
+      "kind": "sample",
+      "file": "95217be1.wav",
+      "seconds": 0.697,
+      "sha256": "934138bef18aaebeda57a40c01617740acf8fb31a9e8c1118563c5ab9de0e56b",
+      "synthetic": true,
+      "phonemes": "vˈɔj."
+    },
+    {
+      "text": "còi",
+      "kind": "sample",
+      "file": "ea8204ab.wav",
+      "seconds": 0.523,
+      "sha256": "e4fce2ea622200c8cc6ad69d9ad4353262ef57b12e42e5f7e163bde34f2ebd83",
+      "synthetic": true,
+      "phonemes": "kˈɔ2j."
+    },
+    {
+      "text": "ua",
+      "kind": "sample",
+      "file": "544325e3.wav",
+      "seconds": 0.525,
+      "sha256": "cc220f75e17b21718a8f48eee013d98d66356aa1f159019fd511cd6175acab24",
+      "synthetic": true,
+      "phonemes": "ˈuɜ."
+    },
+    {
+      "text": "rùa",
+      "kind": "sample",
+      "file": "2728907f.wav",
+      "seconds": 0.609,
+      "sha256": "22c98ce67e6e1bb5c5ec89787472eed1a24d2b52ca112c286999bda15aafc78f",
+      "synthetic": true,
+      "phonemes": "ɹˈuə2."
+    },
+    {
+      "text": "em",
+      "kind": "sample",
+      "file": "401a63f7.wav",
+      "seconds": 0.611,
+      "sha256": "5e1029900bb9bebf64283ee60ae99fb03923e5dd228346beb69ef98b491cb805",
+      "synthetic": true,
+      "phonemes": "ˈɛm."
+    },
+    {
+      "text": "kem",
+      "kind": "sample",
+      "file": "7415db50.wav",
+      "seconds": 0.518,
+      "sha256": "bde55da83518bfe947973756ee12198468c2385791f05c9eb3b7cedc37990559",
+      "synthetic": true,
+      "phonemes": "kˈɛm."
+    },
+    {
+      "text": "tem",
+      "kind": "sample",
+      "file": "c001f90d.wav",
+      "seconds": 0.696,
+      "sha256": "53e5c802165eaf2b5b1aa50e8478b6bba8d672c80f85127a4f2469c6da195fbd",
+      "synthetic": true,
+      "phonemes": "t̪ˈɛm."
     }
   ],
   "speed": 0.9,

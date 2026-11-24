@@ -44,7 +44,7 @@ body:has(.game[data-stage="garden"]) .subject-switch {display:flex;}
 .thinking-keepsake .thinking-visual {width:100px;height:100px;}
 .farm-world .garden-map .thinking-node .plant-sign {font-size:.97rem;min-width:94px;}
 .farm-world .garden-map .thinking-node::before {background-position:100% 100%;}
-.farm-world .garden-map .thinking-node.is-complete::before {background-position:50% 100%;}
+.farm-world .garden-map .thinking-node.is-complete::before {background-position:100% 100%;}
 .farm-world .garden-map .thinking-node-picture {position:absolute;top:23px;left:50%;transform:translateX(-50%);width:70px;height:70px;z-index:1;}
 @media(max-width:700px){
  .subject-switch {top:80px;max-width:calc(100% - 24px);padding:4px;}
@@ -303,3 +303,19 @@ body:has(.game[data-stage]:not([data-stage="garden"])) .lesson-navigation {displ
 @media(max-height:500px){.piece-target>svg{height:110px;}.cube-stack>svg{height:170px;}.word-join-model>svg{height:100px;}.piece-slot{height:54px;}.farm-world .game[data-skill="spatial-fit"] .thinking-choice{min-height:66px;}}
 
 .farm-world .game[data-skill="reflection"] #sample .thinking-visual,.farm-world .game[data-skill="equal-groups"] #sample .thinking-visual{width:min(100%,430px);height:170px;}
+
+/* Compare expressions, pattern patch, water reflection, and number sequence. */
+.compare-ops-visual{width:100%;height:auto;gap:10px;padding:10px 6px;flex-wrap:wrap;}
+.compare-side{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:2px solid #c9ba92;border-radius:14px;background:#fffaf0;}
+.compare-num{font-size:1.7rem;font-weight:950;color:#65472f;}
+.compare-hole{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border:2px dashed #9d6a3f;border-radius:12px;background:#fff3d7;font-size:1.6rem;font-weight:950;color:#9d6a3f;}
+.compare-sign-box{width:100%;height:100%;}
+.compare-sign-text{font-size:3rem;font-weight:950;color:#526e3c;line-height:1;}
+.farm-world .game[data-skill="pattern-patch"] #sample .pattern-patch-visual{width:min(100%,300px);height:auto;aspect-ratio:7/5;}
+.farm-world .game[data-skill="pattern-patch"] .thinking-choice{min-height:100px;padding:8px;}
+.water-reflection-visual{width:170px;height:150px;}
+.number-sequence-visual{width:100%;height:auto;gap:6px;flex-wrap:wrap;padding:8px 4px;}
+.seq-node{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 10px;border:2px solid #9ab080;border-radius:14px;background:#eef4dc;font-size:1.35rem;font-weight:950;color:#4f6b36;}
+.seq-missing{border-style:dashed;border-color:#9d6a3f;background:#fff3d7;color:#9d6a3f;}
+.seq-arrow{font-size:1.15rem;font-weight:900;color:#8a7653;}
+@media(max-width:700px){.compare-num{font-size:1.35rem;}.compare-side{padding:6px 10px;}.seq-node{min-width:38px;height:38px;font-size:1.15rem;}}

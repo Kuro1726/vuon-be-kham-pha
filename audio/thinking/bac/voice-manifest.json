@@ -10,6 +10,12 @@
       "sha256": "814923a1416d4f22ccdee7c685c1e12a54674a4bd1e486e75ff3fd2c9dda7532"
     },
     {
+      "text": "Ban đầu là bóng, ô tô, gấu bông. Đổi bóng với gấu bông, rồi đổi ô tô với gấu bông. Con chọn hàng cuối cùng nhé.",
+      "file": "e50db013.wav",
+      "seconds": 5.946,
+      "sha256": "39280a3dbc3bd008b713fbcdcd0849f18d938d9e44b05f83368d90eef9eb78cb"
+    },
+    {
       "text": "Ban đầu là bóng, ô tô, gấu bông. Đổi bóng với ô tô, rồi đổi ô tô với gấu bông. Con chọn hàng cuối cùng nhé.",
       "file": "619bff3b.wav",
       "seconds": 6.129,
@@ -28,10 +34,22 @@
       "sha256": "7076bdb6ef47e36e244801a6f81e2af702ecc555e82a3ebb9a06dc2ec72e87c2"
     },
     {
+      "text": "Bãi có mười bốn xe. Sáu xe ra khỏi bãi, rồi ba xe mới vào. Cuối cùng bãi có mấy xe?",
+      "file": "c5afa694.wav",
+      "seconds": 5.229,
+      "sha256": "caf719b3ff255789beaf954eab930d7003ac134fd5ed9c0046d51e9e2f32ef3b"
+    },
+    {
       "text": "Bãi có năm xe. Một xe ra khỏi bãi, rồi hai xe mới vào. Cuối cùng bãi có mấy xe?",
       "file": "57b52bf8.wav",
       "seconds": 5.049,
       "sha256": "d6702e87c6633d1663459086151e33adfc1024f697be3e6bbb683bdfc54788f6"
+    },
+    {
+      "text": "Bóng dưới nước bị lật ngược từ trên xuống dưới, nhưng bên trái và bên phải vẫn giữ nguyên nhé.",
+      "file": "7efad3eb.wav",
+      "seconds": 4.706,
+      "sha256": "dc129cfebed3c6259c50621d53fd35c920aa79a2abd970505ed25d70823484c9"
     },
     {
       "text": "Bóng lăn ra khỏi mép bàn thì sẽ rơi xuống nhé.",
@@ -196,6 +214,12 @@
       "sha256": "97d08e4cba80d00f5ee67eeda679aadc7e76f49d73308c7f63180d29cf00b22e"
     },
     {
+      "text": "Con nhìn quy luật màu của bảng rồi chọn mảnh ghép còn thiếu nhé.",
+      "file": "92f48f68.wav",
+      "seconds": 2.918,
+      "sha256": "0788971d75706feb7eb3297fb22fb2337857cc97c0d6353ced9ed654d1045d70"
+    },
+    {
       "text": "Con nhìn tháp từ trên xuống. Hình tròn nào đúng nhỉ?",
       "file": "df746a55.wav",
       "seconds": 2.829,
@@ -218,6 +242,12 @@
       "file": "21480d6a.wav",
       "seconds": 1.943,
       "sha256": "fd0e39bbcf72897dbe28618174b6d1fddfc966aa04f2f6eb8896136019544e11"
+    },
+    {
+      "text": "Con nhìn từng hàng và từng cột xung quanh ô hỏi chấm để tìm màu đúng nhé.",
+      "file": "7bf3c766.wav",
+      "seconds": 3.637,
+      "sha256": "bb59459db2fe81e93a442947e1965d61b695972aee13e7a8174c9629f401371c"
     },
     {
       "text": "Con nhìn vị trí của từng hình nhé.",
@@ -248,6 +278,12 @@
       "file": "cb35790b.wav",
       "seconds": 1.95,
       "sha256": "ff215e62f81dc9935959e6cb2fd8384d9d172b98fbd4cc49a3ebed468b31d01f"
+    },
+    {
+      "text": "Con tìm bóng phản chiếu đúng của hình mẫu ở dưới mặt nước nhé.",
+      "file": "1645f50d.wav",
+      "seconds": 3.013,
+      "sha256": "e653b1089710bc5a168c70ef81862c501f010267cdd817fc31ea517194cd2421"
     },
     {
       "text": "Con tìm bạn không đội mũ vàng và cũng không đeo ba lô vàng nhé.",
@@ -316,6 +352,12 @@
       "sha256": "323f8d965b394af40155d65f1cbb8e92a0e0ab3f39dc61265d4809bf212c18e1"
     },
     {
+      "text": "Con tìm quy luật tăng hoặc giảm của dãy số rồi chọn số còn thiếu nhé.",
+      "file": "d8742fd0.wav",
+      "seconds": 3.9,
+      "sha256": "923fce47f1257c53f3e9d6420fd748b1fba3ec40f2664c36f81a40ba356b5b05"
+    },
+    {
       "text": "Con tìm số hình còn thiếu để phép tính đúng nhé.",
       "file": "6188d173.wav",
       "seconds": 2.56,
@@ -328,10 +370,28 @@
       "sha256": "009363a1e831342715ca80d6a222425d4a7de0df97b127392771690512d308e0"
     },
     {
+      "text": "Con tính hai bên rồi chọn dấu lớn hơn, bé hơn hay bằng nhé.",
+      "file": "b2a6dff9.wav",
+      "seconds": 3.362,
+      "sha256": "d9c1e49c926d3708c14e7aba186d2e3019d58f631a68852227058be84beb29e1"
+    },
+    {
+      "text": "Con tính kết quả bên trái trước, rồi tính bên phải và so sánh nhé.",
+      "file": "1a6c4a77.wav",
+      "seconds": 3.633,
+      "sha256": "5784726b1467d5ffd699600d1adeb3eedcee9c72691a8dc9d372914799b3d404"
+    },
+    {
       "text": "Con tính lần lượt từ trái sang phải nhé.",
       "file": "8321b3fb.wav",
       "seconds": 2.042,
       "sha256": "b8bbdb38d4be022be7e347b21db2ce59f35fdf204e135724a7d1661555067e62"
+    },
+    {
+      "text": "Con xem hai số đứng cạnh nhau hơn kém nhau mấy đơn vị nhé.",
+      "file": "55ffb559.wav",
+      "seconds": 3.005,
+      "sha256": "d23d9e3e82f45eb81f14a3a98f60a65fef12d35051c13763a9b9a913e5bf1255"
     },
     {
       "text": "Con đếm chấm dưới từng hình, rồi tính theo dấu nhé.",
@@ -410,6 +470,12 @@
       "file": "eee5d560.wav",
       "seconds": 5.767,
       "sha256": "e99e303841c196fb189a286a92244a89567c55f36a761944686460f392a556c5"
+    },
+    {
+      "text": "Có tất cả mười hai quả dâu. Bé ăn bốn quả, rồi mẹ thêm năm quả. Cuối cùng có mấy quả dâu?",
+      "file": "ebce49a6.wav",
+      "seconds": 5.229,
+      "sha256": "ce4fe056b3e8869566e9867ee7c261a03ac904e59dd12518b2059ab88cf3bee0"
     },
     {
       "text": "Có tất cả năm quả bóng, không quả nào bị mang đi. Con thấy hai quả phía trước. Có mấy quả bị che?",
@@ -536,6 +602,12 @@
       "file": "b382c3d.wav",
       "seconds": 3.9,
       "sha256": "6e0556a844854a7224ab44a68968b71d9facaad0174d78754bea841041ff7350"
+    },
+    {
+      "text": "Robot đổi mũ tròn sang mũ vuông, áo đỏ sang áo xanh lá và đeo thêm nơ. Con chọn robot sau khi thay nhé.",
+      "file": "464046d.wav",
+      "seconds": 5.937,
+      "sha256": "90a7626375a988650419e52a8b72ab0b75a7bd118dcaa704a9160f4dd14ef47b"
     },
     {
       "text": "Robot đổi mũ tròn thành mũ vuông và đeo thêm nơ. Áo xanh giữ nguyên. Con chọn robot sau khi thay nhé.",

@@ -503,6 +503,105 @@
       "sha256": "1d12d6519246ce4bca6057f6111ba97c5c8ba4df090d5f281c1e427e87979b78",
       "synthetic": true,
       "spoken_text": "chai."
+    },
+    {
+      "text": "ao",
+      "kind": "sample",
+      "file": "4224f479.wav",
+      "seconds": 0.657,
+      "sha256": "cf154202d521b260bf71bff385c153e021f54c3f138dbb2b5f183a4b0aa1e2f2",
+      "synthetic": true,
+      "spoken_text": "ao."
+    },
+    {
+      "text": "táo",
+      "kind": "sample",
+      "file": "9cba01ab.wav",
+      "seconds": 0.657,
+      "sha256": "176eba71f0d7d0d39e384707ab98139fda7f15db50facff0a484f1e0a4e3a41b",
+      "synthetic": true,
+      "spoken_text": "táo."
+    },
+    {
+      "text": "cáo",
+      "kind": "sample",
+      "file": "f0b16c52.wav",
+      "seconds": 0.657,
+      "sha256": "08d5127cfcbfb322786a2e805d56e62c5765e62c9a26327f533e749f9b0f1bd3",
+      "synthetic": true,
+      "spoken_text": "cáo."
+    },
+    {
+      "text": "oi",
+      "kind": "sample",
+      "file": "68343ad5.wav",
+      "seconds": 0.666,
+      "sha256": "32b34933236f1a6fd3989f44754065d5480c29de9992ddcdd8e8b63402b05ee8",
+      "synthetic": true,
+      "spoken_text": "oi."
+    },
+    {
+      "text": "voi",
+      "kind": "sample",
+      "file": "95217be1.wav",
+      "seconds": 2.019,
+      "sha256": "46c1320e25c57c1eccd0fc42ece3e6f9b6fedcf3a661ac320e957834fe52e68c",
+      "synthetic": true,
+      "spoken_text": "voi."
+    },
+    {
+      "text": "còi",
+      "kind": "sample",
+      "file": "ea8204ab.wav",
+      "seconds": 0.657,
+      "sha256": "e13a5ad7e6e764a70e73f55314242808a5a9e95ad419d0ba128d3cd0bbab6b30",
+      "synthetic": true,
+      "spoken_text": "còi."
+    },
+    {
+      "text": "ua",
+      "kind": "sample",
+      "file": "544325e3.wav",
+      "seconds": 0.651,
+      "sha256": "e382d9d85d1cd8214708447aea527f0900fc672e521fc966a05a82d9fea4dfdb",
+      "synthetic": true,
+      "spoken_text": "ua."
+    },
+    {
+      "text": "rùa",
+      "kind": "sample",
+      "file": "2728907f.wav",
+      "seconds": 0.65,
+      "sha256": "c1c40d65be87b21eef4c1c1a2ae3c214ead08b5dd4d6682896e1fd5126add05a",
+      "synthetic": true,
+      "spoken_text": "rùa."
+    },
+    {
+      "text": "em",
+      "kind": "sample",
+      "file": "401a63f7.wav",
+      "seconds": 0.651,
+      "sha256": "14e4800e382aacb25a20ccf5d2d3d9c51ee6276e8784b0fc17ca21f3b54ac205",
+      "synthetic": true,
+      "spoken_text": "em."
+    },
+    {
+      "text": "kem",
+      "kind": "sample",
+      "file": "7415db50.wav",
+      "seconds": 0.657,
+      "sha256": "7d002db2b1b161791153ac0da79bdea902d7c9ef6eb1950974908013699df4fd",
+      "synthetic": true,
+      "spoken_text": "kem."
+    },
+    {
+      "text": "tem",
+      "kind": "sample",
+      "file": "c001f90d.wav",
+      "seconds": 0.657,
+      "sha256": "a71296118e29cb33d9c0e167e9d848a9eaaa2cc0ac7ffa5c20172b58eb61c299",
+      "synthetic": true,
+      "spoken_text": "tem."
     }
   ],
   "review": "Utterance text checked by local ASR; isolated rhyme/word pronunciation requires listening. Northern preset Trúc Ly selected by user; English G2P ambiguity overridden for rhyme samples."

@@ -1,5 +1,9 @@
 # Vườn Bé Khám Phá
 
+## Quy tắc push GitHub
+
+Chỉ push lên GitHub khi người dùng yêu cầu rõ ràng cho lần push đó. Yêu cầu sửa code, chạy kiểm tra hoặc tạo commit chỉ cho phép làm việc cục bộ. Yêu cầu push trước đây chỉ áp dụng cho lần đã yêu cầu.
+
 ## Hiện trạng áp dụng
 
 Game có11vần,1bài ghép từ theo tranh và16nhóm toán (145câu/bảng toán), tổng28level. Mỗi lượt vần5câu; toán3–6câu/bảng theo level. Quy tắc chính tại docs/MATH_STRUCTURE.md; lượt đang dở giữ độ dài cũ. Các mục bổ sung bên dưới ghi lại lịch sử; khi số lượng cũ khác nhau, dùng hiện trạng này và mục cập nhật mới nhất. ID/progress cũ phải giữ nguyên.

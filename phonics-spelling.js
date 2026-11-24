@@ -19,6 +19,10 @@ const spellingPlans={
  'bút':['u','tờ','ut','bờ','ut','bút'],'nút':['u','tờ','ut','nờ','ut','nút'],
  'cúc':['u','cờ','uc','cờ','uc','cúc'],'trúc':['u','cờ','uc','trờ','uc','trúc'],
  'cóc':['o','cờ','oc','cờ','oc','cóc'],'sóc':['o','cờ','oc','sờ','oc','sóc'],
+ ao:['a','o','ao'],'táo':['a','o','ao','tờ','ao','tao','sắc','táo'],'cáo':['a','o','ao','cờ','ao','cao','sắc','cáo'],
+ oi:['o','i','oi'],voi:['o','i','oi','vờ','oi','voi'],'còi':['o','i','oi','cờ','oi','coi','huyền','còi'],
+ ua:['u','a','ua'],cua:['u','a','ua','cờ','ua','cua'],'rùa':['u','a','ua','rờ','ua','rua','huyền','rùa'],
+ em:['e','mờ','em'],kem:['e','mờ','em','kờ','em','kem'],tem:['e','mờ','em','tờ','em','tem'],
 };
 function spellingTargets(){
  if(lesson.subject==='math')return [];
