@@ -1,12 +1,12 @@
 'use strict';
 
-const CACHE_NAME = 'vuon-be-kham-pha-v1';
+const CACHE_NAME = 'vuon-be-kham-pha-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './fonts/Nunito.ttf',
-  './style.css?v=garden-expansion-1',
+  './style.css?v=offline-2',
   './farm.css?v=math-higher-4',
   './thinking.css?v=math-higher-4',
   './safe-area.css?v=home-screen-1',
@@ -21,7 +21,7 @@ const CORE_ASSETS = [
   './farm-sound.js?v=farm-play-1',
   './farm.js?v=math-higher-2',
   './game.js?v=four-rhymes-1',
-  './app-mode.js?v=offline-1',
+  './app-mode.js?v=offline-2',
   './pointer.js?v=leaf-trail-2',
   './assets/garden-art.svg?v=four-rhymes-1',
   './assets/farm/world-map.webp',

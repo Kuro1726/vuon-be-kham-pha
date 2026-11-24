@@ -421,3 +421,7 @@ button.model.is-speaking { background: #e0f4cb; }
 .audio-settings .voice-choice select { grid-column: 1 / -1; grid-row: 2; width: 100%; font-size: .9rem; }
 
 .garden-map .is-complete .lesson-petals i:not(.earned) { border-color: #a29468; background: #fffdf5; }
+
+.app-update-banner { position: fixed; z-index: 60; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 24px); padding: 8px 12px; border: 2px solid #bd965f; border-radius: 16px; background: #fff5db; color: #5b4129; font-size: .9rem; font-weight: 850; box-shadow: 0 6px 18px #35532533; }
+.app-update-apply { min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: #54883d; color: #fffaf0; font-weight: 900; white-space: nowrap; }
+.app-update-close { min-width: 44px; min-height: 44px; border: 1px solid #d4bc8c; border-radius: 12px; background: #fffaf0; color: #65472f; font-size: 1.25rem; font-weight: 900; line-height: 1; }
