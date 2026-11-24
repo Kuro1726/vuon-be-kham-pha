@@ -242,6 +242,9 @@ const cubeCountPool=cubeHeights.map((heights,index)=>{const total=heights.flat()
  {kind:'cube-stack',heights,difficulty:index},[total,total-1,total+1].map(numeric),String(total),
  'Con đếm theo từng cột. Dưới khối phía trên còn có khối đỡ ở dưới nhé.',
  'Đúng rồi! Con đã đếm cả những khối bị che.');});
+function wordClueQuestion(id,title,prompt,hint,success,picture,prefix,answer,full,choices,joinTight=false){
+ return {id,type:'word-complete',skill:'word-complete',title,prompt,spokenPrompt:prompt,sampleAudio:full,answerSpeech:full,answer,success,hint,model:{kind:'word-clue',picture,prefix,full,...(joinTight?{joinTight:true}:{})},options:choices.map(text=>({text}))};
+}
 const wordJoinPrompt='Con nhìn tranh, nghe tên rồi chọn từ điền vào chỗ trống nhé.';
 const wordJoinSuccess='Đúng rồi! Con đã ghép được tên bức tranh.';
 const wordJoinHint='Con nghe lại tên tranh rồi nhìn chữ còn thiếu nhé.';
@@ -251,8 +254,27 @@ const wordJoinPool=[
  ['fishpond','hồ','cá',['gỗ','đủ','cá','cờ']],['word-flag','lá','cờ',['cá','gỗ','đủ','cờ']],
  ['bowl','cái','bát',['bát','mèo','sen','sóc']],['fan','cái','quạt',['cá','quạt','sen','đủ']],
  ['lotus','bông','sen',['gỗ','cờ','sen','mèo']],['squirrel','con','sóc',['quạt','bát','đủ','sóc']]
-].map(([picture,prefix,answer,choices],index)=>{const full=prefix+' '+answer;thinkingSpeech.add(full);return {id:'words:complete-'+index,type:'word-complete',skill:'word-complete',title:'Ghép từ theo tranh',prompt:wordJoinPrompt,spokenPrompt:wordJoinPrompt,sampleAudio:full,answerSpeech:full,answer,success:wordJoinSuccess,hint:wordJoinHint,model:{kind:'word-clue',picture,prefix,full},options:choices.map(text=>({text}))};});
-const wordLessons=[{rhyme:'words-picture-join',subject:'words',mapLabel:'Ghép từ',title:'Ghép từ theo tranh',intro:thinkingIntro,complete:thinkingComplete,words:[],questionPool:wordJoinPool,questions:wordJoinPool.slice(0,5)}];
+].map(([picture,prefix,answer,choices],index)=>{const full=prefix+' '+answer;thinkingSpeech.add(full);return wordClueQuestion('words:complete-'+index,'Ghép từ theo tranh',wordJoinPrompt,wordJoinHint,wordJoinSuccess,picture,prefix,answer,full,choices);});
+const rhymeJoinPrompt='Con nhìn tranh, nghe tên rồi chọn vần ghép thành tiếng nhé.';
+const rhymeJoinSuccess='Đúng rồi! Con đã ghép được tiếng theo tranh.';
+const rhymeJoinHint='Con nghe lại tên tranh rồi nhìn vần còn thiếu nhé.';
+[rhymeJoinPrompt,rhymeJoinSuccess,rhymeJoinHint].forEach(text=>thinkingSpeech.add(text));
+const rhymeJoinPool=[
+ ['table','b','àn','bàn',['àn','am','en','át']],
+ ['orange','c','am','cam',['am','an','on','im']],
+ ['lamp','đ','èn','đèn',['èn','en','an','on']],
+ ['bowl','b','át','bát',['át','at','út','ít']],
+ ['hat','n','ón','nón',['ón','on','an','en']],
+ ['bird','ch','im','chim',['im','em','am','om']],
+ ['duck','v','ịt','vịt',['ịt','ít','út','át']],
+ ['pen','b','út','bút',['út','ut','ít','át']],
+ ['apple','t','áo','táo',['áo','ao','oi','ua']],
+ ['elephant','v','oi','voi',['oi','ôi','ai','ao']]
+].map(([picture,prefix,answer,full,choices],index)=>wordClueQuestion('words:rhyme-'+index,'Ghép vần thành tiếng',rhymeJoinPrompt,rhymeJoinHint,rhymeJoinSuccess,picture,prefix,answer,full,choices,true));
+const wordLessons=[
+ {rhyme:'words-picture-join',subject:'words',mapLabel:'Ghép từ',title:'Ghép từ theo tranh',intro:thinkingIntro,complete:thinkingComplete,words:[],questionPool:wordJoinPool,questions:wordJoinPool.slice(0,5)},
+ {rhyme:'words-rhyme-join',subject:'words',mapLabel:'Ghép vần',title:'Ghép vần thành tiếng',intro:thinkingIntro,complete:thinkingComplete,words:[],questionPool:rhymeJoinPool,questions:rhymeJoinPool.slice(0,5)}
+];
 function chooseWordRound(entry,previous=[]){const result=shuffled(entry.questionPool).slice(0,5);if(result.every((q,i)=>q.id===previous[i]))result[4]=entry.questionPool.find(q=>!result.includes(q));return result;}
 
 
@@ -406,27 +428,31 @@ const thinkingLessons=[
  ['sudoku','Sudoku','Sudoku hình 5 × 5',sudokuPool,3,'reasoning']
 ].map(([id,mapLabel,title,pool,roundSize,section])=>({rhyme:`thinking-${id}`,subject:'math',mapLabel,title,roundSize,section,intro:thinkingIntro,complete:thinkingComplete,words:[],questionPool:pool,legacyQuestions:pool.slice(0,7),questions:pool.slice(0,roundSize)}));
 thinkingSpeech.add(thinkingHelp);
+const ROUND_PICKERS={
+ 'thinking-piece-fit':(pool,size,pick)=>[pick(pool.slice(0,2)),pick(pool.slice(2,4)),pick(pool.slice(4,6)),pool[6]],
+ 'thinking-cube-count':(pool,size,pick)=>[pick(pool.slice(0,2)),pick(pool.slice(2,4)),pick(pool.slice(4,6)),pool[6]],
+ 'thinking-mirror':(pool,size,pick)=>[pick(pool.slice(0,2)),pick(pool.slice(2,4)),pick(pool.slice(4,6)),pool[6]],
+ 'thinking-odd-detail':pool=>[...shuffled(pool.slice(0,2)),...shuffled(pool.slice(2)).slice(0,3)],
+ 'thinking-balance':(pool,size,pick)=>[pick(pool.slice(0,2)),pick(pool.slice(2,4)),pick(pool.slice(4,7)),pick(pool.slice(7))],
+ 'thinking-compare-ops':(pool,size,pick)=>{const chosen=['<','=','>'].map(s=>pick(pool.filter(q=>q.answer===s)));return [...chosen,...shuffled(pool.filter(q=>!chosen.includes(q))).slice(0,size-chosen.length)];},
+ 'thinking-one-detail':pool=>['hat','bag'].flatMap(object=>shuffled(pool.filter(q=>q.model.object===object)).slice(0,2)),
+ 'thinking-sudoku':(pool,size,pick)=>[pick(pool.filter(q=>q.model.holes.length===5)),pick(pool.filter(q=>[6,7].includes(q.model.holes.length))),pick(pool.filter(q=>q.model.holes.length>=8))],
+ 'thinking-top-view':(pool,size,pick)=>[pick(pool.filter(q=>q.model.colors.length===2)),pick(pool.filter(q=>q.model.colors.length===3)),pick(pool.filter(q=>q.model.colors.length===4)),...shuffled(pool.filter(q=>q.model.colors.length===5))],
+ 'thinking-number-stories':(pool,size,pick)=>['two-changes','parking','hidden-balls','hidden-coins'].map(f=>pick(pool.filter(q=>q.model.family===f))),
+ 'thinking-two-step':(pool,size,pick)=>[pick(pool.filter(q=>q.model.kind==='swap-task'&&q.model.initial.includes('ball'))),pick(pool.filter(q=>q.model.kind==='swap-task'&&q.model.initial.includes('rabbit'))),pick(pool.filter(q=>q.model.kind==='change-task'&&q.model.initial.kind==='flag')),pick(pool.filter(q=>q.model.kind==='change-task'&&q.model.initial.kind==='robot'))],
+ 'thinking-logic':(pool,size,pick)=>{const available=pool.filter(q=>q.model?.kind!=='tower');const chosen=[['matrix'],['pattern'],['position','size']].map(skills=>pick(available.filter(q=>skills.includes(q.skill))));return [...chosen,...shuffled(available.filter(q=>!chosen.includes(q))).slice(0,size-chosen.length)];}
+};
 function chooseThinkingRound(entry,previous=[]){
- const size=entry.roundSize,pool=entry.questionPool,pick=items=>shuffled(items)[0];let chosen=[];
- if(['thinking-piece-fit','thinking-cube-count'].includes(entry.rhyme))return [pick(pool.slice(0,2)),pick(pool.slice(2,4)),pick(pool.slice(4,6)),pool[6]];
- if(entry.rhyme==='thinking-odd-detail')return [...shuffled(pool.slice(0,2)),...shuffled(pool.slice(2)).slice(0,3)];
- if(entry.rhyme==='thinking-mirror')return [pick(pool.slice(0,2)),pick(pool.slice(2,4)),pick(pool.slice(4,6)),pool[6]];
- if(entry.rhyme==='thinking-balance')return [pick(pool.slice(0,2)),pick(pool.slice(2,4)),pick(pool.slice(4,7)),pick(pool.slice(7))];
- if(entry.rhyme==='thinking-compare-ops'){for(const s of ['<','=','>'])chosen.push(pick(pool.filter(q=>q.answer===s)));chosen.push(...shuffled(pool.filter(q=>!chosen.includes(q))).slice(0,size-chosen.length));}
- if(entry.rhyme==='thinking-one-detail')return shuffled(['hat','bag'].flatMap(object=>shuffled(pool.filter(q=>q.model.object===object)).slice(0,2)));
- if(entry.rhyme==='thinking-sudoku')return [pick(pool.filter(q=>q.model.holes.length===5)),pick(pool.filter(q=>[6,7].includes(q.model.holes.length))),pick(pool.filter(q=>q.model.holes.length>=8))];
- if(entry.rhyme==='thinking-top-view')return [pick(pool.filter(q=>q.model.colors.length===2)),pick(pool.filter(q=>q.model.colors.length===3)),pick(pool.filter(q=>q.model.colors.length===4)),...shuffled(pool.filter(q=>q.model.colors.length===5))];
- if(entry.rhyme==='thinking-number-stories')chosen=['two-changes','parking','hidden-balls','hidden-coins'].map(f=>pick(pool.filter(q=>q.model.family===f)));
- else if(entry.rhyme==='thinking-two-step')chosen=[pick(pool.filter(q=>q.model.kind==='swap-task'&&q.model.initial.includes('ball'))),pick(pool.filter(q=>q.model.kind==='swap-task'&&q.model.initial.includes('rabbit'))),pick(pool.filter(q=>q.model.kind==='change-task'&&q.model.initial.kind==='flag')),pick(pool.filter(q=>q.model.kind==='change-task'&&q.model.initial.kind==='robot'))];
- else if(entry.rhyme==='thinking-logic'){
-  const available=pool.filter(q=>q.model?.kind!=='tower');
-  for(const skills of [['matrix'],['pattern'],['position','size']])chosen.push(pick(available.filter(q=>skills.includes(q.skill))));
-  chosen.push(...shuffled(available.filter(q=>!chosen.includes(q))).slice(0,size-chosen.length));
- }
+ const size=entry.roundSize,pool=entry.questionPool,pick=items=>shuffled(items)[0];
+ let chosen;
+ if(ROUND_PICKERS[entry.rhyme])chosen=ROUND_PICKERS[entry.rhyme](pool,size,pick);
  else if(entry.rhyme.startsWith('thinking-arithmetic')||entry.rhyme==='thinking-missing-numbers'){const hard=pool.filter(q=>q.difficulty==='challenge'),available=hard.length>=size?hard:pool,adds=3;chosen=[...shuffled(available.filter(q=>q.skill==='addition')).slice(0,adds),...shuffled(available.filter(q=>q.skill==='subtraction')).slice(0,size-adds)];}
- else if(entry.rhyme.startsWith('thinking-codes')){const adds=size===4?2:3;chosen=[...shuffled(pool.filter(q=>q.model.op==='+')).slice(0,adds),...shuffled(pool.filter(q=>q.model.op!=='+' )).slice(0,size-adds)];}
- else {const hard=pool.filter(q=>q.difficulty==='challenge');chosen=[...shuffled(hard).slice(0,Math.min(3,size)),...shuffled(pool.filter(q=>q.difficulty!=='challenge')).slice(0,Math.max(0,size-3))];if(chosen.length<size)chosen.push(...shuffled(pool.filter(q=>!chosen.includes(q))).slice(0,size-chosen.length));}
- chosen=shuffled(chosen);if(chosen.length>1&&chosen.every((q,i)=>q.id===previous[i]))[chosen[0],chosen[1]]=[chosen[1],chosen[0]];return chosen;
+ else if(entry.rhyme.startsWith('thinking-codes')){const adds=size===4?2:3;chosen=[...shuffled(pool.filter(q=>q.model.op==='+')).slice(0,adds),...shuffled(pool.filter(q=>q.model.op!=='+')).slice(0,size-adds)];}
+ else{const hard=pool.filter(q=>q.difficulty==='challenge');chosen=[...shuffled(hard).slice(0,Math.min(3,size)),...shuffled(pool.filter(q=>q.difficulty!=='challenge')).slice(0,Math.max(0,size-3))];if(chosen.length<size)chosen.push(...shuffled(pool.filter(q=>!chosen.includes(q))).slice(0,size-chosen.length));}
+if(['thinking-sudoku','thinking-top-view'].includes(entry.rhyme))return chosen;
+ chosen=shuffled(chosen);
+ if(chosen.length>1&&chosen.every((q,i)=>q.id===previous[i]))[chosen[0],chosen[1]]=[chosen[1],chosen[0]];
+ return chosen;
 }
 
 const thinkingWelcome='Cùng Thỏ chơi toán nhé! Con chạm vào một luống cây để bắt đầu.';
@@ -437,17 +463,28 @@ const nextEventQuestion=tq('ball-next','cause','Điều gì xảy ra tiếp?','Q
 observePool.push(nextEventQuestion);
 function thinkingSvg(tag,attributes={},text){const node=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [key,value]of Object.entries(attributes))node.setAttribute(key,String(value));if(text!==undefined)node.textContent=text;return node;}
 function thinkingShape(v,cx=120,cy=90,size=47){const fill=thinkingPalette[v.color]||thinkingPalette.blue,s=size*(v.scale||1),attrs={fill,stroke:'#66705b','stroke-width':2};if(v.shape==='square')return thinkingSvg('rect',{x:cx-s,y:cy-s,width:s*2,height:s*2,rx:9,...attrs});if(v.shape==='diamond')return thinkingSvg('polygon',{points:`${cx},${cy-s} ${cx+s},${cy} ${cx},${cy+s} ${cx-s},${cy}`,...attrs});if(v.shape==='triangle')return thinkingSvg('polygon',{points:`${cx},${cy-s} ${cx+s},${cy+s} ${cx-s},${cy+s}`,...attrs});if(v.shape==='star'){let points='';for(let i=0;i<10;i++){const r=i%2?s*.46:s,a=-Math.PI/2+i*Math.PI/5;points+=`${cx+Math.cos(a)*r},${cy+Math.sin(a)*r} `;}return thinkingSvg('polygon',{points,...attrs});}return thinkingSvg('circle',{cx,cy,r:s,...attrs});}
-function thinkingDiagram(v){const svg=thinkingSvg('svg',{viewBox:v.zoom?(v.kind==='rings'?'38 8 164 164':'20 10 200 165'):'0 0 240 180','aria-hidden':'true'});
- if(v.kind==='shape')svg.append(thinkingShape(v));
- if(v.kind==='ticket'){const fill=thinkingPalette[v.color];svg.append(v.cut?thinkingSvg('path',{d:'M45 20H165L195 50V160H45Z',fill,stroke:'#66705b','stroke-width':3}):thinkingSvg('rect',{x:45,y:20,width:150,height:140,rx:6,fill,stroke:'#66705b','stroke-width':3}));for(let i=0;i<v.dots;i++)svg.append(thinkingSvg('circle',{cx:120,cy:90+(i-(v.dots-1)/2)*40,r:12,fill:'#fffaf0'}));}
- if(v.kind==='arrangement')v.items.forEach(item=>svg.append(thinkingShape(item,item.x,item.y,25)));
- if(v.kind==='arrow')svg.append(thinkingSvg('path',{d:'M120 23 174 83H140V157H100V83H66Z',fill:thinkingPalette.blue,stroke:'#66705b','stroke-width':2,transform:`rotate(${v.angle} 120 90)`}));
- if(v.kind==='number'&&v.n>9){svg.append(thinkingSvg('text',{x:120,y:68,'text-anchor':'middle','font-size':v.large?80:60,'font-weight':900,fill:'#65472f'},v.n));const tens=Math.floor(v.n/10),ones=v.n%10,compact=tens>2;for(let t=0;t<tens;t++){const x=compact?18+t*17:40+t*46,w=compact?13:30;svg.append(thinkingSvg('rect',{x:x-w/2,y:89,width:w,height:76,rx:compact?4:6,fill:'#e2efd5',stroke:'#7b9b5d'}));for(let d=0;d<10;d++)svg.append(thinkingShape({shape:'circle',color:'green'},x-(compact?3:6)+(d%2)*(compact?6:12),97+Math.floor(d/2)*14,compact?2.5:4));}for(let d=0;d<ones;d++)svg.append(thinkingShape({shape:'circle',color:'blue'},(compact?180:150)+(d%3)*(compact?16:19),99+Math.floor(d/3)*24,compact?5:6));return svg;}
- if(v.kind==='tokens'||v.kind==='number'){if(v.kind==='number')svg.append(thinkingSvg('text',{x:120,y:v.large?80:63,'text-anchor':'middle','font-size':v.large?96:50,'font-weight':900,fill:'#65472f'},v.n));for(let i=0;i<v.n;i++){const cols=Math.min(v.n,3),x=120+(i%cols-(cols-1)/2)*(v.kind==='number'?25:48),y=(v.kind==='number'?102:58)+Math.floor(i/cols)*(v.kind==='number'?23:48);svg.append(thinkingShape({shape:v.shape||'circle',color:v.color||'blue'},x,y,v.kind==='number'?8:17));}}
- if(v.kind==='tower'){v.colors.forEach((color,i)=>{const width=178-i*(v.colors.length>4?35:45);svg.append(thinkingSvg('rect',{x:120-width/2,y:139-i*25,width,height:25,rx:9,fill:thinkingPalette[color],stroke:'#71805a','stroke-width':2}));svg.append(thinkingSvg('ellipse',{cx:120,cy:139-i*25,rx:width/2,ry:13,fill:thinkingPalette[color],stroke:'#71805a','stroke-width':2}));});}
- if(v.kind==='rings')v.colors.forEach((color,i)=>svg.append(thinkingSvg('circle',{cx:120,cy:90,r:75-i*(65/v.colors.length),fill:thinkingPalette[color],stroke:'#fff5db','stroke-width':3})));
- if(v.kind==='position'){svg.append(thinkingShape({shape:'square',color:'blue'},120,100,30));const [x,y]=v.where==='above'?[120,35]:v.where==='below'?[120,156]:[50,100];svg.append(thinkingShape({shape:'star',color:'yellow'},x,y,24));}
- return svg;}
+const DIAGRAM_DRAWERS={
+ shape:(svg,v)=>svg.append(thinkingShape(v)),
+ ticket:(svg,v)=>{const fill=thinkingPalette[v.color];svg.append(v.cut?thinkingSvg('path',{d:'M45 20H165L195 50V160H45Z',fill,stroke:'#66705b','stroke-width':3}):thinkingSvg('rect',{x:45,y:20,width:150,height:140,rx:6,fill,stroke:'#66705b','stroke-width':3}));for(let i=0;i<v.dots;i++)svg.append(thinkingSvg('circle',{cx:120,cy:90+(i-(v.dots-1)/2)*40,r:12,fill:'#fffaf0'}));},
+ arrangement:(svg,v)=>v.items.forEach(item=>svg.append(thinkingShape(item,item.x,item.y,25))),
+ arrow:(svg,v)=>svg.append(thinkingSvg('path',{d:'M120 23 174 83H140V157H100V83H66Z',fill:thinkingPalette.blue,stroke:'#66705b','stroke-width':2,transform:`rotate(${v.angle} 120 90)`})),
+ tower:(svg,v)=>v.colors.forEach((color,i)=>{const width=178-i*(v.colors.length>4?35:45);svg.append(thinkingSvg('rect',{x:120-width/2,y:139-i*25,width,height:25,rx:9,fill:thinkingPalette[color],stroke:'#71805a','stroke-width':2}),thinkingSvg('ellipse',{cx:120,cy:139-i*25,rx:width/2,ry:13,fill:thinkingPalette[color],stroke:'#71805a','stroke-width':2}));}),
+ rings:(svg,v)=>v.colors.forEach((color,i)=>svg.append(thinkingSvg('circle',{cx:120,cy:90,r:75-i*(65/v.colors.length),fill:thinkingPalette[color],stroke:'#fff5db','stroke-width':3}))),
+ position:(svg,v)=>{svg.append(thinkingShape({shape:'square',color:'blue'},120,100,30));const [x,y]=v.where==='above'?[120,35]:v.where==='below'?[120,156]:[50,100];svg.append(thinkingShape({shape:'star',color:'yellow'},x,y,24));},
+ number:(svg,v)=>{
+  if(v.n>9){
+   svg.append(thinkingSvg('text',{x:120,y:68,'text-anchor':'middle','font-size':v.large?80:60,'font-weight':900,fill:'#65472f'},v.n));
+   const tens=Math.floor(v.n/10),ones=v.n%10,compact=tens>2;
+   for(let t=0;t<tens;t++){const x=compact?18+t*17:40+t*46,w=compact?13:30;svg.append(thinkingSvg('rect',{x:x-w/2,y:89,width:w,height:76,rx:compact?4:6,fill:'#e2efd5',stroke:'#7b9b5d'}));for(let d=0;d<10;d++)svg.append(thinkingShape({shape:'circle',color:'green'},x-(compact?3:6)+(d%2)*(compact?6:12),97+Math.floor(d/2)*14,compact?2.5:4));}
+   for(let d=0;d<ones;d++)svg.append(thinkingShape({shape:'circle',color:'blue'},(compact?180:150)+(d%3)*(compact?16:19),99+Math.floor(d/3)*24,compact?5:6));
+   return;
+  }
+  svg.append(thinkingSvg('text',{x:120,y:v.large?80:63,'text-anchor':'middle','font-size':v.large?96:50,'font-weight':900,fill:'#65472f'},v.n));
+  DIAGRAM_DRAWERS.tokens(svg,{...v,kind:'number'});
+ },
+ tokens:(svg,v)=>{for(let i=0;i<v.n;i++){const cols=Math.min(v.n,3),x=120+(i%cols-(cols-1)/2)*(v.kind==='number'?25:48),y=(v.kind==='number'?102:58)+Math.floor(i/cols)*(v.kind==='number'?23:48);svg.append(thinkingShape({shape:v.shape||'circle',color:v.color||'blue'},x,y,v.kind==='number'?8:17));}}
+};
+function thinkingDiagram(v){const svg=thinkingSvg('svg',{viewBox:v.zoom?(v.kind==='rings'?'38 8 164 164':'20 10 200 165'):'0 0 240 180','aria-hidden':'true'});DIAGRAM_DRAWERS[v.kind]?.(svg,v);return svg;}
 function thinkingCountGroup(n,key,removed=0){const group=element('span','thinking-token-row');turn.counted??=new Map();for(let i=0;i<n;i++){const crossed=i>=n-removed,id=`${key}-${i}`,button=element('button',`thinking-count-token${crossed?' removed':''}`);button.type='button';button.disabled=crossed;button.setAttribute('aria-label',crossed?'Hình đã bớt đi':'Chạm hình để đếm');const art=thinkingSvg('svg',{viewBox:'0 0 50 50','aria-hidden':'true'});art.append(thinkingShape({shape:'circle',color:crossed?'red':'blue'},25,25,19));if(crossed)art.append(thinkingSvg('path',{d:'M8 8 42 42M42 8 8 42',stroke:'#a44f42','stroke-width':4,'stroke-linecap':'round'}));button.append(art);const badge=element('span','count-badge');if(turn.counted.has(id)){badge.textContent=turn.counted.get(id);button.classList.add('counted');}button.append(badge);button.addEventListener('click',()=>{if(!turn.counted.has(id))turn.counted.set(id,turn.counted.size+1);const value=turn.counted.get(id);badge.textContent=value;button.classList.add('counted');saveTurnDraft();trackPlay(`Đếm hình ${value}`);playLines([thinkingCountLines[value-1]],0,button);});group.append(button);}return group;}
 function thinkingVisual(v,interactive=false){const box=element('span','thinking-visual');box.setAttribute('aria-hidden','true');if(!v)return box;
  if(v.kind==='reflection-grid'||v.kind==='equal-groups'){box.append(extraThinkingDiagram(v));return box;}
@@ -468,13 +505,31 @@ function thinkingVisual(v,interactive=false){const box=element('span','thinking-
  return box;}
 function renderThinkingSample(){const {question,finished}=turn;if(question.skill==='sudoku'){ui.sample.replaceChildren();const filled=finished?question.model.holes.length:question.model.holes.filter(i=>turn.sudokuFilled?.[i]!==undefined).length;const status=element('p','sudoku-fill-progress',`Đã điền ${filled}/${question.model.holes.length} ô`);status.setAttribute('role','status');ui.sample.append(status,element('p','sudoku-select-note',finished?'':turn.sudokuCell===null?'Con chọn một ô để điền hoặc sửa nhé.':'Con chọn hình cho ô đang viền xanh nhé.'),renderSudokuGrid(question.model,finished));ui.sample.hidden=false;ui['answer-reveal'].replaceChildren();ui['answer-reveal'].hidden=true;return;}ui.sample.replaceChildren();ui.sample.hidden=finished||!question.model;if(!ui.sample.hidden)ui.sample.append(thinkingVisual(question.model,true));const reveal=ui['answer-reveal'];reveal.replaceChildren();reveal.hidden=!finished;if(finished){const correct=question.options.find(o=>o.text===question.answer);reveal.append(question.skill==='spatial-fit'?pieceFitResult(question):question.skill==='cube-count'?cubeStackVisual(question.model,true):question.skill==='one-detail'?oneDetailResult(question):thinkingVisual(correct.visual));}}
 function renderThinkingKeepsakes(){ui.keepsakes.hidden=false;ui.keepsakes.append(element('p','keepsake-caption','Những điều con vừa khám phá'));const bed=element('div','keepsake-bed');for(const q of lesson.questions.slice(0,3)){const button=element('button','keepsake thinking-keepsake');button.type='button';button.setAttribute('aria-label',q.success);button.append(thinkingVisual(q.options.find(o=>o.text===q.answer).visual));button.addEventListener('click',()=>playLines([q.success],0,button));bed.append(button);}ui.keepsakes.append(bed);}
-function thinkingLessonIcon(entry){if(entry.rhyme==='thinking-mirror')return thinkingVisual(mirrorPool[0].model);if(entry.rhyme==='thinking-balance')return thinkingVisual(balancePool[0].model);if(entry.rhyme==='thinking-odd-detail')return thinkingVisual(spotDifferencePool[0].options[0].visual);if(entry.rhyme==='thinking-piece-fit'){const icon=element('span','thinking-visual');icon.append(pieceFitResult(pieceFitPool[0]).querySelector('svg'));return icon;}if(entry.rhyme==='thinking-cube-count'){const icon=element('span','thinking-visual');icon.append(cubeStackVisual({heights:[[2,2],[1,1]]}).querySelector('svg'));return icon;}if(entry.rhyme==='thinking-one-detail')return oneDetailVisual({kind:'accessory',object:'hat',color:'red',bow:true,dots:false});if(entry.rhyme==='thinking-observe'){const box=element('span','thinking-visual'),art=thinkingSvg('svg',{viewBox:'0 0 160 160','aria-hidden':'true'});art.append(thinkingSvg('circle',{cx:65,cy:60,r:40,fill:'#e1f2c8',stroke:'#638847','stroke-width':12}),thinkingSvg('path',{d:'M95 92 136 136',stroke:'#986b42','stroke-width':22,'stroke-linecap':'round'}));box.append(art);return box;}if(entry.rhyme==='thinking-logic')return thinkingVisual(rings(['green','red','blue']));if(entry.rhyme==='thinking-sudoku')return sudokuIcon();if(entry.rhyme==='thinking-top-view')return thinkingVisual(rings(['green','red','blue','yellow','purple']));if(entry.rhyme==='thinking-number-stories')return numberStoryVisual({kind:'story-count',item:'strawberry',count:3});if(entry.rhyme==='thinking-missing-numbers'){const box=element('span','thinking-visual'),art=thinkingSvg('svg',{viewBox:'0 0 160 160','aria-hidden':'true'});art.append(thinkingSvg('rect',{x:25,y:25,width:110,height:110,rx:22,fill:'#e2efd5',stroke:'#638847','stroke-width':10}),thinkingSvg('text',{x:80,y:107,'text-anchor':'middle','font-size':80,'font-weight':900,fill:'#65472f'},'?'));box.append(art);return box;}
-if(entry.rhyme==='thinking-codes-20')return thinkingVisual(shape('diamond','purple'));
-if(entry.rhyme==='thinking-pattern-patch')return patternPatchVisual({kind:'patch-grid',rows:[['b','p','r'],['y','g','t']]});
-if(entry.rhyme==='thinking-water-reflection')return waterReflectionVisual({kind:'water-reflection',object:'sailboat'});
-if(entry.rhyme==='thinking-compare-ops')return compareOpsVisual({kind:'compare-sign',sign:'≷'});
-if(entry.rhyme==='thinking-number-sequence')return thinkingVisual({kind:'number',n:24});
-if(entry.rhyme.startsWith('thinking-arithmetic'))return thinkingVisual({kind:'number',n:entry.rhyme.endsWith('-100')?50:entry.rhyme.endsWith('-30')?20:3});return thinkingVisual(shape('star','yellow'));}
+function thinkingIconSvg(draw){const box=element('span','thinking-visual'),art=thinkingSvg('svg',{viewBox:'0 0 160 160','aria-hidden':'true'});draw(art);box.append(art);return box;}
+const LESSON_ICONS={
+ 'thinking-mirror':()=>thinkingVisual(mirrorPool[0].model),
+ 'thinking-balance':()=>thinkingVisual(balancePool[0].model),
+ 'thinking-odd-detail':()=>thinkingVisual(spotDifferencePool[0].options[0].visual),
+ 'thinking-piece-fit':()=>{const icon=element('span','thinking-visual');icon.append(pieceFitResult(pieceFitPool[0]).querySelector('svg'));return icon;},
+ 'thinking-cube-count':()=>{const icon=element('span','thinking-visual');icon.append(cubeStackVisual({heights:[[2,2],[1,1]]}).querySelector('svg'));return icon;},
+ 'thinking-one-detail':()=>oneDetailVisual({kind:'accessory',object:'hat',color:'red',bow:true,dots:false}),
+ 'thinking-observe':()=>thinkingIconSvg(art=>art.append(thinkingSvg('circle',{cx:65,cy:60,r:40,fill:'#e1f2c8',stroke:'#638847','stroke-width':12}),thinkingSvg('path',{d:'M95 92 136 136',stroke:'#986b42','stroke-width':22,'stroke-linecap':'round'}))),
+ 'thinking-logic':()=>thinkingVisual(rings(['green','red','blue'])),
+ 'thinking-sudoku':()=>sudokuIcon(),
+ 'thinking-top-view':()=>thinkingVisual(rings(['green','red','blue','yellow','purple'])),
+ 'thinking-number-stories':()=>numberStoryVisual({kind:'story-count',item:'strawberry',count:3}),
+ 'thinking-missing-numbers':()=>thinkingIconSvg(art=>art.append(thinkingSvg('rect',{x:25,y:25,width:110,height:110,rx:22,fill:'#e2efd5',stroke:'#638847','stroke-width':10}),thinkingSvg('text',{x:80,y:107,'text-anchor':'middle','font-size':80,'font-weight':900,fill:'#65472f'},'?'))),
+ 'thinking-codes-20':()=>thinkingVisual(shape('diamond','purple')),
+ 'thinking-pattern-patch':()=>patternPatchVisual({kind:'patch-grid',rows:[['b','p','r'],['y','g','t']]}),
+ 'thinking-water-reflection':()=>waterReflectionVisual({kind:'water-reflection',object:'sailboat'}),
+ 'thinking-compare-ops':()=>compareOpsVisual({kind:'compare-sign',sign:'≷'}),
+ 'thinking-number-sequence':()=>thinkingVisual({kind:'number',n:24})
+};
+function thinkingLessonIcon(entry){
+ if(LESSON_ICONS[entry.rhyme])return LESSON_ICONS[entry.rhyme]();
+ if(entry.rhyme.startsWith('thinking-arithmetic'))return thinkingVisual({kind:'number',n:entry.rhyme.endsWith('-100')?50:entry.rhyme.endsWith('-30')?20:3});
+ return thinkingVisual(shape('star','yellow'));
+}
 
 function sudokuIcon(){const box=element('span','thinking-visual'),svg=thinkingSvg('svg',{viewBox:'0 0 130 130','aria-hidden':'true'});for(let i=0;i<25;i++){svg.append(thinkingSvg('rect',{x:3+(i%5)*25,y:3+Math.floor(i/5)*25,width:23,height:23,rx:4,fill:i%3?'#fff5db':'#8bc175',stroke:'#8a7653','stroke-width':1.5}));}box.append(svg);return box;}
 function ensureSudokuTurn(){const m=turn.question.model;turn.sudokuFilled??={};if(!m.holes.includes(turn.sudokuCell))turn.sudokuCell=null;}
@@ -598,7 +653,7 @@ function cubeStackVisual(model,reveal=false){
 function renderWordJoinSample(){
  const q=turn.question;ui.sample.replaceChildren();ui['answer-reveal'].replaceChildren();ui['answer-reveal'].hidden=true;ui.sample.hidden=false;
  const box=element('span','word-join-model');box.append(artwork(q.model.picture));
- const phrase=element('span','word-join-phrase');phrase.append(element('span','',q.model.prefix),element('span',turn.finished?'word-filled':'word-gap',turn.finished?q.answer:'…'));box.append(phrase);ui.sample.append(box);
+ const phrase=element('span',`word-join-phrase${q.model.joinTight&&turn.finished?' word-join-tight':''}`);phrase.append(element('span','',q.model.prefix),element('span',turn.finished?'word-filled':'word-gap',turn.finished?q.answer:'…'));box.append(phrase);ui.sample.append(box);
 }
 function renderWordKeepsakes(){ui.keepsakes.hidden=false;ui.keepsakes.append(element('p','keepsake-caption','Chạm tranh để nghe lại tên nhé.'));const bed=element('div','keepsake-bed');for(const q of lesson.questions.slice(0,3)){const button=element('button','keepsake');button.type='button';button.setAttribute('aria-label',q.model.full);button.append(artwork(q.model.picture),element('span','keepsake-word',q.model.full));button.addEventListener('click',()=>playLines([q.model.full],0,button));bed.append(button);}ui.keepsakes.append(bed);}
 
@@ -656,66 +711,61 @@ function patternPatchVisual(v){
  return box;
 }
 
+const WATER_OBJECT_DRAWERS={
+ house:g=>g.append(
+  thinkingSvg('rect',{x:42,y:28,width:14,height:26,rx:2,fill:'#d68964',stroke:'#7c533c','stroke-width':2.5}),
+  thinkingSvg('rect',{x:34,y:58,width:92,height:64,rx:4,fill:'#f5dcb2',stroke:'#8c694a','stroke-width':2.5}),
+  thinkingSvg('polygon',{points:'24,62 80,22 136,62',fill:'#e27a5b',stroke:'#7c533c','stroke-width':2.5,'stroke-linejoin':'round'}),
+  thinkingSvg('rect',{x:86,y:78,width:24,height:44,rx:3,fill:'#7db79f',stroke:'#4c7a67','stroke-width':2.5}),
+  thinkingSvg('rect',{x:46,y:76,width:24,height:22,rx:3,fill:'#9cd8ed',stroke:'#4c7a67','stroke-width':2.5})
+ ),
+ sailboat:g=>g.append(
+  thinkingSvg('path',{d:'M78 18v72',stroke:'#8c694a','stroke-width':5,'stroke-linecap':'round'}),
+  thinkingSvg('polygon',{points:'76,24 34,84 76,84',fill:'#ed7c79',stroke:'#7c533c','stroke-width':2.2,'stroke-linejoin':'round'}),
+  thinkingSvg('polygon',{points:'80,32 126,84 80,84',fill:'#64b8a6',stroke:'#447b6e','stroke-width':2.2,'stroke-linejoin':'round'}),
+  thinkingSvg('path',{d:'M24 90h112l-18 28H42Z',fill:'#e6b36a',stroke:'#7c533c','stroke-width':2.5,'stroke-linejoin':'round'})
+ ),
+ bus:g=>g.append(
+  thinkingSvg('path',{d:'M24 44h86l18 22v36H24Z',fill:'#f2ce69',stroke:'#7c6538','stroke-width':2.5,'stroke-linejoin':'round'}),
+  thinkingSvg('rect',{x:34,y:54,width:20,height:18,rx:3,fill:'#9cd8ed',stroke:'#557a91','stroke-width':2}),
+  thinkingSvg('rect',{x:60,y:54,width:20,height:18,rx:3,fill:'#9cd8ed',stroke:'#557a91','stroke-width':2}),
+  thinkingSvg('polygon',{points:'86,54 106,54 118,72 86,72',fill:'#9cd8ed',stroke:'#557a91','stroke-width':2}),
+  thinkingSvg('circle',{cx:48,cy:106,r:13,fill:'#52595e',stroke:'#2f3538','stroke-width':2.5}),
+  thinkingSvg('circle',{cx:106,cy:106,r:13,fill:'#52595e',stroke:'#2f3538','stroke-width':2.5})
+ ),
+ tulip:g=>g.append(
+  thinkingSvg('path',{d:'M80 48v42',stroke:'#699f54','stroke-width':6,'stroke-linecap':'round'}),
+  thinkingSvg('path',{d:'M80 78q28-18 34 2-18 14-34-2Z',fill:'#8bc175',stroke:'#537c42','stroke-width':2}),
+  thinkingSvg('path',{d:'M56 88h48l-8 32H64Z',fill:'#d68055',stroke:'#7c4b32','stroke-width':2.5,'stroke-linejoin':'round'}),
+  thinkingSvg('path',{d:'M62 24c0 18 8 30 18 30s18-12 18-30l-9 9-9-11-9 11Z',fill:'#ed7c79',stroke:'#8c4b49','stroke-width':2.5,'stroke-linejoin':'round'})
+ ),
+ fox:g=>g.append(
+  thinkingSvg('path',{d:'M54 106q-34-4-24-38 4 20 22 14',fill:'#e8965a',stroke:'#8c5530','stroke-width':2.5}),
+  thinkingSvg('path',{d:'M58 64l-8 44h48l-8-44Z',fill:'#e8965a',stroke:'#8c5530','stroke-width':2.5,'stroke-linejoin':'round'}),
+  thinkingSvg('polygon',{points:'56,28 62,10 74,26',fill:'#e8965a',stroke:'#8c5530','stroke-width':2.2}),
+  thinkingSvg('polygon',{points:'94,28 100,10 108,28',fill:'#e8965a',stroke:'#8c5530','stroke-width':2.2}),
+  thinkingSvg('ellipse',{cx:84,cy:42,rx:26,ry:20,fill:'#f2a66b',stroke:'#8c5530','stroke-width':2.5}),
+  thinkingSvg('circle',{cx:95,cy:38,r:3,fill:'#4a382b'}),
+  thinkingSvg('circle',{cx:110,cy:44,r:4,fill:'#4a382b'})
+ ),
+ bird:g=>g.append(
+  thinkingSvg('polygon',{points:'44,68 20,56 30,82',fill:'#67b7d7',stroke:'#44758a','stroke-width':2.5}),
+  thinkingSvg('ellipse',{cx:74,cy:72,rx:30,ry:22,fill:'#67b7d7',stroke:'#44758a','stroke-width':2.5}),
+  thinkingSvg('circle',{cx:98,cy:48,r:17,fill:'#8cd0eb',stroke:'#44758a','stroke-width':2.5}),
+  thinkingSvg('polygon',{points:'113,46 132,52 113,57',fill:'#f2ce69',stroke:'#9a7c38','stroke-width':2}),
+  thinkingSvg('circle',{cx:103,cy:45,r:3,fill:'#3b4954'}),
+  thinkingSvg('path',{d:'M66 94l-4 18M84 94l4 18',stroke:'#9a7c38','stroke-width':3.5,'stroke-linecap':'round'})
+ ),
+ flag:g=>g.append(
+  thinkingSvg('path',{d:'M42 20v98',stroke:'#8c694a','stroke-width':6,'stroke-linecap':'round'}),
+  thinkingSvg('circle',{cx:42,cy:18,r:6,fill:'#f2ce69',stroke:'#8c694a','stroke-width':2}),
+  thinkingSvg('path',{d:'M46 24q32-8 76 4v50q-36-10-76 0Z',fill:'#ed7c79',stroke:'#8c4b49','stroke-width':2.5}),
+  thinkingSvg('circle',{cx:76,cy:48,r:11,fill:'#f2ce69'})
+ )
+};
 function waterObjectGroup(object){
  const g=thinkingSvg('g',{});
- if(object==='house'){
-  g.append(
-   thinkingSvg('rect',{x:42,y:28,width:14,height:26,rx:2,fill:'#d68964',stroke:'#7c533c','stroke-width':2.5}),
-   thinkingSvg('rect',{x:34,y:58,width:92,height:64,rx:4,fill:'#f5dcb2',stroke:'#8c694a','stroke-width':2.5}),
-   thinkingSvg('polygon',{points:'24,62 80,22 136,62',fill:'#e27a5b',stroke:'#7c533c','stroke-width':2.5,'stroke-linejoin':'round'}),
-   thinkingSvg('rect',{x:86,y:78,width:24,height:44,rx:3,fill:'#7db79f',stroke:'#4c7a67','stroke-width':2.5}),
-   thinkingSvg('rect',{x:46,y:76,width:24,height:22,rx:3,fill:'#9cd8ed',stroke:'#4c7a67','stroke-width':2.5})
-  );
- }else if(object==='sailboat'){
-  g.append(
-   thinkingSvg('path',{d:'M78 18v72',stroke:'#8c694a','stroke-width':5,'stroke-linecap':'round'}),
-   thinkingSvg('polygon',{points:'76,24 34,84 76,84',fill:'#ed7c79',stroke:'#7c533c','stroke-width':2.2,'stroke-linejoin':'round'}),
-   thinkingSvg('polygon',{points:'80,32 126,84 80,84',fill:'#64b8a6',stroke:'#447b6e','stroke-width':2.2,'stroke-linejoin':'round'}),
-   thinkingSvg('path',{d:'M24 90h112l-18 28H42Z',fill:'#e6b36a',stroke:'#7c533c','stroke-width':2.5,'stroke-linejoin':'round'})
-  );
- }else if(object==='bus'){
-  g.append(
-   thinkingSvg('path',{d:'M24 44h86l18 22v36H24Z',fill:'#f2ce69',stroke:'#7c6538','stroke-width':2.5,'stroke-linejoin':'round'}),
-   thinkingSvg('rect',{x:34,y:54,width:20,height:18,rx:3,fill:'#9cd8ed',stroke:'#557a91','stroke-width':2}),
-   thinkingSvg('rect',{x:60,y:54,width:20,height:18,rx:3,fill:'#9cd8ed',stroke:'#557a91','stroke-width':2}),
-   thinkingSvg('polygon',{points:'86,54 106,54 118,72 86,72',fill:'#9cd8ed',stroke:'#557a91','stroke-width':2}),
-   thinkingSvg('circle',{cx:48,cy:106,r:13,fill:'#52595e',stroke:'#2f3538','stroke-width':2.5}),
-   thinkingSvg('circle',{cx:106,cy:106,r:13,fill:'#52595e',stroke:'#2f3538','stroke-width':2.5})
-  );
- }else if(object==='tulip'){
-  g.append(
-   thinkingSvg('path',{d:'M80 48v42',stroke:'#699f54','stroke-width':6,'stroke-linecap':'round'}),
-   thinkingSvg('path',{d:'M80 78q28-18 34 2-18 14-34-2Z',fill:'#8bc175',stroke:'#537c42','stroke-width':2}),
-   thinkingSvg('path',{d:'M56 88h48l-8 32H64Z',fill:'#d68055',stroke:'#7c4b32','stroke-width':2.5,'stroke-linejoin':'round'}),
-   thinkingSvg('path',{d:'M62 24c0 18 8 30 18 30s18-12 18-30l-9 9-9-11-9 11Z',fill:'#ed7c79',stroke:'#8c4b49','stroke-width':2.5,'stroke-linejoin':'round'})
-  );
- }else if(object==='fox'){
-  g.append(
-   thinkingSvg('path',{d:'M54 106q-34-4-24-38 4 20 22 14',fill:'#e8965a',stroke:'#8c5530','stroke-width':2.5}),
-   thinkingSvg('path',{d:'M58 64l-8 44h48l-8-44Z',fill:'#e8965a',stroke:'#8c5530','stroke-width':2.5,'stroke-linejoin':'round'}),
-   thinkingSvg('polygon',{points:'56,28 62,10 74,26',fill:'#e8965a',stroke:'#8c5530','stroke-width':2.2}),
-   thinkingSvg('polygon',{points:'94,28 100,10 108,28',fill:'#e8965a',stroke:'#8c5530','stroke-width':2.2}),
-   thinkingSvg('ellipse',{cx:84,cy:42,rx:26,ry:20,fill:'#f2a66b',stroke:'#8c5530','stroke-width':2.5}),
-   thinkingSvg('circle',{cx:95,cy:38,r:3,fill:'#4a382b'}),
-   thinkingSvg('circle',{cx:110,cy:44,r:4,fill:'#4a382b'})
-  );
- }else if(object==='bird'){
-  g.append(
-   thinkingSvg('polygon',{points:'44,68 20,56 30,82',fill:'#67b7d7',stroke:'#44758a','stroke-width':2.5}),
-   thinkingSvg('ellipse',{cx:74,cy:72,rx:30,ry:22,fill:'#67b7d7',stroke:'#44758a','stroke-width':2.5}),
-   thinkingSvg('circle',{cx:98,cy:48,r:17,fill:'#8cd0eb',stroke:'#44758a','stroke-width':2.5}),
-   thinkingSvg('polygon',{points:'113,46 132,52 113,57',fill:'#f2ce69',stroke:'#9a7c38','stroke-width':2}),
-   thinkingSvg('circle',{cx:103,cy:45,r:3,fill:'#3b4954'}),
-   thinkingSvg('path',{d:'M66 94l-4 18M84 94l4 18',stroke:'#9a7c38','stroke-width':3.5,'stroke-linecap':'round'})
-  );
- }else{
-  g.append(
-   thinkingSvg('path',{d:'M42 20v98',stroke:'#8c694a','stroke-width':6,'stroke-linecap':'round'}),
-   thinkingSvg('circle',{cx:42,cy:18,r:6,fill:'#f2ce69',stroke:'#8c694a','stroke-width':2}),
-   thinkingSvg('path',{d:'M46 24q32-8 76 4v50q-36-10-76 0Z',fill:'#ed7c79',stroke:'#8c4b49','stroke-width':2.5}),
-   thinkingSvg('circle',{cx:76,cy:48,r:11,fill:'#f2ce69'})
-  );
- }
+ (WATER_OBJECT_DRAWERS[object]||WATER_OBJECT_DRAWERS.flag)(g);
  return g;
 }
 

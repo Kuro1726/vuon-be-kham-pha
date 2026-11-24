@@ -46,12 +46,28 @@ function resetFarmExplore() {
 function farmPropArt(id,extra=false) {
     const art=document.createElement('span');art.className=`farm-prop-art${extra?' farm-prop-art--extra':''} farm-prop-art--${id}`;art.setAttribute('aria-hidden','true');return art;
 }
-function farmArtProp(id) {
-    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-    svg.setAttribute('viewBox','0 0 120 100');svg.setAttribute('aria-hidden','true');svg.style.width='100%';svg.style.height='100%';
-    const use=document.createElementNS('http://www.w3.org/2000/svg','use');
-    use.setAttribute('href',`assets/garden-art.svg?v=ten-rhymes-1#${id}`);
-    svg.append(use);return svg;
+const TRAIL_PROPS={
+    tree:{kind:'atlas',type:'tree',label:'Chạm cây táo để lá bay'},
+    pond:{kind:'atlas',type:'pond',label:'Chạm ao sen để tạo sóng'},
+    barn:{kind:'atlas',type:'barn',label:'Chạm nhà kho để sao bay'},
+    windmill:{kind:'extra',type:'windmill',effect:'barn',label:'Chạm cối xay gió để sao bay'},
+    beehive:{kind:'extra',type:'beehive',effect:'barn',label:'Chạm tổ ong để sao bay'},
+    well:{kind:'extra',type:'well',effect:'pond',label:'Chạm giếng ước để tạo sóng'},
+    mushrooms:{kind:'extra',type:'mushrooms',effect:'tree',label:'Chạm cụm nấm để lá bay'},
+    flowerbed:{kind:'extra',type:'flowerbed',effect:'tree',label:'Chạm luống hoa để lá bay'},
+    wheelbarrow:{kind:'extra',type:'wheelbarrow',effect:'barn',label:'Chạm xe trái cây để sao bay'}
+};
+function createTrailProp(spec,index) {
+    const prop=document.createElement('button');prop.type='button';
+    const effect=spec.effect||spec.type;
+    prop.className=`farm-prop farm-prop--${effect}`;
+    prop.dataset.farmEffect=effect;
+    prop.style.left=`${farmNodeX(index)+farmGap*.52}px`;
+    prop.style.top=`${index%2?79:28}%`;
+    prop.setAttribute('aria-label',spec.label);
+    if(spec.kind==='math'){const art=thinkingVisual(spec.visual());art.style.width=art.style.height='100%';prop.append(art);}
+    else prop.append(farmPropArt(spec.type,spec.kind==='extra'));
+    return prop;
 }
 function createFarmTrail(count) {
     farmGap=Math.max(230,Math.min(400,innerWidth*.32));
@@ -61,52 +77,23 @@ function createFarmTrail(count) {
     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
     svg.classList.add('farm-road');svg.setAttribute('aria-hidden','true');svg.setAttribute('preserveAspectRatio','none');
     world.append(svg);
-    const phonicsProps=[
-        {kind:'atlas',type:'tree',label:'Chạm cây táo để lá bay'},
-        {kind:'atlas',type:'pond',label:'Chạm ao sen để tạo sóng'},
-        {kind:'extra',type:'windmill',effect:'barn',label:'Chạm cối xay gió để sao bay'},
-        {kind:'extra',type:'flowerbed',effect:'tree',label:'Chạm luống hoa để lá bay'},
-        {kind:'atlas',type:'barn',label:'Chạm nhà kho để sao bay'},
-        {kind:'extra',type:'mushrooms',effect:'tree',label:'Chạm cụm nấm để lá bay'},
-        {kind:'extra',type:'well',effect:'pond',label:'Chạm giếng ước để tạo sóng'},
-        {kind:'extra',type:'beehive',effect:'barn',label:'Chạm tổ ong để sao bay'},
-        {kind:'extra',type:'wheelbarrow',effect:'barn',label:'Chạm xe trái cây để sao bay'}
-    ];
+    const phonicsProps=['tree','pond','windmill','flowerbed','barn','mushrooms','well','beehive','wheelbarrow'].map(k=>TRAIL_PROPS[k]);
     const mathProps=[
         {kind:'math',visual:()=>tower(['blue','yellow','red']),effect:'barn',label:'Chạm tháp hình để xem sao bay'},
-        {kind:'extra',type:'windmill',effect:'barn',label:'Chạm cối xay gió để xem sao bay'},
-        {kind:'atlas',type:'pond',label:'Chạm ao sen để tạo sóng'},
-        {kind:'extra',type:'mushrooms',effect:'tree',label:'Chạm cụm nấm để lá bay'},
+        TRAIL_PROPS.windmill,TRAIL_PROPS.pond,TRAIL_PROPS.mushrooms,
         {kind:'math',visual:()=>rings(['purple','yellow','green']),effect:'barn',label:'Chạm vòng màu để xem sao bay'},
-        {kind:'extra',type:'beehive',effect:'barn',label:'Chạm tổ ong để sao bay'},
-        {kind:'atlas',type:'tree',label:'Chạm cây táo để lá bay'},
-        {kind:'extra',type:'well',effect:'pond',label:'Chạm giếng ước để tạo sóng'},
+        TRAIL_PROPS.beehive,TRAIL_PROPS.tree,TRAIL_PROPS.well,
         {kind:'math',visual:()=>cubeStackVisual({heights:[[2,1],[1,1]]}),effect:'barn',label:'Chạm khối hình để xem sao bay'},
-        {kind:'extra',type:'flowerbed',effect:'tree',label:'Chạm luống hoa để lá bay'},
-        {kind:'atlas',type:'barn',label:'Chạm nhà kho để sao bay'},
-        {kind:'extra',type:'wheelbarrow',effect:'barn',label:'Chạm xe trái cây để sao bay'},
+        TRAIL_PROPS.flowerbed,TRAIL_PROPS.barn,TRAIL_PROPS.wheelbarrow,
         {kind:'math',visual:()=>tower(['green','red','blue','yellow']),effect:'barn',label:'Chạm tháp hình để xem sao bay'},
-        {kind:'extra',type:'pond',effect:'pond',label:'Chạm ao sen để tạo sóng'},
+        TRAIL_PROPS.pond,
         {kind:'math',visual:()=>rings(['green','red','blue']),effect:'barn',label:'Chạm vòng màu để xem sao bay'},
-        {kind:'extra',type:'mushrooms',effect:'tree',label:'Chạm cụm nấm để lá bay'},
-        {kind:'extra',type:'windmill',effect:'barn',label:'Chạm cối xay gió để sao bay'},
-        {kind:'extra',type:'flowerbed',effect:'tree',label:'Chạm luống hoa để lá bay'}
+        TRAIL_PROPS.mushrooms,TRAIL_PROPS.windmill,TRAIL_PROPS.flowerbed
     ];
     const propList=gardenSubject==='math'?mathProps:phonicsProps;
     const tuftPositions=[[0.22,30],[0.76,82],[0.18,80],[0.74,26],[0.26,28]];
     for(let i=0;i<count-1;i++) {
-        const spec=propList[i%propList.length];
-        const prop=document.createElement('button');prop.type='button';
-        const effect=spec.effect||spec.type;
-        prop.className=`farm-prop farm-prop--${effect}`;
-        prop.dataset.farmEffect=effect;
-        prop.style.left=`${farmNodeX(i)+farmGap*.52}px`;
-        prop.style.top=`${i%2?79:28}%`;
-        prop.setAttribute('aria-label',spec.label);
-        if(spec.kind==='atlas')prop.append(farmPropArt(spec.type));
-        else if(spec.kind==='extra')prop.append(farmPropArt(spec.type,spec.type!=='pond'));
-        else{const art=thinkingVisual(spec.visual());art.style.width=art.style.height='100%';prop.append(art);}
-        world.append(prop);
+        world.append(createTrailProp(propList[i%propList.length],i));
         const [tx,ty]=tuftPositions[i%tuftPositions.length];
         const tuft=document.createElement('span');tuft.className='farm-grass-tuft';tuft.setAttribute('aria-hidden','true');
         tuft.style.left=`${farmNodeX(i)+farmGap*tx}px`;tuft.style.top=`${i%2?ty:108-ty}%`;world.append(tuft);

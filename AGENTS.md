@@ -6,7 +6,7 @@ Chỉ push lên GitHub khi người dùng yêu cầu rõ ràng cho lần push đ
 
 ## Hiện trạng áp dụng
 
-Game có 15 vần, 1 bài ghép từ theo tranh và 23 nhóm toán (202 câu/bảng toán), tổng 39 level. Mỗi lượt vần 7 câu; ghép từ 5 câu; toán 3–6 câu/bảng theo level. Quy tắc chính tại docs/MATH_STRUCTURE.md; lượt đang dở và tiến độ 5 câu cũ vẫn được giữ nguyên. PWA hỗ trợ chạy offline qua `sw.js` (Network-first cho code, Cache-first cho media/audio, `_headers` giữ `connect-src 'none'` cho toàn trang và `connect-src 'self'` + `Cache-Control: no-cache` riêng cho `/sw.js`; khi sửa đè ảnh/audio cũ không đổi `?v=...` cần tăng `CACHE_NAME` trong `sw.js`). Bài tập đọc `read-word` dùng `SpeechRecognition` có `settleTimer` chốt nhanh và thông báo bật mạng khi offline/lỗi mạng. Các mục bổ sung bên dưới ghi lại lịch sử; khi số lượng cũ khác nhau, dùng hiện trạng này và mục cập nhật mới nhất. ID/progress cũ phải giữ nguyên.
+Game có 25 vần, 1 bài ghép từ theo tranh và 23 nhóm toán (202 câu/bảng toán), tổng 49 level. Mỗi lượt vần 7 câu; ghép từ 5 câu; toán 3–6 câu/bảng theo level. Quy tắc chính tại docs/MATH_STRUCTURE.md; lượt đang dở và tiến độ 5 câu cũ vẫn được giữ nguyên. PWA hỗ trợ chạy offline qua `sw.js` (Network-first cho code, Cache-first cho media/audio, `_headers` giữ `connect-src 'none'` cho toàn trang và `connect-src 'self'` + `Cache-Control: no-cache` riêng cho `/sw.js`; khi sửa đè ảnh/audio cũ không đổi `?v=...` cần tăng `CACHE_NAME` trong `sw.js`). Bài tập đọc `read-word` dùng `SpeechRecognition` có `settleTimer` chốt nhanh và thông báo bật mạng khi offline/lỗi mạng. Các mục bổ sung bên dưới ghi lại lịch sử; khi số lượng cũ khác nhau, dùng hiện trạng này và mục cập nhật mới nhất. ID/progress cũ phải giữ nguyên.
 
 ## Tham khảo công cụ khi phù hợp với nhiệm vụ
 

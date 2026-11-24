@@ -295,9 +295,10 @@ body:has(.game[data-stage]:not([data-stage="garden"])) .lesson-navigation {displ
 .word-join-model{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;}
 .word-join-model>svg{width:170px;height:145px;}
 .word-join-phrase{display:flex;gap:12px;align-items:center;justify-content:center;font-size:2rem;font-weight:900;line-height:1.4;}
+.word-join-phrase.word-join-tight{gap:1px;}
 .word-gap{display:inline-block;min-width:80px;border-bottom:3px dashed #aa9973;color:#938467;}
 .word-filled{color:#487b36;}
-.farm-world .game[data-type="word-complete"] .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:420px;width:100%;}
+.farm-world .game[data-type="word-complete"] .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:420px;width:100%;margin-inline:auto;}
 .farm-world .game[data-type="word-complete"] .choice{width:100%;min-width:44px;min-height:68px;height:auto;aspect-ratio:auto;font-size:1.9rem;padding:8px;}
 @media(min-width:800px){.farm-world .game[data-skill="spatial-fit"] .choices{max-width:700px;grid-template-columns:repeat(3,minmax(0,1fr));}.farm-world .game[data-skill="spatial-fit"] .thinking-choice{min-height:125px;padding:14px 8px;}.piece-pair{gap:4px;}}
 @media(max-height:500px){.piece-target>svg{height:110px;}.cube-stack>svg{height:170px;}.word-join-model>svg{height:100px;}.piece-slot{height:54px;}.farm-world .game[data-skill="spatial-fit"] .thinking-choice{min-height:66px;}}

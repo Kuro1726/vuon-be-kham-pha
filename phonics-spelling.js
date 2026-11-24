@@ -23,6 +23,16 @@ const spellingPlans={
  oi:['o','i','oi'],voi:['o','i','oi','vờ','oi','voi'],'còi':['o','i','oi','cờ','oi','coi','huyền','còi'],
  ua:['u','a','ua'],cua:['u','a','ua','cờ','ua','cua'],'rùa':['u','a','ua','rờ','ua','rua','huyền','rùa'],
  em:['e','mờ','em'],kem:['e','mờ','em','kờ','em','kem'],tem:['e','mờ','em','tờ','em','tem'],
+ au:['a','u','au'],'tàu':['a','u','au','tờ','au','tau','huyền','tàu'],rau:['a','u','au','rờ','au','rau'],
+ 'âu':['â','u','âu'],'gấu':['â','u','âu','gờ','âu','gâu','sắc','gấu'],'cầu':['â','u','âu','cờ','âu','câu','huyền','cầu'],
+ 'ôi':['ô','i','ôi'],'nồi':['ô','i','ôi','nờ','ôi','nôi','huyền','nồi'],'chổi':['ô','i','ôi','chờ','ôi','chôi','hỏi','chổi'],
+ 'ây':['â','y','ây'],'cây':['â','y','ây','cờ','ây','cây'],'mây':['â','y','ây','mờ','ây','mây'],
+ ay:['a','y','ay'],tay:['a','y','ay','tờ','ay','tay'],'váy':['a','y','ay','vờ','ay','vay','sắc','váy'],
+ ia:['i','a','ia'],'thìa':['i','a','ia','thờ','ia','thia','huyền','thìa'],'đĩa':['i','a','ia','đờ','ia','đia','ngã','đĩa'],
+ eo:['e','o','eo'],'mèo':['e','o','eo','mờ','eo','meo','huyền','mèo'],'kẹo':['e','o','eo','kờ','eo','keo','nặng','kẹo'],
+ inh:['i','nhờ','inh'],'kính':['i','nhờ','inh','kờ','inh','kinh','sắc','kính'],'bình':['i','nhờ','inh','bờ','inh','binh','huyền','bình'],
+ ong:['o','ngờ','ong'],ong:['o','ngờ','ong'],'bóng':['o','ngờ','ong','bờ','ong','bong','sắc','bóng'],
+ oa:['o','a','oa'],hoa:['o','a','oa','hờ','oa','hoa'],loa:['o','a','oa','lờ','oa','loa'],
 };
 function spellingTargets(){
  if(lesson.subject==='math')return [];

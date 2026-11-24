@@ -21,10 +21,11 @@ function renderReadWordQuestion(){
  const fallback=element('button','reading-word-fallback','Tìm tranh thay thế');fallback.type='button';fallback.hidden=true;fallback.addEventListener('click',useReadingPicture);
  const note=element('p','reading-word-note','Nhận giọng của trình duyệt, có thể xử lý qua mạng. Nói giọng bình thường, để máy gần con. Thỏ có thể nghe nhầm.');box.append(image,target,mic,status,fallback,note);ui.sample.append(box);
  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!Recognition){mic.disabled=true;status.textContent='Trình duyệt này chưa hỗ trợ nghe từ. Con tìm tranh thay thế nhé.';fallback.hidden=false;return;}
- if(navigator.onLine===false){status.textContent='Cần bật mạng để máy nghe giọng đọc. Con bật mạng hoặc tìm tranh thay thế nhé.';fallback.hidden=false;}
+ const showNetworkNeeded=msg=>{status.textContent=msg;fallback.hidden=false;};
+ if(!Recognition){mic.disabled=true;showNetworkNeeded('Trình duyệt này chưa hỗ trợ nghe từ. Con tìm tranh thay thế nhé.');return;}
+ if(navigator.onLine===false)showNetworkNeeded('Cần bật mạng để máy nghe giọng đọc. Con bật mạng hoặc tìm tranh thay thế nhé.');
  mic.addEventListener('click',()=>{
-  if(navigator.onLine===false){status.textContent='Cần bật mạng để máy nghe giọng đọc. Con bật mạng rồi thử lại hoặc tìm tranh thay thế nhé.';fallback.hidden=false;return;}
+  if(navigator.onLine===false){showNetworkNeeded('Cần bật mạng để máy nghe giọng đọc. Con bật mạng rồi thử lại hoặc tìm tranh thay thế nhé.');return;}
   if(readWordSession){stopReadWord();status.textContent='Đã dừng nghe. Con có thể bấm để đọc lại.';return;}
   if(stage!=='question'||turn.finished)return;
   stopAudio();childFeedbackAudio.pause();buttonTap.pause();

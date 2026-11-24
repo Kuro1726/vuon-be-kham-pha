@@ -39,6 +39,10 @@ Kiểm tra ngân hàng, công thức, nghiệm duy nhất Sudoku và hash âm th
 
 Đọc DESIGN.md, AGENTS.md và docs/VOICE_PIPELINE.md trước khi phát triển. Giữ HTML/CSS/JS, font Nunito, tiến độ cũ, CSP trong `_headers` và nhật ký local opt-in. Chưa xác nhận hiệu quả học trên trẻ thật.
 
+## Phối hợp ChatGPT Web khi mở rộng nội dung
+
+Khi thêm vần mới, thiết kế dạng bài Toán tư duy mới hoặc tạo minh họa 3D storybook đồng bộ với game, có thể sử dụng **ChatGPT Web** (trên trình duyệt Chrome của người dùng) ở bất kỳ công đoạn nào cần thiết để cùng lên ý tưởng, rà lại từ/vần cho bé và tạo hình minh họa.
+
 ## Nghe, đánh vần và tập đọc
 
 Giọng hướng dẫn/mẫu đọc ở tốc độ phát 0.82, giữ cao độ và có khoảng nghỉ giữa câu. Bé chạm đáp án để chấm ngay; câu chọn đôi chấm sau hình thứ hai, ghép chữ/lật thẻ vẫn cần các bước của trò chơi. Bỏ bài nghe chọn giữa hai loa và nút xác nhận đáp án. Nút Câu tiếp theo vẫn do bé chủ động bấm.

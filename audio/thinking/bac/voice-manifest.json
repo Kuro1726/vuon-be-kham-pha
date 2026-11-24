@@ -136,6 +136,12 @@
       "sha256": "657a46ee4fe1672f5c47e35495dc539d2bc47fd23bd583715f5e3d1e9df68050"
     },
     {
+      "text": "Con nghe lại tên tranh rồi nhìn vần còn thiếu nhé.",
+      "file": "13a40bd8.wav",
+      "seconds": 2.38,
+      "sha256": "9f2ece362ba36ab26de87a5e1479f8aa140a47db55d9e47dc9ac3a7346abb052"
+    },
+    {
       "text": "Con nhìn chỗ bị cắn ở mép bánh nhé.",
       "file": "8e54851b.wav",
       "seconds": 2.215,
@@ -230,6 +236,12 @@
       "file": "a7d25978.wav",
       "seconds": 3.102,
       "sha256": "67c7cb0aabe8dea142e3aac80292dc5bbc5dc44b78894eb81f2040a83194590e"
+    },
+    {
+      "text": "Con nhìn tranh, nghe tên rồi chọn vần ghép thành tiếng nhé.",
+      "file": "26c809bb.wav",
+      "seconds": 2.917,
+      "sha256": "5fb60e4d4ee2836416f8de7b5c5f5ac161da55b965548939fa804d249347f4c5"
     },
     {
       "text": "Con nhìn tổng số rồi bớt số đã thấy. Phần còn lại ở chỗ bị che nhé.",
@@ -764,6 +776,12 @@
       "file": "87180998.wav",
       "seconds": 3.097,
       "sha256": "a86fb47ab5bdf02261a1c7a684bb1566c83b5ca5b8a513671f10d6d98b3d6a33"
+    },
+    {
+      "text": "Đúng rồi! Con đã ghép được tiếng theo tranh.",
+      "file": "38e2a272.wav",
+      "seconds": 2.56,
+      "sha256": "0596116fed393dabbfc65fd18d602f0f3787727293ec790322d0c252fc213107"
     },
     {
       "text": "Đúng rồi! Con đã ghép được tên bức tranh.",

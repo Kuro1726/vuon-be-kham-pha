@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'vuon-be-kham-pha-v2';
+const CACHE_NAME = 'vuon-be-kham-pha-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -8,22 +8,22 @@ const CORE_ASSETS = [
   './fonts/Nunito.ttf',
   './style.css?v=offline-2',
   './farm.css?v=math-higher-4',
-  './thinking.css?v=math-higher-4',
+  './thinking.css?v=rhyme-join-1',
   './safe-area.css?v=home-screen-1',
   './child-experience.css?v=mic-ready-2',
-  './lesson.js?v=four-rhymes-1',
-  './phonics-spelling.js?v=four-rhymes-1',
+  './lesson.js?v=ten-more-rhymes-1',
+  './phonics-spelling.js?v=ten-more-rhymes-1',
   './child-feedback.js?v=feedback-1',
   './reading-question.js?v=offline-2',
-  './thinking.js?v=math-higher-4',
+  './thinking.js?v=rhyme-join-1',
   './observer.js',
   './music.js?v=autoplay-1',
   './farm-sound.js?v=farm-play-1',
   './farm.js?v=math-higher-2',
-  './game.js?v=four-rhymes-1',
+  './game.js?v=ten-more-rhymes-1',
   './app-mode.js?v=offline-2',
   './pointer.js?v=leaf-trail-2',
-  './assets/garden-art.svg?v=four-rhymes-1',
+  './assets/garden-art.svg?v=ten-more-rhymes-1',
   './assets/farm/world-map.webp',
   './assets/farm/math-world.webp',
   './assets/farm/props-atlas.webp',

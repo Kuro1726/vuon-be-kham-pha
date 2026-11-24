@@ -6,7 +6,7 @@ const crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
 const data=vm.runInNewContext(read('lesson.js')+'\n'+read('thinking.js')+';({lessons,thinkingLessons,thinkingSpeech})');
-assert.equal(data.lessons.length,15);
+assert.equal(data.lessons.length,25);
 assert.equal(data.thinkingLessons.length,23);
 assert.equal(data.thinkingLessons.reduce((n,l)=>n+l.questionPool.length,0),202);
 const sudoku=data.thinkingLessons.find(l=>l.rhyme==='thinking-sudoku');

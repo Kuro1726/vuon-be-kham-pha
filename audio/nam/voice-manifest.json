@@ -602,6 +602,258 @@
       "sha256": "a71296118e29cb33d9c0e167e9d848a9eaaa2cc0ac7ffa5c20172b58eb61c299",
       "synthetic": true,
       "spoken_text": "tem."
+    },
+    {
+      "text": "au",
+      "kind": "sample",
+      "file": "5825171b.wav",
+      "seconds": 0.657,
+      "sha256": "a5ad4215a691191a830b41c18ead6753b6b13d608c2f479ab25084a5c84f9127",
+      "synthetic": true,
+      "spoken_text": "au."
+    },
+    {
+      "text": "tàu",
+      "kind": "sample",
+      "file": "b2bc62e4.wav",
+      "seconds": 0.657,
+      "sha256": "edec00468efa90e631ccd2165abc7bf2622492aa03104a38aea64b49580a7c20",
+      "synthetic": true,
+      "spoken_text": "tàu."
+    },
+    {
+      "text": "rau",
+      "kind": "sample",
+      "file": "41ff0fcb.wav",
+      "seconds": 0.657,
+      "sha256": "8904da48c78a3dae468208171feb624e449cbe252d3e8e9ee4a43d2d6e1b2d8c",
+      "synthetic": true,
+      "spoken_text": "rau."
+    },
+    {
+      "text": "âu",
+      "kind": "sample",
+      "file": "46ee8530.wav",
+      "seconds": 0.657,
+      "sha256": "f829f44df56cecc2b91400a3f1150a55ab2dad11d129f9cb203ade2a65365fd0",
+      "synthetic": true,
+      "spoken_text": "âu."
+    },
+    {
+      "text": "gấu",
+      "kind": "sample",
+      "file": "80476b84.wav",
+      "seconds": 0.657,
+      "sha256": "bbcc9c5d3f05c03707b45b32db6c60e05bcbed1c0426c71443ed4b481c7f13b1",
+      "synthetic": true,
+      "spoken_text": "gấu."
+    },
+    {
+      "text": "cầu",
+      "kind": "sample",
+      "file": "1a33ec2e.wav",
+      "seconds": 0.657,
+      "sha256": "3cd9e3716ea170aadabdc3344232c19986c893f4da58646fc66e9b8b302db88b",
+      "synthetic": true,
+      "spoken_text": "cầu."
+    },
+    {
+      "text": "ôi",
+      "kind": "sample",
+      "file": "3f08107e.wav",
+      "seconds": 0.652,
+      "sha256": "f517d7b56ccff2818de51d9fd95a057344042369b9141fe770be29a1b2b49efd",
+      "synthetic": true,
+      "spoken_text": "ôi."
+    },
+    {
+      "text": "nồi",
+      "kind": "sample",
+      "file": "ff31267d.wav",
+      "seconds": 0.657,
+      "sha256": "8f806c9d2ea38bc78ec35ea12b9a81acd831d3b3a90d1e4189aa115f0bd95824",
+      "synthetic": true,
+      "spoken_text": "nồi."
+    },
+    {
+      "text": "chổi",
+      "kind": "sample",
+      "file": "3c00a8b8.wav",
+      "seconds": 0.657,
+      "sha256": "429f960be10305473e47e8b2e8a84f1bd9002db424da7de243b2e50fd69ba4f6",
+      "synthetic": true,
+      "spoken_text": "chổi."
+    },
+    {
+      "text": "ây",
+      "kind": "sample",
+      "file": "52ee9814.wav",
+      "seconds": 0.657,
+      "sha256": "5ba2623f2ddc0a9b4d2736310050787b216056a9563f6c5df1dec2b84aaf6cd7",
+      "synthetic": true,
+      "spoken_text": "ây."
+    },
+    {
+      "text": "cây",
+      "kind": "sample",
+      "file": "faaac04b.wav",
+      "seconds": 0.657,
+      "sha256": "dbdc517d6123e059493f7ae166ec1c6c181ad8f07825d0623182dddca45a05b6",
+      "synthetic": true,
+      "spoken_text": "cây."
+    },
+    {
+      "text": "mây",
+      "kind": "sample",
+      "file": "dfe26135.wav",
+      "seconds": 0.657,
+      "sha256": "a9d684dddb6f4e7664b51e167477b9aa97ff834479f94ced3c524ad081ed5512",
+      "synthetic": true,
+      "spoken_text": "mây."
+    },
+    {
+      "text": "ay",
+      "kind": "sample",
+      "file": "542510cf.wav",
+      "seconds": 0.657,
+      "sha256": "61a32e2e275dab4fae7dbf8cc36ded8282c826d389d8f279d90c122fabed86bf",
+      "synthetic": true,
+      "spoken_text": "ay."
+    },
+    {
+      "text": "tay",
+      "kind": "sample",
+      "file": "b3f758cd.wav",
+      "seconds": 0.657,
+      "sha256": "4057da41552f794d2709025693bf3602aae0dd8b2da8b595ac1f0ee62e65cdfb",
+      "synthetic": true,
+      "spoken_text": "tay."
+    },
+    {
+      "text": "váy",
+      "kind": "sample",
+      "file": "7fe8a513.wav",
+      "seconds": 0.657,
+      "sha256": "4ec94425bd6b161808e657d07c7c92ee56eb317ed866aa5f63d41b19ce3de416",
+      "synthetic": true,
+      "spoken_text": "váy."
+    },
+    {
+      "text": "ia",
+      "kind": "sample",
+      "file": "3c3872bf.wav",
+      "seconds": 0.647,
+      "sha256": "d577423e79aa365c82ad023b11c4ed5a915c5bba86d62a0984c089e0cd2afec5",
+      "synthetic": true,
+      "spoken_text": "ia."
+    },
+    {
+      "text": "thìa",
+      "kind": "sample",
+      "file": "c2fb4752.wav",
+      "seconds": 0.657,
+      "sha256": "5ad1c8e926e8ccdeb0b86743a848b1a2737d1ca8f5b7c44da4b58d39b154d524",
+      "synthetic": true,
+      "spoken_text": "thìa."
+    },
+    {
+      "text": "đĩa",
+      "kind": "sample",
+      "file": "a5a7b4aa.wav",
+      "seconds": 0.657,
+      "sha256": "1429919e719e8647c540b8d8772b28ced2e51e53ac350913149415fe2ba83826",
+      "synthetic": true,
+      "spoken_text": "đĩa."
+    },
+    {
+      "text": "eo",
+      "kind": "sample",
+      "file": "421a671d.wav",
+      "seconds": 0.657,
+      "sha256": "bc52f1e837704d1ce31a8f2b08bd75ad4886c5290b1b98421877c968f99ad54a",
+      "synthetic": true,
+      "spoken_text": "eo."
+    },
+    {
+      "text": "kẹo",
+      "kind": "sample",
+      "file": "28e573b2.wav",
+      "seconds": 0.657,
+      "sha256": "05475504861f56076dc862ad8b9b4763365f4bf9db7481557c5e474a5d66cb5c",
+      "synthetic": true,
+      "spoken_text": "kẹo."
+    },
+    {
+      "text": "inh",
+      "kind": "sample",
+      "file": "a1e99142.wav",
+      "seconds": 0.657,
+      "sha256": "8bc4afcee1cbefc02ddf59d23245e20fe4c3f4735f8cf894b53ba12fb42382b9",
+      "synthetic": true,
+      "spoken_text": "inh."
+    },
+    {
+      "text": "kính",
+      "kind": "sample",
+      "file": "1e078a5b.wav",
+      "seconds": 0.657,
+      "sha256": "43da7d451f7c428944c1351b954e5f1f2e75e63b91e0726752021f2481d22b13",
+      "synthetic": true,
+      "spoken_text": "kính."
+    },
+    {
+      "text": "bình",
+      "kind": "sample",
+      "file": "c6575d5.wav",
+      "seconds": 0.657,
+      "sha256": "2f1f3df10372020265d92e1e5cb87c461cd8c945dc2137c0b5b76e6ec69300d6",
+      "synthetic": true,
+      "spoken_text": "bình."
+    },
+    {
+      "text": "ong",
+      "kind": "sample",
+      "file": "bc271d15.wav",
+      "seconds": 0.657,
+      "sha256": "c22a905ded31e0bb03e9326759a4af42bc3637c7b36d3318e56f8679a965022a",
+      "synthetic": true,
+      "spoken_text": "ong."
+    },
+    {
+      "text": "bóng",
+      "kind": "sample",
+      "file": "6543dd79.wav",
+      "seconds": 0.657,
+      "sha256": "8864082e276c3db3d4254954068a502a77dddb5086eb5f2a23e9dcb3b155fd45",
+      "synthetic": true,
+      "spoken_text": "bóng."
+    },
+    {
+      "text": "oa",
+      "kind": "sample",
+      "file": "7034476d.wav",
+      "seconds": 0.657,
+      "sha256": "34787fa18863f03593deb43c500242c5b48b46f083fead1f3332e860ee716df4",
+      "synthetic": true,
+      "spoken_text": "oa."
+    },
+    {
+      "text": "hoa",
+      "kind": "sample",
+      "file": "ebc389eb.wav",
+      "seconds": 0.657,
+      "sha256": "8fcf9218607773c799fa3be5bfe0fb64e534a4e3733e0695a9bb9c5a5151c19a",
+      "synthetic": true,
+      "spoken_text": "hoa."
+    },
+    {
+      "text": "loa",
+      "kind": "sample",
+      "file": "41515477.wav",
+      "seconds": 0.657,
+      "sha256": "e961221a66aaf7fa1a42ec075834eb0a4383484af6bfdac41c5fa6c0adde6443",
+      "synthetic": true,
+      "spoken_text": "loa."
     }
   ],
   "review": "Utterance text checked by local ASR; isolated rhyme/word pronunciation requires listening. Northern preset Trúc Ly selected by user; English G2P ambiguity overridden for rhyme samples."

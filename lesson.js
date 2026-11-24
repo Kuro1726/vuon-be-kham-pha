@@ -62,7 +62,17 @@ const aoLesson = makeLesson('ao','ai',[{text:'táo',picture:'apple'},{text:'cáo
 const oiLesson = makeLesson('oi','on',[{text:'voi',picture:'elephant'},{text:'còi',picture:'whistle'}],{text:'cua',picture:'crab'});
 const uaLesson = makeLesson('ua','ut',[{text:'cua',picture:'crab'},{text:'rùa',picture:'turtle'}],{text:'vịt',picture:'duck'});
 const emLesson = makeLesson('em','en',[{text:'kem',picture:'icecream'},{text:'tem',picture:'stamp'}],{text:'bút',picture:'pen'});
-const lessons = [anLesson,amLesson,enLesson,atLesson,onLesson,imLesson,itLesson,utLesson,ucLesson,ocLesson,aiLesson,aoLesson,oiLesson,uaLesson,emLesson];
+const auLesson = makeLesson('au','ao',[{text:'tàu',picture:'train'},{text:'rau',picture:'veggie'}],{text:'mèo',picture:'cat'});
+const au2Lesson = makeLesson('âu','au',[{text:'gấu',picture:'seat-bear'},{text:'cầu',picture:'bridge'}],{text:'cua',picture:'crab'});
+const oi2Lesson = makeLesson('ôi','oi',[{text:'nồi',picture:'pot'},{text:'chổi',picture:'broom'}],{text:'bát',picture:'bowl'});
+const ay2Lesson = makeLesson('ây','ay',[{text:'cây',picture:'tree'},{text:'mây',picture:'cloud'}],{text:'sen',picture:'lotus'});
+const ayLesson = makeLesson('ay','ai',[{text:'tay',picture:'hand'},{text:'váy',picture:'dress'}],{text:'nón',picture:'hat'});
+const iaLesson = makeLesson('ia','im',[{text:'thìa',picture:'spoon'},{text:'đĩa',picture:'plate'}],{text:'bút',picture:'pen'});
+const eoLesson = makeLesson('eo','em',[{text:'mèo',picture:'cat'},{text:'kẹo',picture:'candy'}],{text:'cam',picture:'orange'});
+const inhLesson = makeLesson('inh','im',[{text:'kính',picture:'glasses'},{text:'bình',picture:'vase'}],{text:'đèn',picture:'lamp'});
+const ongLesson = makeLesson('ong','on',[{text:'ong',picture:'bee'},{text:'bóng',picture:'toy-ball'}],{text:'sóc',picture:'squirrel'});
+const oaLesson = makeLesson('oa','oi',[{text:'hoa',picture:'flower'},{text:'loa',picture:'speaker'}],{text:'táo',picture:'apple'});
+const lessons = [anLesson,amLesson,enLesson,atLesson,onLesson,imLesson,itLesson,utLesson,ucLesson,ocLesson,aiLesson,aoLesson,oiLesson,uaLesson,emLesson,auLesson,au2Lesson,oi2Lesson,ay2Lesson,ayLesson,iaLesson,eoLesson,inhLesson,ongLesson,oaLesson];
 
 function chooseRound(entry, previous = []) {
     const choose = (items) => items[Math.floor(Math.random()*items.length)];

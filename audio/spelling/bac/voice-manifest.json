@@ -656,6 +656,437 @@
       "file": "4b542ef1.wav",
       "seconds": 4.097,
       "sha256": "3b1eb1706531c008b73dc4fca5da051f2d02a601a33f46db100082a5b9079d2c"
+    },
+    {
+      "text": "spell:au",
+      "word": "au",
+      "tokens": [
+        "a",
+        "u",
+        "au"
+      ],
+      "file": "9418c037.wav",
+      "seconds": 2.152,
+      "sha256": "af1860bf0525d00cbaea1f15ad7947a2f94a33b9802c8da7b5d15b08222b2573"
+    },
+    {
+      "text": "spell:tàu",
+      "word": "tàu",
+      "tokens": [
+        "a",
+        "u",
+        "au",
+        "tờ",
+        "au",
+        "tau",
+        "huyền",
+        "tàu"
+      ],
+      "file": "509ca2b0.wav",
+      "seconds": 5.668,
+      "sha256": "bfdcc49ee3cf8cf0efaae5c1225984d4501c8ffdd90ecfe5206f5ba206c51762"
+    },
+    {
+      "text": "spell:rau",
+      "word": "rau",
+      "tokens": [
+        "a",
+        "u",
+        "au",
+        "rờ",
+        "au",
+        "rau"
+      ],
+      "file": "762e9bef.wav",
+      "seconds": 4.358,
+      "sha256": "a0145b681ea0fb31338e5741d60a4cfd71eea556c65edf04faf8145ca285c97a"
+    },
+    {
+      "text": "spell:âu",
+      "word": "âu",
+      "tokens": [
+        "â",
+        "u",
+        "âu"
+      ],
+      "file": "82e22e4c.wav",
+      "seconds": 2.121,
+      "sha256": "a438bd22082b4a27417156155196c85c065c60f5340bab1d4e370c47879d7875"
+    },
+    {
+      "text": "spell:gấu",
+      "word": "gấu",
+      "tokens": [
+        "â",
+        "u",
+        "âu",
+        "gờ",
+        "âu",
+        "gâu",
+        "sắc",
+        "gấu"
+      ],
+      "file": "29467a38.wav",
+      "seconds": 5.643,
+      "sha256": "f8ee221980fa4f9fe6827cf77e2123aee73046102147cbf976e23158b0461d8f"
+    },
+    {
+      "text": "spell:cầu",
+      "word": "cầu",
+      "tokens": [
+        "â",
+        "u",
+        "âu",
+        "cờ",
+        "âu",
+        "câu",
+        "huyền",
+        "cầu"
+      ],
+      "file": "9a67b28a.wav",
+      "seconds": 5.672,
+      "sha256": "f5535f170e2bf583d2afe52e5e0509c73caafffd7cebb63deb48acd8a8b29e68"
+    },
+    {
+      "text": "spell:ôi",
+      "word": "ôi",
+      "tokens": [
+        "ô",
+        "i",
+        "ôi"
+      ],
+      "file": "830f4dea.wav",
+      "seconds": 2.115,
+      "sha256": "dcd11bd4b8fc02349f65451396ef4853137939ddafe440be92ea1665c819f7b1"
+    },
+    {
+      "text": "spell:nồi",
+      "word": "nồi",
+      "tokens": [
+        "ô",
+        "i",
+        "ôi",
+        "nờ",
+        "ôi",
+        "nôi",
+        "huyền",
+        "nồi"
+      ],
+      "file": "b4e23531.wav",
+      "seconds": 5.781,
+      "sha256": "187b57fa9bbb0acb42f97f340962ec7b9f6636a2310f0563b56eb00315aaf506"
+    },
+    {
+      "text": "spell:chổi",
+      "word": "chổi",
+      "tokens": [
+        "ô",
+        "i",
+        "ôi",
+        "chờ",
+        "ôi",
+        "chôi",
+        "hỏi",
+        "chổi"
+      ],
+      "file": "5d60514.wav",
+      "seconds": 5.915,
+      "sha256": "111f4523d1ccea9c698f6e3f2d727f5dbca6cffb66d4e1565e496e4453107d9f"
+    },
+    {
+      "text": "spell:ây",
+      "word": "ây",
+      "tokens": [
+        "â",
+        "y",
+        "ây"
+      ],
+      "file": "86e23498.wav",
+      "seconds": 2.033,
+      "sha256": "2f2101bd695b49805588a53ca90a8f508016f111b3a0ac5f572ca493e8e22a4b"
+    },
+    {
+      "text": "spell:cây",
+      "word": "cây",
+      "tokens": [
+        "â",
+        "y",
+        "ây",
+        "cờ",
+        "ây",
+        "cây"
+      ],
+      "file": "477842f7.wav",
+      "seconds": 4.095,
+      "sha256": "85d543fbe6f67f5a7dd8bc4b687f49a9870bcaebf28e72ccd31be1dba468b1ba"
+    },
+    {
+      "text": "spell:mây",
+      "word": "mây",
+      "tokens": [
+        "â",
+        "y",
+        "ây",
+        "mờ",
+        "ây",
+        "mây"
+      ],
+      "file": "b3023d09.wav",
+      "seconds": 4.2,
+      "sha256": "8ef50ac92a4da347dbd669c7ba3a6c2e16b4c381aaa25d811d99f062db052be4"
+    },
+    {
+      "text": "spell:ay",
+      "word": "ay",
+      "tokens": [
+        "a",
+        "y",
+        "ay"
+      ],
+      "file": "8818ad53.wav",
+      "seconds": 2.039,
+      "sha256": "7fb6eaadfbfb020bac5b130e0418ed2273f12e66a8c89ed26f76d1f5c00e9032"
+    },
+    {
+      "text": "spell:tay",
+      "word": "tay",
+      "tokens": [
+        "a",
+        "y",
+        "ay",
+        "tờ",
+        "ay",
+        "tay"
+      ],
+      "file": "575d3c31.wav",
+      "seconds": 4.056,
+      "sha256": "851d5563846d7a091acec23cf815d7d498379223b4377c3c2ffed5ed0274ee48"
+    },
+    {
+      "text": "spell:váy",
+      "word": "váy",
+      "tokens": [
+        "a",
+        "y",
+        "ay",
+        "vờ",
+        "ay",
+        "vay",
+        "sắc",
+        "váy"
+      ],
+      "file": "35c90aa7.wav",
+      "seconds": 5.505,
+      "sha256": "9d5ced78bb91ac76e54a7d3455227fcb0d6ec883d518e7818695553e006ba625"
+    },
+    {
+      "text": "spell:ia",
+      "word": "ia",
+      "tokens": [
+        "i",
+        "a",
+        "ia"
+      ],
+      "file": "7004ffd3.wav",
+      "seconds": 2.105,
+      "sha256": "4494e88a41e3c7e95c601e7aef14a57f6c74b1ac8071dc31f22edd2838380cc6"
+    },
+    {
+      "text": "spell:thìa",
+      "word": "thìa",
+      "tokens": [
+        "i",
+        "a",
+        "ia",
+        "thờ",
+        "ia",
+        "thia",
+        "huyền",
+        "thìa"
+      ],
+      "file": "8df9a806.wav",
+      "seconds": 5.672,
+      "sha256": "806a80a25ef647c090a1b9299627913d5a2416f83facd5ab040ebe09ce65c4e5"
+    },
+    {
+      "text": "spell:đĩa",
+      "word": "đĩa",
+      "tokens": [
+        "i",
+        "a",
+        "ia",
+        "đờ",
+        "ia",
+        "đia",
+        "ngã",
+        "đĩa"
+      ],
+      "file": "52165d96.wav",
+      "seconds": 5.582,
+      "sha256": "cf3d7ab30f824d35aacfd69e16b243359e925ee6f7163db36950dad051a692e4"
+    },
+    {
+      "text": "spell:eo",
+      "word": "eo",
+      "tokens": [
+        "e",
+        "o",
+        "eo"
+      ],
+      "file": "7e232af1.wav",
+      "seconds": 2.229,
+      "sha256": "3f9b67dad360690901ffd1d5d40ee571b2db47364b1b4ad4db27882561614ac9"
+    },
+    {
+      "text": "spell:mèo",
+      "word": "mèo",
+      "tokens": [
+        "e",
+        "o",
+        "eo",
+        "mờ",
+        "eo",
+        "meo",
+        "huyền",
+        "mèo"
+      ],
+      "file": "a4e88f19.wav",
+      "seconds": 5.785,
+      "sha256": "8c8b6d1382196e7d653fc9124e513c607c825c40bb8cfa3fa6ceaf40c0918afa"
+    },
+    {
+      "text": "spell:kẹo",
+      "word": "kẹo",
+      "tokens": [
+        "e",
+        "o",
+        "eo",
+        "kờ",
+        "eo",
+        "keo",
+        "nặng",
+        "kẹo"
+      ],
+      "file": "bdcb46a6.wav",
+      "seconds": 5.885,
+      "sha256": "b4378184523850d301391805ee76ff9324a2308db699279e727065f2f1e1c6b0"
+    },
+    {
+      "text": "spell:inh",
+      "word": "inh",
+      "tokens": [
+        "i",
+        "nhờ",
+        "inh"
+      ],
+      "file": "f0feb186.wav",
+      "seconds": 2.058,
+      "sha256": "3af9cbac8b580934b27e51c3796904a398fdb15600d891ef36e04169d7eb6f9d"
+    },
+    {
+      "text": "spell:kính",
+      "word": "kính",
+      "tokens": [
+        "i",
+        "nhờ",
+        "inh",
+        "kờ",
+        "inh",
+        "kinh",
+        "sắc",
+        "kính"
+      ],
+      "file": "40fcd7ff.wav",
+      "seconds": 5.404,
+      "sha256": "8267ba61f280d563b7f3f1e8341b5b8b729c3751a6540157347c12459e972685"
+    },
+    {
+      "text": "spell:bình",
+      "word": "bình",
+      "tokens": [
+        "i",
+        "nhờ",
+        "inh",
+        "bờ",
+        "inh",
+        "binh",
+        "huyền",
+        "bình"
+      ],
+      "file": "890e38b9.wav",
+      "seconds": 5.558,
+      "sha256": "bfb3bec1760631137f18c595705dbf93246483a4a2361a5cf82cd0460f4f70e1"
+    },
+    {
+      "text": "spell:ong",
+      "word": "ong",
+      "tokens": [
+        "o",
+        "ngờ",
+        "ong"
+      ],
+      "file": "99fc05a9.wav",
+      "seconds": 2.255,
+      "sha256": "bc6e35416653cfafe47bccc72fe9caf79d1d4f3ea40b7c838ce61a1757283ba1"
+    },
+    {
+      "text": "spell:bóng",
+      "word": "bóng",
+      "tokens": [
+        "o",
+        "ngờ",
+        "ong",
+        "bờ",
+        "ong",
+        "bong",
+        "sắc",
+        "bóng"
+      ],
+      "file": "35b9cc2d.wav",
+      "seconds": 5.925,
+      "sha256": "413f2b9d4c54a292a7702809eba335adfcbb72208d5e8347bc7a71336ddeba89"
+    },
+    {
+      "text": "spell:oa",
+      "word": "oa",
+      "tokens": [
+        "o",
+        "a",
+        "oa"
+      ],
+      "file": "94144309.wav",
+      "seconds": 2.187,
+      "sha256": "e62d734e7e2c4807cec96c1a1044d029762688d80f175857696ec7e50760c64d"
+    },
+    {
+      "text": "spell:hoa",
+      "word": "hoa",
+      "tokens": [
+        "o",
+        "a",
+        "oa",
+        "hờ",
+        "oa",
+        "hoa"
+      ],
+      "file": "7ad90eef.wav",
+      "seconds": 4.282,
+      "sha256": "ff7fb8de112bf1f168e6d76b93e7e84fd98af37e1a6815fa0b9ffec90f5b3144"
+    },
+    {
+      "text": "spell:loa",
+      "word": "loa",
+      "tokens": [
+        "o",
+        "a",
+        "oa",
+        "lờ",
+        "oa",
+        "loa"
+      ],
+      "file": "24fb9283.wav",
+      "seconds": 4.309,
+      "sha256": "c4fc99557c9dbf4f3008dbeca1e242ac2891a130963729e0c9ca568ee82eb2d5"
     }
   ]
 }
