@@ -13,3 +13,6 @@ function updateAppMode(){
 standaloneMedia.addEventListener?.('change',updateAppMode);
 fullscreenMedia.addEventListener?.('change',updateAppMode);
 updateAppMode();
+if('serviceWorker'in navigator&&location.protocol!=='file:'){
+ navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}

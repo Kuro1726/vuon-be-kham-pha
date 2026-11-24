@@ -22,7 +22,9 @@ function renderReadWordQuestion(){
  const note=element('p','reading-word-note','Nhận giọng của trình duyệt, có thể xử lý qua mạng. Nói giọng bình thường, để máy gần con. Thỏ có thể nghe nhầm.');box.append(image,target,mic,status,fallback,note);ui.sample.append(box);
  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!Recognition){mic.disabled=true;status.textContent='Trình duyệt này chưa hỗ trợ nghe từ. Con tìm tranh thay thế nhé.';fallback.hidden=false;return;}
+ if(navigator.onLine===false){status.textContent='Cần bật mạng để máy nghe giọng đọc. Con bật mạng hoặc tìm tranh thay thế nhé.';fallback.hidden=false;}
  mic.addEventListener('click',()=>{
+  if(navigator.onLine===false){status.textContent='Cần bật mạng để máy nghe giọng đọc. Con bật mạng rồi thử lại hoặc tìm tranh thay thế nhé.';fallback.hidden=false;return;}
   if(readWordSession){stopReadWord();status.textContent='Đã dừng nghe. Con có thể bấm để đọc lại.';return;}
   if(stage!=='question'||turn.finished)return;
   stopAudio();childFeedbackAudio.pause();buttonTap.pause();
@@ -70,6 +72,7 @@ function renderReadWordQuestion(){
   recognizer.onerror=event=>{
    if(!active())return;session.heard=true;end();
    if(['not-allowed','service-not-allowed'].includes(event.error))status.textContent='Máy chưa cho phép dùng micro. Con có thể tìm tranh thay thế.';
+   else if(event.error==='network'||navigator.onLine===false)status.textContent='Cần bật mạng để máy nghe giọng đọc. Con bật mạng rồi thử lại hoặc tìm tranh thay thế nhé.';
    else if(event.error==='no-speech')status.textContent='Máy chưa nhận được tiếng nói. Con để máy gần hơn, bấm micro và chờ nút xanh nhé.';
    else status.textContent='Máy chưa nghe được lúc này. Con thử lại hoặc tìm tranh thay thế nhé.';
    fallback.hidden=false;
