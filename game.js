@@ -1,5 +1,12 @@
 'use strict';
 
+function readStore(key, fallback = null) {
+    try { const value = localStorage.getItem(key); return value === null ? fallback : value; } catch { return fallback; }
+}
+function writeStore(key, value) {
+    try { localStorage.setItem(key, value); } catch {}
+}
+
 const ui = Object.fromEntries(
     ['garden', 'sound', 'sound-label', 'flower', 'panel', 'step', 'repeat', 'title', 'prompt', 'sample',
         'choices', 'feedback', 'answer-instruction', 'primary', 'secondary', 'answer-reveal', 'progress',
@@ -12,14 +19,12 @@ const speaker = new Audio();
 let voiceVolume = 1;
 let voiceRegion = 'bac';
 let currentLineIsCue = false;
-try {
-    const region = localStorage.getItem('vuon-van:voice-region');
-    if (region === 'bac' || (region === 'nam' && !document.querySelector('#voice-region option[value="nam"]').disabled)) voiceRegion = region;
-    const saved = localStorage.getItem('vuon-van:voice-volume');
-    if (saved !== null && saved.trim() !== '' && Number.isFinite(Number(saved))) {
-        voiceVolume = Math.max(0, Math.min(1, Number(saved)));
-    }
-} catch { /* The game works without saved preferences. */ }
+const savedRegion = readStore('vuon-van:voice-region');
+if (savedRegion === 'bac' || (savedRegion === 'nam' && !document.querySelector('#voice-region option[value="nam"]').disabled)) voiceRegion = savedRegion;
+const savedVolume = readStore('vuon-van:voice-volume');
+if (savedVolume !== null && savedVolume.trim() !== '' && Number.isFinite(Number(savedVolume))) {
+    voiceVolume = Math.max(0, Math.min(1, Number(savedVolume)));
+}
 speaker.volume = voiceVolume;
 const buttonTap = new Audio(audioFile('cue:button-tap'));
 buttonTap.preload = 'auto';
@@ -53,18 +58,19 @@ const sessionProgress = new Map();
 const sessionCompleted = new Set();
 const sessionRuns = new Map();
 let gardenSubject = 'phonics';
-try { if (localStorage.getItem('vuon-van:subject') === 'math') gardenSubject = 'math'; } catch {}
+if (readStore('vuon-van:subject') === 'math') gardenSubject = 'math';
 const gardenPositions = {phonics:0,math:0};
 function getMapLessons() { return gardenSubject === 'math' ? thinkingLessons : [...lessons,...wordLessons]; }
 function allLessons() { return [...lessons,...wordLessons,...thinkingLessons]; }
 let gardenPage = 0;
-try { const savedPage=Number(localStorage.getItem(gardenSubject === 'math' ? 'vuon-van:math-page' : 'vuon-van:garden-page')); if (Number.isInteger(savedPage) && savedPage >= 0) gardenPage=savedPage; } catch { /* Optional preference. */ }
+const savedPage = Number(readStore(gardenSubject === 'math' ? 'vuon-van:math-page' : 'vuon-van:garden-page'));
+if (Number.isInteger(savedPage) && savedPage >= 0) gardenPage = savedPage;
 
 function roundSize(entry) { return entry.subject === 'math' ? (entry.roundSize??7) : entry.subject === 'words' ? 5 : 7; }
 function runKey(entry) { return `vuon-van:round-v2:${entry.rhyme}`; }
 function readRun(entry) {
     let saved = sessionRuns.get(entry.rhyme);
-    try { saved = JSON.parse(localStorage.getItem(runKey(entry)) ?? 'null') ?? saved; } catch { /* Optional storage. */ }
+    try { saved = JSON.parse(readStore(runKey(entry), 'null')) ?? saved; } catch { /* Optional storage. */ }
     const size=roundSize(entry);
     if (!saved || saved.version !== 2 || !Array.isArray(saved.ids) ||
         !(entry.subject==='math'?[3,4,5,6,7]:entry.subject==='words'?[5]:[5,7]).includes(saved.ids.length) || new Set(saved.ids).size !== saved.ids.length ||
@@ -75,7 +81,7 @@ function readRun(entry) {
 function writeRun(entry, questions, done, draft = null) {
     const run = { version: 2, ids: questions.map(q => q.id), done, draft };
     sessionRuns.set(entry.rhyme, run);
-    try { localStorage.setItem(runKey(entry), JSON.stringify(run)); } catch { /* Keep the in-session deck. */ }
+    writeStore(runKey(entry), JSON.stringify(run));
     return run;
 }
 
@@ -124,14 +130,10 @@ function progressKey(rhyme) {
 
 function lessonProgress(entry) {
     const fallback = sessionProgress.get(entry.rhyme) ?? 0;
-    try {
-        const saved = localStorage.getItem(progressKey(entry.rhyme));
-        if (saved === null) return fallback;
-        const count = Number(saved);
-        return Number.isInteger(count) && count >= 0 && count <= (entry.subject==='math'||entry.subject!=='words'?7:5) ? count : fallback;
-    } catch {
-        return fallback;
-    }
+    const saved = readStore(progressKey(entry.rhyme));
+    if (saved === null) return fallback;
+    const count = Number(saved);
+    return Number.isInteger(count) && count >= 0 && count <= (entry.subject==='words'?5:7) ? count : fallback;
 }
 
 function saveLessonProgress(entry, count) {
@@ -139,18 +141,14 @@ function saveLessonProgress(entry, count) {
     sessionProgress.set(entry.rhyme, progress);
     writeRun(entry, entry.questions, count);
     if(count===entry.questions.length)sessionCompleted.add(entry.rhyme);
-    try {
-        localStorage.setItem(progressKey(entry.rhyme), String(progress));
-        if (count === entry.questions.length) localStorage.setItem(completionKey(entry.rhyme), 'yes');
-    } catch {
-        // Session progress still works when persistent storage is unavailable.
-    }
+    writeStore(progressKey(entry.rhyme), String(progress));
+    if (count === entry.questions.length) writeStore(completionKey(entry.rhyme), 'yes');
 }
 
 function wasCompleted(rhyme) {
     if(sessionCompleted.has(rhyme))return true;
     const remember=()=>{sessionCompleted.add(rhyme);return true;};
-    try { if(localStorage.getItem(completionKey(rhyme))==='yes')return remember(); } catch {}
+    if(readStore(completionKey(rhyme))==='yes')return remember();
     const entry=allLessons().find(item=>item.rhyme===rhyme);if(!entry)return false;
     // Old terminal counts prove a past flower, even during a replay; shorter new goals do not.
     const savedRun=readRun(entry);
@@ -166,7 +164,7 @@ function enterLesson(entry, restart = false, startImmediately = true) {
     gardenSubject = entry.subject === 'math' ? 'math' : 'phonics';
     let run = readRun(entry);
     const legacy = lessonProgress(entry);
-    if(wasCompleted(entry.rhyme)){try{localStorage.setItem(completionKey(entry.rhyme),'yes');}catch{}}
+    if(wasCompleted(entry.rhyme))writeStore(completionKey(entry.rhyme),'yes');
     if(!run&&!wasCompleted(entry.rhyme)&&legacy>0&&legacy<(entry.subject==='math'?7:5))run=writeRun(entry,entry.legacyQuestions??entry.questions,legacy);
     if (!restart && run && run.done < run.ids.length) {
         lesson = { ...entry, questions: run.ids.map(id => entry.questionPool.find(q => q.id === id)) };
@@ -864,7 +862,7 @@ function playSuccess(withCue = false) {
 function openFinish() {
     stage = 'finish';
     try {
-        localStorage.setItem(completionKey(lesson.rhyme), 'yes');
+        writeStore(completionKey(lesson.rhyme), 'yes');
     } catch {
         // The lesson is playable even when the browser blocks storage.
     }
@@ -1025,7 +1023,7 @@ document.getElementById('lesson-reset').addEventListener('click',()=>{
 document.querySelectorAll('#subject-switch button[data-subject]').forEach(button=>button.addEventListener('click',()=>{
     if(stage !== 'garden' || gardenSubject === button.dataset.subject)return;
     gardenPositions[gardenSubject]=gardenPage;gardenSubject=button.dataset.subject;
-    let saved=gardenPositions[gardenSubject];try{const raw=localStorage.getItem(gardenSubject==='math'?'vuon-van:math-page':'vuon-van:garden-page');if(raw!==null)saved=Number(raw);localStorage.setItem('vuon-van:subject',gardenSubject);}catch{}
+    let saved=gardenPositions[gardenSubject];const raw=readStore(gardenSubject==='math'?'vuon-van:math-page':'vuon-van:garden-page');if(raw!==null)saved=Number(raw);writeStore('vuon-van:subject',gardenSubject);
     gardenPage=Number.isInteger(saved)&&saved>=0?saved:0;openGarden();
     trackPlay(gardenSubject==='math'?'Chọn khu Toán tư duy':'Chọn khu Học vần');
     playLines([gardenSubject==='math'?thinkingWelcome:phonicsWelcome]);
@@ -1083,7 +1081,7 @@ voiceRegionControl.addEventListener('change', () => {
     if (region !== 'bac' && region !== 'nam') return;
     stopAudio();
     voiceRegion = region;
-    try { localStorage.setItem('vuon-van:voice-region', region); } catch { /* Optional preference. */ }
+    writeStore('vuon-van:voice-region', region);
     trackPlay(`Chọn giọng miền ${region === 'nam' ? 'Nam' : 'Bắc'}`);
     // Changing the preference is silent; preview or the next explicit playback uses the new voice.
 });
@@ -1096,7 +1094,7 @@ voiceVolumeControl.addEventListener('input', () => {
     voiceVolume = Number(voiceVolumeControl.value) / 100;
     voiceVolumeValue.value = `${voiceVolumeControl.value}%`;
     if (!currentLineIsCue) speaker.volume = voiceVolume;
-    try { localStorage.setItem('vuon-van:voice-volume', String(voiceVolume)); } catch { /* Optional preference. */ }
+    writeStore('vuon-van:voice-volume', String(voiceVolume));
     syncConfirmation();
 });
 
