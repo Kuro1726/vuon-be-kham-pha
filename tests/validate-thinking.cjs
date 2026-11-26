@@ -5,10 +5,10 @@ const assert=require('node:assert/strict');
 const crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
-const data=vm.runInNewContext(read('lesson.js')+'\n'+read('thinking.js')+';({lessons,thinkingLessons,thinkingSpeech})');
-assert.equal(data.lessons.length,25);
-assert.equal(data.thinkingLessons.length,23);
-assert.equal(data.thinkingLessons.reduce((n,l)=>n+l.questionPool.length,0),202);
+const data=vm.runInNewContext(read('lesson.js')+'\n'+read('thinking-data.js')+'\n'+read('thinking.js')+';({lessons,thinkingLessons,thinkingSpeech})');
+assert.equal(data.lessons.length,30);
+assert.equal(data.thinkingLessons.length,25);
+assert.equal(data.thinkingLessons.reduce((n,l)=>n+l.questionPool.length,0),224);
 const sudoku=data.thinkingLessons.find(l=>l.rhyme==='thinking-sudoku');
 assert.equal(sudoku.questionPool.map(q=>q.model.holes.length).join(','),'5,5,6,6,7,8,9');
 for(const name of ['thinking-arithmetic-30','thinking-codes-advanced']){
@@ -98,4 +98,4 @@ for(const region of ['bac','nam']){
   assert(clip.seconds>0&&clip.seconds<25);
  }
 }
-console.log('PASS 202 questions, arithmetic, 7 uniquely solvable Sudoku boards and both voice manifests');
+console.log('PASS 224 questions, arithmetic, 7 uniquely solvable Sudoku boards and both voice manifests');

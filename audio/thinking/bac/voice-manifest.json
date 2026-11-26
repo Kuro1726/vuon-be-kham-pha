@@ -58,6 +58,12 @@
       "sha256": "8ca210b78b3274e3f9d4fb05f925bc10df302953a0619493dded018958cd34c1"
     },
     {
+      "text": "Bóng nào đúng là bóng của hình trên đây?",
+      "file": "912ad03a.wav",
+      "seconds": 2.029,
+      "sha256": "4260292661b3d58805300d6a041657c6850f4264bbda23af8a0503e86285cba5"
+    },
+    {
       "text": "Bảy.",
       "file": "d978f1cd.wav",
       "seconds": 0.613,
@@ -176,6 +182,12 @@
       "file": "6ae1f8f7.wav",
       "seconds": 3.007,
       "sha256": "9a54ef57ad3a03c1f0bc937078049bd37e5f1c1937a31da8db6cb0d61b5fc8b5"
+    },
+    {
+      "text": "Con nhìn hướng quay và các nét nhô ra của hình mẫu nhé.",
+      "file": "bf018315.wav",
+      "seconds": 2.742,
+      "sha256": "c798280213a80427a4a769662c0b09071a22d33e02bbd3bcfa8539d660538331"
     },
     {
       "text": "Con nhìn kỹ các hình rồi chọn đáp án còn thiếu nhé.",
@@ -404,6 +416,12 @@
       "file": "55ffb559.wav",
       "seconds": 3.005,
       "sha256": "d23d9e3e82f45eb81f14a3a98f60a65fef12d35051c13763a9b9a913e5bf1255"
+    },
+    {
+      "text": "Con đi từng bước theo mũi tên, tránh các ô có đá nhé.",
+      "file": "d049e591.wav",
+      "seconds": 3.1,
+      "sha256": "c05fa4a348b6a7c8ddecbb6c62c3c9ca57a900985e9beb27d5770c88f2432189"
     },
     {
       "text": "Con đếm chấm dưới từng hình, rồi tính theo dấu nhé.",
@@ -884,6 +902,18 @@
       "file": "d1f8bb7a.wav",
       "seconds": 2.039,
       "sha256": "a15ca3bb2657cbc8514488540c68c125dea7709e0360bd478d7970562a76e4ce"
+    },
+    {
+      "text": "Đúng rồi, bóng khớp hoàn toàn với hình mẫu!",
+      "file": "36ebf0d2.wav",
+      "seconds": 2.122,
+      "sha256": "fc6c7241352faf3b6c27eda4c3c1a2b2aef201fcbab1b692db60a6f34b3c5943"
+    },
+    {
+      "text": "Đường mũi tên nào đưa bạn nhỏ tới đích mà không đụng chướng ngại?",
+      "file": "c307439b.wav",
+      "seconds": 3.192,
+      "sha256": "2fba616473968af032f0da68e54904f6561877a56436ddce1f13c4c7278eff79"
     },
     {
       "text": "Đỏ rồi vàng, đỏ rồi vàng. Con chọn màu tiếp theo nhé.",

@@ -878,6 +878,141 @@
       "sha256": "04a11b662b6aa9814d24b0d1cc2d4feaa78bba631296228a87042d51868d5173",
       "synthetic": true,
       "phonemes": "lwˈaː."
+    },
+    {
+      "text": "anh",
+      "kind": "sample",
+      "file": "1b29d58a.wav",
+      "seconds": 0.612,
+      "sha256": "6a90a8784906643133e6a372f2fd0a6cc74774a32b462fe734a901114b1b3bf9",
+      "synthetic": true,
+      "phonemes": "ˈe-ɲ."
+    },
+    {
+      "text": "bánh",
+      "kind": "sample",
+      "file": "c93b8aaa.wav",
+      "seconds": 0.52,
+      "sha256": "148c40359107f8833acaa168d7462c3eb5df5e4fcf5e152568f9aed6988bc3c7",
+      "synthetic": true,
+      "phonemes": "bˈe-ɜɲ."
+    },
+    {
+      "text": "tranh",
+      "kind": "sample",
+      "file": "704416b0.wav",
+      "seconds": 0.519,
+      "sha256": "8256be965f6592153e6123b0754b3d56582403e7942c4d19e2f8b6b2fda33b15",
+      "synthetic": true,
+      "phonemes": "tʃˈe-ɲ."
+    },
+    {
+      "text": "ên",
+      "kind": "sample",
+      "file": "62023769.wav",
+      "seconds": 0.613,
+      "sha256": "3985e5310437a066ccd2ccbdc4ca9c8343c524504ac8f2d9df220c948b13e42f",
+      "synthetic": true,
+      "phonemes": "ˈen."
+    },
+    {
+      "text": "nến",
+      "kind": "sample",
+      "file": "f761adec.wav",
+      "seconds": 0.516,
+      "sha256": "5a8b1e74f7e11c3da2f2599c322987e5396126044a0fdd3e9032a76fe30d5a3c",
+      "synthetic": true,
+      "phonemes": "nˈeɜn."
+    },
+    {
+      "text": "nhện",
+      "kind": "sample",
+      "file": "abb36f4e.wav",
+      "seconds": 0.519,
+      "sha256": "8472791e3bff5e46b10de8049579f1363f9e734a5834da1340a43d7dec12ed89",
+      "synthetic": true,
+      "phonemes": "ɲˈe6n."
+    },
+    {
+      "text": "ơm",
+      "kind": "sample",
+      "file": "3d0b2493.wav",
+      "seconds": 0.606,
+      "sha256": "181909d0a29d3b17fe8e81dbde76342b0f5c23fcf08f974511c71d30b9c0a26a",
+      "synthetic": true,
+      "phonemes": "ˈəːm."
+    },
+    {
+      "text": "cơm",
+      "kind": "sample",
+      "file": "f1cb35ec.wav",
+      "seconds": 0.518,
+      "sha256": "ed18b89da648aaeb1e1c33c484713e74c21348c9088eb8e67c6c19128f8a7fea",
+      "synthetic": true,
+      "phonemes": "kˈəːm."
+    },
+    {
+      "text": "rơm",
+      "kind": "sample",
+      "file": "48228423.wav",
+      "seconds": 0.693,
+      "sha256": "061e20a790e772335c886e43ee8e309eb08c2b5a59216cd2151db35960a261a4",
+      "synthetic": true,
+      "phonemes": "ɹˈəːm."
+    },
+    {
+      "text": "un",
+      "kind": "sample",
+      "file": "61433a5a.wav",
+      "seconds": 0.696,
+      "sha256": "769b1b1cf2b9dcafbcc40fdefda7012c45598352e826b3c625a17f2de0c40e82",
+      "synthetic": true,
+      "phonemes": "ˈun."
+    },
+    {
+      "text": "cún",
+      "kind": "sample",
+      "file": "f95c6a2.wav",
+      "seconds": 0.518,
+      "sha256": "4d85d1c1ec66e57df9265fa6041868a0a14d459c2135b968310a41c1122d1cd2",
+      "synthetic": true,
+      "phonemes": "kˈuɜn."
+    },
+    {
+      "text": "giun",
+      "kind": "sample",
+      "file": "a243ec82.wav",
+      "seconds": 0.701,
+      "sha256": "515c53eb4a79f78841a0f667ac2482d0c6202b8afbe51d495b92ce982cd96c1a",
+      "synthetic": true,
+      "phonemes": "zˈun."
+    },
+    {
+      "text": "ưa",
+      "kind": "sample",
+      "file": "4d361eca.wav",
+      "seconds": 0.524,
+      "sha256": "afb968b71e193b0093ec38504b0d3613e751fca3f8e98811896e5bb8fc6dde39",
+      "synthetic": true,
+      "phonemes": "ˈyə."
+    },
+    {
+      "text": "mưa",
+      "kind": "sample",
+      "file": "e9da4f3b.wav",
+      "seconds": 0.693,
+      "sha256": "eff19f14e598afdcbcfbb0f1e124d40d4764bd469a7ae7b56df22bbd10fb3268",
+      "synthetic": true,
+      "phonemes": "mˈyə."
+    },
+    {
+      "text": "dưa",
+      "kind": "sample",
+      "file": "f47fd248.wav",
+      "seconds": 0.605,
+      "sha256": "ee7a47671fa1eaf30413473a8cf3728c24da9f5356e11f8660cb82f6e76fa90c",
+      "synthetic": true,
+      "phonemes": "zˈyə."
     }
   ],
   "speed": 0.9,

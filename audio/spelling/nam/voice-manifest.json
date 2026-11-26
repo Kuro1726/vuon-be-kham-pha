@@ -1087,6 +1087,224 @@
       "file": "24fb9283.wav",
       "seconds": 5.044,
       "sha256": "4035f6ad6f45e406eb1a38e91fc93115df267730f393ba793dba7773901832f2"
+    },
+    {
+      "text": "spell:anh",
+      "word": "anh",
+      "tokens": [
+        "a",
+        "nhờ",
+        "anh"
+      ],
+      "file": "580c59be.wav",
+      "seconds": 2.394,
+      "sha256": "3e60036cf11a4fa8d726996dd5c4554d3f359b2ff86e42afb0532d6440185441"
+    },
+    {
+      "text": "spell:bánh",
+      "word": "bánh",
+      "tokens": [
+        "a",
+        "nhờ",
+        "anh",
+        "bờ",
+        "anh",
+        "banh",
+        "sắc",
+        "bánh"
+      ],
+      "file": "1f74dad6.wav",
+      "seconds": 6.381,
+      "sha256": "1898074ae74a467afb9ad3956ff22818001b657432315352449d6e3c0d239350"
+    },
+    {
+      "text": "spell:tranh",
+      "word": "tranh",
+      "tokens": [
+        "a",
+        "nhờ",
+        "anh",
+        "trờ",
+        "anh",
+        "tranh"
+      ],
+      "file": "6980824c.wav",
+      "seconds": 5.279,
+      "sha256": "3b44b137ce973247525dbc36f431baee61973d8481352c87f937f8d0dca8fee8"
+    },
+    {
+      "text": "spell:ên",
+      "word": "ên",
+      "tokens": [
+        "ê",
+        "nờ",
+        "ên"
+      ],
+      "file": "9dced115.wav",
+      "seconds": 2.614,
+      "sha256": "d5fa062d761402c9e11f3f48e52f8df0f256e31e4fafcf17d9a6cc35247b97d7"
+    },
+    {
+      "text": "spell:nến",
+      "word": "nến",
+      "tokens": [
+        "ê",
+        "nờ",
+        "ên",
+        "nờ",
+        "ên",
+        "nên",
+        "sắc",
+        "nến"
+      ],
+      "file": "b4fdae80.wav",
+      "seconds": 6.804,
+      "sha256": "87434e9f52a3d0cf7886b7bfe0e779b656eb66edde72fa55381f08b923ed68a3"
+    },
+    {
+      "text": "spell:nhện",
+      "word": "nhện",
+      "tokens": [
+        "ê",
+        "nờ",
+        "ên",
+        "nhờ",
+        "ên",
+        "nhên",
+        "nặng",
+        "nhện"
+      ],
+      "file": "32e0b69a.wav",
+      "seconds": 6.797,
+      "sha256": "deb3123f1fb3ae4ffe5529aeb644e3536876f91e160402660f399e07b7e96dad"
+    },
+    {
+      "text": "spell:ơm",
+      "word": "ơm",
+      "tokens": [
+        "ơ",
+        "mờ",
+        "ơm"
+      ],
+      "file": "9cb69d8f.wav",
+      "seconds": 2.661,
+      "sha256": "d40401932f71992ce4940cb7bc2d0f185fb9c809918e38f26f53b465213490eb"
+    },
+    {
+      "text": "spell:cơm",
+      "word": "cơm",
+      "tokens": [
+        "ơ",
+        "mờ",
+        "ơm",
+        "cờ",
+        "ơm",
+        "cơm"
+      ],
+      "file": "3698ac00.wav",
+      "seconds": 5.414,
+      "sha256": "fb1d2dce03c5559d2956788e501a61ac66c3ef4651a6f9dfb99d902f92c8548b"
+    },
+    {
+      "text": "spell:rơm",
+      "word": "rơm",
+      "tokens": [
+        "ơ",
+        "mờ",
+        "ơm",
+        "rờ",
+        "ơm",
+        "rơm"
+      ],
+      "file": "6c538a17.wav",
+      "seconds": 5.753,
+      "sha256": "a68489f280dfb94fa8da0aa6dcd697e6ff36bf5ffd7a7e0c325cfc0f8a45666d"
+    },
+    {
+      "text": "spell:un",
+      "word": "un",
+      "tokens": [
+        "u",
+        "nờ",
+        "un"
+      ],
+      "file": "9d4a6b2e.wav",
+      "seconds": 3.066,
+      "sha256": "b3d852743f05ab640203bd8139122176aaa5bbbae28edf2fd7fa49c5e119a561"
+    },
+    {
+      "text": "spell:cún",
+      "word": "cún",
+      "tokens": [
+        "u",
+        "nờ",
+        "un",
+        "cờ",
+        "un",
+        "cun",
+        "sắc",
+        "cún"
+      ],
+      "file": "343d8de6.wav",
+      "seconds": 7.722,
+      "sha256": "b47edc945b999c5ae58585d2d6226f44878e3dad0805b563c9d32585387694d4"
+    },
+    {
+      "text": "spell:giun",
+      "word": "giun",
+      "tokens": [
+        "u",
+        "nờ",
+        "un",
+        "giờ",
+        "un",
+        "giun"
+      ],
+      "file": "87c4a7be.wav",
+      "seconds": 6.324,
+      "sha256": "8e777e159959cbcd8e2919cfa232fdedd1bdc7d349ca342c3faef868602a5b65"
+    },
+    {
+      "text": "spell:ưa",
+      "word": "ưa",
+      "tokens": [
+        "ư",
+        "a",
+        "ưa"
+      ],
+      "file": "a4e18b2e.wav",
+      "seconds": 2.373,
+      "sha256": "b02c7cc278e62d51d62dd09c39d94ae09fd75d206051f625e6aa12d515d470c9"
+    },
+    {
+      "text": "spell:mưa",
+      "word": "mưa",
+      "tokens": [
+        "ư",
+        "a",
+        "ưa",
+        "mờ",
+        "ưa",
+        "mưa"
+      ],
+      "file": "c23d1bef.wav",
+      "seconds": 4.868,
+      "sha256": "cf25ab7ebabc08ccef352989195bc195a4951bad255d4fd29994940169434575"
+    },
+    {
+      "text": "spell:dưa",
+      "word": "dưa",
+      "tokens": [
+        "ư",
+        "a",
+        "ưa",
+        "dờ",
+        "ưa",
+        "dưa"
+      ],
+      "file": "742de5cc.wav",
+      "seconds": 4.922,
+      "sha256": "65dec06b02f5fba0512f6d8fa2d694b5f1f85e9fb1dc147d1daa7bd19bf15d80"
     }
   ]
 }

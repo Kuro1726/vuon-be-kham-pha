@@ -15,22 +15,26 @@
     <meta name="description" content="Cùng bạn Thỏ nghe, nhìn và ghép vần tiếng Việt qua năm câu chơi.">
     <title>Vườn Bé Khám Phá</title>
     <link rel="preload" href="fonts/Nunito.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="stylesheet" href="style.css?v=offline-2">
+    <link rel="stylesheet" href="style.css?v=voice-sticker-1">
     <link rel="stylesheet" href="farm.css?v=math-higher-4">
-    <link rel="stylesheet" href="thinking.css?v=rhyme-join-1">
+    <link rel="stylesheet" href="thinking.css?v=math-new-1">
     <link rel="stylesheet" href="safe-area.css?v=home-screen-1">
     <link rel="stylesheet" href="child-experience.css?v=mic-ready-2">
-    <script defer src="lesson.js?v=ten-more-rhymes-1"></script>
-    <script defer src="phonics-spelling.js?v=ten-more-rhymes-1"></script>
+    <script defer src="lesson.js?v=thirty-rhymes-1"></script>
+    <script defer src="phonics-spelling.js?v=thirty-rhymes-1"></script>
     <script defer src="child-feedback.js?v=feedback-1"></script>
-    <script defer src="reading-question.js?v=offline-2"></script>
-    <script defer src="thinking.js?v=rhyme-join-1"></script></script>
+    <script defer src="reading-question.js?v=voice-sticker-1"></script>
+    <script defer src="thinking-data.js?v=math-new-1"></script>
+    <script defer src="thinking.js?v=math-new-1"></script>
     <script defer src="observer.js"></script>
-    <script defer src="music.js?v=autoplay-1"></script>
+    <script defer src="music.js?v=music-rich-1"></script>
     <script defer src="farm-sound.js?v=farm-play-1"></script>
     <script defer src="farm.js?v=math-higher-2"></script>
-    <script defer src="game.js?v=ten-more-rhymes-1"></script>
+    <script defer src="storage.js?v=refactor-1"></script>
+    <script defer src="audio.js?v=refactor-1"></script>
+    <script defer src="game.js?v=refactor-1"></script>
     <script defer src="app-mode.js?v=offline-2"></script>
+    <script defer src="stickers.js?v=stickers-1"></script>
     <script defer src="pointer.js?v=leaf-trail-2"></script>
 </head>
 <body class="farm-world">
@@ -43,6 +47,11 @@
             <span class="brand-name">Vườn Bé Khám Phá</span>
         </button>
         <div class="sound-controls" aria-label="Âm thanh">
+            <button id="sticker-open" class="sticker-open" type="button" aria-label="Mở sổ sưu tầm sticker">
+                <span aria-hidden="true">★</span>
+                <span>Sticker</span>
+                <span id="sticker-count" class="sticker-count">0/24</span>
+            </button>
             <button id="music" class="music" type="button" aria-pressed="true" aria-label="Nhạc nền: đang bật. Tắt nhạc nền" title="Bật hoặc tắt nhạc nền">
                 <img id="music-icon" class="icon" src="assets/icons/music-notes.svg" alt="">
                 <span id="music-label" class="control-label">Tắt nhạc</span>
@@ -171,5 +180,19 @@
         <p class="garden-progress" id="progress" aria-live="polite"></p>
 
     </main>
+    <div id="sticker-modal" class="sticker-modal" role="dialog" aria-modal="true" aria-labelledby="sticker-title" hidden>
+        <div class="sticker-sheet">
+            <div class="sticker-header">
+                <h2 id="sticker-title">Sổ Sticker của bé</h2>
+                <div class="sticker-actions">
+                    <button id="sticker-clear" type="button" class="sticker-btn">Xếp lại</button>
+                    <button id="sticker-close" type="button" class="sticker-btn sticker-btn-close">Đóng</button>
+                </div>
+            </div>
+            <div id="sticker-tray" class="sticker-tray" aria-label="Danh sách sticker"></div>
+            <p id="sticker-hint" class="sticker-hint">Chạm một sticker ở trên rồi chạm vào vườn để dán.</p>
+            <div id="sticker-board" class="sticker-board" aria-label="Bảng dán sticker của bé"></div>
+        </div>
+    </div>
 </body>
 </html>

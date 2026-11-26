@@ -1,11 +1,5 @@
 'use strict';
 
-function readStore(key, fallback = null) {
-    try { const value = localStorage.getItem(key); return value === null ? fallback : value; } catch { return fallback; }
-}
-function writeStore(key, value) {
-    try { localStorage.setItem(key, value); } catch {}
-}
 
 const ui = Object.fromEntries(
     ['garden', 'sound', 'sound-label', 'flower', 'panel', 'step', 'repeat', 'title', 'prompt', 'sample',
@@ -15,19 +9,7 @@ const ui = Object.fromEntries(
 );
 let petals = [...ui.flower.querySelectorAll('.petals i')];
 const flowerCenter = ui.flower.querySelector('.flower-center');
-const speaker = new Audio();
-let voiceVolume = 1;
-let voiceRegion = 'bac';
-let currentLineIsCue = false;
-const savedRegion = readStore('vuon-van:voice-region');
-if (savedRegion === 'bac' || (savedRegion === 'nam' && !document.querySelector('#voice-region option[value="nam"]').disabled)) voiceRegion = savedRegion;
-const savedVolume = readStore('vuon-van:voice-volume');
-if (savedVolume !== null && savedVolume.trim() !== '' && Number.isFinite(Number(savedVolume))) {
-    voiceVolume = Math.max(0, Math.min(1, Number(savedVolume)));
-}
-speaker.volume = voiceVolume;
-const buttonTap = new Audio(audioFile('cue:button-tap'));
-buttonTap.preload = 'auto';
+
 const helpIntroLine = 'Nếu con cần giúp, chạm vào Thỏ nhé!';
 let rabbitIntroduced = false;
 const retryLine = 'Không sao đâu, con thử lại cùng Thỏ nhé!';
@@ -44,19 +26,15 @@ function activePraises() { return voiceRegion === 'nam' ? southernPraises : rewa
 const samplePause = 550;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const gameSurface = document.querySelector('.game');
-let audioOwner = null;
+
 let lesson;
 let stage = 'garden';
-let soundOn = true;
-let playback = 0;
-let playbackTimer;
+
 let questionIndex = 0;
 let bloomed = 0;
 let turn;
 let praiseCursor = 0;
-const sessionProgress = new Map();
-const sessionCompleted = new Set();
-const sessionRuns = new Map();
+
 let gardenSubject = 'phonics';
 if (readStore('vuon-van:subject') === 'math') gardenSubject = 'math';
 const gardenPositions = {phonics:0,math:0};
@@ -66,99 +44,6 @@ let gardenPage = 0;
 const savedPage = Number(readStore(gardenSubject === 'math' ? 'vuon-van:math-page' : 'vuon-van:garden-page'));
 if (Number.isInteger(savedPage) && savedPage >= 0) gardenPage = savedPage;
 
-function roundSize(entry) { return entry.subject === 'math' ? (entry.roundSize??7) : entry.subject === 'words' ? 5 : 7; }
-function runKey(entry) { return `vuon-van:round-v2:${entry.rhyme}`; }
-function readRun(entry) {
-    let saved = sessionRuns.get(entry.rhyme);
-    try { saved = JSON.parse(readStore(runKey(entry), 'null')) ?? saved; } catch { /* Optional storage. */ }
-    const size=roundSize(entry);
-    if (!saved || saved.version !== 2 || !Array.isArray(saved.ids) ||
-        !(entry.subject==='math'?[3,4,5,6,7]:entry.subject==='words'?[5]:[5,7]).includes(saved.ids.length) || new Set(saved.ids).size !== saved.ids.length ||
-        !Number.isInteger(saved.done) || saved.done < 0 || saved.done > saved.ids.length ||
-        saved.ids.some(id => !entry.questionPool.some(q => q.id === id))) return null;
-    return saved;
-}
-function writeRun(entry, questions, done, draft = null) {
-    const run = { version: 2, ids: questions.map(q => q.id), done, draft };
-    sessionRuns.set(entry.rhyme, run);
-    writeStore(runKey(entry), JSON.stringify(run));
-    return run;
-}
-
-
-function saveTurnDraft() {
-    if (stage !== 'question' || !turn || turn.finished) return;
-    const chosen = Array.isArray(turn.selected) ? turn.selected : turn.selected ? [turn.selected] : [];
-    writeRun(lesson, lesson.questions, bloomed, {
-        questionId: lesson.questions[questionIndex].id,
-        practiceQuestionId: turn.question.id === lesson.questions[questionIndex].id ? null : turn.question.id,
-        optionOrder: turn.options.map(option => turn.question.options.indexOf(option)),
-        selected: chosen.map(option => turn.options.indexOf(option)),
-        letters: turn.letters, misses: turn.misses, guided: turn.guided,
-        memoryOpen: turn.memoryOpen, tried: [...turn.tried],
-        counted: turn.counted ? [...turn.counted] : [],
-        sudokuFilled:turn.sudokuFilled, sudokuCell:turn.sudokuCell, boardNeedsReview:turn.boardNeedsReview===true, needsIndependentTry:turn.needsIndependentTry===true,
-    });
-}
-function restoreTurnDraft() {
-    const draft = readRun(lesson)?.draft;
-    const options = turn.question.options;
-    if(turn.question.retired)return;
-    if (!draft || draft.questionId !== lesson.questions[questionIndex].id || !Array.isArray(draft.optionOrder) || draft.optionOrder.length !== options.length ||
-        new Set(draft.optionOrder).size !== options.length || draft.optionOrder.some(i=>!Number.isInteger(i)||i<0||i>=options.length)) return;
-    turn.options = draft.optionOrder.map(i=>options[i]);
-    if (turn.question.type==='build' && typeof draft.letters==='string' && turn.question.answer.startsWith(draft.letters) && draft.letters.length<2) turn.letters=draft.letters;
-    if (turn.question.type === 'thinking' && Array.isArray(draft.counted)) turn.counted = new Map(draft.counted.filter(pair=>Array.isArray(pair)&&/^(left|right|all)-[0-8]$/.test(pair[0])&&Number.isInteger(pair[1])&&pair[1]>0&&pair[1]<=9).slice(0,9));
-    if(turn.question.skill==='sudoku'){const m=turn.question.model;turn.sudokuFilled={};if(draft.sudokuFilled&&typeof draft.sudokuFilled==='object')for(const i of m.holes)if(Number.isInteger(draft.sudokuFilled[i])&&draft.sudokuFilled[i]>=0&&draft.sudokuFilled[i]<5)turn.sudokuFilled[i]=draft.sudokuFilled[i];turn.sudokuCell=m.holes.includes(draft.sudokuCell)?draft.sudokuCell:null;turn.boardNeedsReview=draft.boardNeedsReview===true;}
-    turn.misses=Number.isInteger(draft.misses)&&draft.misses>=0&&draft.misses<100?draft.misses:0;
-    turn.guided=draft.guided===true;
-    turn.needsIndependentTry=draft.needsIndependentTry===true||turn.misses>0||turn.guided;
-    const validIndices = values => Array.isArray(values) ? [...new Set(values.filter(i=>Number.isInteger(i)&&i>=0&&i<options.length))].slice(0,2) : [];
-    const selected=validIndices(draft.selected).map(i=>turn.options[i]);
-    turn.selected=['pair','memory'].includes(turn.question.type)?selected:selected[0]??null;
-    turn.memoryOpen=validIndices(draft.memoryOpen);
-    turn.tried=new Set(Array.isArray(draft.tried)?draft.tried.filter(text=>options.some(o=>o.text===text)):[]);
-}
-
-function completionKey(rhyme) {
-    return `vuon-van:${rhyme}:completed`;
-}
-
-function progressKey(rhyme) {
-    return `vuon-van:${rhyme}:progress`;
-}
-
-function lessonProgress(entry) {
-    const fallback = sessionProgress.get(entry.rhyme) ?? 0;
-    const saved = readStore(progressKey(entry.rhyme));
-    if (saved === null) return fallback;
-    const count = Number(saved);
-    return Number.isInteger(count) && count >= 0 && count <= (entry.subject==='words'?5:7) ? count : fallback;
-}
-
-function saveLessonProgress(entry, count) {
-    const progress = Math.max(lessonProgress(entry), Math.min(entry.questions.length, count));
-    sessionProgress.set(entry.rhyme, progress);
-    writeRun(entry, entry.questions, count);
-    if(count===entry.questions.length)sessionCompleted.add(entry.rhyme);
-    writeStore(progressKey(entry.rhyme), String(progress));
-    if (count === entry.questions.length) writeStore(completionKey(entry.rhyme), 'yes');
-}
-
-function wasCompleted(rhyme) {
-    if(sessionCompleted.has(rhyme))return true;
-    const remember=()=>{sessionCompleted.add(rhyme);return true;};
-    if(readStore(completionKey(rhyme))==='yes')return remember();
-    const entry=allLessons().find(item=>item.rhyme===rhyme);if(!entry)return false;
-    // Old terminal counts prove a past flower, even during a replay; shorter new goals do not.
-    const savedRun=readRun(entry);
-    // Phonics decks grew from 5 to 7: a raw count of 5 only proves an old flower when no longer deck is saved.
-    if(lessonProgress(entry)===(entry.subject==='math'?7:5)&&(entry.subject!=='phonics'&&entry.subject!=='rhyme'&&entry.subject!==undefined||!savedRun||savedRun.ids.length===5))return remember();
-    if(entry.subject!=='math'&&entry.subject!=='words'&&lessonProgress(entry)===7)return remember();
-    const run=savedRun;
-    if(run&&run.done===run.ids.length)return remember();
-    return false;
-}
 
 function enterLesson(entry, restart = false, startImmediately = true) {
     gardenSubject = entry.subject === 'math' ? 'math' : 'phonics';
@@ -177,97 +62,6 @@ function enterLesson(entry, restart = false, startImmediately = true) {
         if(startImmediately){questionIndex=bloomed=0;openQuestion();}
         else openIntro();
     }
-}
-
-function audioFile(text) {
-    // Stable filenames for the Vietnamese audio clips, including punctuation and accents.
-    let hash = 2166136261;
-    for (const character of text) {
-        hash = Math.imul(hash ^ character.codePointAt(0), 16777619);
-    }
-    const filename = `${(hash >>> 0).toString(16)}.wav`;
-    if(text.startsWith('spell:'))return `audio/spelling/${voiceRegion}/${filename}?v=spelling-1`;
-    if(learningSpeech.has(text))return `audio/learning/${voiceRegion}/${filename}?v=single-tap-1`;
-    if (thinkingSpeech.has(text)) return `audio/thinking/${voiceRegion}/${filename}?v=thinking-1`;
-    if (text.startsWith('cue:')) return `audio/${filename}?v=voice-eef3b246`;
-    return `audio/${voiceRegion === 'nam' ? 'nam' : 'bac'}/${filename}?v=garden-voice-2`;
-}
-
-function playButtonTap(soft = false, volumeScale = 1) {
-    if (!soundOn || document.hidden) return;
-    buttonTap.volume = (soft || !speaker.paused ? 0.25 : 0.65) * volumeScale;
-    buttonTap.currentTime = 0;
-    buttonTap.play().catch(() => { /* A fast second click can replace the first tap. */ });
-}
-
-document.addEventListener('click', (event) => {
-    if (event.target.closest('#choices') && ui.choices.dataset.dragged === 'true') return;
-    const button = event.target.closest('.game button, .masthead button, .game summary, #lesson-home, #lesson-reset, #subject-switch button, #math-sections button');
-    if(button?.matches('.reading-record,.reading-play,.reading-word-mic'))return;
-    if (!button) {
-        // A completed tap on empty scenery gets one sound; dragging controls and links stay native.
-        if (event.button === 0 && !event.target.closest('button, summary, input, select, textarea, a, label')) playButtonTap(false, 0.25);
-        return;
-    }
-    if (button.disabled || button.matches('[data-farm-effect]') || (button === ui.help && stage === 'garden') || (button === ui.sound && soundOn)) return;
-    playButtonTap(button.id === 'repeat' || button.matches('.answer-picture, .sorting-model, .model, .thinking-count-token') || Boolean(button.closest('#choices')));
-}, { capture: true });
-
-function stopAudio() {
-    playback++;
-    clearTimeout(playbackTimer);
-    speaker.pause();
-    speaker.onended = null;
-    speaker.onerror = null;
-    clearSpeaking();
-}
-
-function clearSpeaking() {
-    audioOwner?.classList.remove('is-speaking');
-    audioOwner?.removeAttribute('aria-busy');
-    audioOwner = null;
-    syncConfirmation();
-    gardenMusic.setDucked(false);
-}
-
-function playLines(lines, pause = 0, owner = ui.repeat) {
-    stopReadWord();
-    stopAudio();
-    if (!soundOn || lines.length === 0) return;
-
-    const request = playback;
-    audioOwner = owner;
-    audioOwner.classList.add('is-speaking');
-    audioOwner.setAttribute('aria-busy', 'true');
-    syncConfirmation();
-    gardenMusic.setDucked(true);
-    let index = 0;
-    const playNext = () => {
-        if (request !== playback || index === lines.length) return;
-        const line = lines[index++];
-        currentLineIsCue = line.startsWith('cue:');
-        speaker.volume = currentLineIsCue ? 1 : voiceVolume;
-        speaker.preservesPitch=true;
-        if('webkitPreservesPitch' in speaker)speaker.webkitPreservesPitch=true;
-        speaker.defaultPlaybackRate=currentLineIsCue?1:.82;
-        speaker.src = audioFile(line);
-        speaker.playbackRate=currentLineIsCue?1:.82;
-        speaker.onended = () => {
-            if (request !== playback) return;
-            if (index === lines.length) { clearSpeaking(); return; }
-            if (pause > 0 && index === lines.length - 1) playbackTimer = setTimeout(playNext, pause);
-            else if(!currentLineIsCue)playbackTimer=setTimeout(playNext,160);
-            else playNext();
-        };
-        const onFailure = () => {
-            if (request !== playback) return;
-            stopAudio();
-            ui.feedback.textContent = 'Chưa nghe được. Con chạm nút nghe để thử lại nhé.';
-        };
-        speaker.onerror = onFailure;
-        speaker.play().catch(onFailure);
-    };
-    playNext();
 }
 
 function shuffled(options) {
@@ -292,7 +86,7 @@ function artwork(name, className = '') {
     if (className) svg.classList.add(className);
     svg.setAttribute('aria-hidden', 'true');
     const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-    use.setAttribute('href', `assets/garden-art.svg?v=ten-more-rhymes-1#${name}`);
+    use.setAttribute('href', `assets/garden-art.svg?v=thirty-rhymes-1#${name}`);
     svg.append(use);
     return svg;
 }
@@ -472,49 +266,41 @@ function renderMathSections(){
 }
 function syncMathSections(index){const section=thinkingLessons[index]?.section;document.querySelectorAll('#math-sections button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.section===section)));}
 
-function openGarden() {
-    stopAudio();
-    stage = 'garden'; bloomed = 0;
-    ui.help.setAttribute('aria-label','Chạm Thỏ để chào và xem Thỏ nhảy');ui.help.title='Chạm Thỏ để chào và xem Thỏ nhảy';
-    showScreen('Trang trại của con', 'Chạm cây để cùng Thỏ chơi nhé!');
-    ui.primary.hidden = true;
-    ui.choices.hidden = false;
-    ui.choices.classList.add('garden-map');
-    const entries = getMapLessons();
-    renderMathSections();
-    document.querySelectorAll('#subject-switch button[data-subject]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.subject===gardenSubject)));
-    const pages = entries.length;
-    gardenPage = Math.max(0, Math.min(gardenPage, pages - 1));
-    const trail = createFarmTrail(entries.length);
-    ui.choices.append(trail);
-    for (const [entryIndex, entry] of entries.entries()) {
-        const completed = wasCompleted(entry.rhyme);
-        const run = readRun(entry);
-        const hasRun=run&&run.done<run.ids.length;
-        const goal=hasRun?run.ids.length:roundSize(entry);
-        const saved=hasRun?run.done:completed?goal:Math.min(goal,lessonProgress(entry));
-        const inProgress=Boolean(hasRun)||(saved>0&&saved<goal);
-        const card = element('button', `choice lesson-choice garden-plant ${completed ? 'is-complete' : inProgress ? 'is-in-progress' : 'is-new'}`);
-        card.type = 'button'; card.dataset.rhyme = entry.rhyme;
-        card.style.left = `${farmNodeX(entryIndex)}px`;
-        card.style.top = `${entryIndex % 2 ? 27 : 70}%`;
-        card.append(element('span', 'farm-level-number', String(entryIndex + 1)));
-        const art = artwork(completed ? 'flower' : 'seedling', 'plant-art');
-        const cropRow=element('span','crop-row');cropRow.setAttribute('aria-hidden','true');
-        for(let i=0;i<3;i++)cropRow.append(artwork('seedling'));
-        const sign = element('span', 'plant-sign', entry.mapLabel || entry.rhyme);
-        if (entry.subject === 'math') {card.classList.add('thinking-node');const picture=thinkingLessonIcon(entry);picture.classList.add('thinking-node-picture');card.append(picture);}
-        const state = completed ? inProgress ? `Chơi tiếp ${saved}/${goal}` : 'Hoa đã nở' : inProgress ? `Chơi tiếp ${saved}/${goal}` : 'Mầm mới';
-        const status = element('span', 'plant-status', state);
-        if (completed) status.prepend(icon('check-circle'));
-        const progress = element('span', 'lesson-petals'); progress.setAttribute('aria-hidden', 'true');
-        for (let i = 0; i < goal; i++) progress.append(element('i', i < saved ? 'earned' : ''));
-        card.append(cropRow, art, sign, status, progress);
-        if(entry.subject==='math'){card.dataset.section=entry.section;sign.dataset.sectionLabel=thinkingSections.find(s=>s.id===entry.section).label;card.append(element('span','math-round-size',`${goal} ${entry.rhyme==='thinking-sudoku'?'bảng':'câu'}`));}
-        card.setAttribute('aria-label', `${entry.subject === 'math'||entry.subject==='words' ? entry.title : 'Vần '+entry.rhyme}. ${state}. ${inProgress ? 'Chơi tiếp' : completed ? 'Chơi lượt mới' : 'Bắt đầu'}`);
-        card.addEventListener('click', () => { trackPlay(`${inProgress ? 'Chơi tiếp' : 'Chọn'} vần ${entry.rhyme}`); enterLesson(entry); });
-        trail.append(card);
+function createLessonCard(entry, entryIndex) {
+    const completed = wasCompleted(entry.rhyme);
+    const run = readRun(entry);
+    const hasRun = run && run.done < run.ids.length;
+    const goal = hasRun ? run.ids.length : roundSize(entry);
+    const saved = hasRun ? run.done : completed ? goal : Math.min(goal, lessonProgress(entry));
+    const inProgress = Boolean(hasRun) || (saved > 0 && saved < goal);
+    const card = element('button', `choice lesson-choice garden-plant ${completed ? 'is-complete' : inProgress ? 'is-in-progress' : 'is-new'}`);
+    card.type = 'button'; card.dataset.rhyme = entry.rhyme;
+    card.style.left = `${farmNodeX(entryIndex)}px`;
+    card.style.top = `${entryIndex % 2 ? 27 : 70}%`;
+    card.append(element('span', 'farm-level-number', String(entryIndex + 1)));
+    const art = artwork(completed ? 'flower' : 'seedling', 'plant-art');
+    const cropRow = element('span', 'crop-row'); cropRow.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 3; i++) cropRow.append(artwork('seedling'));
+    const sign = element('span', 'plant-sign', entry.mapLabel || entry.rhyme);
+    if (entry.subject === 'math') { card.classList.add('thinking-node'); const picture = thinkingLessonIcon(entry); picture.classList.add('thinking-node-picture'); card.append(picture); }
+    const state = completed ? (inProgress ? `Chơi tiếp ${saved}/${goal}` : 'Hoa đã nở') : (inProgress ? `Chơi tiếp ${saved}/${goal}` : 'Mầm mới');
+    const status = element('span', 'plant-status', state);
+    if (completed) status.prepend(icon('check-circle'));
+    const progress = element('span', 'lesson-petals'); progress.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < goal; i++) progress.append(element('i', i < saved ? 'earned' : ''));
+    card.append(cropRow, art, sign, status, progress);
+    if (entry.subject === 'math') {
+        card.dataset.section = entry.section;
+        sign.dataset.sectionLabel = thinkingSections.find(s => s.id === entry.section).label;
+        card.append(element('span', 'math-round-size', `${goal} ${entry.rhyme === 'thinking-sudoku' ? 'bảng' : 'câu'}`));
     }
+    const labelName = entry.subject === 'math' || entry.subject === 'words' ? entry.title : 'Vần ' + entry.rhyme;
+    card.setAttribute('aria-label', `${labelName}. ${state}. ${inProgress ? 'Chơi tiếp' : completed ? 'Chơi lượt mới' : 'Bắt đầu'}`);
+    card.addEventListener('click', () => { trackPlay(`${inProgress ? 'Chơi tiếp' : 'Chọn'} vần ${entry.rhyme}`); enterLesson(entry); });
+    return card;
+}
+
+function renderGardenNav(pages) {
     const nav = ui['garden-pages']; nav.hidden = pages <= 1;
     const previous = element('button', 'garden-arrow', '←'); previous.type = 'button'; previous.id = 'garden-previous'; previous.disabled = gardenPage === 0; previous.setAttribute('aria-label', 'Vườn phía trước');
     const next = element('button', 'garden-arrow', '→'); next.type = 'button'; next.id = 'garden-next'; next.disabled = gardenPage === pages - 1; next.setAttribute('aria-label', 'Sang vườn bên cạnh');
@@ -522,9 +308,26 @@ function openGarden() {
     previous.addEventListener('click', () => moveFarmRegion(-1));
     next.addEventListener('click', () => moveFarmRegion(1));
     nav.append(previous, position, next);
+}
+
+function openGarden() {
+    stopAudio();
+    stage = 'garden'; bloomed = 0;
+    ui.help.setAttribute('aria-label', 'Chạm Thỏ để chào và xem Thỏ nhảy'); ui.help.title = 'Chạm Thỏ để chào và xem Thỏ nhảy';
+    showScreen('Trang trại của con', 'Chạm cây để cùng Thỏ chơi nhé!');
+    ui.primary.hidden = true;
+    ui.choices.hidden = false;
+    ui.choices.classList.add('garden-map');
+    const entries = getMapLessons();
+    renderMathSections();
+    document.querySelectorAll('#subject-switch button[data-subject]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.subject === gardenSubject)));
+    gardenPage = Math.max(0, Math.min(gardenPage, entries.length - 1));
+    const trail = createFarmTrail(entries.length);
+    ui.choices.append(trail);
+    entries.forEach((entry, index) => trail.append(createLessonCard(entry, index)));
+    renderGardenNav(entries.length);
     const hint = element('span', 'farm-swipe-hint');
-    hint.append(ui.help.querySelector('.rabbit-touch svg').cloneNode(true));
-    const swipeArrow=icon('arrow-right');hint.append(swipeArrow, element('span', '', 'Kéo để khám phá'));
+    hint.append(ui.help.querySelector('.rabbit-touch svg').cloneNode(true), icon('arrow-right'), element('span', '', 'Kéo để khám phá'));
     hint.setAttribute('aria-hidden', 'true'); ui.panel.append(hint);
     if (typeof setupFarmExplore === 'function') setupFarmExplore();
     ui.help.disabled = false;
@@ -589,6 +392,12 @@ function openQuestion(turnPage = false) {
     waveRabbit();
     const lines = [...(turnPage ? [pageCue] : []), prompt];
     if (question.type !== 'thinking') lines.push(question.sampleAudio ?? lesson.rhyme);
+    if (soundOn) {
+        turn.voiceLocked = true;
+        refreshQuestion();
+        clearTimeout(voiceUnlockTimer);
+        voiceUnlockTimer = setTimeout(unlockVoicePrompt, 12000);
+    }
     playLines(lines, samplePause);
 }
 
@@ -637,6 +446,7 @@ function refreshQuestion() {
     if(question.type==='read-word'){renderReadWordQuestion();return;}
     if(question.skill==='sudoku')ensureSudokuTurn();
     ui.help.classList.toggle('needs-help', guided || turn.misses > 0);
+    ui.choices.classList.toggle('is-voice-locked', Boolean(turn.voiceLocked));
     for (const [index, button] of [...ui.choices.children].entries()) {
         const option = options[index];
         const isSelected = Array.isArray(selected) ? selected.includes(option) : selected === option;
@@ -665,69 +475,85 @@ function refreshQuestion() {
     syncConfirmation();
 }
 
+function renderPairBasket() {
+    ui.sample.hidden = false;
+    const basket = element('span', 'pair-basket'); basket.setAttribute('aria-label', 'Chọn hai tranh');
+    for (let i = 0; i < 2; i++) {
+        const word = turn.selected?.[i];
+        const slot = element('span', `basket-slot${word ? ' filled' : ''}`);
+        slot.setAttribute('aria-label', word ? `Giỏ ${i + 1}: ${word.text}` : `Giỏ ${i + 1}: còn trống`);
+        if (word) slot.append(artwork(word.picture));
+        basket.append(slot);
+    }
+    ui.sample.append(basket);
+}
+
+function renderRhymeModelGroup(finished, letters, misses, guided, questionType) {
+    const model = rhymeModel(finished), row = element('span', 'model-text');
+    const highlight = questionType === 'build' ? letters.length : lesson.rhyme.length - 1;
+    for (const [index, character] of [...lesson.rhyme].entries()) {
+        const tag = !finished && (misses > 0 || guided) && index === highlight ? 'mark' : 'span';
+        row.append(element(tag, '', character));
+    }
+    model.append(row);
+    const group = element('span', 'sample-group');
+    group.append(element('span', 'sample-caption', 'Thẻ của Thỏ'), model);
+    ui.sample.append(group);
+}
+
+function renderBuildSlots(questionType, finished, letters) {
+    const group = element('span', 'sample-group'), slots = element('span', 'slot-row');
+    group.append(element('span', 'sample-caption', 'Con ghép ở đây'), slots);
+    const filled = questionType === 'missing' ? (finished ? lesson.rhyme : lesson.rhyme[0]) : letters;
+    for (const index of [...lesson.rhyme].keys()) {
+        const slot = element('span', index === filled.length ? 'slot current' : 'slot', filled[index]);
+        slot.setAttribute('aria-label', `Ô ${index + 1}: ${filled[index] ?? 'trống'}`);
+        slot.dataset.position = String(index + 1);
+        slots.append(slot);
+    }
+    ui.sample.append(group);
+}
+
+function renderAnswerReveal(question, answerReveal) {
+    const pictures = question.type === 'pair' ? question.options.filter(o => question.correctTexts.includes(o.text))
+        : ['picture', 'word-picture', 'sort'].includes(question.type) ? question.options.filter(o => o.text === question.answer && o.picture) : [];
+    for (const option of pictures) {
+        const preview = element('button', 'answer-picture'); preview.type = 'button';
+        preview.setAttribute('aria-label', `Nghe lại ${option.text}`); preview.append(artwork(option.picture));
+        preview.addEventListener('click', () => { trackPlay(`Nghe đáp án ${option.text}`); playLines([option.text], 0, preview); });
+        answerReveal.append(preview);
+    }
+    if (['picture', 'word-picture'].includes(question.type)) {
+        const word = element('span', 'reveal');
+        const wordText = element('span', 'model-text', question.answer.slice(0, -lesson.rhyme.length));
+        wordText.append(element('mark', '', question.answer.slice(-lesson.rhyme.length)));
+        word.append(wordText);
+        answerReveal.append(word);
+    }
+    const answerModel = rhymeModel(); answerModel.textContent = lesson.rhyme; answerReveal.append(answerModel);
+}
+
 function renderSample() {
-    if(turn.question.type==='word-complete'){renderWordJoinSample();return;}
-    if (turn.question.type === 'thinking') {renderThinkingSample();return;}
+    if (turn.question.type === 'word-complete') { renderWordJoinSample(); return; }
+    if (turn.question.type === 'thinking') { renderThinkingSample(); return; }
     const { question, finished, letters, misses, guided } = turn;
     ui.sample.replaceChildren();
-    const showsModel = ['match','build','missing','memory','water','sort'].includes(question.type);
+    const showsModel = ['match', 'build', 'missing', 'memory', 'water', 'sort'].includes(question.type);
     const showAnswer = finished && turn.audible;
     const answerReveal = ui['answer-reveal'];
     ui.sample.hidden = !showsModel;
     answerReveal.hidden = !showAnswer;
     answerReveal.replaceChildren();
-
-    if (question.type === 'pair' && !finished) {
-        ui.sample.hidden=false;
-        const basket=element('span','pair-basket'); basket.setAttribute('aria-label', 'Chọn hai tranh');
-        for (let i=0;i<2;i++) { const word=turn.selected?.[i];const slot=element('span',`basket-slot${word?' filled':''}`); slot.setAttribute('aria-label',word?`Giỏ ${i+1}: ${word.text}`:`Giỏ ${i+1}: còn trống`);if(word)slot.append(artwork(word.picture));basket.append(slot); }
-        ui.sample.append(basket);
-    }
+    if (question.type === 'pair' && !finished) renderPairBasket();
     if (question.type === 'sort') {
-        const picture = element('button', 'sorting-model'); picture.type='button'; picture.setAttribute('aria-label','Nghe lại tên bức tranh của Thỏ'); picture.append(artwork(question.modelPicture),icon('speaker-high')); picture.addEventListener('click',()=>{trackPlay('Nghe lại tên tranh của Thỏ');playLines([question.sampleAudio],0,picture);}); ui.sample.append(picture);
+        const picture = element('button', 'sorting-model'); picture.type = 'button';
+        picture.setAttribute('aria-label', 'Nghe lại tên bức tranh của Thỏ'); picture.append(artwork(question.modelPicture), icon('speaker-high'));
+        picture.addEventListener('click', () => { trackPlay('Nghe lại tên tranh của Thỏ'); playLines([question.sampleAudio], 0, picture); });
+        ui.sample.append(picture);
     }
-    if (showsModel && question.type !== 'sort') {
-        const model = rhymeModel(finished);
-        const row = element('span', 'model-text');
-        const highlight = question.type === 'build' ? letters.length : lesson.rhyme.length - 1;
-        for (const [index, character] of [...lesson.rhyme].entries()) {
-            const tag = !finished && (misses > 0 || guided) && index === highlight ? 'mark' : 'span';
-            row.append(element(tag, '', character));
-        }
-        model.append(row);
-        const group = element('span', 'sample-group');
-        group.append(element('span', 'sample-caption', 'Thẻ của Thỏ'), model);
-        ui.sample.append(group);
-    }
-    if (question.type === 'build' || question.type === 'missing') {
-        const group = element('span', 'sample-group');
-        const slots = element('span', 'slot-row');
-        group.append(element('span', 'sample-caption', 'Con ghép ở đây'), slots);
-        const filled = question.type === 'missing' ? (finished ? lesson.rhyme : lesson.rhyme[0]) : letters;
-        for (const index of [...lesson.rhyme].keys()) {
-            const slot = element('span', index === filled.length ? 'slot current' : 'slot', filled[index]);
-            slot.setAttribute('aria-label', `Ô ${index + 1}: ${filled[index] ?? 'trống'}`);
-            slot.dataset.position = String(index + 1);
-            slots.append(slot);
-        }
-        ui.sample.append(group);
-    }
-    if (showAnswer) {
-        const pictures = question.type === 'pair' ? question.options.filter(o=>question.correctTexts.includes(o.text))
-            : ['picture','word-picture','sort'].includes(question.type) ? question.options.filter(o=>o.text===question.answer && o.picture) : [];
-        for (const option of pictures) {
-            const preview=element('button','answer-picture');preview.type='button';preview.setAttribute('aria-label',`Nghe lại ${option.text}`);preview.append(artwork(option.picture));
-            preview.addEventListener('click',()=>{trackPlay(`Nghe đáp án ${option.text}`);playLines([option.text],0,preview);});answerReveal.append(preview);
-        }
-        if (['picture','word-picture'].includes(question.type)) {
-            const word = element('span', 'reveal');
-            const wordText = element('span', 'model-text', question.answer.slice(0, -lesson.rhyme.length));
-            wordText.append(element('mark', '', question.answer.slice(-lesson.rhyme.length)));
-            word.append(wordText);
-            answerReveal.append(word);
-        }
-        const answerModel=rhymeModel();answerModel.textContent=lesson.rhyme;answerReveal.append(answerModel);
-    }
+    if (showsModel && question.type !== 'sort') renderRhymeModelGroup(finished, letters, misses, guided, question.type);
+    if (question.type === 'build' || question.type === 'missing') renderBuildSlots(question.type, finished, letters);
+    if (showAnswer) renderAnswerReveal(question, answerReveal);
 }
 
 function trackPlay(action) {
@@ -763,7 +589,7 @@ function chooseIndependentQuestion(entry,current){
 }
 
 function choose(option) {
-    if (stage!=='question'||!turn||turn.finished||turn.question.type==='read-word'||!turn.options.includes(option)) return;
+    if (stage!=='question'||!turn||turn.finished||turn.voiceLocked||turn.answerLocked||turn.question.type==='read-word'||!turn.options.includes(option)) return;
     if(turn.question.skill==='sudoku'){chooseSudoku(option);return;}
     if(['pair','memory'].includes(turn.question.type)){
         const selected=turn.selected??[];if(selected.includes(option))selected.splice(selected.indexOf(option),1);else selected.push(option);
@@ -777,38 +603,59 @@ function choose(option) {
     checkAnswer(option);
 }
 
+function handleWrongAnswer(option) {
+    turn.misses++;
+    turn.needsIndependentTry = true;
+    for (const tried of (Array.isArray(option) ? option : [option])) if (!optionIsCorrect(tried)) turn.tried.add(tried.text);
+    // Hints are requested through Rabbit, never revealed automatically after guessing.
+    turn.selected = null;
+    ui.feedback.dataset.kind = 'retry';
+    playChildFeedback('retry');
+    const hintLine = turn.question.type === 'thinking' ? turn.question.hint : modelLine;
+    ui.feedback.textContent = turn.guided ? hintLine : retryLine;
+    refreshQuestion();
+    saveTurnDraft();
+    settleAnswerInput();
+    waveRabbit();
+    if (turn.guided) playLines([hintLine], 0, ui.help);
+    else if (turn.audible) playLines([retryLine, turn.question.sampleAudio ?? lesson.rhyme], samplePause);
+    else playLines([retryLine]);
+}
+
+function startIndependentRetry() {
+    trackPlay('Làm lại độc lập sau trợ giúp');
+    const oldOrder = turn.options, oldQuestion = turn.question;
+    const practice = chooseIndependentQuestion(lesson, oldQuestion);
+    const base = lesson.questions[questionIndex];
+    writeRun(lesson, lesson.questions, bloomed, practice.id === base.id ? null : { questionId: base.id, practiceQuestionId: practice.id });
+    openQuestion();
+    if (practice === oldQuestion) {
+        const isTarget = o => practice.type === 'pair' ? practice.correctTexts.includes(o.text) : o.text === (practice.type === 'build' ? practice.answer[0] : practice.answer);
+        // Change the target positions too, not merely the distractor order.
+        for (let i = 0; i < turn.options.length && turn.options.every((o, j) => isTarget(o) === isTarget(oldOrder[j])); i++) turn.options.push(turn.options.shift());
+        refreshQuestion(); saveTurnDraft();
+    }
+    ui.step.dataset.mode = 'practice';
+    ui.feedback.dataset.kind = 'practice';
+    ui.feedback.textContent = practice === oldQuestion ? independentTryLine : 'Con thử một câu tương tự nhé.';
+    settleAnswerInput();
+    const lines = [...(practice === oldQuestion ? [independentTryLine] : []), turn.question.spokenPrompt ?? turn.question.prompt];
+    if (lesson.subject !== 'math') lines.push(turn.question.sampleAudio ?? lesson.rhyme);
+    playLines(lines, samplePause);
+}
+
 function checkAnswer(option) {
     const correct = Array.isArray(option) ? option.length === 2 && option.every(optionIsCorrect) : optionIsCorrect(option);
-    if (!correct) {
-        turn.misses++;
-        turn.needsIndependentTry=true;
-        for (const tried of (Array.isArray(option) ? option : [option])) if (!optionIsCorrect(tried)) turn.tried.add(tried.text);
-        // Hints are requested through Rabbit, never revealed automatically after guessing.
-        turn.selected = null;
-        ui.feedback.dataset.kind='retry';
-        playChildFeedback('retry');
-        ui.feedback.textContent = turn.guided ? (turn.question.type === 'thinking' ? turn.question.hint : modelLine) : retryLine;
-        refreshQuestion();
-        saveTurnDraft();
-        settleAnswerInput();
-        waveRabbit();
-        if (turn.guided) playLines([turn.question.type === 'thinking' ? turn.question.hint : modelLine], 0, ui.help);
-        else if (turn.audible) playLines([retryLine, turn.question.sampleAudio ?? lesson.rhyme], samplePause);
-        else playLines([retryLine]);
-        return;
-    }
+    if (!correct) { handleWrongAnswer(option); return; }
 
     const rewardOption = Array.isArray(option) ? option[option.length - 1] : option;
-    const answerBounds = (turn.question.type==='read-word'?ui.sample:ui.choices.children[turn.options.indexOf(rewardOption)]).getBoundingClientRect();
+    const answerBounds = (turn.question.type === 'read-word' ? ui.sample : ui.choices.children[turn.options.indexOf(rewardOption)]).getBoundingClientRect();
     if (turn.question.type === 'build') {
         turn.letters += option.text;
-        turn.misses = 0;
-        turn.guided = false;
-        turn.tried.clear();
+        turn.misses = 0; turn.guided = false; turn.tried.clear();
         if (turn.letters !== turn.question.answer) {
             ui.feedback.textContent = '';
-            refreshQuestion();
-            saveTurnDraft();
+            refreshQuestion(); saveTurnDraft();
             playLines([letterCue], 0, ui.sample);
             if (!reducedMotion.matches) ui.sample.querySelectorAll('.slot')[turn.letters.length - 1].animate([
                 { transform: 'scale(.85)' }, { transform: 'scale(1.1)' }, { transform: 'scale(1)' },
@@ -816,26 +663,7 @@ function checkAnswer(option) {
             return;
         }
     }
-    if(turn.question.skill!=='sudoku'&&turn.needsIndependentTry){
-        trackPlay('Làm lại độc lập sau trợ giúp');
-        const oldOrder=turn.options,oldQuestion=turn.question;
-        const practice=chooseIndependentQuestion(lesson,oldQuestion);
-        const base=lesson.questions[questionIndex];
-        writeRun(lesson,lesson.questions,bloomed,practice.id===base.id?null:{questionId:base.id,practiceQuestionId:practice.id});openQuestion();
-        if(practice===oldQuestion){
-            const isTarget=o=>practice.type==='pair'?practice.correctTexts.includes(o.text):o.text===(practice.type==='build'?practice.answer[0]:practice.answer);
-            // Change the target positions too, not merely the distractor order.
-            for(let i=0;i<turn.options.length&&turn.options.every((o,j)=>isTarget(o)===isTarget(oldOrder[j]));i++)turn.options.push(turn.options.shift());
-            refreshQuestion();saveTurnDraft();
-        }
-        ui.step.dataset.mode='practice';
-        ui.feedback.dataset.kind='practice';
-        ui.feedback.textContent=practice===oldQuestion?independentTryLine:'Con thử một câu tương tự nhé.';
-        settleAnswerInput();
-        const lines=[...(practice===oldQuestion?[independentTryLine]:[]),turn.question.spokenPrompt??turn.question.prompt];
-        if(lesson.subject!=='math')lines.push(turn.question.sampleAudio??lesson.rhyme);
-        playLines(lines,samplePause);return;
-    }
+    if (turn.question.skill !== 'sudoku' && turn.needsIndependentTry) { startIndependentRetry(); return; }
     turn.finished = true;
     bloomed++;
     saveLessonProgress(lesson, bloomed);
@@ -878,6 +706,14 @@ function openFinish() {
     ui.repeat.hidden = false;
     drawFlower();
     renderKeepsakes();
+    if (typeof unlockLessonSticker === 'function') {
+        const { sticker, isNew } = unlockLessonSticker(lesson.rhyme);
+        const reward = element('button', 'sticker-reward');
+        reward.type = 'button';
+        reward.append(artwork(sticker.id), element('span', '', isNew ? `Sticker mới: ${sticker.label} (Mở sổ Sticker)` : `Đã có sticker: ${sticker.label} (Mở sổ Sticker)`));
+        reward.addEventListener('click', openStickerBook);
+        ui.keepsakes.append(reward);
+    }
     ui.rest.hidden = false;
     celebrate();
     playLines([finishCue, voiceRegion === 'nam' ? southernPraises[0] : rewardPraises[2], lesson.complete]);
@@ -987,33 +823,6 @@ function returnToGarden() {
 
 ui.garden.addEventListener('click', returnToGarden);
 document.getElementById('lesson-home').addEventListener('click',returnToGarden);
-const resetProgressButton=document.getElementById('reset-all-progress');
-const resetProgressConfirm=document.getElementById('reset-progress-confirm');
-const resetProgressStatus=document.getElementById('reset-progress-status');
-function closeProgressReset(){resetProgressConfirm.hidden=true;resetProgressButton.setAttribute('aria-expanded','false');}
-resetProgressButton.addEventListener('click',()=>{
-    resetProgressStatus.textContent='';resetProgressConfirm.hidden=false;
-    resetProgressButton.setAttribute('aria-expanded','true');
-    document.getElementById('reset-progress-cancel').focus();
-});
-document.getElementById('reset-progress-cancel').addEventListener('click',()=>{closeProgressReset();resetProgressButton.focus();});
-document.getElementById('audio-settings').addEventListener('toggle',event=>{if(!event.currentTarget.open)closeProgressReset();});
-document.getElementById('reset-progress-apply').addEventListener('click',()=>{
-    const keys=new Set(allLessons().flatMap(entry=>[runKey(entry),progressKey(entry.rhyme),completionKey(entry.rhyme)]));
-    keys.add('vuon-van:garden-page');keys.add('vuon-van:math-page');
-    let storageFailed=false;
-    try{
-        for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(/^vuon-van:(?:round-v\d+:|[^:]+:(?:completed|progress)$)/.test(key))keys.add(key);}
-        for(const key of keys)localStorage.removeItem(key);
-    }catch{storageFailed=true;}
-    sessionRuns.clear();sessionProgress.clear();sessionCompleted.clear();
-    gardenPositions.phonics=gardenPositions.math=gardenPage=0;
-    turn=null;lesson=undefined;questionIndex=bloomed=0;
-    closeProgressReset();openGarden();
-    resetProgressStatus.textContent=storageFailed?'Đã reset trong phiên này. Trình duyệt chưa cho phép xóa dữ liệu đã lưu.':'Đã reset toàn bộ level ở cả hai khu.';
-    resetProgressButton.focus();
-    trackPlay('Reset toàn bộ tiến độ học vần và toán');
-});
 
 document.getElementById('lesson-reset').addEventListener('click',()=>{
     if(stage==='garden')return;
@@ -1040,92 +849,6 @@ ui.repeat.addEventListener('click', () => {
     else replay();
 });
 
-function toggleSound() {
-    soundOn = !soundOn;
-    ui.sound.setAttribute('aria-pressed', String(soundOn));
-    document.getElementById('voice-volume-panel').hidden = !soundOn;
-    ui['sound-label'].textContent = soundOn ? 'Âm thanh' : 'Tắt tiếng';
-    ui.sound.setAttribute('aria-label', soundOn ? 'Giọng và hiệu ứng: đang bật. Tắt tiếng' : 'Giọng và hiệu ứng: đang tắt. Bật tiếng');
-    ui['sound-icon'].src = `assets/icons/${soundOn ? 'speaker-high' : 'speaker-slash'}.svg`;
-    if (soundOn) {
-        playButtonTap(true);
-        replay();
-    } else {
-        stopAudio();
-        childFeedbackAudio.pause();stopReadWord();
-        farmSounds.stop();
-        buttonTap.pause();
-        buttonTap.currentTime = 0;
-    }
-}
-
-ui.sound.addEventListener('click', () => {
-    trackPlay(soundOn ? 'Tắt tiếng' : 'Bật tiếng');
-    toggleSound();
-});
-const voiceRegionControl = document.getElementById('voice-region');
-const voicePreview = document.getElementById('voice-preview');
-voiceRegionControl.value = voiceRegion;
-function previewVoice() {
-    if (!soundOn) {
-        childFeedbackAudio.pause();stopReadWord();
-        ui.feedback.textContent = 'Âm thanh đang tắt. Bật âm thanh để nghe thử giọng nhé.';
-        return;
-    }
-    playButtonTap(true);
-    playLines([listenPrompt], 0, voicePreview);
-}
-voicePreview.addEventListener('click', previewVoice);
-voiceRegionControl.addEventListener('change', () => {
-    const region = voiceRegionControl.value;
-    if (region !== 'bac' && region !== 'nam') return;
-    stopAudio();
-    voiceRegion = region;
-    writeStore('vuon-van:voice-region', region);
-    trackPlay(`Chọn giọng miền ${region === 'nam' ? 'Nam' : 'Bắc'}`);
-    // Changing the preference is silent; preview or the next explicit playback uses the new voice.
-});
-
-const voiceVolumeControl = document.getElementById('voice-volume');
-const voiceVolumeValue = document.getElementById('voice-volume-value');
-voiceVolumeControl.value = String(Math.round(voiceVolume * 100));
-voiceVolumeValue.value = `${voiceVolumeControl.value}%`;
-voiceVolumeControl.addEventListener('input', () => {
-    voiceVolume = Number(voiceVolumeControl.value) / 100;
-    voiceVolumeValue.value = `${voiceVolumeControl.value}%`;
-    if (!currentLineIsCue) speaker.volume = voiceVolume;
-    writeStore('vuon-van:voice-volume', String(voiceVolume));
-    syncConfirmation();
-});
-
-const musicVolume = document.getElementById('music-volume');
-const musicVolumeValue = document.getElementById('music-volume-value');
-musicVolume.value = String(Math.round(gardenMusic.volume * 100));
-musicVolumeValue.value = `${musicVolume.value}%`;
-musicVolume.addEventListener('input', () => {
-    gardenMusic.setVolume(Number(musicVolume.value) / 100);
-    musicVolumeValue.value = `${musicVolume.value}%`;
-});
-function syncMusicControls() {
-    const enabled = gardenMusic.enabled;
-    const waiting = enabled && gardenMusic.context?.state === 'suspended';
-    document.getElementById('music-volume-panel').hidden = !enabled;
-    ui.music.setAttribute('aria-pressed', String(enabled));
-    ui.music.setAttribute('aria-label', enabled ? 'Nhạc nền: đang bật. Tắt nhạc nền' : 'Nhạc nền: đang tắt. Bật nhạc nền');
-    ui.music.title = waiting ? 'Nhạc đã bật và sẽ phát khi con chạm màn hình. Bấm để tắt nhạc.' : enabled ? 'Tắt nhạc nền' : 'Bật nhạc nền';
-    ui['music-label'].textContent = enabled ? 'Tắt nhạc' : 'Bật nhạc';
-    document.getElementById('music-icon').src=`assets/icons/${enabled?'music-notes':'music-notes-slash'}.svg`;
-}
-gardenMusic.onStateChange = syncMusicControls;
-syncMusicControls();
-
-ui.music.addEventListener('click', async () => {
-    const requested = !gardenMusic.enabled;
-    const enabled = await gardenMusic.setEnabled(requested);
-    if (requested && !enabled) ui.feedback.textContent = 'Máy chưa bật được nhạc nền. Con vẫn nghe Thỏ và chơi được nhé.';
-    syncMusicControls();
-    trackPlay(enabled ? 'Bật nhạc nền' : 'Tắt nhạc nền');
-});
 reducedMotion.addEventListener('change', () => {
     if (!reducedMotion.matches) return;
     gameSurface.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
@@ -1134,5 +857,10 @@ reducedMotion.addEventListener('change', () => {
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { stopAudio(); buttonTap.pause(); clearRewardFlights(); } });
 openGarden();
+
+bindProgressReset();
+
+initAudioControls();
+
 // Attempt autoplay where permitted; a blocked context resumes on the first real gesture.
 void gardenMusic.setEnabled(true).then(syncMusicControls);

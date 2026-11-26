@@ -1,6 +1,6 @@
 'use strict';
 
-// Original pentatonic music. Synthesized locally; no recording or API.
+// Warm multi-part marimba, chord pluck, and bass synthesis; no external audio or API.
 class GardenMusic {
     constructor() {
         this.enabled = true;
@@ -12,11 +12,24 @@ class GardenMusic {
         this.scene = 'garden';
         this.ducked = false;
         this.context = null;
+        this.output = null;
         this.timer = null;
         this.notes = new Set();
         this.step = 0;
-        this.melody = [72, 0, 76, 79, 81, 79, 76, 0, 74, 0, 76, 79, 76, 74, 72, 0,
-            69, 0, 72, 76, 79, 76, 72, 0, 67, 0, 69, 72, 74, 72, 0, 0];
+        // 64 eighth-note steps (A-B-A-C) over C - G - Am - F / F - C - G7 - C.
+        this.melody = [
+            // A: bright playful theme
+            72, 0, 76, 79, 84, 0, 79, 76, 74, 0, 79, 74, 71, 74, 79, 0,
+            76, 0, 72, 69, 72, 76, 79, 0, 77, 76, 74, 72, 74, 0, 0, 0,
+            // B: gentle ascending variation
+            77, 0, 81, 84, 81, 79, 77, 0, 76, 0, 79, 84, 79, 76, 72, 0,
+            74, 76, 77, 81, 79, 76, 74, 0, 79, 76, 74, 71, 72, 0, 0, 0
+        ];
+        // Bass roots and chord triads every 8 eighth-notes (1 bar of 4/4).
+        this.bars = [
+            [48, [60, 64, 67]], [43, [59, 62, 67]], [45, [60, 64, 69]], [41, [60, 65, 69]],
+            [41, [60, 65, 69]], [48, [60, 64, 67]], [43, [62, 65, 67]], [48, [60, 64, 67]]
+        ];
         const unlock = () => {
             if (this.enabled && !document.hidden && this.context?.state !== 'running') void this.setEnabled(true);
         };
@@ -37,11 +50,15 @@ class GardenMusic {
                 if (!this.output) {
                     this.output = this.context.createGain();
                     this.output.gain.value = 0;
+                    const filter = this.context.createBiquadFilter();
+                    filter.type = 'lowpass';
+                    filter.frequency.value = 2200;
+                    this.filter = filter;
+                    filter.connect(this.output);
                     this.output.connect(this.context.destination);
                 }
                 await this.context.resume();
             } catch (error) {
-                // Some browsers reject rather than suspend autoplay; keep the request for the first gesture.
                 if (error?.name !== 'NotAllowedError' || !this.context) this.enabled = false;
             }
         }
@@ -85,28 +102,50 @@ class GardenMusic {
     }
 
     schedule() {
-        const beat = 60 / 86;
-        while (this.nextNote < this.context.currentTime + 0.4) {
-            const pitch = this.melody[this.step % this.melody.length];
-            if (pitch) this.note(pitch, this.nextNote, beat * 1.5, 0.24);
-            if (this.step % 8 === 0) this.note(this.step % 16 === 0 ? 48 : 53, this.nextNote, beat * 3, 0.09);
-            this.nextNote += beat;
+        const eighth = 60 / 104 / 2;
+        while (this.nextNote < this.context.currentTime + 0.45) {
+            const idx = this.step % this.melody.length;
+            const barIdx = Math.floor(idx / 8);
+            const pos = idx % 8;
+            const [bass, chord] = this.bars[barIdx];
+            const pitch = this.melody[idx];
+
+            // Lead marimba voice with soft harmonic shimmer.
+            if (pitch) {
+                this.voice(pitch, this.nextNote, eighth * 2.2, 0.19, 'sine');
+                this.voice(pitch + 12, this.nextNote, eighth * 1.1, 0.04, 'triangle');
+            }
+            // Gentle chord arpeggio on beats 1, 2, 3, 4 (even eighth-notes).
+            if (pos % 2 === 0) {
+                const arpPitch = chord[(pos / 2) % chord.length];
+                this.voice(arpPitch, this.nextNote, eighth * 2.4, 0.055, 'sine');
+            }
+            // Warm bass pulse on beats 1 and 3.
+            if (pos === 0 || pos === 4) {
+                this.voice(bass, this.nextNote, eighth * 3.5, pos === 0 ? 0.12 : 0.08, 'triangle');
+            }
+            // Subtle woodblock tap on off-beats 2 and 6.
+            if (pos === 2 || pos === 6) {
+                this.voice(91, this.nextNote, 0.045, 0.018, 'sine');
+            }
+
+            this.nextNote += eighth;
             this.step++;
         }
-        this.timer = setTimeout(() => this.schedule(), 200);
+        this.timer = setTimeout(() => this.schedule(), 180);
     }
 
-    note(pitch, time, duration, volume) {
+    voice(pitch, time, duration, volume, type = 'sine') {
         const oscillator = this.context.createOscillator();
         const envelope = this.context.createGain();
-        oscillator.type = 'triangle';
+        oscillator.type = type;
         oscillator.frequency.value = 440 * 2 ** ((pitch - 69) / 12);
         envelope.gain.setValueAtTime(0, time);
-        envelope.gain.linearRampToValueAtTime(volume, time + 0.025);
-        envelope.gain.exponentialRampToValueAtTime(volume * 0.45, time + duration * 0.5);
+        envelope.gain.linearRampToValueAtTime(volume, time + 0.015);
+        envelope.gain.exponentialRampToValueAtTime(volume * 0.4, time + duration * 0.45);
         envelope.gain.exponentialRampToValueAtTime(0.0001, time + duration);
         oscillator.connect(envelope);
-        envelope.connect(this.output);
+        envelope.connect(this.filter || this.output);
         this.notes.add(oscillator);
         oscillator.onended = () => {
             this.notes.delete(oscillator);

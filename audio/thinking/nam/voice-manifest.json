@@ -58,6 +58,12 @@
       "sha256": "e3707f13bfad830fb56a0097c97d768be7cd0eeedda626ab4d4fdcb5b8609ab7"
     },
     {
+      "text": "Bóng nào đúng là bóng của hình trên đây?",
+      "file": "912ad03a.wav",
+      "seconds": 2.008,
+      "sha256": "30022a30bd482b823f4870ae28615f07abb3c8f05cc4def2a5bfbda698c67e5b"
+    },
+    {
       "text": "Bảy.",
       "file": "d978f1cd.wav",
       "seconds": 0.657,
@@ -176,6 +182,12 @@
       "file": "6ae1f8f7.wav",
       "seconds": 3.721,
       "sha256": "191b53e127623b85428db4490cd9469acb79164ad7556306a2dac1d809f3cb7b"
+    },
+    {
+      "text": "Con nhìn hướng quay và các nét nhô ra của hình mẫu nhé.",
+      "file": "bf018315.wav",
+      "seconds": 3.381,
+      "sha256": "606d756d2c21ef10976bb091efab9dd76a5a17a3b6f6b953db694ef83a4ac7ba"
     },
     {
       "text": "Con nhìn kỹ các hình rồi chọn đáp án còn thiếu nhé.",
@@ -404,6 +416,12 @@
       "file": "55ffb559.wav",
       "seconds": 3.892,
       "sha256": "95e5cbf82ec88d4384d06075a5c426c76c9b19a5f162e73576057046a3e51344"
+    },
+    {
+      "text": "Con đi từng bước theo mũi tên, tránh các ô có đá nhé.",
+      "file": "d049e591.wav",
+      "seconds": 3.892,
+      "sha256": "930c92aef53d95da02f20152bd435f049ed8c0eb0b00b882258e545d8ac55912"
     },
     {
       "text": "Con đếm chấm dưới từng hình, rồi tính theo dấu nhé.",
@@ -884,6 +902,18 @@
       "file": "d1f8bb7a.wav",
       "seconds": 2.003,
       "sha256": "8936ece823974d6061a858210588456a695c467c93fb3de5dc07a8b554464cb7"
+    },
+    {
+      "text": "Đúng rồi, bóng khớp hoàn toàn với hình mẫu!",
+      "file": "36ebf0d2.wav",
+      "seconds": 2.531,
+      "sha256": "35929e1c4b3768afebeab7bced5ecb2908bccdc864e348165448659b653ffce0"
+    },
+    {
+      "text": "Đường mũi tên nào đưa bạn nhỏ tới đích mà không đụng chướng ngại?",
+      "file": "c307439b.wav",
+      "seconds": 3.551,
+      "sha256": "738eda2fb8e2178d5ab75c154d16e5d76262283562609e113c3265987ef29615"
     },
     {
       "text": "Đỏ rồi vàng, đỏ rồi vàng. Con chọn màu tiếp theo nhé.",

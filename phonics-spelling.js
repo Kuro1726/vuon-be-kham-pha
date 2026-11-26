@@ -33,6 +33,11 @@ const spellingPlans={
  inh:['i','nhờ','inh'],'kính':['i','nhờ','inh','kờ','inh','kinh','sắc','kính'],'bình':['i','nhờ','inh','bờ','inh','binh','huyền','bình'],
  ong:['o','ngờ','ong'],ong:['o','ngờ','ong'],'bóng':['o','ngờ','ong','bờ','ong','bong','sắc','bóng'],
  oa:['o','a','oa'],hoa:['o','a','oa','hờ','oa','hoa'],loa:['o','a','oa','lờ','oa','loa'],
+ anh:['a','nhờ','anh'],'bánh':['a','nhờ','anh','bờ','anh','banh','sắc','bánh'],'tranh':['a','nhờ','anh','trờ','anh','tranh'],
+ 'ên':['ê','nờ','ên'],'nến':['ê','nờ','ên','nờ','ên','nên','sắc','nến'],'nhện':['ê','nờ','ên','nhờ','ên','nhên','nặng','nhện'],
+ 'ơm':['ơ','mờ','ơm'],'cơm':['ơ','mờ','ơm','cờ','ơm','cơm'],'rơm':['ơ','mờ','ơm','rờ','ơm','rơm'],
+ un:['u','nờ','un'],'cún':['u','nờ','un','cờ','un','cun','sắc','cún'],giun:['u','nờ','un','giờ','un','giun'],
+ 'ưa':['ư','a','ưa'],'mưa':['ư','a','ưa','mờ','ưa','mưa'],'dưa':['ư','a','ưa','dờ','ưa','dưa'],
 };
 function spellingTargets(){
  if(lesson.subject==='math')return [];

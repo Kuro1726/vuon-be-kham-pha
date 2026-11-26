@@ -72,7 +72,12 @@ const eoLesson = makeLesson('eo','em',[{text:'mèo',picture:'cat'},{text:'kẹo'
 const inhLesson = makeLesson('inh','im',[{text:'kính',picture:'glasses'},{text:'bình',picture:'vase'}],{text:'đèn',picture:'lamp'});
 const ongLesson = makeLesson('ong','on',[{text:'ong',picture:'bee'},{text:'bóng',picture:'toy-ball'}],{text:'sóc',picture:'squirrel'});
 const oaLesson = makeLesson('oa','oi',[{text:'hoa',picture:'flower'},{text:'loa',picture:'speaker'}],{text:'táo',picture:'apple'});
-const lessons = [anLesson,amLesson,enLesson,atLesson,onLesson,imLesson,itLesson,utLesson,ucLesson,ocLesson,aiLesson,aoLesson,oiLesson,uaLesson,emLesson,auLesson,au2Lesson,oi2Lesson,ay2Lesson,ayLesson,iaLesson,eoLesson,inhLesson,ongLesson,oaLesson];
+const anhLesson = makeLesson('anh','an',[{text:'bánh',picture:'cake'},{text:'tranh',picture:'painting'}],{text:'nến',picture:'candle'});
+const en2Lesson = makeLesson('ên','en',[{text:'nến',picture:'candle'},{text:'nhện',picture:'spider'}],{text:'cơm',picture:'rice'});
+const om2Lesson = makeLesson('ơm','on',[{text:'cơm',picture:'rice'},{text:'rơm',picture:'straw'}],{text:'cún',picture:'puppy'});
+const unLesson = makeLesson('un','ut',[{text:'cún',picture:'puppy'},{text:'giun',picture:'worm'}],{text:'mưa',picture:'rain'});
+const ua2Lesson = makeLesson('ưa','ua',[{text:'mưa',picture:'rain'},{text:'dưa',picture:'watermelon'}],{text:'bánh',picture:'cake'});
+const lessons = [anLesson,amLesson,enLesson,atLesson,onLesson,imLesson,itLesson,utLesson,ucLesson,ocLesson,aiLesson,aoLesson,oiLesson,uaLesson,emLesson,auLesson,au2Lesson,oi2Lesson,ay2Lesson,ayLesson,iaLesson,eoLesson,inhLesson,ongLesson,oaLesson,anhLesson,en2Lesson,om2Lesson,unLesson,ua2Lesson];
 
 function chooseRound(entry, previous = []) {
     const choose = (items) => items[Math.floor(Math.random()*items.length)];

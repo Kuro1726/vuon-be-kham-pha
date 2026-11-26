@@ -320,3 +320,19 @@ body:has(.game[data-stage]:not([data-stage="garden"])) .lesson-navigation {displ
 .seq-missing{border-style:dashed;border-color:#9d6a3f;background:#fff3d7;color:#9d6a3f;}
 .seq-arrow{font-size:1.15rem;font-weight:900;color:#8a7653;}
 @media(max-width:700px){.compare-num{font-size:1.35rem;}.compare-side{padding:6px 10px;}.seq-node{min-width:38px;height:38px;font-size:1.15rem;}}
+.shadow-match-visual{width:130px;height:110px;}
+.farm-world .game[data-skill="shadow-match"] .thinking-choice{min-height:110px;padding:10px;}
+.path-grid-visual{width:100%;height:auto;padding:4px 0;}
+.path-grid-board{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(44px,58px));gap:6px;padding:10px;border-radius:18px;background:#eef5df;border:2px solid #9ab080;}
+.path-grid-cell{display:inline-flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:10px;background:#fffdf6;border:2px solid #d7caa7;font-size:1.45rem;line-height:1;}
+.path-grid-cell.is-start{background:#dbeafe;border-color:#60a5fa;}
+.path-grid-cell.is-goal{background:#fef3c7;border-color:#f59e0b;}
+.path-grid-cell.is-block{background:#e2e8f0;border-color:#94a3b8;}
+.path-arrows-row{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;}
+.path-arrow-chip{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;font-size:1.3rem;font-weight:950;color:#fff;background:#526e3c;box-shadow:0 2px 0 rgba(0,0,0,.15);}
+.path-arrow-chip.dir-r{background:#2563eb;}
+.path-arrow-chip.dir-l{background:#9333ea;}
+.path-arrow-chip.dir-u{background:#16a34a;}
+.path-arrow-chip.dir-d{background:#ea580c;}
+.farm-world .game[data-skill="path-grid"] .choices{grid-template-columns:1fr;max-width:460px;margin-inline:auto;}
+.farm-world .game[data-skill="path-grid"] .thinking-choice{min-height:68px;padding:10px 14px;}

@@ -16,7 +16,7 @@ function renderReadWordQuestion(){
  stopReadWord();ui.choices.replaceChildren();ui.choices.hidden=true;ui.sample.replaceChildren();ui.sample.hidden=false;ui.primary.hidden=true;ui['answer-instruction'].hidden=true;
  ui.repeat.textContent='Nghe từ mẫu';ui.repeat.hidden=false;ui.help.disabled=false;
  const box=element('div','reading-question'),image=element('span','reading-word-picture');image.append(artwork(turn.question.modelPicture));
- const target=element('strong','reading-word-target',turn.question.answer),mic=element('button','reading-word-mic','Bấm để đọc');mic.type='button';mic.disabled=turn.answerLocked===true;mic.setAttribute('aria-pressed','false');
+ const target=element('strong','reading-word-target',turn.question.answer),mic=element('button','reading-word-mic','Bấm để đọc');mic.type='button';mic.disabled=turn.answerLocked===true||turn.voiceLocked===true;mic.setAttribute('aria-pressed','false');
  const status=element('p','reading-word-status','Bấm micro, chờ nút xanh rồi đọc từ trong tranh nhé.');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
  const fallback=element('button','reading-word-fallback','Tìm tranh thay thế');fallback.type='button';fallback.hidden=true;fallback.addEventListener('click',useReadingPicture);
  const note=element('p','reading-word-note','Nhận giọng của trình duyệt, có thể xử lý qua mạng. Nói giọng bình thường, để máy gần con. Thỏ có thể nghe nhầm.');box.append(image,target,mic,status,fallback,note);ui.sample.append(box);

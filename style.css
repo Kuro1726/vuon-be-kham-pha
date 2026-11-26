@@ -425,3 +425,28 @@ button.model.is-speaking { background: #e0f4cb; }
 .app-update-banner { position: fixed; z-index: 60; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 24px); padding: 8px 12px; border: 2px solid #bd965f; border-radius: 16px; background: #fff5db; color: #5b4129; font-size: .9rem; font-weight: 850; box-shadow: 0 6px 18px #35532533; }
 .app-update-apply { min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: #54883d; color: #fffaf0; font-weight: 900; white-space: nowrap; }
 .app-update-close { min-width: 44px; min-height: 44px; border: 1px solid #d4bc8c; border-radius: 12px; background: #fffaf0; color: #65472f; font-size: 1.25rem; font-weight: 900; line-height: 1; }
+
+.choices.is-voice-locked .choice { opacity: .68; cursor: wait; }
+
+.sticker-open { display: flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 11px; border: 1px solid #d4bc8c; border-radius: 14px; background: #fff6dc; color: #65472f; font-weight: 900; font-size: .85rem; }
+.sticker-count { padding: 1px 6px; border-radius: 9px; background: #e5f2c9; color: #3d6b2d; font-size: .78rem; }
+.sticker-modal[hidden] { display: none; }
+.sticker-modal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 14px; background: #2d422066; }
+.sticker-sheet { display: flex; flex-direction: column; gap: 10px; width: min(680px, 100%); max-height: 90dvh; padding: 14px; border: 2px solid #bd965f; border-radius: 22px; background: #fff9ea; box-shadow: 0 14px 36px #1e331540; overflow-y: auto; }
+.sticker-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sticker-header h2 { margin: 0; font-size: 1.2rem; color: #5b4129; }
+.sticker-actions { display: flex; gap: 6px; }
+.sticker-btn { min-height: 44px; padding: 0 12px; border: 1px solid #c9b07d; border-radius: 12px; background: #fff1cc; color: #5b4129; font-weight: 850; }
+.sticker-btn-close { background: #54883d; border-color: #54883d; color: #fffaf0; }
+.sticker-tray { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 6px; padding: 8px; border: 1px solid #dfd0ad; border-radius: 14px; background: #fffdf6; }
+.sticker-item { display: grid; place-items: center; min-width: 48px; min-height: 48px; padding: 4px; border: 2px solid #e2d4b4; border-radius: 12px; background: #fffaf0; }
+.sticker-item svg { width: 38px; height: 38px; }
+.sticker-item.is-locked { opacity: .45; background: #f2ede0; }
+.sticker-lock { font-weight: 900; color: #8c7b5c; font-size: 1.1rem; }
+.sticker-item.is-selected { border-color: #54883d; background: #e5f3d3; transform: scale(1.06); }
+.sticker-hint { margin: 0; text-align: center; font-size: .86rem; font-weight: 800; color: #5d6e43; }
+.sticker-board { position: relative; min-height: 220px; border: 2px dashed #9ab080; border-radius: 16px; background: linear-gradient(180deg, #dff2fa 0 42%, #cbe8ad 42% 100%); overflow: hidden; cursor: crosshair; }
+.placed-sticker { position: absolute; width: 54px; height: 54px; padding: 2px; border: 0; background: transparent; transform: translate(-50%, -50%); cursor: pointer; }
+.placed-sticker svg { width: 100%; height: 100%; filter: drop-shadow(0 2px 3px #2e451e33); }
+.sticker-reward { display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; padding: 8px 14px; border: 2px solid #acc583; border-radius: 16px; background: #eff7df; font-weight: 900; color: #436b31; }
+.sticker-reward svg { width: 44px; height: 44px; }
