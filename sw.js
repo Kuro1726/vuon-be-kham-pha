@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'vuon-be-kham-pha-v4';
+const CACHE_NAME = 'vuon-be-kham-pha-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
