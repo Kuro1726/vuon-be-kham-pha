@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'vuon-be-kham-pha-v8';
+const CACHE_NAME = 'vuon-be-kham-pha-v9';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -8,15 +8,15 @@ const CORE_ASSETS = [
   './fonts/Nunito.ttf',
   './style.css?v=voice-sticker-1',
   './farm.css?v=math-higher-4',
-  './thinking.css?v=math-new-1',
+  './thinking.css?v=multiplication-1',
   './safe-area.css?v=home-screen-1',
   './child-experience.css?v=mic-ready-2',
   './lesson.js?v=thirty-rhymes-1',
   './phonics-spelling.js?v=thirty-rhymes-1',
   './child-feedback.js?v=feedback-1',
   './reading-question.js?v=voice-sticker-1',
-  './thinking-data.js?v=math-new-1',
-  './thinking.js?v=math-new-1',
+  './thinking-data.js?v=multiplication-1',
+  './thinking.js?v=multiplication-1',
   './observer.js',
   './music.js?v=music-rich-1',
   './farm-sound.js?v=farm-play-1',

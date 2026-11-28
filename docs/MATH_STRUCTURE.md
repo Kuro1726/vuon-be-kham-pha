@@ -1,6 +1,6 @@
 # Cơ cấu Toán tư duy hiện hành
 
-Áp dụng cho lượt mới. Ngân hàng toán có145câu/bảng và28level gồm11vần,16nhóm toán và1bài ghép từ; không xóa ID hoặc tiến độ cũ. Số câu là quyết định thiết kế theo độ dài thao tác, chưa phải kết luận từ thử nghiệm với trẻ.
+Áp dụng cho lượt mới. Ngân hàng Toán có 231 câu/bảng trong 26 nhóm. Game có 58 level gồm 30 vần, 2 bài ghép từ/vần và 26 nhóm Toán. ID và tiến độ cũ được giữ khi thêm bài. Số câu mỗi lượt dựa trên độ dài thao tác.
 
 | Phần | Level theo thứ tự | Mỗi lượt mới | Cơ cấu |
 | --- | --- | --- | --- |
@@ -13,6 +13,7 @@
 | Số & phép tính | Chuyện số | 4 câu | Một câu mỗi dạng: dâu,xe,bóng bị che,xu |
 | Số & phép tính | Đếm khối | 4 câu | 7 hình, từ 4 đến 18 khối, cột kín; dễ đến khó |
 | Số & phép tính | Dưới 30 | 5 câu | 3 cộng +2 trừ |
+| Số & phép tính | Phép nhân | 4 câu | Chọn từ 7 câu về các khay dâu bằng nhau, từ 4 đến 16 quả. Sau khi trả lời đúng, hiện phép nhân và phép cộng lặp tương ứng. |
 | Suy luận từng bước | Mật mã | 5 câu | 3 cộng +2 trừ |
 | Suy luận từng bước | Hai bước | 4 câu | Một câu mỗi dạng: đồ chơi,bạn,cờ,robot |
 | Suy luận từng bước | Mật mã khó | 4 câu | 2 cộng +2 trừ |

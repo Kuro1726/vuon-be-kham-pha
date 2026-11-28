@@ -304,6 +304,11 @@ body:has(.game[data-stage]:not([data-stage="garden"])) .lesson-navigation {displ
 @media(max-height:500px){.piece-target>svg{height:110px;}.cube-stack>svg{height:170px;}.word-join-model>svg{height:100px;}.piece-slot{height:54px;}.farm-world .game[data-skill="spatial-fit"] .thinking-choice{min-height:66px;}}
 
 .farm-world .game[data-skill="reflection"] #sample .thinking-visual,.farm-world .game[data-skill="equal-groups"] #sample .thinking-visual{width:min(100%,430px);height:170px;}
+.multiplication-visual {display:grid;justify-items:center;gap:4px;width:min(100%,340px);margin-inline:auto;color:#65472f;}
+.multiplication-visual>svg {display:block;width:100%;height:auto;}
+.multiplication-equation {font-size:clamp(1.4rem,4vw,2rem);font-weight:900;line-height:1.2;}
+.multiplication-sum {font-size:1.1rem;font-weight:800;}
+@media(max-height:500px){.multiplication-visual{width:min(100%,235px);}}
 
 /* Compare expressions, pattern patch, water reflection, and number sequence. */
 .compare-ops-visual{width:100%;height:auto;gap:10px;padding:10px 6px;flex-wrap:wrap;}

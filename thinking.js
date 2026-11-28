@@ -24,6 +24,7 @@ const DIAGRAM_DRAWERS={
 function thinkingDiagram(v){const svg=thinkingSvg('svg',{viewBox:v.zoom?(v.kind==='rings'?'38 8 164 164':'20 10 200 165'):'0 0 240 180','aria-hidden':'true'});DIAGRAM_DRAWERS[v.kind]?.(svg,v);return svg;}
 function thinkingCountGroup(n,key,removed=0){const group=element('span','thinking-token-row');turn.counted??=new Map();for(let i=0;i<n;i++){const crossed=i>=n-removed,id=`${key}-${i}`,button=element('button',`thinking-count-token${crossed?' removed':''}`);button.type='button';button.disabled=crossed;button.setAttribute('aria-label',crossed?'Hình đã bớt đi':'Chạm hình để đếm');const art=thinkingSvg('svg',{viewBox:'0 0 50 50','aria-hidden':'true'});art.append(thinkingShape({shape:'circle',color:crossed?'red':'blue'},25,25,19));if(crossed)art.append(thinkingSvg('path',{d:'M8 8 42 42M42 8 8 42',stroke:'#a44f42','stroke-width':4,'stroke-linecap':'round'}));button.append(art);const badge=element('span','count-badge');if(turn.counted.has(id)){badge.textContent=turn.counted.get(id);button.classList.add('counted');}button.append(badge);button.addEventListener('click',()=>{if(!turn.counted.has(id))turn.counted.set(id,turn.counted.size+1);const value=turn.counted.get(id);badge.textContent=value;button.classList.add('counted');saveTurnDraft();trackPlay(`Đếm hình ${value}`);playLines([thinkingCountLines[value-1]],0,button);});group.append(button);}return group;}
 function thinkingVisual(v,interactive=false){const box=element('span','thinking-visual');box.setAttribute('aria-hidden','true');if(!v)return box;
+ if(v.kind==='multiplication-groups')return multiplicationVisual(v);
  if(v.kind==='reflection-grid'||v.kind==='equal-groups'){box.append(extraThinkingDiagram(v));return box;}
  if(['compare-ops','compare-sign'].includes(v.kind))return compareOpsVisual(v);
  if(['pattern-patch','patch-grid'].includes(v.kind))return patternPatchVisual(v);
@@ -42,7 +43,7 @@ function thinkingVisual(v,interactive=false){const box=element('span','thinking-
  if(v.kind==='chain'||v.kind==='equation'){box.classList.add('thinking-equation');const equation=element('span','thinking-equation-line');v.values.forEach((n,i)=>{if(i)equation.append(element('span','thinking-op',v.ops[i-1]));equation.append(n===null?element('span','thinking-question-mark','?'):thinkingVisual({kind:'number',n,large:true}));});if(v.kind==='chain')equation.append(element('span','thinking-op','='),element('span','thinking-question-mark','?'));box.append(equation);if(v.kind==='chain'&&interactive&&!v.grouped){box.removeAttribute('aria-hidden');const addition=v.ops[0]==='+';box.append(thinkingCountGroup(addition?v.total:v.values[0],'all',addition?0:v.values.slice(1).reduce((a,b)=>a+b,0)));}return box;}
  if(v.kind==='code'){box.classList.add('thinking-code');const legend=element('span','thinking-code-key');const shapes=['circle','square','triangle'];const codeShape=i=>{const art=thinkingVisual(shape(shapes[i],['red','blue','green'][i]));art.firstChild.setAttribute('viewBox','58 28 124 124');return art;};const codeDots=n=>{if(n>9)return thinkingVisual({kind:'number',n,large:true});const art=thinkingVisual(tokens(n,'circle','purple'));art.firstChild.setAttribute('viewBox','40 20 160 160');return art;};v.values.forEach((n,i)=>{const item=element('span','thinking-key-item');item.append(codeShape(i),element('span','thinking-equals','='),codeDots(n));legend.append(item);});const expression=element('span','thinking-code-expression');v.terms.forEach((index,i)=>{if(i){const sym=v.ops?v.ops[i-1]:v.op;expression.append(element('span','thinking-op',sym==='+'?'+':'−'));}expression.append(codeShape(index));});expression.append(element('span','thinking-op','='),element('span','thinking-question-mark','?'));box.append(legend,expression);}
  return box;}
-function renderThinkingSample(){const {question,finished}=turn;if(question.skill==='sudoku'){ui.sample.replaceChildren();const filled=finished?question.model.holes.length:question.model.holes.filter(i=>turn.sudokuFilled?.[i]!==undefined).length;const status=element('p','sudoku-fill-progress',`Đã điền ${filled}/${question.model.holes.length} ô`);status.setAttribute('role','status');ui.sample.append(status,element('p','sudoku-select-note',finished?'':turn.sudokuCell===null?'Con chọn một ô để điền hoặc sửa nhé.':'Con chọn hình cho ô đang viền xanh nhé.'),renderSudokuGrid(question.model,finished));ui.sample.hidden=false;ui['answer-reveal'].replaceChildren();ui['answer-reveal'].hidden=true;return;}ui.sample.replaceChildren();ui.sample.hidden=finished||!question.model;if(!ui.sample.hidden)ui.sample.append(thinkingVisual(question.model,true));const reveal=ui['answer-reveal'];reveal.replaceChildren();reveal.hidden=!finished;if(finished){const correct=question.options.find(o=>o.text===question.answer);reveal.append(question.skill==='spatial-fit'?pieceFitResult(question):question.skill==='cube-count'?cubeStackVisual(question.model,true):question.skill==='one-detail'?oneDetailResult(question):thinkingVisual(correct.visual));}}
+function renderThinkingSample(){const {question,finished}=turn;if(question.skill==='sudoku'){ui.sample.replaceChildren();const filled=finished?question.model.holes.length:question.model.holes.filter(i=>turn.sudokuFilled?.[i]!==undefined).length;const status=element('p','sudoku-fill-progress',`Đã điền ${filled}/${question.model.holes.length} ô`);status.setAttribute('role','status');ui.sample.append(status,element('p','sudoku-select-note',finished?'':turn.sudokuCell===null?'Con chọn một ô để điền hoặc sửa nhé.':'Con chọn hình cho ô đang viền xanh nhé.'),renderSudokuGrid(question.model,finished));ui.sample.hidden=false;ui['answer-reveal'].replaceChildren();ui['answer-reveal'].hidden=true;return;}ui.sample.replaceChildren();ui.sample.hidden=finished||!question.model;if(!ui.sample.hidden)ui.sample.append(thinkingVisual(question.model,true));const reveal=ui['answer-reveal'];reveal.replaceChildren();reveal.hidden=!finished;if(finished){const correct=question.options.find(o=>o.text===question.answer);reveal.append(question.skill==='spatial-fit'?pieceFitResult(question):question.skill==='cube-count'?cubeStackVisual(question.model,true):question.skill==='one-detail'?oneDetailResult(question):question.skill==='multiplication'?multiplicationVisual(question.model,true):thinkingVisual(correct.visual));}}
 function renderThinkingKeepsakes(){ui.keepsakes.hidden=false;ui.keepsakes.append(element('p','keepsake-caption','Những điều con vừa khám phá'));const bed=element('div','keepsake-bed');for(const q of lesson.questions.slice(0,3)){const button=element('button','keepsake thinking-keepsake');button.type='button';button.setAttribute('aria-label',q.success);button.append(thinkingVisual(q.options.find(o=>o.text===q.answer).visual));button.addEventListener('click',()=>playLines([q.success],0,button));bed.append(button);}ui.keepsakes.append(bed);}
 function thinkingIconSvg(draw){const box=element('span','thinking-visual'),art=thinkingSvg('svg',{viewBox:'0 0 160 160','aria-hidden':'true'});draw(art);box.append(art);return box;}
 const LESSON_ICONS={
@@ -57,6 +58,9 @@ const LESSON_ICONS={
  'thinking-sudoku':()=>sudokuIcon(),
  'thinking-top-view':()=>thinkingVisual(rings(['green','red','blue','yellow','purple'])),
  'thinking-number-stories':()=>numberStoryVisual({kind:'story-count',item:'strawberry',count:3}),
+ 'thinking-multiply':()=>thinkingIconSvg(art=>{
+  for(const x of [52,108])for(const y of [52,108])art.append(thinkingShape(shape('circle','red'),x,y,20));
+ }),
  'thinking-missing-numbers':()=>thinkingIconSvg(art=>art.append(thinkingSvg('rect',{x:25,y:25,width:110,height:110,rx:22,fill:'#e2efd5',stroke:'#638847','stroke-width':10}),thinkingSvg('text',{x:80,y:107,'text-anchor':'middle','font-size':80,'font-weight':900,fill:'#65472f'},'?'))),
  'thinking-codes-20':()=>thinkingVisual(shape('diamond','purple')),
  'thinking-pattern-patch':()=>patternPatchVisual({kind:'patch-grid',rows:[['b','p','r'],['y','g','t']]}),
@@ -112,6 +116,22 @@ function twoStepVisual(v){
 }
 
 function storyItem(item){const box=element('span','story-item'),svg=thinkingSvg('svg',{viewBox:'0 0 120 100','aria-hidden':'true'});svg.append(thinkingSvg('use',{href:`assets/garden-art.svg?v=number-stories-1#${{car:'toy-car',ball:'toy-ball',coin:'coin',strawberry:'strawberry'}[item]}`}));box.append(svg);return box;}
+function multiplicationVisual({groups,perGroup},finished=false){
+ const box=element('span','multiplication-visual');
+ const svg=thinkingSvg('svg',{viewBox:`0 0 256 ${groups>2?112:54}`,role:'img','aria-label':`${groups} khay, mỗi khay có ${perGroup} quả dâu`});
+ for(let group=0;group<groups;group++){
+  const x=3+(group%2)*131,y=3+Math.floor(group/2)*58;
+  const tray=thinkingSvg('g');
+  tray.append(thinkingSvg('rect',{x,y,width:119,height:48,rx:13,fill:'#f7e1ae',stroke:'#b88b53','stroke-width':2}));
+  for(let fruit=0;fruit<perGroup;fruit++){
+   tray.append(thinkingSvg('use',{href:'assets/garden-art.svg?v=number-stories-1#strawberry',x:x+59.5-(perGroup*22)/2+fruit*22,y:y+12,width:22,height:24}));
+  }
+  svg.append(tray);
+ }
+ box.append(svg,element('span','multiplication-equation',`${perGroup} × ${groups} = ${finished?perGroup*groups:'?'}`));
+ if(finished)box.append(element('span','multiplication-sum',`${Array(groups).fill(perGroup).join(' + ')} = ${perGroup*groups}`));
+ return box;
+}
 function numberStoryVisual(v){
  const box=element('span','thinking-visual story-visual');box.setAttribute('aria-hidden','true');
  if(v.kind==='story-count'){box.classList.add('story-count');box.dataset.item=v.item;box.dataset.count=v.count;for(let i=0;i<v.count;i++)box.append(storyItem(v.item));return box;}

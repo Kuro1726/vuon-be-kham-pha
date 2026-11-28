@@ -448,6 +448,12 @@
       "sha256": "ed1c31eefcc81dc8ca75c030e0d335c2ecf54a58c29b067fabcb53e359a913a6"
     },
     {
+      "text": "Con đếm số quả trong một khay, rồi cộng số đó một lần cho mỗi khay nhé.",
+      "file": "bfd5d67d.wav",
+      "seconds": 4.574,
+      "sha256": "c70eeff68913aedeb9c675460eb5c139689c852a848d2d1e45536174c9bd0024"
+    },
+    {
       "text": "Con đếm theo từng cột. Dưới khối phía trên còn có khối đỡ ở dưới nhé.",
       "file": "13c99b7b.wav",
       "seconds": 5.083,
@@ -608,6 +614,12 @@
       "file": "38c0e027.wav",
       "seconds": 4.062,
       "sha256": "40f9e87f574ecb3329359502074a6acd96be9159fdeb1f6aea8a77d9b56a9c24"
+    },
+    {
+      "text": "Mỗi khay có số quả bằng nhau. Con đếm xem tất cả có bao nhiêu quả dâu nhé.",
+      "file": "db52b9e1.wav",
+      "seconds": 5.254,
+      "sha256": "87531643745204c0599fba78c795b48cc523d3f47c9c44d08ac7b75c818947aa"
     },
     {
       "text": "Một.",
@@ -896,6 +908,12 @@
       "file": "ab86fd0d.wav",
       "seconds": 2.858,
       "sha256": "5c89ba64cf2d45b53144cb7df99f497a15fa257ee04240c454cedb1f589c90f9"
+    },
+    {
+      "text": "Đúng rồi! Số quả mỗi khay nhân với số khay bằng số quả tất cả.",
+      "file": "3b6d1de9.wav",
+      "seconds": 4.585,
+      "sha256": "274c7bf8113284d0fe122df63067745e0e9088f460df5f85e6863a5e201060ba"
     },
     {
       "text": "Đúng rồi! Đây là hình tròn lớn nhất.",

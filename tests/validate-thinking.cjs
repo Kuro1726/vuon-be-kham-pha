@@ -7,8 +7,11 @@ const root=path.resolve(__dirname,'..');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
 const data=vm.runInNewContext(read('lesson.js')+'\n'+read('thinking-data.js')+'\n'+read('thinking.js')+';({lessons,thinkingLessons,thinkingSpeech})');
 assert.equal(data.lessons.length,30);
-assert.equal(data.thinkingLessons.length,25);
-assert.equal(data.thinkingLessons.reduce((n,l)=>n+l.questionPool.length,0),224);
+assert.equal(data.thinkingLessons.length,26);
+assert.equal(data.thinkingLessons.reduce((n,l)=>n+l.questionPool.length,0),231);
+const multiplication=data.thinkingLessons.find(l=>l.rhyme==='thinking-multiply');
+assert.equal(multiplication.questionPool.length,7);
+assert.equal(new Set(multiplication.questionPool.map(q=>q.answer)).size,7);
 const sudoku=data.thinkingLessons.find(l=>l.rhyme==='thinking-sudoku');
 assert.equal(sudoku.questionPool.map(q=>q.model.holes.length).join(','),'5,5,6,6,7,8,9');
 for(const name of ['thinking-arithmetic-30','thinking-codes-advanced']){
@@ -22,6 +25,12 @@ for(const lesson of data.thinkingLessons)for(const q of lesson.questionPool){
  assert.equal(new Set(q.options.map(o=>o.text)).size,q.options.length,q.id);
  assert.equal(q.options.filter(o=>o.text===q.answer).length,1,q.id);
  const m=q.model;
+ if(q.skill==='multiplication'){
+  assert.equal(m.kind,'multiplication-groups',q.id);
+  assert.equal(Number(q.answer),Array(m.groups).fill(m.perGroup).reduce((total,count)=>total+count,0),q.id);
+  assert(m.groups>=2&&m.groups<=4&&m.perGroup>=2&&m.perGroup<=5,q.id);
+  assert(q.options.every(o=>o.visual.n===Number(o.text)),q.id);
+ }
  if(q.skill==='odd-detail'){
   const signatures=q.options.map(option=>JSON.stringify(option.visual));
   const unique=q.options.filter((option,index)=>signatures.filter(value=>value===signatures[index]).length===1);
@@ -98,4 +107,4 @@ for(const region of ['bac','nam']){
   assert(clip.seconds>0&&clip.seconds<25);
  }
 }
-console.log('PASS 224 questions, arithmetic, 7 uniquely solvable Sudoku boards and both voice manifests');
+console.log('PASS 231 questions, arithmetic, multiplication, 7 uniquely solvable Sudoku boards and both voice manifests');

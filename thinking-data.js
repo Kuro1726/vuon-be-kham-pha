@@ -39,6 +39,14 @@ const logicPool=[
 ];
 function calc(id,left,op,right){const answer=op==='+'?left+right:left-right;return tq(id,op==='+'?'addition':'subtraction',op==='+'?'Gộp lại được mấy?':'Còn lại bao nhiêu?',op==='+'?'Con đếm hai nhóm rồi gộp lại. Tất cả có mấy hình nhỉ?':'Có vài hình bị gạch đi rồi. Con đếm xem còn lại mấy hình nhé.',{kind:op==='+'?'addition':'subtract',left,right},[answer,answer===1?2:answer-1,answer===1?3:answer+1].map(numeric),String(answer),op==='+'?'Con chạm vào từng hình để đếm, rồi đếm cả hai nhóm nhé.':'Con chỉ đếm những hình không bị gạch nhé.',op==='+'?'Đúng rồi! Con đã gộp hai nhóm lại.':'Đúng rồi! Con đã tìm được số hình còn lại.');}
 const arithmeticPool=[calc('add-2-1',2,'+',1),calc('add-3-1',3,'+',1),calc('add-2-2',2,'+',2),calc('add-3-2',3,'+',2),calc('sub-3-1',3,'-',1),calc('sub-4-1',4,'-',1),calc('sub-5-2',5,'-',2),calc('sub-3-2',3,'-',2)];
+const multiplicationPool=[[2,2],[3,2],[4,2],[3,3],[2,5],[4,3],[4,4]].map(([groups,perGroup])=>{
+ const total=groups*perGroup;
+ return tq(`multiply-${perGroup}x${groups}`,'multiplication','Có bao nhiêu quả dâu?',
+  'Mỗi khay có số quả bằng nhau. Con đếm xem tất cả có bao nhiêu quả dâu nhé.',
+  {kind:'multiplication-groups',groups,perGroup},[total,total-1,total+1].map(numeric),String(total),
+  'Con đếm số quả trong một khay, rồi cộng số đó một lần cho mỗi khay nhé.',
+  'Đúng rồi! Số quả mỗi khay nhân với số khay bằng số quả tất cả.');
+});
 function code(id,values,terms,op='+'){const ops=Array.isArray(op)?op:null,mainOp=ops?'-':op,total=terms.slice(1).reduce((a,idx,step)=>{const sym=ops?ops[step]:mainOp;return sym==='+'?a+values[idx]:a-values[idx];},values[terms[0]]);const prompt=mainOp==='+'?'Mỗi hình có số chấm riêng. Con cộng các hình ở dưới nhé.':'Mỗi hình có số chấm riêng. Con bớt theo các hình ở dưới nhé.';return tq(id,'symbols',mainOp==='+'?'Mật mã cộng hình':'Mật mã bớt hình',prompt,{kind:'code',values,terms,op:mainOp,...(ops?{ops}:{})},[total,Math.max(0,total-1),total+1].filter((n,i,a)=>a.indexOf(n)===i).map(numeric),String(total),'Con đếm chấm dưới từng hình, rồi tính theo dấu nhé.','Đúng rồi! Con đã giải được mật mã hình.');}
 const codePool=[code('code-1-2',[1,2],[0,1]),code('code-2-1',[2,1],[0,1]),code('code-2-3',[2,3],[0,1]),code('code-3-1',[3,1],[0,1],'-'),code('code-4-2',[4,2],[0,1],'-'),code('code-three-1',[1,2],[0,0,1]),code('code-three-2',[2,1],[0,1,0]),code('code-three-3',[3,2],[0,1,0])];
 // Challenge rounds retain old questions for saved decks and add worksheet-style reasoning.
@@ -465,6 +473,7 @@ const thinkingLessons=[
  ['arithmetic-100','Dưới 100','Cộng trừ dưới 100',arithmetic100Pool,5,'numbers'],
  ['missing-numbers','Tìm số ẩn','Tìm số còn thiếu',missingNumbersPool,5,'numbers'],
  ['compare-ops','So sánh','So sánh hai phép tính',compareOpsPool,5,'numbers'],
+ ['multiply','Phép nhân','Làm quen với phép nhân',multiplicationPool,4,'numbers'],
  ['codes','Mật mã','Mật mã hình',codePool,5,'reasoning'],
  ['two-step','Hai bước','Thử thách hai bước',twoStepPool,4,'reasoning'],
  ['codes-advanced','Mật mã khó','Mật mã nâng cao',codeAdvancedPool,4,'reasoning'],
@@ -478,6 +487,7 @@ const ROUND_PICKERS={
  'thinking-piece-fit':(pool,size,pick)=>[pick(pool.slice(0,2)),pick(pool.slice(2,4)),pick(pool.slice(4,6)),pool[6]],
  'thinking-cube-count':(pool,size,pick)=>[pick(pool.slice(0,2)),pick(pool.slice(2,4)),pick(pool.slice(4,6)),pool[6]],
  'thinking-mirror':(pool,size,pick)=>[pick(pool.slice(0,2)),pick(pool.slice(2,4)),pick(pool.slice(4,6)),pool[6]],
+ 'thinking-multiply':(pool,size,pick)=>[pool[0],pick(pool.slice(1,3)),pick(pool.slice(3,5)),pick(pool.slice(5))],
  'thinking-odd-detail':pool=>[...shuffled(pool.slice(0,2)),...shuffled(pool.slice(2)).slice(0,3)],
  'thinking-balance':(pool,size,pick)=>[pick(pool.slice(0,2)),pick(pool.slice(2,4)),pick(pool.slice(4,7)),pick(pool.slice(7))],
  'thinking-compare-ops':(pool,size,pick)=>{const chosen=['<','=','>'].map(s=>pick(pool.filter(q=>q.answer===s)));return [...chosen,...shuffled(pool.filter(q=>!chosen.includes(q))).slice(0,size-chosen.length)];},
@@ -495,7 +505,7 @@ function chooseThinkingRound(entry,previous=[]){
  else if(entry.rhyme.startsWith('thinking-arithmetic')||entry.rhyme==='thinking-missing-numbers'){const hard=pool.filter(q=>q.difficulty==='challenge'),available=hard.length>=size?hard:pool,adds=3;chosen=[...shuffled(available.filter(q=>q.skill==='addition')).slice(0,adds),...shuffled(available.filter(q=>q.skill==='subtraction')).slice(0,size-adds)];}
  else if(entry.rhyme.startsWith('thinking-codes')){const adds=size===4?2:3;chosen=[...shuffled(pool.filter(q=>q.model.op==='+')).slice(0,adds),...shuffled(pool.filter(q=>q.model.op!=='+')).slice(0,size-adds)];}
  else{const hard=pool.filter(q=>q.difficulty==='challenge');chosen=[...shuffled(hard).slice(0,Math.min(3,size)),...shuffled(pool.filter(q=>q.difficulty!=='challenge')).slice(0,Math.max(0,size-3))];if(chosen.length<size)chosen.push(...shuffled(pool.filter(q=>!chosen.includes(q))).slice(0,size-chosen.length));}
-if(['thinking-sudoku','thinking-top-view'].includes(entry.rhyme))return chosen;
+if(['thinking-sudoku','thinking-top-view','thinking-multiply'].includes(entry.rhyme))return chosen;
  chosen=shuffled(chosen);
  if(chosen.length>1&&chosen.every((q,i)=>q.id===previous[i]))[chosen[0],chosen[1]]=[chosen[1],chosen[0]];
  return chosen;
